@@ -37,6 +37,7 @@
 | Snack Bar Restaurante Boca Da Encumeada | `restaurant-boca-da-encumeada.webp` | [Джерело](https://maps.app.goo.gl/Ar75osHBUAidEU3d9) |
 | Restaurante Escondidinho | `restaurant-escondidinho.webp` | [Джерело](https://maps.app.goo.gl/CAnmwPxfzs92VTXD6) |
 | Brunchology. Brunch café & Matcha bar | `restaurant-brunchology.webp` | [Джерело](https://maps.app.goo.gl/WHydCPaiFuyVJ2xe9) |
+| Calheta Green | `restaurant-calheta-green.webp` | [Джерело](https://maps.app.goo.gl/RiWmmi9yZvdf63CY9) |
 
-Рейтинги й кількість відгуків перевірено 2026-09-08. Зріз — три доступні Google-відгуки на заклад, а не статистичний аналіз усіх відгуків. Відгуки Escondidinho доповнено 2026-09-09.
+Рейтинги й кількість відгуків перевірено 2026-09-08. Зріз — три доступні Google-відгуки на заклад, а не статистичний аналіз усіх відгуків. Відгуки Escondidinho доповнено 2026-09-09. Calheta Green перевірено 2026-12-06.
 Frente ao Sol o Polvo на момент перевірки позначений як тимчасово закритий. Porto de abrigo — бар; наявність повноцінного меню потрібно уточнювати.
