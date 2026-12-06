@@ -159,7 +159,7 @@ export default function CamerasPage({ initialStatuses }: Props) {
                         <span className="font-semibold text-ocean" aria-hidden="true">{getWindArrow(weather.windDirection)}</span> {weather.windSpeed} {localize(locale === 'uk' ? 'км/год' : 'km/h')}
                       </p>
                       <p className="mt-1 text-[10px] leading-3 text-slate-400">{localize(locale === 'uk' ? 'Оновлено' : 'Updated')} {formatUpdatedTime(weather.time, translationLanguage)}</p>
-                    </div> : !isPracticalPlace && <div className="mt-2 flex items-center justify-center rounded-lg bg-slate-100 px-2 text-center text-xs text-slate-500" aria-busy={weather === undefined}>{weather === null ? localize(locale === "uk" ? "\u041F\u043E\u0433\u043E\u0434\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430" : "Weather unavailable") : <span className="animate-pulse" aria-hidden="true">…</span>}</div>}
+                    </div> : !isPracticalPlace && <div className="mt-2 flex items-center justify-center rounded-lg bg-slate-100 px-1.5 py-1.5 text-center text-[11px] leading-tight text-slate-500 break-normal" aria-busy={weather === undefined}>{weather === null ? localize(locale === "uk" ? "\u041F\u043E\u0433\u043E\u0434\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430" : "Weather unavailable") : <span className="animate-pulse" aria-hidden="true">…</span>}</div>}
                   {!isPracticalPlace && <LocationStatusBadge status={locationStatuses[location.slug]}/>}
                 </div>
               </Link>;

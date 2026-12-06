@@ -40,9 +40,9 @@ function LinkList({ heading, items, icon }: { heading: string; items: NearbyItem
   return (
     <div>
       <h2 className="text-base font-semibold text-navy">{heading}</h2>
-      <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
+      <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         {items.map(item => (
-          <li key={item.href}>
+          <li key={item.href} className="min-w-0">
             <Link
               href={item.href}
               locale={language}
