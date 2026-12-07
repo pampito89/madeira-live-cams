@@ -57,7 +57,7 @@ export const stays: Stay[] = [
   },
   {
     slug: 'villa-orshak',
-    name: 'Villa Orshak',
+    name: 'Villa Lab Travels',
     shortDescription: {
       en: 'A villa in Calheta, useful as a starting and finishing point for day trips around Madeira.',
       uk: 'Вілла в Calheta — стартова та фінальна точка для одноденних маршрутів Мадейрою.',
