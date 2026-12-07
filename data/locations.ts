@@ -2246,7 +2246,7 @@ export const locations: Location[] = [
         slug: 'madeira-airport-bridge-viewpoint',
         name: {
             en: 'Madeira Airport Bridge Viewpoint',
-            uk: 'Оглядовий майданчик під злітною смугою аеропорту Мадейри',
+            uk: 'Оглядовий майданчик злітної смуги аеропорту Мадейри',
         },
         area: {
             en: 'Santa Cruz',
@@ -2258,32 +2258,32 @@ export const locations: Location[] = [
         },
         tags: ['Viewpoints'],
         summary: {
-            en: 'A viewpoint beneath the elevated runway extension of Madeira Airport, showing the 180 concrete pillars above the ocean.',
-            uk: 'Оглядовий майданчик під піднятою злітною смугою аеропорту Мадейри, звідки видно 180 бетонних опор над океаном.',
+            en: 'A viewpoint overlooking the extended runway bridge of Madeira Airport and the coastline towards Ponta de São Lourenço.',
+            uk: 'Оглядовий майданчик злітної смуги аеропорту Мадейри з видом на подовжену естакаду над океаном і узбережжя в бік Ponta de São Lourenço.',
         },
         image: '/images/explore/madeira-airport-bridge-viewpoint.webp',
         imageAlt: {
-            en: 'Concrete pillars supporting the elevated Madeira Airport runway above the ocean',
-            uk: 'Бетонні опори піднятої злітної смуги аеропорту Мадейри над океаном',
+            en: 'Elevated runway bridge of Madeira Airport above the Atlantic Ocean',
+            uk: 'Естакада злітної смуги аеропорту Мадейри над Атлантичним океаном',
         },
         mapQuery: '32.7038101,-16.7702591',
         article: {
             intro: {
-                en: 'Madeira Airport Bridge Viewpoint sits near Caminho do Cemitério in Santa Cruz, right beside the monumental concrete viaduct that carries the extended runway above the coastline.',
-                uk: 'Оглядовий майданчик розташований біля Caminho do Cemitério у Santa Cruz, поруч із монументальною бетонною естакадою, яка тримає подовжену злітну смугу над узбережжям.',
+                en: 'Madeira Airport Bridge Viewpoint near Caminho do Cemitério in Santa Cruz is a runway viewpoint looking out over the extended runway structure of Cristiano Ronaldo Madeira International Airport and the surrounding Atlantic coast.',
+                uk: 'Оглядовий майданчик злітної смуги аеропорту Мадейри біля Caminho do Cemitério у Santa Cruz відкриває вид на подовжену злітну смугу Міжнародного аеропорту Мадейри та узбережжя Атлантики.',
             },
             history: {
-                en: 'Opened in 2000, the runway extension added roughly 1,000 metres over the sea on 180 reinforced-concrete pillars. Looking up from beneath the deck reveals the scale of this award-winning coastal engineering structure.',
-                uk: 'Відкрите у 2000 році подовження смуги додало приблизно 1 000 метрів над морем на 180 залізобетонних опорах. Погляд знизу на конструкцію дозволяє оцінити масштаб цієї інженерної споруди.',
+                en: 'Opened in 2000, the runway extension added roughly 1,000 metres over the sea on 180 reinforced-concrete pillars. This viewpoint offers a clear vantage point to see the runway bridge, coastal scenery and aircraft movements.',
+                uk: 'Відкрите у 2000 році подовження смуги додало приблизно 1 000 метрів над морем на 180 залізобетонних опорах. Із цього майданчика зручно оглядати злітну смугу, естакаду, узбережжя та рух літаків.',
             },
             highlights: {
                 en: [
-                    'Close-up perspective of the 180 concrete pillars under the runway',
+                    'Direct view of the Madeira Airport runway and its coastal bridge extension',
                     'Views along the coast towards Ponta de São Lourenço',
                     'Easy roadside stop near Santa Cruz and Água de Pena',
                 ],
                 uk: [
-                    'Ракурс зблизька на 180 бетонних опор під злітною смугою',
+                    'Огляд злітної смуги аеропорту Мадейри та її естакади над узбережжям',
                     'Види вздовж узбережжя в бік Ponta de São Lourenço',
                     'Зручна коротка зупинка біля Santa Cruz та Água de Pena',
                 ],
