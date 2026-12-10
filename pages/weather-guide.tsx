@@ -88,12 +88,16 @@ export default function WeatherGuidePage() {
                                     <h2 className="text-sm font-semibold text-navy">{localize(dateLabel)}</h2>
                                     <p className="text-xs text-slate-500">☀️ <time dateTime={day.sunrise}>{formatSunrise(day.sunrise, ui.intlLocale)}</time></p>
                                 </div>
-                                <div className={`flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${rating.className}`} aria-label={localize(`${rating.title}: ${rating.description}`)} title={localize(`${rating.title}: ${rating.description}`)}>
-                                    <span aria-hidden="true">{rating.icon}</span><span>{localize(rating.title)}</span>
+                                <div className="flex shrink-0 items-center gap-1.5">
+                                    {hint && <div className={`flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold ${hint === 'fogRisk' ? 'border-slate-300 bg-slate-100 text-slate-700' : 'border-leaf/30 bg-leaf/10 text-forest'}`} aria-label={ui.summitHints[hint]} title={ui.summitHints[hint]}>
+                                        <span aria-hidden="true">{hint === 'fogRisk' ? '☁️⬆️🏔️' : '☁️⬇️🏔️'}</span>
+                                    </div>}
+                                    <div className={`flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${rating.className}`} aria-label={localize(`${rating.title}: ${rating.description}`)} title={localize(`${rating.title}: ${rating.description}`)}>
+                                        <span aria-hidden="true">{rating.icon}</span><span>{localize(rating.title)}</span>
+                                    </div>
                                 </div>
                             </div>
                             {change && <p role="note" className="mt-2 rounded-md border border-amber-200 bg-amber-50 px-2 py-1.5 text-xs leading-4 text-amber-900"><span aria-hidden="true">↻ </span>{clockMessages[siteLocale][change]}</p>}
-                            {hint && <p className={`mt-2 rounded-md border px-2 py-1 text-xs leading-4 ${hint === 'fogRisk' ? 'border-slate-300 bg-slate-100 text-slate-700' : 'border-leaf/30 bg-leaf/10 text-forest'}`}><span aria-hidden="true">{hint === 'fogRisk' ? '🌫️ ' : '🏔️ '}</span>{ui.summitHints[hint]}</p>}
                             <div className="mt-2 grid grid-cols-3 overflow-hidden rounded-lg border border-moss/30 bg-panel text-center">
                                 {([
                                     ['☁️⬇️', text.lowClouds, day.lowClouds],
