@@ -6,7 +6,7 @@ import Layout from '../components/Layout';
 import { useMessages } from '../lib/i18n/useMessages';
 import { weatherUi } from '../lib/i18n/weatherUi';
 import { localePath, type Locale } from '../lib/i18n/config';
-import { MADEIRA_TIME_ZONE, clockChange, clockMessages, formatSunrise, sunriseDays, windyCloudUrl, type SunriseDay } from '../lib/sunriseTime';
+import { MADEIRA_TIME_ZONE, clockChange, clockMessages, formatSunrise, summitCloudHint, sunriseDays, windyCloudUrl, type SummitCloudHint, type SunriseDay } from '../lib/sunriseTime';
 import { fitSeoDescription, fitSeoTitle } from '../lib/seoMeta';
 
 type ForecastState = { loading: boolean; error: string | null; days: SunriseDay[] };
@@ -25,8 +25,8 @@ export default function WeatherGuidePage() {
     const seoDescription = fitSeoDescription(localize(text.pageDescription), siteLocale, 'generic');
     const availabilityUrl = `${localePath(siteLocale, '/trail-availability')}?route=225&days=7&autoload=1#time-slots`;
 
-    function sunriseRating(day: SunriseDay) {
-        const clear = day.midClouds === 0 && day.highClouds === 0 && day.lowClouds <= 70 && day.rainChance === 0;
+    function sunriseRating(day: SunriseDay, hint: SummitCloudHint | null) {
+        const clear = hint !== 'fogRisk' && day.midClouds === 0 && day.highClouds === 0 && day.lowClouds <= 70 && day.rainChance === 0;
         if (clear && day.windSpeed <= 5) return { ...text.ratings.excellent, className: 'border-moss bg-mist text-forest', icon: '☀️' };
         if (clear) return { ...text.ratings.good, className: 'border-leaf/30 bg-leaf/10 text-forest', icon: '🌤️' };
         if (day.rainChance > 0) return { ...text.ratings.cloudyRisk, className: 'border-clay/50 bg-clay/15 text-[#7A4028]', icon: '🌧️' };
@@ -38,7 +38,7 @@ export default function WeatherGuidePage() {
         async function loadForecast() {
             try {
                 const url = 'https://api.open-meteo.com/v1/forecast?latitude=32.7352&longitude=-16.928'
-                    + '&hourly=cloud_cover_low,cloud_cover_mid,cloud_cover_high,precipitation_probability,wind_speed_10m,wind_direction_10m'
+                    + '&hourly=cloud_cover_low,cloud_cover_mid,cloud_cover_high,cloud_cover_850hPa,cloud_cover_800hPa,relative_humidity_850hPa,relative_humidity_800hPa,precipitation_probability,wind_speed_10m,wind_direction_10m'
                     + '&daily=sunrise&forecast_days=9&timezone=GMT';
                 const response = await fetch(url, { signal: controller.signal });
                 if (!response.ok) throw new Error(text.errorFallback);
@@ -78,7 +78,8 @@ export default function WeatherGuidePage() {
                 {forecast.error && <div className="rounded-xl border border-lava/40 bg-lava/10 p-4 text-sm text-[#7A3021]">{localize(forecast.error)} {localize(text.errorRetry)}</div>}
                 {!forecast.loading && !forecast.error && <div className="grid gap-2.5 lg:grid-cols-2">
                     {forecast.days.map(day => {
-                        const rating = sunriseRating(day);
+                        const hint = summitCloudHint(day);
+                        const rating = sunriseRating(day, hint);
                         const change = clockChange(day.date);
                         const dateLabel = new Intl.DateTimeFormat(ui.intlLocale, { weekday: 'short', day: 'numeric', month: 'short', timeZone: MADEIRA_TIME_ZONE }).format(new Date(`${day.date}T12:00:00Z`));
                         return <article key={day.date} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition hover:border-moss hover:shadow-md">
@@ -92,6 +93,7 @@ export default function WeatherGuidePage() {
                                 </div>
                             </div>
                             {change && <p role="note" className="mt-2 rounded-md border border-amber-200 bg-amber-50 px-2 py-1.5 text-xs leading-4 text-amber-900"><span aria-hidden="true">↻ </span>{clockMessages[siteLocale][change]}</p>}
+                            {hint && <p className={`mt-2 rounded-md border px-2 py-1 text-xs leading-4 ${hint === 'fogRisk' ? 'border-slate-300 bg-slate-100 text-slate-700' : 'border-leaf/30 bg-leaf/10 text-forest'}`}><span aria-hidden="true">{hint === 'fogRisk' ? '🌫️ ' : '🏔️ '}</span>{ui.summitHints[hint]}</p>}
                             <div className="mt-2 grid grid-cols-3 overflow-hidden rounded-lg border border-moss/30 bg-panel text-center">
                                 {([
                                     ['☁️⬇️', text.lowClouds, day.lowClouds],

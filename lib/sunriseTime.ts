@@ -38,6 +38,8 @@ export function windyCloudUrl(sunrise: string): string {
     return `https://www.windy.com/?lclouds,${stamp},32.7352,-16.9280,11,d:picker`;
 }
 
+export type SummitCloudHint = 'fogRisk' | 'belowSummit';
+
 export type SunriseDay = {
     date: string;
     sunrise: string;
@@ -47,7 +49,33 @@ export type SunriseDay = {
     rainChance: number;
     windSpeed: number;
     windDirection: number;
+    cloud850: number | null;
+    cloud800: number | null;
+    humidity850: number | null;
+    humidity800: number | null;
 };
+
+export function summitCloudHint(day: SunriseDay): SummitCloudHint | null {
+    const hasFog =
+        (day.cloud850 !== null && day.cloud850 >= 40)
+        || (day.cloud800 !== null && day.cloud800 >= 40)
+        || (day.humidity850 !== null && day.humidity850 >= 85)
+        || (day.humidity800 !== null && day.humidity800 >= 85);
+    if (hasFog) return 'fogRisk';
+
+    const hasLevels =
+        day.cloud850 !== null && day.cloud800 !== null
+        && day.humidity850 !== null && day.humidity800 !== null;
+    if (
+        hasLevels
+        && day.lowClouds >= 35
+        && day.cloud850! < 30 && day.cloud800! < 30
+        && day.humidity850! < 85 && day.humidity800! < 85
+    ) {
+        return 'belowSummit';
+    }
+    return null;
+}
 
 type ForecastResponse = {
     daily: { time: string[]; sunrise: string[] };
@@ -69,6 +97,23 @@ export function sunriseDays(data: ForecastResponse, now = new Date()): SunriseDa
             if (typeof value !== 'number' || !Number.isFinite(value)) throw new Error('Missing sunrise weather data');
             return Math.round(value);
         };
-        return { date, sunrise, lowClouds: read('cloud_cover_low'), midClouds: read('cloud_cover_mid'), highClouds: read('cloud_cover_high'), rainChance: read('precipitation_probability'), windSpeed: read('wind_speed_10m'), windDirection: read('wind_direction_10m') };
+        const readOptional = (key: string) => {
+            const value = data.hourly[key]?.[sample];
+            return typeof value === 'number' && Number.isFinite(value) ? Math.round(value) : null;
+        };
+        return {
+            date,
+            sunrise,
+            lowClouds: read('cloud_cover_low'),
+            midClouds: read('cloud_cover_mid'),
+            highClouds: read('cloud_cover_high'),
+            rainChance: read('precipitation_probability'),
+            windSpeed: read('wind_speed_10m'),
+            windDirection: read('wind_direction_10m'),
+            cloud850: readOptional('cloud_cover_850hPa'),
+            cloud800: readOptional('cloud_cover_800hPa'),
+            humidity850: readOptional('relative_humidity_850hPa'),
+            humidity800: readOptional('relative_humidity_800hPa'),
+        };
     }).filter(day => day.date > today).slice(0, 7);
 }
