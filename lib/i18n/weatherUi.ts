@@ -3,6 +3,10 @@ import type { Locale } from './config';
 type WeatherUi = {
   intlLocale: string;
   windUnit: string;
+  summitHints: {
+    fogRisk: string;
+    belowSummit: string;
+  };
   legend: {
     title: string;
     sunrise: string;
@@ -19,6 +23,10 @@ export const weatherUi: Record<Locale, WeatherUi> = {
   en: {
     intlLocale: 'en-GB',
     windUnit: 'km/h',
+    summitHints: {
+      fogRisk: 'Possible fog at summit level',
+      belowSummit: 'Clouds likely below the summit',
+    },
     legend: {
       title: 'Forecast symbols',
       sunrise: 'sunrise time',
@@ -33,6 +41,10 @@ export const weatherUi: Record<Locale, WeatherUi> = {
   pt: {
     intlLocale: 'pt-PT',
     windUnit: 'km/h',
+    summitHints: {
+      fogRisk: 'Possível nevoeiro ao nível do pico',
+      belowSummit: 'Nuvens provavelmente abaixo do pico',
+    },
     legend: {
       title: 'Símbolos da previsão',
       sunrise: 'hora do nascer do sol',
@@ -47,6 +59,10 @@ export const weatherUi: Record<Locale, WeatherUi> = {
   de: {
     intlLocale: 'de-DE',
     windUnit: 'km/h',
+    summitHints: {
+      fogRisk: 'Möglicher Nebel auf Gipfelhöhe',
+      belowSummit: 'Wolken voraussichtlich unterhalb des Gipfels',
+    },
     legend: {
       title: 'Symbole der Vorhersage',
       sunrise: 'Zeit des Sonnenaufgangs',
@@ -61,6 +77,10 @@ export const weatherUi: Record<Locale, WeatherUi> = {
   fr: {
     intlLocale: 'fr-FR',
     windUnit: 'km/h',
+    summitHints: {
+      fogRisk: 'Brouillard possible au niveau du sommet',
+      belowSummit: 'Nuages probablement sous le sommet',
+    },
     legend: {
       title: 'Symboles des prévisions',
       sunrise: 'heure du lever du soleil',
@@ -75,6 +95,10 @@ export const weatherUi: Record<Locale, WeatherUi> = {
   es: {
     intlLocale: 'es-ES',
     windUnit: 'km/h',
+    summitHints: {
+      fogRisk: 'Posible niebla a nivel de la cima',
+      belowSummit: 'Nubes probablemente por debajo de la cima',
+    },
     legend: {
       title: 'Símbolos de la previsión',
       sunrise: 'hora del amanecer',
@@ -89,6 +113,10 @@ export const weatherUi: Record<Locale, WeatherUi> = {
   pl: {
     intlLocale: 'pl-PL',
     windUnit: 'km/h',
+    summitHints: {
+      fogRisk: 'Możliwa mgła na wysokości szczytu',
+      belowSummit: 'Chmury prawdopodobnie poniżej szczytu',
+    },
     legend: {
       title: 'Oznaczenia prognozy',
       sunrise: 'godzina wschodu słońca',
@@ -103,6 +131,10 @@ export const weatherUi: Record<Locale, WeatherUi> = {
   uk: {
     intlLocale: 'uk-UA',
     windUnit: 'км/год',
+    summitHints: {
+      fogRisk: 'Можливий туман на рівні вершини',
+      belowSummit: 'Хмари, ймовірно, нижче вершини',
+    },
     legend: {
       title: 'Позначення у прогнозі',
       sunrise: 'час сходу сонця',

@@ -171,6 +171,8 @@ const locationCoordinates: Record<string, [
     'santana-typical-houses': [32.8037, -16.8803],
     'ponta-de-sao-lourenco': [32.7443, -16.6994],
     'madeira-international-airport': [32.6919, -16.7745],
+    'madeira-airport-bridge-viewpoint': [32.7038101, -16.7702591],
+    'madeira-airport-spotting': [32.6926088, -16.7829416],
     'continente-modelo-machico': [32.7205797, -16.7690134],
     'continente-modelo-canico-shopping': [32.6533245, -16.8418957],
     'continente-modelo-agua-de-pena': [32.7067415, -16.7683431],

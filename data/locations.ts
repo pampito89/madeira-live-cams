@@ -2242,6 +2242,110 @@ export const locations: Location[] = [
             },
         },
     },
+    {
+        slug: 'madeira-airport-bridge-viewpoint',
+        name: {
+            en: 'Madeira Airport Bridge Viewpoint',
+            uk: 'Оглядовий майданчик злітної смуги аеропорту Мадейри',
+        },
+        area: {
+            en: 'Santa Cruz',
+            uk: 'Santa Cruz',
+        },
+        category: {
+            en: 'Viewpoint',
+            uk: 'Оглядовий майданчик',
+        },
+        tags: ['Viewpoints'],
+        summary: {
+            en: 'A viewpoint overlooking the extended runway bridge of Madeira Airport and the coastline towards Ponta de São Lourenço.',
+            uk: 'Оглядовий майданчик злітної смуги аеропорту Мадейри з видом на подовжену естакаду над океаном і узбережжя в бік Ponta de São Lourenço.',
+        },
+        image: '/images/explore/madeira-airport-bridge-viewpoint.webp',
+        imageAlt: {
+            en: 'Elevated runway bridge of Madeira Airport above the Atlantic Ocean',
+            uk: 'Естакада злітної смуги аеропорту Мадейри над Атлантичним океаном',
+        },
+        mapQuery: '32.7038101,-16.7702591',
+        article: {
+            intro: {
+                en: 'Madeira Airport Bridge Viewpoint near Caminho do Cemitério in Santa Cruz is a runway viewpoint looking out over the extended runway structure of Cristiano Ronaldo Madeira International Airport and the surrounding Atlantic coast.',
+                uk: 'Оглядовий майданчик злітної смуги аеропорту Мадейри біля Caminho do Cemitério у Santa Cruz відкриває вид на подовжену злітну смугу Міжнародного аеропорту Мадейри та узбережжя Атлантики.',
+            },
+            history: {
+                en: 'Opened in 2000, the runway extension added roughly 1,000 metres over the sea on 180 reinforced-concrete pillars. This viewpoint offers a clear vantage point to see the runway bridge, coastal scenery and aircraft movements.',
+                uk: 'Відкрите у 2000 році подовження смуги додало приблизно 1 000 метрів над морем на 180 залізобетонних опорах. Із цього майданчика зручно оглядати злітну смугу, естакаду, узбережжя та рух літаків.',
+            },
+            highlights: {
+                en: [
+                    'Direct view of the Madeira Airport runway and its coastal bridge extension',
+                    'Views along the coast towards Ponta de São Lourenço',
+                    'Easy roadside stop near Santa Cruz and Água de Pena',
+                ],
+                uk: [
+                    'Огляд злітної смуги аеропорту Мадейри та її естакади над узбережжям',
+                    'Види вздовж узбережжя в бік Ponta de São Lourenço',
+                    'Зручна коротка зупинка біля Santa Cruz та Água de Pena',
+                ],
+            },
+            practicalTip: {
+                en: 'Park safely without blocking local access roads and combine this stop with Madeira Airport Spotting nearby for aircraft landings and takeoffs.',
+                uk: 'Паркуйтеся безпечно, не перекриваючи місцеві проїзди, і поєднайте цю зупинку з розташованим поруч майданчиком Madeira Airport Spotting для спостереження за літаками.',
+            },
+        },
+    },
+    {
+        slug: 'madeira-airport-spotting',
+        name: {
+            en: 'Madeira Airport Spotting',
+            uk: 'Оглядовий майданчик для споттингу аеропорту Мадейри',
+        },
+        area: {
+            en: 'Santa Cruz',
+            uk: 'Santa Cruz',
+        },
+        category: {
+            en: 'Viewpoint',
+            uk: 'Оглядовий майданчик',
+        },
+        tags: ['Viewpoints'],
+        summary: {
+            en: 'Popular plane-spotting viewpoint above the Madeira Airport runway with clear views of landings, takeoffs and the Atlantic.',
+            uk: 'Популярний споттинг-майданчик над злітною смугою аеропорту Мадейри з відкритим видом на посадки, злети та Атлантику.',
+        },
+        image: '/images/explore/madeira-airport-spotting.webp',
+        imageAlt: {
+            en: 'Aircraft on the runway at Madeira Airport seen from the Madeira Airport Spotting viewpoint',
+            uk: 'Літак на злітній смузі аеропорту Мадейри з оглядового майданчика Madeira Airport Spotting',
+        },
+        mapQuery: '32.6926088,-16.7829416',
+        article: {
+            intro: {
+                en: 'Madeira Airport Spotting on Rampa do Cano in Santa Cruz overlooks the runway of Cristiano Ronaldo Madeira International Airport, making it a favourite stop for aviation enthusiasts and photographers.',
+                uk: 'Madeira Airport Spotting на Rampa do Cano у Santa Cruz височіє над злітною смугою Міжнародного аеропорту Мадейри, тож це улюблена точка для авіаспоттерів і фотографів.',
+            },
+            history: {
+                en: 'Because Madeira Airport sits between steep hillsides and the Atlantic Ocean, pilots often fly curved visual approaches and handle crosswinds. This elevated roadside vantage point has become the classic spot to watch arrivals and departures.',
+                uk: 'Через розташування аеропорту між крутими схилами та Атлантичним океаном пілоти часто виконують візуальний захід із розворотом та працюють із боковим вітром. Ця точка на схилі стала класичним місцем для спостереження за рейсами.',
+            },
+            highlights: {
+                en: [
+                    'Elevated panoramic view directly over the runway and ocean',
+                    'Close-up views of aircraft landings and takeoffs',
+                    'Open 24 hours with convenient access from Santa Cruz',
+                ],
+                uk: [
+                    'Панорамний вид зверху безпосередньо на злітну смугу та океан',
+                    'Близький огляд посадок і злетів літаків',
+                    'Відкритий цілодобово зі зручним під’їздом із Santa Cruz',
+                ],
+            },
+            practicalTip: {
+                en: 'Check live flight arrivals before visiting so you arrive during busy landing windows, and bring a windbreaker as the hillside above the runway can be breezy.',
+                uk: 'Перед візитом перевірте розклад прильотів, щоб застати активні посадки, та візьміть вітровку — на схилі над смугою часто вітряно.',
+            },
+        },
+    },
     ...activityLocations,
     {
         "slug": "ribeira-brava-beach",

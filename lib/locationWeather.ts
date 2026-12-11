@@ -130,5 +130,7 @@ export const locationCoordinates: Record<string, LocationCoordinates> = {
     "achadas-da-cruz-cable-car": { "latitude": 32.85301601365388, "longitude": -17.209983502920576 },
     "funchal-cable-car": { "latitude": 32.647073, "longitude": -16.90225 },
     "miradouro-ponta-delgada": { latitude: 32.8238720444847, longitude: -16.994621095008362 },
-    "levada-do-norte": { latitude: 32.6920062, longitude: -17.0388825 }
+    "levada-do-norte": { latitude: 32.6920062, longitude: -17.0388825 },
+    "madeira-airport-bridge-viewpoint": { latitude: 32.7038101, longitude: -16.7702591 },
+    "madeira-airport-spotting": { latitude: 32.6926088, longitude: -16.7829416 },
 };

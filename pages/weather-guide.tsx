@@ -6,7 +6,7 @@ import Layout from '../components/Layout';
 import { useMessages } from '../lib/i18n/useMessages';
 import { weatherUi } from '../lib/i18n/weatherUi';
 import { localePath, type Locale } from '../lib/i18n/config';
-import { MADEIRA_TIME_ZONE, clockChange, clockMessages, formatSunrise, sunriseDays, windyCloudUrl, type SunriseDay } from '../lib/sunriseTime';
+import { MADEIRA_TIME_ZONE, clockChange, clockMessages, formatSunrise, summitCloudHint, sunriseDays, windyCloudUrl, type SummitCloudHint, type SunriseDay } from '../lib/sunriseTime';
 import { fitSeoDescription, fitSeoTitle } from '../lib/seoMeta';
 
 type ForecastState = { loading: boolean; error: string | null; days: SunriseDay[] };
@@ -25,8 +25,8 @@ export default function WeatherGuidePage() {
     const seoDescription = fitSeoDescription(localize(text.pageDescription), siteLocale, 'generic');
     const availabilityUrl = `${localePath(siteLocale, '/trail-availability')}?route=225&days=7&autoload=1#time-slots`;
 
-    function sunriseRating(day: SunriseDay) {
-        const clear = day.midClouds === 0 && day.highClouds === 0 && day.lowClouds <= 70 && day.rainChance === 0;
+    function sunriseRating(day: SunriseDay, hint: SummitCloudHint | null) {
+        const clear = hint !== 'fogRisk' && day.midClouds === 0 && day.highClouds === 0 && day.lowClouds <= 70 && day.rainChance === 0;
         if (clear && day.windSpeed <= 5) return { ...text.ratings.excellent, className: 'border-statusOk/40 bg-statusOk/15 text-[#6ee787]', icon: '☀️' };
         if (clear) return { ...text.ratings.good, className: 'border-accent/40 bg-accent/15 text-ink', icon: '🌤️' };
         if (day.rainChance > 0) return { ...text.ratings.cloudyRisk, className: 'border-amber-500/40 bg-amber-500/15 text-amber-300', icon: '🌧️' };
@@ -38,7 +38,7 @@ export default function WeatherGuidePage() {
         async function loadForecast() {
             try {
                 const url = 'https://api.open-meteo.com/v1/forecast?latitude=32.7352&longitude=-16.928'
-                    + '&hourly=cloud_cover_low,cloud_cover_mid,cloud_cover_high,precipitation_probability,wind_speed_10m,wind_direction_10m'
+                    + '&hourly=cloud_cover_low,cloud_cover_mid,cloud_cover_high,cloud_cover_850hPa,cloud_cover_800hPa,relative_humidity_850hPa,relative_humidity_800hPa,precipitation_probability,wind_speed_10m,wind_direction_10m'
                     + '&daily=sunrise&forecast_days=9&timezone=GMT';
                 const response = await fetch(url, { signal: controller.signal });
                 if (!response.ok) throw new Error(text.errorFallback);
@@ -54,7 +54,8 @@ export default function WeatherGuidePage() {
     }, [text.errorFallback]);
 
     const today = forecast.days[0];
-    const todayRating = today ? sunriseRating(today) : null;
+    const todayHint = today ? summitCloudHint(today) : null;
+    const todayRating = today ? sunriseRating(today, todayHint) : null;
     const isUk = siteLocale === 'uk';
     const picoGeoSchema = {
         '@context': 'https://schema.org',
@@ -138,7 +139,8 @@ export default function WeatherGuidePage() {
                 {forecast.error && <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300">{localize(forecast.error)} {localize(text.errorRetry)}</div>}
                 {!forecast.loading && !forecast.error && <div className="grid gap-3 lg:grid-cols-2">
                     {forecast.days.map(day => {
-                        const rating = sunriseRating(day);
+                        const hint = summitCloudHint(day);
+                        const rating = sunriseRating(day, hint);
                         const change = clockChange(day.date);
                         const dateLabel = new Intl.DateTimeFormat(ui.intlLocale, { weekday: 'short', day: 'numeric', month: 'short', timeZone: MADEIRA_TIME_ZONE }).format(new Date(`${day.date}T12:00:00Z`));
                         return <article key={day.date} className="rounded-xl border border-hairline bg-surface2 p-3.5 transition hover:border-hairlineStrong">
@@ -147,8 +149,13 @@ export default function WeatherGuidePage() {
                                     <h2 className="text-sm font-semibold text-ink">{localize(dateLabel)}</h2>
                                     <p className="font-mono text-xs tabular-nums text-inkSubtle">☀️ <time dateTime={day.sunrise}>{formatSunrise(day.sunrise, ui.intlLocale)}</time></p>
                                 </div>
-                                <div className={`flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${rating.className}`} aria-label={localize(`${rating.title}: ${rating.description}`)} title={localize(`${rating.title}: ${rating.description}`)}>
-                                    <span aria-hidden="true">{rating.icon}</span><span>{localize(rating.title)}</span>
+                                <div className="flex shrink-0 items-center gap-1.5">
+                                    {hint && <div className={`flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${hint === 'fogRisk' ? 'border-hairlineStrong bg-surface2 text-inkMuted' : 'border-statusOk/40 bg-statusOk/15 text-[#6ee787]'}`} aria-label={ui.summitHints[hint]} title={ui.summitHints[hint]}>
+                                        <span aria-hidden="true">{hint === 'fogRisk' ? '☁️⬆️🏔️' : '☁️⬇️🏔️'}</span>
+                                    </div>}
+                                    <div className={`flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${rating.className}`} aria-label={localize(`${rating.title}: ${rating.description}`)} title={localize(`${rating.title}: ${rating.description}`)}>
+                                        <span aria-hidden="true">{rating.icon}</span><span>{localize(rating.title)}</span>
+                                    </div>
                                 </div>
                             </div>
                             {change && <p role="note" className="mt-2 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-1.5 text-xs leading-4 text-amber-200"><span aria-hidden="true">↻ </span>{clockMessages[siteLocale][change]}</p>}
