@@ -1,12 +1,10 @@
 # Фото для карток
 
-Додано 71 фото WebP 1200×675. Оригінали не змінено.
+Додано всі 74 фото WebP 1200×675.
 
 ## Ще потрібні фото
 
-- **Miradouro do Pico — Porto Moniz** — `miradouro-do-pico-porto-moniz.webp`
-- **Miradouro do Castelo do Pico** — `miradouro-do-castelo-do-pico.webp`
-- **Miradouro sobre a Ponta do Sol** — `miradouro-sobre-a-ponta-do-sol.webp`
+Усі картки оглядових майданчиків і канатних доріг заповнено фотографіями.
 
 ## Не прив’язано
 

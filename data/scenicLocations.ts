@@ -1467,10 +1467,10 @@ export const scenicLocations: Location[] = [
       "en": "See Funchal Bay from the elevated São João Baptista fortress.",
       "uk": "Краєвид на затоку Funchal із розташованої на пагорбі фортеці São João Baptista."
     },
-    "image": "/images/explore/scenic-photo-pending.svg",
+    "image": "/images/explore/miradouro-do-castelo-do-pico.webp",
     "imageAlt": {
-      "en": "Photo coming soon",
-      "uk": "Фото незабаром"
+      "en": "Miradouro do Castelo do Pico",
+      "uk": "Miradouro do Castelo do Pico"
     },
     "mapQuery": "32.65080783008401,-16.91656632852977",
     "article": {
@@ -1504,7 +1504,7 @@ export const scenicLocations: Location[] = [
       }
     ],
     "checkedAt": "2026-11-15",
-    "imagePending": true
+    "imagePending": false
   },
   {
     "slug": "miradouro-da-achada-funchal",
@@ -3327,10 +3327,10 @@ export const scenicLocations: Location[] = [
       "en": "A valley-and-ocean panorama above Ponta do Sol, with benches for a short stop.",
       "uk": "Панорама долини й океану над Ponta do Sol; для короткого перепочинку є лави."
     },
-    "image": "/images/explore/scenic-photo-pending.svg",
+    "image": "/images/explore/miradouro-sobre-a-ponta-do-sol.webp",
     "imageAlt": {
-      "en": "Photo coming soon",
-      "uk": "Фото незабаром"
+      "en": "Miradouro sobre a Ponta do Sol",
+      "uk": "Miradouro sobre a Ponta do Sol"
     },
     "mapQuery": "32.68104045779384,-17.10367674525453",
     "article": {
@@ -3364,7 +3364,7 @@ export const scenicLocations: Location[] = [
       }
     ],
     "checkedAt": "2026-11-15",
-    "imagePending": true
+    "imagePending": false
   },
   {
     "slug": "miradouro-do-cascalho",

@@ -75,7 +75,7 @@ export const restaurants: Restaurant[] = entries.map(([id, name, area, latitude,
     criticism: criticismEn && criticismUk ? { en: criticismEn, uk: criticismUk } : null,
     reviewSampleSize: id === 'loft-brunch-zona-velha' ? 1 : praiseEn ? 3 : 0,
     temporarilyClosed: id === 'frente-ao-sol-o-polvo',
-    image: id === 'loft-brunch-zona-velha' ? '' : `/images/explore/restaurant-${id}.webp`,
+    image: `/images/explore/restaurant-${id}.webp`,
 }));
 export function getRestaurant(slug?: string) {
     return restaurants.find((restaurant) => restaurant.slug === slug);
