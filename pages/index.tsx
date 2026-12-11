@@ -169,11 +169,12 @@ export default function MadeiraTodayPage({ initialData }: Props) {
 
       <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-4 sm:gap-6 sm:px-6 sm:py-6 lg:px-8">
         {/* BLOCK 1: MADEIRA TODAY HERO + ATMOSPHERIC CANVAS */}
-        <section className="relative overflow-hidden rounded-xl border border-hairline bg-[#0a0b0e] p-4 sm:p-7 space-y-4">
+        <section className="relative overflow-hidden rounded-xl border border-hairline bg-[#0a0b0e] p-4 sm:p-7">
           <WeatherAtmosphereCanvas mode={data.animMode} />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/90 via-canvas/55 to-transparent" aria-hidden="true" />
 
-          <div className="relative z-10 space-y-1.5">
+          <div className="relative z-10 space-y-4">
+          <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-statusOk/40 bg-statusOk/15 px-2.5 py-0.5 text-[11px] font-medium text-[#6ee787] backdrop-blur-sm">
                 <span className="h-1.5 w-1.5 rounded-full bg-statusOk" aria-hidden="true" />
@@ -224,6 +225,7 @@ export default function MadeiraTodayPage({ initialData }: Props) {
                   : (uk ? 'Стежки сухі' : 'Trails mostly dry')}
               </div>
             </div>
+          </div>
           </div>
         </section>
 

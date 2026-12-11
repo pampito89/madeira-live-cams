@@ -11,19 +11,22 @@ type Particle = {
   vy?: number;
   a: number;
   curve?: number;
+  phase?: number;
 };
 
 function createParticles(mode: WeatherAnimMode, w: number, h: number): Particle[] {
   const list: Particle[] = [];
   if (mode === 'sun') {
-    for (let i = 0; i < 26; i++) {
+    for (let i = 0; i < 34; i++) {
+      const bokeh = i < 8;
       list.push({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: 1 + Math.random() * 2,
-        vx: (Math.random() - 0.5) * 0.25,
-        vy: -0.15 - Math.random() * 0.25,
-        a: 0.14 + Math.random() * 0.4,
+        r: bokeh ? 10 + Math.random() * 22 : 1 + Math.random() * 2.2,
+        vx: (Math.random() - 0.5) * (bokeh ? 0.12 : 0.25),
+        vy: -0.08 - Math.random() * (bokeh ? 0.12 : 0.25),
+        a: bokeh ? 0.03 + Math.random() * 0.05 : 0.18 + Math.random() * 0.45,
+        phase: Math.random() * Math.PI * 2,
       });
     }
   } else if (mode === 'waterfalls' || mode === 'storm') {
@@ -78,7 +81,7 @@ export default function WeatherAtmosphereCanvas({ mode }: { mode: WeatherAnimMod
     let lightningAlpha = 0;
     let rafId = 0;
 
-    const draw = () => {
+    const resize = () => {
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const targetW = Math.max(1, Math.floor(rect.width * dpr));
@@ -88,7 +91,15 @@ export default function WeatherAtmosphereCanvas({ mode }: { mode: WeatherAnimMod
         canvas.height = targetH;
         particles = createParticles(mode, rect.width || 800, rect.height || 300);
       }
+    };
 
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
+    ro?.observe(canvas);
+
+    const draw = () => {
+      resize();
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
       const w = rect.width || 800;
@@ -100,26 +111,71 @@ export default function WeatherAtmosphereCanvas({ mode }: { mode: WeatherAnimMod
       const t = performance.now() * 0.001;
 
       if (mode === 'sun') {
-        const gx = w * 0.84;
-        const gy = h * 0.24;
-        const pulse = 1 + Math.sin(t * 1.2) * 0.06;
-        const grad = ctx.createRadialGradient(gx, gy, 8, gx, gy, 240 * pulse);
-        grad.addColorStop(0, 'rgba(251, 191, 36, 0.30)');
-        grad.addColorStop(0.35, 'rgba(245, 158, 11, 0.12)');
-        grad.addColorStop(1, 'rgba(245, 158, 11, 0)');
-        ctx.fillStyle = grad;
+        const sx = w * 0.88;
+        const sy = h * 0.12;
+        const pulse = 1 + Math.sin(t * 0.9) * 0.06;
+
+        // Warm atmospheric sky wash
+        const sky = ctx.createRadialGradient(sx, sy, 12, sx, sy, Math.max(w, h) * 0.78 * pulse);
+        sky.addColorStop(0, 'rgba(253, 224, 71, 0.28)');
+        sky.addColorStop(0.22, 'rgba(245, 158, 11, 0.15)');
+        sky.addColorStop(0.55, 'rgba(217, 119, 6, 0.05)');
+        sky.addColorStop(1, 'rgba(10, 11, 14, 0)');
+        ctx.fillStyle = sky;
         ctx.fillRect(0, 0, w, h);
 
+        // Volumetric diagonal sun rays (crepuscular shafts)
+        const rayAngles = [-0.28, -0.05, 0.22, 0.48];
+        rayAngles.forEach((baseAngle, idx) => {
+          const sway = Math.sin(t * 0.45 + idx * 1.4) * 0.04;
+          const angle = Math.PI * 0.72 + baseAngle + sway;
+          const rayLen = Math.max(w, h) * 1.1;
+          const spread = 0.09 + (idx % 2) * 0.04;
+          const x1 = sx + Math.cos(angle - spread) * rayLen;
+          const y1 = sy + Math.sin(angle - spread) * rayLen;
+          const x2 = sx + Math.cos(angle + spread) * rayLen;
+          const y2 = sy + Math.sin(angle + spread) * rayLen;
+
+          const rg = ctx.createLinearGradient(sx, sy, (x1 + x2) * 0.5, (y1 + y2) * 0.5);
+          const alpha = 0.055 + Math.sin(t * 0.7 + idx) * 0.025;
+          rg.addColorStop(0, `rgba(254, 240, 138, ${alpha * 1.8})`);
+          rg.addColorStop(0.5, `rgba(251, 191, 36, ${alpha})`);
+          rg.addColorStop(1, 'rgba(245, 158, 11, 0)');
+
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.closePath();
+          ctx.fill();
+        });
+
+        // Subtle Atlantic sun-glint shimmer along bottom-right
+        for (let i = 0; i < 6; i++) {
+          const gx = w * (0.55 + i * 0.07) + Math.sin(t * 1.4 + i) * 12;
+          const gy = h - 10 - (i % 3) * 6;
+          const gw = 28 + Math.sin(t * 2 + i * 1.7) * 12;
+          const sg = ctx.createLinearGradient(gx - gw, gy, gx + gw, gy);
+          sg.addColorStop(0, 'rgba(253, 224, 71, 0)');
+          sg.addColorStop(0.5, 'rgba(253, 224, 71, 0.16)');
+          sg.addColorStop(1, 'rgba(253, 224, 71, 0)');
+          ctx.fillStyle = sg;
+          ctx.fillRect(gx - gw, gy, gw * 2, 1.5);
+        }
+
+        // Warm bokeh & floating light motes
         for (const p of particles) {
           p.x += p.vx;
           p.y += p.vy ?? 0;
-          if (p.y < -10) {
-            p.y = h + 10;
+          if (p.y < -30) {
+            p.y = h + 20;
             p.x = Math.random() * w;
           }
+          const shimmer = 0.75 + Math.sin(t * 1.8 + (p.phase ?? 0)) * 0.25;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r ?? 2, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(253, 224, 71, ${p.a})`;
+          ctx.fillStyle = `rgba(253, 224, 71, ${p.a * shimmer})`;
           ctx.fill();
         }
       } else if (mode === 'waterfalls' || mode === 'storm') {
@@ -197,7 +253,10 @@ export default function WeatherAtmosphereCanvas({ mode }: { mode: WeatherAnimMod
     };
 
     rafId = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(rafId);
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro?.disconnect();
+    };
   }, [mode]);
 
   return (
