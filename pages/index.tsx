@@ -167,13 +167,13 @@ export default function MadeiraTodayPage({ initialData }: Props) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(geoSchema).replace(/</g, '\\u003c') }} />
       </Head>
 
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-4 sm:gap-6 sm:px-6 sm:py-6 lg:px-8">
         {/* BLOCK 1: MADEIRA TODAY HERO + ATMOSPHERIC CANVAS */}
-        <section className="relative overflow-hidden rounded-xl border border-hairline bg-[#0a0b0e] p-5 sm:p-8 space-y-6">
+        <section className="relative overflow-hidden rounded-xl border border-hairline bg-[#0a0b0e] p-4 sm:p-7 space-y-4">
           <WeatherAtmosphereCanvas mode={data.animMode} />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/90 via-canvas/55 to-transparent" aria-hidden="true" />
 
-          <div className="relative z-10 space-y-2">
+          <div className="relative z-10 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-statusOk/40 bg-statusOk/15 px-2.5 py-0.5 text-[11px] font-medium text-[#6ee787] backdrop-blur-sm">
                 <span className="h-1.5 w-1.5 rounded-full bg-statusOk" aria-hidden="true" />
@@ -183,51 +183,45 @@ export default function MadeiraTodayPage({ initialData }: Props) {
                 {seasonLabel}
               </span>
             </div>
-            <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-4xl">
+            <h1 className="text-xl font-semibold tracking-tight text-ink sm:text-3xl">
               {uk
                 ? `Внизу +${data.coast.tempC}°C, у горах +${data.mountains.tempC}°C`
                 : `Coast +${data.coast.tempC}°C, Mountains +${data.mountains.tempC}°C`}
             </h1>
-            <p className="max-w-2xl text-sm text-inkMuted sm:text-base">
+            <p className="max-w-2xl text-xs text-inkMuted sm:text-sm">
               {uk
-                ? 'Швидкий орієнтир на день: реальна температура по висотах, океан, що брати у валізу та чи є шторми в аеропорту.'
-                : 'Quick daily orientation: real temperatures by altitude, ocean conditions, what to pack, and FNC airport wind outlook.'}
+                ? 'Реальна температура по висотах, океан, поради щодо одягу та умови в аеропорту.'
+                : 'Real temperatures by altitude, ocean conditions, packing tips, and FNC airport outlook.'}
             </p>
           </div>
 
-          {/* 4 Live Telemetry Cards */}
-          <div className="relative z-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-hairline bg-surface1/85 p-4 backdrop-blur-md">
-              <div className="text-xs text-inkSubtle">{uk ? 'Повітря (Фуншал · 58 м)' : 'Air (Funchal · 58 m)'}</div>
-              <div className="mt-1 font-mono text-3xl font-semibold tabular-nums text-ink">+{data.coast.tempC}°C</div>
-              <div className="mt-1 text-xs text-inkMuted">
-                {uk ? 'Відчувається як' : 'Feels like'} <span className="font-mono font-semibold text-ink">+{data.coast.feelsLikeC}°C</span>
-              </div>
+          {/* 4 Live Telemetry Cards (2 per row on mobile, 4 per row on desktop) */}
+          <div className="relative z-10 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+            <div className="rounded-xl border border-hairline bg-surface1/85 p-3 sm:p-4 backdrop-blur-md">
+              <div className="text-[11px] sm:text-xs text-inkSubtle truncate">{uk ? 'Повітря · Фуншал' : 'Air · Funchal'}</div>
+              <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">+{data.coast.tempC}°C</div>
+              <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted truncate">58 m · {data.coast.windKmh} km/h</div>
             </div>
 
-            <div className="rounded-xl border border-hairline bg-surface1/85 p-4 backdrop-blur-md">
-              <div className="text-xs text-inkSubtle">{uk ? 'Вода в океані' : 'Ocean Water'}</div>
-              <div className="mt-1 font-mono text-3xl font-semibold tabular-nums text-ink">+{data.ocean.tempC}°C</div>
-              <div className="mt-1 text-xs text-inkMuted">
-                {uk ? 'Відчувається як' : 'Feels'} <span className="font-medium text-[#6ee787]">{waterFeelsText}</span>
-              </div>
+            <div className="rounded-xl border border-hairline bg-surface1/85 p-3 sm:p-4 backdrop-blur-md">
+              <div className="text-[11px] sm:text-xs text-inkSubtle truncate">{uk ? 'Вода в океані' : 'Ocean Water'}</div>
+              <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">+{data.ocean.tempC}°C</div>
+              <div className="mt-0.5 text-[11px] sm:text-xs text-[#6ee787] truncate">{waterFeelsText}</div>
             </div>
 
-            <div className="rounded-xl border border-hairline bg-surface1/85 p-4 backdrop-blur-md">
-              <div className="text-xs text-inkSubtle">{uk ? 'Гори (Піку-ду-Аріейру · 1818 м)' : 'Mountains (Pico · 1,818 m)'}</div>
-              <div className="mt-1 font-mono text-3xl font-semibold tabular-nums text-ink">+{data.mountains.tempC}°C</div>
-              <div className="mt-1 text-xs text-inkMuted">
-                {uk ? 'Відчувається як' : 'Feels like'} <span className="font-mono font-semibold text-amber-300">+{data.mountains.feelsLikeC}°C</span> · {data.mountains.windKmh} km/h
-              </div>
+            <div className="rounded-xl border border-hairline bg-surface1/85 p-3 sm:p-4 backdrop-blur-md">
+              <div className="text-[11px] sm:text-xs text-inkSubtle truncate">{uk ? 'Гори · Піку' : 'Mountains · Pico'}</div>
+              <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">+{data.mountains.tempC}°C</div>
+              <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted truncate">1818 m · {data.mountains.windKmh} km/h</div>
             </div>
 
-            <div className="rounded-xl border border-hairline bg-surface1/85 p-4 backdrop-blur-md">
-              <div className="text-xs text-inkSubtle">{uk ? 'Опади в горах (−7д → +7д)' : 'Mountain Rain (−7d → +7d)'}</div>
-              <div className="mt-1 font-mono text-3xl font-semibold tabular-nums text-ink">{data.mountains.rainPast7dMm} → {data.mountains.rainNext7dMm} mm</div>
-              <div className="mt-1 text-xs text-inkMuted">
+            <div className="rounded-xl border border-hairline bg-surface1/85 p-3 sm:p-4 backdrop-blur-md">
+              <div className="text-[11px] sm:text-xs text-inkSubtle truncate">{uk ? 'Опади (−7д → +7д)' : 'Rain (−7d → +7d)'}</div>
+              <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">{data.mountains.rainPast7dMm} → {data.mountains.rainNext7dMm} <span className="text-sm font-normal text-inkSubtle">mm</span></div>
+              <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted truncate">
                 {data.mountains.rainPast7dMm >= 25
-                  ? (uk ? 'На левадах волого й слизько' : 'Damp & muddy on levadas')
-                  : (uk ? 'Стежки переважно сухі' : 'Trails mostly dry')}
+                  ? (uk ? 'Волого на левадах' : 'Damp on levadas')
+                  : (uk ? 'Стежки сухі' : 'Trails mostly dry')}
               </div>
             </div>
           </div>

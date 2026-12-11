@@ -124,7 +124,7 @@ const Layout: React.FC<{
         <div className="flex min-w-0 items-center gap-2 sm:gap-4">
           <button type="button" onClick={() => setIsMenuOpen(true)} aria-label={localize(text.openMenu)} aria-expanded={isMenuOpen} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface1 text-xl font-semibold text-ink transition hover:border-hairlineStrong hover:bg-surface2 focus:outline-none focus:ring-2 focus:ring-accent/60">☰</button>
           <Link href="/" locale={translationLanguage} className="flex items-center gap-2 truncate text-sm font-semibold tracking-tight text-ink transition hover:text-inkMuted sm:text-base">
-            <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-accent text-xs font-semibold text-white">M</span>
+            <img src="/favicon.svg" alt="" className="h-6 w-6 shrink-0 rounded-md" />
             <span className="truncate">Madeira Live Cams</span>
           </Link>
           <HistoryNavigation />
