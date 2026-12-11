@@ -39,3 +39,28 @@
     @apply inline-flex items-center justify-center rounded-lg border border-hairline bg-surface1 px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:border-hairlineStrong hover:bg-surface2 focus:outline-none focus:ring-2 focus:ring-accent/40;
   }
 }
+
+@keyframes auroraFloat1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-24px, 14px) scale(1.12); }
+}
+
+@keyframes auroraFloat2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20px, -16px) scale(1.08); }
+}
+
+.aurora-float-1 {
+  animation: auroraFloat1 9s ease-in-out infinite;
+}
+
+.aurora-float-2 {
+  animation: auroraFloat2 12s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-float-1,
+  .aurora-float-2 {
+    animation: none;
+  }
+}

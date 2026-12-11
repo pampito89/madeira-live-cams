@@ -94,6 +94,16 @@ function classifyAirportDay(windKmh: number, weatherCode: number, hasSevereWarni
   return 'ok';
 }
 
+function isMadeiraNightFallback(date: Date): boolean {
+  const hourStr = new Intl.DateTimeFormat('en-GB', {
+    hour: '2-digit',
+    hour12: false,
+    timeZone: 'Atlantic/Madeira',
+  }).format(date);
+  const hour = Number.parseInt(hourStr, 10);
+  return Number.isFinite(hour) ? hour < 7 || hour >= 19 : false;
+}
+
 export function getFallbackMadeiraToday(): MadeiraTodayData {
   const today = new Date();
   const days: AirportDayForecast[] = Array.from({ length: 7 }, (_, i) => {
@@ -116,7 +126,7 @@ export function getFallbackMadeiraToday(): MadeiraTodayData {
     ocean: { tempC: 19, waveHeightM: 1.1 },
     airport: { days, warnings: [] },
     wardrobe: { summerPct: 50, winterPct: 50 },
-    animMode: 'sun',
+    animMode: isMadeiraNightFallback(today) ? 'night' : 'sun',
   };
 }
 
@@ -129,7 +139,7 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
 
   const funchalUrl =
     'https://api.open-meteo.com/v1/forecast?latitude=32.6506&longitude=-16.9087' +
-    '&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code' +
+    '&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day,cloud_cover' +
     '&daily=precipitation_sum&past_days=7&forecast_days=7&timezone=Atlantic%2FMadeira';
 
   const mountainUrl =
@@ -262,18 +272,24 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
   else if (mRainPast >= 40 || mRainNext >= 30 || coastTemp <= 17) summerPct = 25;
   const winterPct = 100 - summerPct;
 
-  // Dynamic Weather Animation Mode
+  // Dynamic Weather Animation Mode (respects actual Madeira day/night & cloud cover)
   const fCode = round1(fCur.weather_code, 1);
   const mCode = round1(mCur.weather_code, 1);
-  let animMode: WeatherAnimMode = 'sun';
+  const isDay = fCur.is_day === 1;
+  const cloudCover = round1(fCur.cloud_cover, 30);
+  let animMode: WeatherAnimMode = isDay ? 'sun' : 'night';
   if (hasRedWarning || fCode >= 95 || mCode >= 95 || airportDays[0]?.level === 'danger') {
     animMode = 'storm';
-  } else if (mRainPast >= 35 || fCode >= 51 || mCode >= 51) {
+  } else if (fCode >= 51 || mCode >= 51) {
     animMode = 'waterfalls';
-  } else if (mHum >= 88 || mCode === 45 || mCode === 48) {
+  } else if (mHum >= 88 || fCode === 45 || fCode === 48 || mCode === 45 || mCode === 48) {
     animMode = 'fog';
   } else if (mWind >= 30 || coastWind >= 28) {
     animMode = 'wind';
+  } else if (!isDay) {
+    animMode = 'night';
+  } else if (cloudCover >= 65 || fCode === 3) {
+    animMode = 'cloudy';
   }
 
   const data: MadeiraTodayData = {
