@@ -14,7 +14,7 @@ const GUIDE_COPY: Record<Locale, {
   en: {
     badge: 'Private Guide · Madeira',
     title: 'Need a private guide in Madeira?',
-    description: 'Custom routes built around live webcam weather & clear mountain windows — Pico do Arieiro sunrise, levadas, Fanal, and hidden viewpoints without crowds.',
+    description: 'Custom Madeira tours tailored to your pace and the day’s weather — taking you where the island is clearest, sunniest, and most comfortable.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
     landingCta: 'Private tours',
@@ -23,7 +23,7 @@ const GUIDE_COPY: Record<Locale, {
   uk: {
     badge: 'Приватний гід · Мадейра',
     title: 'Потрібен гід на Мадейрі?',
-    description: 'Індивідуальні маршрути під живу погоду з камер: схід сонця на Піку-ду-Аріейру, левади, Фанал та оглядові точки без натовпів і туману.',
+    description: 'Персональні поїздки Мадейрою під ваш темп і погоду дня — поїдемо туди, де зараз сонячно, комфортно й найкраща видимість.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
     landingCta: 'Умови турів',
@@ -32,7 +32,7 @@ const GUIDE_COPY: Record<Locale, {
   pt: {
     badge: 'Guia Privado · Madeira',
     title: 'Precisa de um guia privado na Madeira?',
-    description: 'Roteiros personalizados com base nas câmaras e meteorologia em direto — nascer do sol no Pico do Arieiro, levadas, Fanal e miradouros sem multidões.',
+    description: 'Passeios personalizados pela Madeira ao seu ritmo e conforme o tempo do dia — levamo-lo onde a ilha está mais soalheira e agradável.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
     landingCta: 'Tours privados',
@@ -41,7 +41,7 @@ const GUIDE_COPY: Record<Locale, {
   de: {
     badge: 'Privater Guide · Madeira',
     title: 'Privaten Guide auf Madeira gesucht?',
-    description: 'Individuelle Touren nach aktuellem Webcam-Wetter — Sonnenaufgang am Pico do Arieiro, Levadas, Fanal und Aussichtspunkte ohne Menschenmassen.',
+    description: 'Persönliche Touren auf Madeira in Ihrem Tempo und passend zum Tageswetter — dorthin, wo die Insel gerade am sonnigsten und klarsten ist.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
     landingCta: 'Private Touren',
@@ -50,7 +50,7 @@ const GUIDE_COPY: Record<Locale, {
   fr: {
     badge: 'Guide Privé · Madère',
     title: 'Besoin d’un guide privé à Madère ?',
-    description: 'Itinéraires sur mesure selon la météo des webcams en direct — lever du soleil au Pico do Arieiro, levadas, Fanal et points de vue hors des foules.',
+    description: 'Excursions sur mesure à Madère selon votre rythme et la météo du jour — là où l’île est la plus ensoleillée et dégagée.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
     landingCta: 'Visites privées',
@@ -59,7 +59,7 @@ const GUIDE_COPY: Record<Locale, {
   es: {
     badge: 'Guía Privado · Madeira',
     title: '¿Necesitas un guía privado en Madeira?',
-    description: 'Rutas a medida según el clima real de las cámaras — amanecer en Pico do Arieiro, levadas, Fanal y miradores sin multitudes.',
+    description: 'Rutas personalizadas por Madeira a tu ritmo y según el tiempo del día — vamos donde la isla está más soleada, cómoda y despejada.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
     landingCta: 'Tours privados',
@@ -68,7 +68,7 @@ const GUIDE_COPY: Record<Locale, {
   pl: {
     badge: 'Prywatny Przewodnik · Madera',
     title: 'Szukasz prywatnego przewodnika na Maderze?',
-    description: 'Indywidualne trasy dopasowane do pogody z kamer na żywo — wschód słońca na Pico do Arieiro, lewady, Fanal i punkty widokowe bez tłumów.',
+    description: 'Indywidualne wycieczki po Maderze dopasowane do Twojego tempa i pogody dnia — jedziemy tam, gdzie wyspa jest najbardziej słoneczna i przejrzysta.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
     landingCta: 'Wycieczki prywatne',
