@@ -42,18 +42,18 @@ export default function AirportUpdatesPanel({ locale }: { locale: Locale }) {
 
   const format = (value: string) => new Intl.DateTimeFormat(locale, { timeZone: 'Atlantic/Madeira', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(value));
 
-  return <section aria-labelledby="airport-updates-heading" className="mt-4 rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
+  return <section aria-labelledby="airport-updates-heading" className="mt-4 rounded-xl border border-hairline bg-surface1 p-3 sm:p-4">
     <div className="flex flex-wrap items-baseline justify-between gap-2">
-      <h2 id="airport-updates-heading" className="text-base font-semibold text-navy">{text.news}</h2>
-      {data ? <span className="text-xs text-slate-500">{text.checked}: <time dateTime={data.fetchedAt}>{format(data.fetchedAt)}</time></span> : null}
+      <h2 id="airport-updates-heading" className="text-base font-semibold text-ink">{text.news}</h2>
+      {data ? <span className="text-xs text-inkSubtle">{text.checked}: <time dateTime={data.fetchedAt}>{format(data.fetchedAt)}</time></span> : null}
     </div>
-    {!data ? <p role="status" className="mt-2 text-sm text-slate-600">{failed ? text.unavailable : text.loading}</p> : !data.newsAvailable ? <p role="status" className="mt-2 text-xs text-slate-500">{text.unavailable}</p> : data.news.length ? <ul className="mt-2 space-y-3">
+    {!data ? <p role="status" className="mt-2 text-sm text-inkMuted">{failed ? text.unavailable : text.loading}</p> : !data.newsAvailable ? <p role="status" className="mt-2 text-xs text-inkSubtle">{text.unavailable}</p> : data.news.length ? <ul className="mt-2 space-y-3">
       {data.news.map(n => <li key={n.url}>
-        <a lang="pt" href={n.url} target="_blank" rel="noopener noreferrer" className="text-sm text-ocean underline">{n.title}</a>
-        <p className="text-xs text-slate-500"><time dateTime={n.publishedAt}>{format(n.publishedAt)}</time></p>
+        <a lang="pt" href={n.url} target="_blank" rel="noopener noreferrer" className="text-sm text-accent underline">{n.title}</a>
+        <p className="text-xs text-inkSubtle"><time dateTime={n.publishedAt}>{format(n.publishedAt)}</time></p>
       </li>)}
-    </ul> : <p className="mt-2 text-xs text-slate-500">{text.emptyNews}</p>}
-    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-ocean">
+    </ul> : <p className="mt-2 text-xs text-inkSubtle">{text.emptyNews}</p>}
+    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-accent">
       <a className="underline" href="https://www.madeiraairport.pt/en/fnc/home" target="_blank" rel="noopener noreferrer">{text.official} ↗</a>
       <a className="underline" href="https://pt.newsroom.ana.pt/news/" target="_blank" rel="noopener noreferrer">ANA ↗</a>
       <a className="underline" href="https://www.jm-madeira.pt/" target="_blank" rel="noopener noreferrer">{text.local} · JM ↗</a>

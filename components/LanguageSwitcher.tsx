@@ -38,16 +38,16 @@ export default function LanguageSwitcher({ fullWidth = false, placement = 'botto
     <div ref={containerRef} className={`relative ${fullWidth ? 'w-full' : ''}`}>
       <button type="button" aria-label={labels[currentLocale].change} aria-haspopup="menu" aria-expanded={isOpen}
         onClick={() => setIsOpen(open => !open)}
-        className={`inline-flex min-h-10 items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-navy transition hover:border-ocean hover:bg-panel focus:outline-none focus:ring-2 focus:ring-ocean focus:ring-offset-2 ${fullWidth ? 'w-full' : ''}`}>
-        <span>{currentLanguage.code}</span><span aria-hidden="true">⌄</span>
+        className={`inline-flex min-h-10 items-center justify-between gap-2 rounded-lg border border-hairline bg-surface1 px-3 py-2 text-sm font-medium text-ink transition hover:border-hairlineStrong hover:bg-surface2 focus:outline-none focus:ring-2 focus:ring-accent/60 ${fullWidth ? 'w-full' : ''}`}>
+        <span>{currentLanguage.code}</span><span aria-hidden="true" className="text-inkSubtle">⌄</span>
       </button>
       {isOpen && (
-        <div role="menu" aria-label={labels[currentLocale].choose} className={`absolute right-0 z-[70] min-w-52 overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl ${position} ${fullWidth ? 'w-full' : ''}`}>
+        <div role="menu" aria-label={labels[currentLocale].choose} className={`absolute right-0 z-[70] min-w-52 overflow-hidden rounded-xl border border-hairlineStrong bg-surface1 p-1.5 shadow-2xl ${position} ${fullWidth ? 'w-full' : ''}`}>
           {supportedLocales.filter(locale => locale !== currentLocale).map(locale => (
             <Link key={locale} href={destination} locale={locale} role="menuitem" onClick={() => saveLocale(locale)}
-              className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm text-navy transition hover:bg-panel">
+              className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm text-inkMuted transition hover:bg-surface2 hover:text-ink">
               <span className="text-xl leading-none" aria-hidden="true">{localeDetails[locale].flag}</span>
-              <span className="font-semibold">{localeDetails[locale].name}</span>
+              <span className="font-medium">{localeDetails[locale].name}</span>
             </Link>
           ))}
         </div>

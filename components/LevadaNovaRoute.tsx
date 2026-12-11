@@ -44,24 +44,24 @@ export default function LevadaNovaRoute({ locale }: Props) {
     const { translate: localize, language: translationLanguage, format: localizeFormat } = useText();
     const text = copy[locale];
     return (<section className="mt-8" aria-labelledby="levada-route-heading">
-      <h2 id="levada-route-heading" className="text-xl font-semibold text-navy">{localize(text.title)}</h2>
-      <p className="mt-3 leading-7 text-slate-600">{localize(text.overview)}</p>
-      <a href={startUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex rounded-lg border border-ocean px-4 py-3 font-semibold text-ocean underline-offset-2 hover:underline focus:outline-none focus:ring-2 focus:ring-ocean focus:ring-offset-2">{localize(text.start)}{localize(" \u2197")}</a>
-      <ol className="mt-5 list-decimal space-y-3 pl-6 text-slate-700">
+      <h2 id="levada-route-heading" className="text-xl font-semibold text-ink">{localize(text.title)}</h2>
+      <p className="mt-3 leading-7 text-inkMuted">{localize(text.overview)}</p>
+      <a href={startUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex rounded-lg border border-accent px-4 py-3 font-semibold text-accent underline-offset-2 hover:underline focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2">{localize(text.start)}{localize(" \u2197")}</a>
+      <ol className="mt-5 list-decimal space-y-3 pl-6 text-inkMuted">
         {localize(text.steps.map((step, index) => (<li key={step} className="leading-7">
             {localize(step)}
-            {localize(index === 2 && (<figure className="mt-4 rounded-xl bg-panel p-3 sm:p-4">
-                <figcaption className="mb-2 font-semibold text-navy">{localize(text.videoTitle)}</figcaption>
+            {localize(index === 2 && (<figure className="mt-4 rounded-xl bg-surface2 p-3 sm:p-4">
+                <figcaption className="mb-2 font-semibold text-ink">{localize(text.videoTitle)}</figcaption>
                 <video controls playsInline preload="none" className="aspect-video w-full rounded-lg bg-black" aria-label={localize(text.videoTitle)}>
                   <source src={connectionVideo} type="video/mp4"/>
                   {localize(text.videoFallback)}
                 </video>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{localize(text.videoCaption)}</p>
+                <p className="mt-2 text-sm leading-6 text-inkMuted">{localize(text.videoCaption)}</p>
               </figure>))}
           </li>)))}
       </ol>
-      <p className="mt-5 leading-7 text-slate-600">{localize(text.distance)}</p>
-      <p className="mt-4 leading-7 text-slate-600">{localize(text.water)}</p>
-      <p className="mt-4 text-sm leading-6 text-slate-600">{localize(text.caution)}</p>
+      <p className="mt-5 leading-7 text-inkMuted">{localize(text.distance)}</p>
+      <p className="mt-4 leading-7 text-inkMuted">{localize(text.water)}</p>
+      <p className="mt-4 text-sm leading-6 text-inkMuted">{localize(text.caution)}</p>
     </section>);
 }

@@ -74,10 +74,10 @@ export default function CustomDayPoint({ id, value, onChange, onAdd, isAdded, lo
     const ukrainian = locale === 'uk';
     const addLabel = ukrainian ? 'Додати точку до маршруту дня' : 'Add point to day route';
     return <div className="mt-4">
-    <label htmlFor={id} className="text-sm font-semibold text-navy">{localize(ukrainian ? 'Посилання Google Maps або координати' : 'Google Maps link or coordinates')}</label>
+    <label htmlFor={id} className="text-sm font-semibold text-ink">{localize(ukrainian ? 'Посилання Google Maps або координати' : 'Google Maps link or coordinates')}</label>
     <div className="mt-1.5 flex items-stretch gap-2">
       <div className="relative min-w-0 flex-1">
-        <input id={id} value={value} onChange={(event) => { setClipboardError(false); onChange(event.target.value); }} placeholder={localize("https://maps.app.goo.gl/...")} autoComplete="off" spellCheck={false} aria-invalid={Boolean(resolution.error)} aria-describedby={`${id}-status`} className="min-h-11 w-full rounded-lg border border-slate-300 bg-white py-2 pl-3 pr-11 text-sm font-medium text-navy focus:border-ocean focus:outline-none focus:ring-2 focus:ring-ocean/20"/>
+        <input id={id} value={value} onChange={(event) => { setClipboardError(false); onChange(event.target.value); }} placeholder={localize("https://maps.app.goo.gl/...")} autoComplete="off" spellCheck={false} aria-invalid={Boolean(resolution.error)} aria-describedby={`${id}-status`} className="min-h-11 w-full rounded-lg border border-hairlineStrong bg-surface1 py-2 pl-3 pr-11 text-sm font-medium text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"/>
         <button type="button" onClick={async () => {
             try {
                 onChange(await navigator.clipboard.readText());
@@ -86,17 +86,17 @@ export default function CustomDayPoint({ id, value, onChange, onAdd, isAdded, lo
             catch {
                 setClipboardError(true);
             }
-        }} aria-label={localize(ukrainian ? 'Вставити' : 'Paste')} title={localize(ukrainian ? 'Вставити' : 'Paste')} className="absolute inset-y-1 right-1 flex w-9 items-center justify-center rounded-md text-base text-ocean hover:bg-ocean/10">{localize("\uD83D\uDCCB")}</button>
+        }} aria-label={localize(ukrainian ? 'Вставити' : 'Paste')} title={localize(ukrainian ? 'Вставити' : 'Paste')} className="absolute inset-y-1 right-1 flex w-9 items-center justify-center rounded-md text-base text-accent hover:bg-accentHover/10">{localize("\uD83D\uDCCB")}</button>
       </div>
-      <button type="button" onClick={onAdd} disabled={!resolution.point || resolution.loading} aria-label={localize(addLabel)} title={localize(addLabel)} className="flex min-h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-ocean text-xl font-bold text-white transition hover:bg-forest focus:outline-none focus:ring-2 focus:ring-ocean focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40">{localize("+")}</button>
+      <button type="button" onClick={onAdd} disabled={!resolution.point || resolution.loading} aria-label={localize(addLabel)} title={localize(addLabel)} className="flex min-h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent text-xl font-bold text-white transition hover:bg-accentHover focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40">{localize("+")}</button>
     </div>
-    <p id={`${id}-status`} role="status" className={`mt-2 break-words text-xs ${resolution.error ? 'text-red-600' : 'text-slate-500'}`}>
+    <p id={`${id}-status`} role="status" className={`mt-2 break-words text-xs ${resolution.error ? 'text-red-600' : 'text-inkSubtle'}`}>
       {localize(resolution.loading ? (ukrainian ? 'Перевіряємо точку…' : 'Looking up the point…')
             : resolution.error ? resolution.error
                 : resolution.point ? `${isAdded ? (ukrainian ? 'Точку додано до маршруту дня' : 'Point added to the day route') : (ukrainian ? 'Точку знайдено — натисніть +, щоб додати її до маршруту дня' : 'Point found — press + to add it to the day route')}: ${resolution.point.name} (${resolution.point.latitude}, ${resolution.point.longitude})`
                     : (ukrainian ? 'Вставте коротке або повне посилання Google Maps чи координати, а потім натисніть +.' : 'Paste a short or full Google Maps link or coordinates, then press +.'))}
     </p>
-    {localize(resolution.error && <button type="button" onClick={resolution.retry} className="mt-1 min-h-11 text-sm font-semibold text-ocean">{localize(ukrainian ? 'Спробувати ще раз' : 'Try again')}</button>)}
+    {localize(resolution.error && <button type="button" onClick={resolution.retry} className="mt-1 min-h-11 text-sm font-semibold text-accent">{localize(ukrainian ? 'Спробувати ще раз' : 'Try again')}</button>)}
     {localize(clipboardError && <p role="status" className="mt-2 text-xs text-red-600">{localize(ukrainian ? 'Не вдалося прочитати буфер обміну. Вставте посилання вручну в поле.' : 'Clipboard unavailable. Paste the link into the field manually.')}</p>)}
   </div>;
 }

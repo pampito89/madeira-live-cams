@@ -114,52 +114,52 @@ export default function CamerasPage({ initialStatuses }: Props) {
       </Head>
       <main className="page-shell">
         <section className={heroStyles.hero}>
-          <p className="text-sm font-medium text-ocean">{localize(messages.exploreList.eyebrow)}</p>
-          <h1 className="mt-1 text-2xl font-semibold text-navy sm:text-3xl">{localize(messages.exploreList.title)}</h1>
-          <p className="mt-3 text-sm leading-6 text-slate-600 sm:text-base">{localize(messages.exploreList.intro)}</p>
+          <p className="text-sm font-medium text-accent">{localize(messages.exploreList.eyebrow)}</p>
+          <h1 className="mt-1 text-2xl font-semibold text-ink sm:text-3xl">{localize(messages.exploreList.title)}</h1>
+          <p className="mt-3 text-sm leading-6 text-inkMuted sm:text-base">{localize(messages.exploreList.intro)}</p>
         </section>
         <section className="mt-6" aria-label={localize(messages.exploreList.filterAriaLabel)}>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm font-semibold text-navy">{localize(messages.exploreList.browseByInterest)}</p>
+            <p className="text-sm font-semibold text-ink">{localize(messages.exploreList.browseByInterest)}</p>
             <LocationQuickSearch value={query} onChange={setQuery}/>
           </div>
           <div className="mt-3 flex gap-2 overflow-x-auto pb-2">
             {filters.map(filter => {
             const isActive = !normalizedQuery && activeFilter === filter.value;
-            return <button key={filter.value} type="button" aria-pressed={isActive} onClick={() => { setActiveFilter(filter.value); setQuery(''); }} className={`shrink-0 rounded-full border px-3 py-2 text-sm font-medium transition ${isActive ? 'border-ocean bg-ocean text-white' : 'border-slate-200 bg-white text-navy hover:border-ocean hover:text-ocean'}`}>{localize(filter.label)}</button>;
+            return <button key={filter.value} type="button" aria-pressed={isActive} onClick={() => { setActiveFilter(filter.value); setQuery(''); }} className={`shrink-0 rounded-full border px-3 py-2 text-sm font-medium transition ${isActive ? 'border-accent bg-accent text-white' : 'border-hairline bg-surface1 text-ink hover:border-hairlineStrong hover:text-ink'}`}>{localize(filter.label)}</button>;
         })}
           </div>
-          <p role="status" aria-live="polite" aria-atomic="true" className="mt-2 text-sm text-slate-500">
+          <p role="status" aria-live="polite" aria-atomic="true" className="mt-2 text-sm text-inkSubtle">
             {localize(messages.exploreList.showing)} {filteredLocations.length} {localize(messages.exploreList.of)} {normalizedQuery ? locations.length : visibleLocations.length} {localize(messages.exploreList.places)}
           </p>
         </section>
         <section id="location-search-results" className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label={localize(messages.exploreList.locationsAriaLabel)}>
-          {filteredLocations.length === 0 && <p className="col-span-full py-6 text-sm text-slate-500">{locationSearchCopy[translationLanguage].empty}</p>}
+          {filteredLocations.length === 0 && <p className="col-span-full py-6 text-sm text-inkSubtle">{locationSearchCopy[translationLanguage].empty}</p>}
           {filteredLocations.map(location => {
             const displayLocation = getLocalizedLocation(location, locale);
             const weather = weatherByLocation[location.slug];
             const weatherDetails = weather ? getWeatherDetails(weather.weatherCode, locale) : null;
             const isPracticalPlace = location.tags.some(tag => ['Restaurants', 'Villas', 'Supermarkets'].includes(tag));
-            return <Link key={location.slug} href={plannerLocationPath(location)} onClick={() => rememberNavigationPosition()} className={tileStyles.card + " group flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-leaf hover:shadow-md"} data-weather-slug={location.slug}>
+            return <Link key={location.slug} href={plannerLocationPath(location)} onClick={() => rememberNavigationPosition()} className={tileStyles.card + " group flex items-start gap-4 rounded-2xl border border-hairline bg-surface1 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-leaf hover:shadow-md"} data-weather-slug={location.slug}>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-ocean">{localize(displayLocation.category)}</p>
-                  <h2 className="mt-1 text-lg font-semibold text-navy">{localize(displayLocation.name)}</h2>
-                  <p className="mt-1 text-sm font-medium text-slate-500">{localize(displayLocation.area)}</p>
-                  <p className="mt-3 text-sm leading-6 text-slate-600">{localize(displayLocation.summary)}</p>
-                  <span className="mt-4 inline-block text-sm font-semibold text-ocean group-hover:underline">{localize(messages.exploreList.readGuide)}</span>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-accent">{localize(displayLocation.category)}</p>
+                  <h2 className="mt-1 text-lg font-semibold text-ink">{localize(displayLocation.name)}</h2>
+                  <p className="mt-1 text-sm font-medium text-inkSubtle">{localize(displayLocation.area)}</p>
+                  <p className="mt-3 text-sm leading-6 text-inkMuted">{localize(displayLocation.summary)}</p>
+                  <span className="mt-4 inline-block text-sm font-semibold text-accent group-hover:underline">{localize(messages.exploreList.readGuide)}</span>
                 </div>
                 <div className="w-20 shrink-0 sm:w-24">
-                  <div className="relative h-20 overflow-hidden rounded-xl bg-mist sm:h-24">
+                  <div className="relative h-20 overflow-hidden rounded-xl bg-surface2 sm:h-24">
                     {!displayLocation.image ? <span role="img" aria-label={localize(locale === 'uk' ? 'Фото незабаром' : 'Photo coming soon')} className="flex h-full items-center justify-center text-3xl">📍</span> : location.tags.includes('Outdoor activities') ? <ActivityPhoto src={displayLocation.image} name={displayLocation.imageAlt} locale={locale} compact/> : <Image src={displayLocation.image} alt={localize(displayLocation.imageAlt)} fill unoptimized className="object-cover transition duration-300 group-hover:scale-105" sizes="(max-width: 640px) 80px, 96px"/>}
                   </div>
-                  {weather && weatherDetails ? <div className="mt-2 rounded-lg border border-slate-200 bg-panel px-2 py-2 text-xs text-slate-600">
-                      <p className="flex items-center gap-1 font-semibold text-navy"><span aria-hidden="true">{weatherDetails.icon}</span><span>{weather.temperature}°C</span></p>
+                  {weather && weatherDetails ? <div className="mt-2 rounded-lg border border-hairline bg-surface2 px-2 py-2 text-xs text-inkMuted">
+                      <p className="flex items-center gap-1 font-semibold text-ink"><span aria-hidden="true">{weatherDetails.icon}</span><span>{weather.temperature}°C</span></p>
                       <p className="mt-1 leading-4">{localize(weatherDetails.label)}</p>
                       <p className="mt-1 leading-4" title={localize(`${getWindDirection(weather.windDirection, locale)}, ${weather.windSpeed} ${locale === 'uk' ? 'км/год' : 'km/h'}`)}>
-                        <span className="font-semibold text-ocean" aria-hidden="true">{getWindArrow(weather.windDirection)}</span> {weather.windSpeed} {localize(locale === 'uk' ? 'км/год' : 'km/h')}
+                        <span className="font-semibold text-accent" aria-hidden="true">{getWindArrow(weather.windDirection)}</span> {weather.windSpeed} {localize(locale === 'uk' ? 'км/год' : 'km/h')}
                       </p>
-                      <p className="mt-1 text-[10px] leading-3 text-slate-400">{localize(locale === 'uk' ? 'Оновлено' : 'Updated')} {formatUpdatedTime(weather.time, translationLanguage)}</p>
-                    </div> : !isPracticalPlace && <div className="mt-2 flex items-center justify-center rounded-lg bg-slate-100 px-1.5 py-1.5 text-center text-[11px] leading-tight text-slate-500 break-normal" aria-busy={weather === undefined}>{weather === null ? localize(locale === "uk" ? "\u041F\u043E\u0433\u043E\u0434\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430" : "Weather unavailable") : <span className="animate-pulse" aria-hidden="true">…</span>}</div>}
+                      <p className="mt-1 text-[10px] leading-3 text-inkTertiary">{localize(locale === 'uk' ? 'Оновлено' : 'Updated')} {formatUpdatedTime(weather.time, translationLanguage)}</p>
+                    </div> : !isPracticalPlace && <div className="mt-2 flex items-center justify-center rounded-lg bg-surface2 px-1.5 py-1.5 text-center text-[11px] leading-tight text-inkSubtle break-normal" aria-busy={weather === undefined}>{weather === null ? localize(locale === "uk" ? "\u041F\u043E\u0433\u043E\u0434\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430" : "Weather unavailable") : <span className="animate-pulse" aria-hidden="true">…</span>}</div>}
                   {!isPracticalPlace && <LocationStatusBadge status={locationStatuses[location.slug]}/>}
                 </div>
               </Link>;

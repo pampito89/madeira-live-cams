@@ -1,23 +1,25 @@
 .controls { margin-top:20px; }
-.toggle { display:flex; align-items:center; gap:9px; font-size:14px; cursor:pointer; }
-.toggle input { width:18px; height:18px; accent-color:#235e50; }
+.toggle { display:flex; align-items:center; gap:9px; font-size:14px; color:#d0d6e0; cursor:pointer; }
+.toggle input { width:18px; height:18px; accent-color:#5e6ad2; }
 .panel { max-width:390px; margin-top:14px; min-width:0; }
-.calendar { padding:10px; border:1px solid #cbd9d1; border-radius:12px; background:white; }
+.calendar { padding:10px; border:1px solid #23252a; border-radius:12px; background:#141516; color:#f7f8f8; }
 .month { display:flex; align-items:center; justify-content:space-between; gap:8px; }
-.month strong { font-size:15px; text-transform:capitalize; text-align:center; }
-.month button { width:44px; height:44px; border-radius:8px; font-size:25px; color:#235e50; }
-.month button:hover { background:#e2eee7; }
-.hint { min-height:40px; margin:8px 0; font-size:12px; line-height:20px; color:#52655b; }
+.month strong { font-size:15px; text-transform:capitalize; text-align:center; color:#f7f8f8; }
+.month button { width:44px; height:44px; border-radius:8px; font-size:25px; color:#d0d6e0; }
+.month button:hover { background:#18191a; }
+.hint { min-height:40px; margin:8px 0; font-size:12px; line-height:20px; color:#8a8f98; }
 .grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; }
-.weekday { text-align:center; font-size:11px; color:#52655b; padding:6px 0; }
-.day { min-width:0; min-height:44px; border-radius:6px; font-size:14px; border:1px solid transparent; }
-.day:hover { border-color:#235e50; }
+.weekday { text-align:center; font-size:11px; color:#8a8f98; padding:6px 0; }
+.day { min-width:0; min-height:44px; border-radius:6px; font-size:14px; color:#d0d6e0; border:1px solid transparent; }
+.day:hover { border-color:#5e6ad2; background:#18191a; }
 .day[aria-current=date] { text-decoration:underline; text-underline-offset:4px; }
-.saved { background:#fff0ef; color:#812923; }
-.draft { background:#e1eee6; color:#183434; }
-.endpoint { background:#235e50; color:white; font-weight:700; }
+.saved { background:rgba(94,106,210,.22); color:#f7f8f8; }
+.draft { background:#18191a; color:#f7f8f8; border-color:#34343a; }
+.endpoint { background:#5e6ad2; color:white; font-weight:700; }
 .ranges { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
-.ranges li { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:4px 8px 4px 12px; border-radius:8px; background:#fff0ef; color:#812923; font-size:12px; }
-.ranges button { flex-shrink:0; width:44px; height:44px; font-size:22px; border-radius:6px; }
-.add { width:100%; margin-top:12px; min-height:44px; padding:10px; border-radius:9px; background:#235e50; color:white; font-size:14px; font-weight:650; }
+.ranges li { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:4px 8px 4px 12px; border-radius:8px; background:#141516; border:1px solid #23252a; color:#d0d6e0; font-size:12px; }
+.ranges button { flex-shrink:0; width:44px; height:44px; font-size:22px; border-radius:6px; color:#8a8f98; }
+.ranges button:hover { color:#f7f8f8; }
+.add { width:100%; margin-top:12px; min-height:44px; padding:10px; border-radius:8px; background:#5e6ad2; color:white; font-size:14px; font-weight:500; }
+.add:hover { background:#828fff; }
 .add:disabled { opacity:.45; cursor:default; }

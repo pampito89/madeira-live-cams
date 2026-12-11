@@ -87,38 +87,38 @@ export default function CameraPage({ camera, nearby }: CameraPageProps) {
 
         <article className="">
           <header className="max-w-3xl">
-            <h1 className="text-2xl font-semibold tracking-tight text-navy md:text-3xl">{localize(heading)}</h1>
-            <p className={isAirport ? 'mt-2 text-xs leading-4 text-slate-500' : 'mt-3 text-base leading-7 text-slate-600'}>{localize(intro)}</p>
+            <h1 className="text-2xl font-semibold tracking-tight text-ink md:text-3xl">{localize(heading)}</h1>
+            <p className={isAirport ? 'mt-2 text-xs leading-4 text-inkSubtle' : 'mt-3 text-base leading-7 text-inkMuted'}>{localize(intro)}</p>
           </header>
           <section className={`${isAirport ? 'mt-4' : 'mt-6'} grid items-start gap-6 md:grid-cols-[2fr,1.2fr]`}>
             <div className="flex min-w-0 flex-col gap-4">
-              <div className="aspect-video overflow-hidden rounded-xl bg-slate-900">
+              <div className="aspect-video overflow-hidden rounded-xl bg-surface3">
                 {displayCamera.youtubeId ? (<iframe key={displayCamera.youtubeId} className="h-full w-full" src={`https://www.youtube.com/embed/${displayCamera.youtubeId}?autoplay=0&mute=1`} title={`${localize(displayCamera.name)} ${localize(messages.cameraCard.liveStreamTitleSuffix)}`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/>) : (<div className="relative h-full overflow-hidden">
                     <img ref={snapshotImageRef} key={camera.id} src={isSnapshotCamera && !snapshotFailed ? snapshotUrl : FALLBACK_CAMERA_IMAGE} alt={isSnapshotCamera && !snapshotFailed ? localize(`${localize(displayCamera.name)} — ${previewLabel}`) : ''} aria-hidden={!isSnapshotCamera || snapshotFailed} decoding="async" className="absolute inset-0 h-full w-full object-cover" onError={() => setFailedCameraId(camera.id)}/>
                     <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-navy/20 to-navy/15"/>
                     {isSnapshotCamera && !snapshotFailed && <div className="absolute left-3 top-3 z-10 rounded-full bg-navy/75 px-3 py-1 text-xs font-semibold text-white backdrop-blur sm:left-4 sm:top-4">{localize(previewLabel)}</div>}
                     <div className="relative z-10 flex h-full flex-col items-center justify-end gap-3 p-4 text-center sm:p-6">
                       {(!isSnapshotCamera || snapshotFailed) && <p className="max-w-sm text-sm font-medium text-white">{localize(messages.cameraCard.streamOnSource)}</p>}
-                      <a href={displayCamera.sourceUrl} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-navy shadow-sm transition hover:bg-panel">{localize(messages.cameraCard.openLiveCamera)}</a>
+                      <a href={displayCamera.sourceUrl} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-surface1 px-4 py-2.5 text-sm font-semibold text-ink shadow-sm transition hover:bg-surface2">{localize(messages.cameraCard.openLiveCamera)}</a>
                     </div>
                   </div>)}
               </div>
-              <p className="text-xs leading-5 text-slate-500">{localize(text.streamNotice)}</p>
+              <p className="text-xs leading-5 text-inkSubtle">{localize(text.streamNotice)}</p>
             </div>
-            {isAirport ? <AirportWeatherPanel locale={siteLocale}/> : (<aside className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                <h2 className="text-base font-semibold text-navy">{localize(messages.cameraCard.watchDetails)}</h2>
+            {isAirport ? <AirportWeatherPanel locale={siteLocale}/> : (<aside className="rounded-xl border border-hairline bg-surface1 p-5 shadow-sm">
+                <h2 className="text-base font-semibold text-ink">{localize(messages.cameraCard.watchDetails)}</h2>
                 <dl className="mt-4 space-y-3 text-sm">
-                  <div><dt className="text-slate-500">{localize(messages.cameraCard.region)}</dt><dd className="mt-1 font-medium text-navy">{localize(region)}</dd></div>
-                  {displayCamera.altitudeMeters !== undefined ? <div><dt className="text-slate-500">{localize(messages.cameraCard.altitude)}</dt><dd className="mt-1 font-medium text-navy">{displayCamera.altitudeMeters}{localize(' m')}</dd></div> : null}
-                  <div><dt className="text-slate-500">{localize(messages.cameraCard.coordinates)}</dt><dd className="mt-1 font-medium text-navy">{displayCamera.latitude.toFixed(3)}, {displayCamera.longitude.toFixed(3)}</dd></div>
+                  <div><dt className="text-inkSubtle">{localize(messages.cameraCard.region)}</dt><dd className="mt-1 font-medium text-ink">{localize(region)}</dd></div>
+                  {displayCamera.altitudeMeters !== undefined ? <div><dt className="text-inkSubtle">{localize(messages.cameraCard.altitude)}</dt><dd className="mt-1 font-medium text-ink">{displayCamera.altitudeMeters}{localize(' m')}</dd></div> : null}
+                  <div><dt className="text-inkSubtle">{localize(messages.cameraCard.coordinates)}</dt><dd className="mt-1 font-medium text-ink">{displayCamera.latitude.toFixed(3)}, {displayCamera.longitude.toFixed(3)}</dd></div>
                 </dl>
-                <a href={displayCamera.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex w-full items-center justify-center rounded-lg border border-slate-200 bg-panel px-4 py-3 text-sm font-semibold text-navy transition hover:bg-mist">{localize(messages.cameraCard.openOriginalSource)}</a>
+                <a href={displayCamera.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex w-full items-center justify-center rounded-lg border border-hairline bg-surface2 px-4 py-3 text-sm font-semibold text-ink transition hover:bg-surface2">{localize(messages.cameraCard.openOriginalSource)}</a>
               </aside>)}
           </section>
-          {isAirport ? <><AirportUpdatesPanel locale={siteLocale}/><AirportFlightBoard locale={siteLocale}/></> : (<section className="mt-8 max-w-3xl rounded-xl border border-slate-200 bg-white p-5">
-              <h2 className="text-lg font-semibold text-navy">{localize(text.checkHeading)}</h2>
-              <p className="mt-2 leading-7 text-slate-600">{localize(text.cameraCheck)}</p>
-              <Link href="/weather-guide" className="mt-3 inline-flex text-sm font-semibold text-ocean hover:underline">{localize(text.weatherLink)} →</Link>
+          {isAirport ? <><AirportUpdatesPanel locale={siteLocale}/><AirportFlightBoard locale={siteLocale}/></> : (<section className="mt-8 max-w-3xl rounded-xl border border-hairline bg-surface1 p-5">
+              <h2 className="text-lg font-semibold text-ink">{localize(text.checkHeading)}</h2>
+              <p className="mt-2 leading-7 text-inkMuted">{localize(text.cameraCheck)}</p>
+              <Link href="/weather-guide" className="mt-3 inline-flex text-sm font-semibold text-accent hover:underline">{localize(text.weatherLink)} →</Link>
             </section>)}
           <NearbyLinks nearby={nearby} variant="camera"/>
         </article>

@@ -159,10 +159,46 @@ export default function TrailAvailabilityPage({ trails, initialDate, catalogUnav
     const calendarDates = search?.dates ?? planningDates(today, addDays(today, period - 1));
     const groupOutside = groupRanges.some(range => range.from < calendarDates[0] || range.to > calendarDates[calendarDates.length - 1]);
 
+    const trailGeoSchema = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'Dataset',
+                name: 'Madeira PR Trail Availability & Time Slots (SIMplifica / IFCN)',
+                description: 'Live 7, 14, 30, and 60-day time-slot availability for official Madeira PR hiking trails (PR1 Vereda do Areeiro, PR6 Levada das 25 Fontes, PR8 Ponta de São Lourenço, PR9 Caldeirão Verde) sourced from SIMplifica.',
+                url: 'https://madeiralivecams.com/trail-availability',
+                dateModified: initialDate,
+                temporalCoverage: `${initialDate}/P60D`,
+            },
+            {
+                '@type': 'FAQPage',
+                mainEntity: [
+                    {
+                        '@type': 'Question',
+                        name: uk ? 'Як перевірити вільні слоти на маршрути PR на Мадейрі (PR1, PR6, PR8)?' : 'How do I check available Madeira PR trail time slots (PR1, PR6, PR8)?',
+                        acceptedAnswer: {
+                            '@type': 'Answer',
+                            text: 'Select the official PR route, booking category (non-resident visitor, operator, or resident), and 7–60 day horizon on Madeira Live Cams to view live SIMplifica / IFCN slot capacity and weather at each entry window.',
+                        },
+                    },
+                    {
+                        '@type': 'Question',
+                        name: uk ? 'Скільки коштує і де бронювати вхід на маршрути PR на Мадейрі?' : 'Where do I book official Madeira PR hiking trail tickets?',
+                        acceptedAnswer: {
+                            '@type': 'Answer',
+                            text: `Official bookings are issued through SIMplifica / IFCN (${BOOKING_URL}) by selecting an available 30-minute entry slot.`,
+                        },
+                    },
+                ],
+            },
+        ],
+    };
+
     return <Layout><Head>
         <title>{seoTitle}</title><meta name="description" content={seoDescription} />
         <meta property="og:title" content={localize(title)} /><meta property="og:description" content={seoDescription} /><meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary" /><meta name="twitter:title" content={localize(title)} /><meta name="twitter:description" content={seoDescription} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(trailGeoSchema).replace(/</g, '\\u003c') }} />
     </Head><div className={`page-shell ${styles.page}`}>
         <section className={styles.hero}><div className={styles.eyebrow}>{t('MADEIRA · GROUP PLANNING', 'МАДЕЙРА · ПЛАНУВАННЯ ДЛЯ ГРУП')}</div><h1>{localize(title)}</h1><p>{t('Your group. Your dates. Find the right time slot.', 'Ваша група. Ваші дати. Знайдіть зручний тайм-слот.')}</p></section>
         <form className={styles.filters} onSubmit={load}>

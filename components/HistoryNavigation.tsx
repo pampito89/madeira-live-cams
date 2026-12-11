@@ -16,7 +16,7 @@ const labels: Record<Locale, {
 export default function HistoryNavigation() {
     const { siteLocale } = useMessages();
     const text = labels[siteLocale];
-    const buttonClass = 'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-slate-50 text-navy shadow-sm transition hover:border-ocean hover:bg-panel hover:text-ocean active:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-ocean focus:ring-offset-2 sm:h-9 sm:w-9';
+    const buttonClass = 'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-hairline bg-surface1 text-inkMuted transition hover:border-hairlineStrong hover:bg-surface2 hover:text-ink active:bg-surface3 focus:outline-none focus:ring-2 focus:ring-accent/60 sm:h-9 sm:w-9';
     return <nav aria-label={text.navigation} className="flex h-11 shrink-0 items-center gap-2">
     <button type="button" aria-label={text.back} title={text.back} onClick={() => window.history.back()} className={buttonClass}>
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><path d="m12 5-7 7 7 7M5 12h14"/></svg>

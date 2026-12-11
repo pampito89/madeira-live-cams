@@ -33,22 +33,22 @@ export default function RentalDateRange({ value, onChange }: { value: RentalPeri
   const nights = value.start && value.end ? Math.round((Date.parse(value.end) - Date.parse(value.start)) / 86400000) : 0;
   const selection = value.start ? value.end ? `${displayRentalDate(value.start)} — ${displayRentalDate(value.end)} · діб: ${nights}` : `Отримання: ${displayRentalDate(value.start)}. Оберіть повернення.` : 'Оберіть дати';
   return <fieldset className="min-w-0 sm:col-span-2">
-    <legend className="text-sm font-semibold text-navy">Період оренди (необов’язково)</legend>
-    <details className="group mt-3 max-w-md rounded-2xl border border-slate-200 bg-white">
-      <summary className="cursor-pointer rounded-2xl px-4 py-4 text-sm font-semibold text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-ocean">
+    <legend className="text-sm font-semibold text-ink">Період оренди (необов’язково)</legend>
+    <details className="group mt-3 max-w-md rounded-2xl border border-hairline bg-surface1">
+      <summary className="cursor-pointer rounded-2xl px-4 py-4 text-sm font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-ocean">
         <span aria-live="polite">{selection}</span>
-        <span className="mt-1 block pl-4 text-xs font-normal text-slate-500 group-open:hidden">Розгорнути календар</span>
-        <span className="mt-1 hidden pl-4 text-xs font-normal text-slate-500 group-open:block">Згорнути календар</span>
+        <span className="mt-1 block pl-4 text-xs font-normal text-inkSubtle group-open:hidden">Розгорнути календар</span>
+        <span className="mt-1 hidden pl-4 text-xs font-normal text-inkSubtle group-open:block">Згорнути календар</span>
       </summary>
-      <div className="border-t border-slate-200 p-3 sm:p-4" aria-describedby="rental-calendar-help">
-        <p id="rental-calendar-help" className="mb-3 text-sm leading-6 text-slate-600">Оберіть дату отримання, потім дату повернення.</p>
+      <div className="border-t border-hairline p-3 sm:p-4" aria-describedby="rental-calendar-help">
+        <p id="rental-calendar-help" className="mb-3 text-sm leading-6 text-inkMuted">Оберіть дату отримання, потім дату повернення.</p>
         {first ? <>
           <div className="mb-4 flex items-center justify-between gap-2">
-            <button type="button" aria-label="Попередній місяць" disabled={month <= today.slice(0, 7)} onClick={() => moveMonth(-1)} className="h-11 w-11 rounded-xl border border-slate-200 text-xl text-navy hover:bg-panel disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ocean">‹</button>
-            <p aria-live="polite" className="text-center font-semibold capitalize text-navy">{new Intl.DateTimeFormat('uk-UA', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(first)}</p>
-            <button type="button" aria-label="Наступний місяць" onClick={() => moveMonth(1)} className="h-11 w-11 rounded-xl border border-slate-200 text-xl text-navy hover:bg-panel focus-visible:outline focus-visible:outline-2 focus-visible:outline-ocean">›</button>
+            <button type="button" aria-label="Попередній місяць" disabled={month <= today.slice(0, 7)} onClick={() => moveMonth(-1)} className="h-11 w-11 rounded-xl border border-hairline text-xl text-ink hover:bg-surface2 disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ocean">‹</button>
+            <p aria-live="polite" className="text-center font-semibold capitalize text-ink">{new Intl.DateTimeFormat('uk-UA', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(first)}</p>
+            <button type="button" aria-label="Наступний місяць" onClick={() => moveMonth(1)} className="h-11 w-11 rounded-xl border border-hairline text-xl text-ink hover:bg-surface2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ocean">›</button>
           </div>
-          <div className="grid grid-cols-7 text-center text-xs font-semibold text-slate-500" aria-hidden="true">{['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'].map(day => <span className="py-2" key={day}>{day}</span>)}</div>
+          <div className="grid grid-cols-7 text-center text-xs font-semibold text-inkSubtle" aria-hidden="true">{['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'].map(day => <span className="py-2" key={day}>{day}</span>)}</div>
           <div className="grid grid-cols-7 gap-y-1">
             {Array.from({ length: offset }, (_, index) => <span key={`empty-${index}`} aria-hidden="true" />)}
             {Array.from({ length: days }, (_, index) => {
@@ -56,11 +56,11 @@ export default function RentalDateRange({ value, onChange }: { value: RentalPeri
               const endpoint = day === value.start || day === value.end;
               const between = Boolean(value.start && value.end && day > value.start && day < value.end);
               const selected = endpoint || between;
-              return <button key={day} type="button" disabled={day < today} aria-label={`${dateLabel(day)}${day === value.start ? ', отримання' : day === value.end ? ', повернення' : ''}`} aria-pressed={selected} aria-current={day === today ? 'date' : undefined} onClick={() => select(day)} className={`min-h-11 rounded-lg text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean disabled:text-slate-300 disabled:cursor-not-allowed ${endpoint ? 'bg-ocean text-white' : between ? 'bg-emerald-100 text-navy' : 'text-navy enabled:hover:bg-panel'} ${day === today && !selected ? 'ring-1 ring-inset ring-ocean' : ''}`}>{index + 1}</button>;
+              return <button key={day} type="button" disabled={day < today} aria-label={`${dateLabel(day)}${day === value.start ? ', отримання' : day === value.end ? ', повернення' : ''}`} aria-pressed={selected} aria-current={day === today ? 'date' : undefined} onClick={() => select(day)} className={`min-h-11 rounded-lg text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean disabled:text-slate-300 disabled:cursor-not-allowed ${endpoint ? 'bg-accent text-white' : between ? 'bg-emerald-100 text-ink' : 'text-ink enabled:hover:bg-surface2'} ${day === today && !selected ? 'ring-1 ring-inset ring-ocean' : ''}`}>{index + 1}</button>;
             })}
           </div>
-        </> : <p className="py-8 text-center text-sm text-slate-500">Завантаження календаря…</p>}
-        {value.start && <button type="button" onClick={() => onChange({ start: '', end: '' })} className="mt-3 min-h-11 text-sm font-semibold text-ocean underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-ocean">Очистити дати</button>}
+        </> : <p className="py-8 text-center text-sm text-inkSubtle">Завантаження календаря…</p>}
+        {value.start && <button type="button" onClick={() => onChange({ start: '', end: '' })} className="mt-3 min-h-11 text-sm font-semibold text-accent underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-ocean">Очистити дати</button>}
       </div>
     </details>
   </fieldset>;

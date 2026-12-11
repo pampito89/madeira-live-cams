@@ -19,7 +19,7 @@ const cars = [
     { id: 'nissan', name: 'Nissan Qashqai e-Power', color: 'Білий', price: 60, depositPrice: 50, features: ['SUV', 'Автомат', 'Передній привід', 'Панорама', 'Багажник: 455 л', 'Потужність: 190 к. с.', 'Бензин / гібрид'], image: '/images/car-rental/nissan-1080.webp', smallImage: '/images/car-rental/nissan-640.webp', photoModel: 'Nissan Qashqai e-Power' },
     { id: 'mini', name: 'MINI Countryman S ALL4', color: 'Синій', price: 60, depositPrice: 50, features: ['SUV', 'Автомат', 'Повний привід', 'Панорама', 'Багажник: 450 л', 'Потужність: 192 к. с.', 'Бензин'], image: '/images/car-rental/mini-1080.webp', smallImage: '/images/car-rental/mini-640.webp', photoModel: 'MINI Countryman S ALL4' },
 ];
-const fieldClass = 'mt-2 block min-h-12 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-3 text-base text-navy focus:border-ocean focus:outline-none focus:ring-2 focus:ring-ocean';
+const fieldClass = 'mt-2 block min-h-12 w-full min-w-0 rounded-xl border border-hairlineStrong bg-surface1 px-3 py-3 text-base text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent';
 const breadcrumbs = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -92,40 +92,40 @@ export default function CarRentalPage() {
           </div>
         </header>
         <section aria-label="Авто для оренди" className="grid gap-6 md:grid-cols-2">
-          {cars.map((item, index) => <article key={item.id} className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-            <figure className="relative aspect-[16/9] overflow-hidden bg-slate-100">
+          {cars.map((item, index) => <article key={item.id} className="overflow-hidden rounded-3xl border border-hairline bg-surface1 shadow-sm">
+            <figure className="relative aspect-[16/9] overflow-hidden bg-surface2">
               <img src={item.image} srcSet={`${item.smallImage} 640w, ${item.image} 1080w`} sizes={CAR_SIZES} alt={`Ілюстративне фото: ${item.color.toLowerCase()} ${item.photoModel}`} width={960} height={540} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" className="absolute inset-0 h-full w-full object-cover"/>
-              <span className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 text-xs font-medium text-slate-700">Ілюстративне фото</span>
+              <span className="absolute bottom-3 left-3 rounded-full bg-surface1/95 px-3 py-1 text-xs font-medium text-inkMuted">Ілюстративне фото</span>
             </figure>
             <div className="p-5 sm:p-6">
-              <p className="text-sm font-medium text-ocean">{item.color}</p>
-              <h2 className="mt-1 text-xl font-bold text-navy sm:text-2xl">{item.name}</h2>
+              <p className="text-sm font-medium text-accent">{item.color}</p>
+              <h2 className="mt-1 text-xl font-bold text-ink sm:text-2xl">{item.name}</h2>
               <ul aria-label={`Характеристики ${item.name}`} className="mt-3 flex flex-wrap gap-2">
-                {item.features.map(feature => <li key={feature} className="rounded-full border border-moss/50 bg-mist px-3 py-1 text-xs font-medium text-forest">{feature}</li>)}
+                {item.features.map(feature => <li key={feature} className="rounded-full border border-hairline/50 bg-surface2 px-3 py-1 text-xs font-medium text-ink">{feature}</li>)}
               </ul>
               <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <p className="text-slate-600"><span className="text-3xl font-bold text-navy">{item.price} €</span> / добу</p>
-                  <p className="mt-1 text-sm leading-5 text-slate-600">або {item.depositPrice} €/добу + страховий депозит</p>
+                  <p className="text-inkMuted"><span className="text-3xl font-bold text-ink">{item.price} €</span> / добу</p>
+                  <p className="mt-1 text-sm leading-5 text-inkMuted">або {item.depositPrice} €/добу + страховий депозит</p>
                 </div>
-                <a href="#rental-contact" onClick={() => { setCarId(item.id); setError(''); }} className="inline-flex min-h-12 items-center justify-center rounded-xl bg-ocean px-5 py-3 text-sm font-semibold text-white transition hover:bg-navy focus:outline-none focus:ring-2 focus:ring-ocean focus:ring-offset-2" aria-label={`Обрати ${item.name}`}>Обрати</a>
+                <a href="#rental-contact" onClick={() => { setCarId(item.id); setError(''); }} className="inline-flex min-h-12 items-center justify-center rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:bg-surface3 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2" aria-label={`Обрати ${item.name}`}>Обрати</a>
               </div>
             </div>
           </article>)}
         </section>
-        <p className="mt-4 text-sm leading-6 text-slate-600">На фото показані моделі авто, доступні для оренди. Комплектація та незначні деталі можуть відрізнятися.</p>
-        <section id="rental-contact" aria-labelledby="contact-title" className="mt-10 scroll-mt-24 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+        <p className="mt-4 text-sm leading-6 text-inkMuted">На фото показані моделі авто, доступні для оренди. Комплектація та незначні деталі можуть відрізнятися.</p>
+        <section id="rental-contact" aria-labelledby="contact-title" className="mt-10 scroll-mt-24 rounded-3xl border border-hairline bg-surface1 p-5 shadow-sm sm:p-8">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-widest text-ocean">Зв’язок українською</p>
-            <h2 id="contact-title" className="mt-2 text-2xl font-bold text-navy sm:text-3xl">Запитайте про вільні дати</h2>
-            <p className="mt-3 leading-7 text-slate-600">Бронюйте без передоплати з оплатою готівкою або карткою на місці. Оберіть авто й дати та напишіть у Telegram або WhatsApp — підтвердимо доступність і домовимося про отримання.</p>
+            <p className="text-sm font-semibold uppercase tracking-widest text-accent">Зв’язок українською</p>
+            <h2 id="contact-title" className="mt-2 text-2xl font-bold text-ink sm:text-3xl">Запитайте про вільні дати</h2>
+            <p className="mt-3 leading-7 text-inkMuted">Бронюйте без передоплати з оплатою готівкою або карткою на місці. Оберіть авто й дати та напишіть у Telegram або WhatsApp — підтвердимо доступність і домовимося про отримання.</p>
           </div>
           <form onSubmit={submit} onInput={() => setError('')} className="mt-6 grid gap-5 sm:grid-cols-2">
-            <label className="block text-sm font-semibold text-navy sm:col-span-2">Автомобіль
+            <label className="block text-sm font-semibold text-ink sm:col-span-2">Автомобіль
               <select name="car" value={carId} onChange={event => setCarId(event.target.value)} className={fieldClass}>{cars.map(item => <option key={item.id} value={item.id}>{item.name} — {item.price} €/добу</option>)}</select>
             </label>
             <RentalDateRange value={period} onChange={next => { setPeriod(next); setError(''); }}/>
-            <label className="block text-sm font-semibold text-navy sm:col-span-2">Побажання (необов’язково)
+            <label className="block text-sm font-semibold text-ink sm:col-span-2">Побажання (необов’язково)
               <textarea name="note" rows={3} maxLength={1000} placeholder="Наприклад, місце отримання авто" className={fieldClass}/>
             </label>
             {error && <p role="alert" className="text-sm font-medium text-red-700 sm:col-span-2">{error}</p>}
@@ -134,8 +134,8 @@ export default function CarRentalPage() {
                 <button type="submit" name="channel" value="telegram" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-sky-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-sky-800 focus:outline-none focus:ring-2 focus:ring-sky-700 focus:ring-offset-2">Забронювати в Telegram</button>
                 <button type="submit" name="channel" value="whatsapp" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-emerald-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:ring-offset-2">Забронювати у WhatsApp</button>
               </div>
-              <p className="mt-3 text-xs leading-5 text-slate-500">Сайт не зберігає дані цієї форми. Кнопка відкриває обраний месенджер із підготовленим текстом; повідомлення ви надсилаєте самі. Бронювання потребує підтвердження.</p>
-              <noscript><p className="mt-3 flex flex-wrap gap-4"><a className="text-ocean underline" href={TELEGRAM_URL}>Відкрити Telegram</a><a className="text-ocean underline" href={WHATSAPP_URL}>Відкрити WhatsApp</a></p></noscript>
+              <p className="mt-3 text-xs leading-5 text-inkSubtle">Сайт не зберігає дані цієї форми. Кнопка відкриває обраний месенджер із підготовленим текстом; повідомлення ви надсилаєте самі. Бронювання потребує підтвердження.</p>
+              <noscript><p className="mt-3 flex flex-wrap gap-4"><a className="text-accent underline" href={TELEGRAM_URL}>Відкрити Telegram</a><a className="text-accent underline" href={WHATSAPP_URL}>Відкрити WhatsApp</a></p></noscript>
             </div>
           </form>
         </section>

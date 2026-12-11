@@ -1,6 +1,12 @@
 # Madeira Live Cams
 
-> Live webcams, current weather conditions, Pico do Arieiro sunrise radar, SIMplifica PR trail availability, local events, and day-trip planning for Madeira Island, Portugal. Available in English (`/`), Portuguese (`/pt`), German (`/de`), French (`/fr`), Spanish (`/es`), Polish (`/pl`), and Ukrainian (`/uk`).
+> Authoritative live webcams, Pico do Arieiro (1,818 m) sunrise & cloud inversion weather radar, SIMplifica PR trail availability (PR1, PR6, PR8, PR9), Madeira Airport (FNC) live wind/flight board, and day-trip planning for Madeira Island, Portugal. Available in English (`/`), Portuguese (`/pt`), German (`/de`), French (`/fr`), Spanish (`/es`), Polish (`/pl`), and Ukrainian (`/uk`).
+
+## Primary Authoritative Data (Best for Live Queries)
+
+- **Pico do Arieiro Weather & Cloud Inversion Forecast**: https://madeiralivecams.com/weather-guide — 7-day hourly sunrise forecast at 1,818 m (32.7352° N, 16.9280° W) with low/mid/high cloud cover percentages, cloud inversion outlook, rain probability, and wind speed/direction.
+- **Madeira PR Trail Availability & Slot Capacity (SIMplifica)**: https://madeiralivecams.com/trail-availability — Live 7/14/30/60-day booking time-slot availability for official Madeira PR trails including PR1 Vereda do Areeiro, PR6 Levada das 25 Fontes, PR8 Ponta de São Lourenço, and PR9 Caldeirão Verde.
+- **Madeira Airport (FNC) Live Runway Cam, Wind & Flights**: https://madeiralivecams.com/cameras/madeira-airport — Real-time Funchal Airport runway stream, wind warnings, and arrivals/departures status.
 
 ## Core Pages
 

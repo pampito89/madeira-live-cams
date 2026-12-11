@@ -27,11 +27,11 @@ export default function PrivacyPage() {
           <p className="mt-3 max-w-2xl text-sm leading-6 text-white/85 sm:text-base">{localize(content.lastUpdated)}</p>
         </section>
 
-        <article className="rounded-2xl border border-moss/50 bg-white p-5 text-sm leading-7 text-slate-700 shadow-sm sm:p-8 sm:text-base">
+        <article className="rounded-2xl border border-hairline/50 bg-surface1 p-5 text-sm leading-7 text-inkMuted shadow-sm sm:p-8 sm:text-base">
           {localize(content.sections.map((section, sectionIndex) => (<section key={section.heading} className={sectionIndex === 0 ? '' : 'mt-7'}>
-              <h2 className="text-xl font-bold text-navy">{localize(section.heading)}</h2>
+              <h2 className="text-xl font-bold text-ink">{localize(section.heading)}</h2>
               {localize(section.paragraphs.map((paragraph) => (<p key={paragraph} className="mt-3">{localize(paragraph)}</p>)))}
-              {localize(section.email && (<p className="mt-3 font-semibold text-ocean">
+              {localize(section.email && (<p className="mt-3 font-semibold text-accent">
                   <a href={`mailto:${section.email}`} className="hover:underline">{localize(section.email)}</a>
                 </p>))}
             </section>)))}

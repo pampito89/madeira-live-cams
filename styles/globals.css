@@ -12,12 +12,30 @@
   }
 
   body {
-    @apply bg-[#F2FAFC] text-[#123047];
+    background-color: #010102;
+    color: #f7f8f8;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
 
 @layer components {
   .page-shell {
     @apply mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8;
+  }
+
+  .cockpit-card {
+    @apply rounded-xl border border-hairline bg-surface1 text-ink transition-colors;
+  }
+
+  .cockpit-card-interactive {
+    @apply rounded-xl border border-hairline bg-surface1 text-ink transition-colors hover:border-hairlineStrong hover:bg-surface2;
+  }
+
+  .cockpit-btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg bg-accent px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-accentHover focus:outline-none focus:ring-2 focus:ring-accent/60;
+  }
+
+  .cockpit-btn-secondary {
+    @apply inline-flex items-center justify-center rounded-lg border border-hairline bg-surface1 px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:border-hairlineStrong hover:bg-surface2 focus:outline-none focus:ring-2 focus:ring-accent/40;
   }
 }

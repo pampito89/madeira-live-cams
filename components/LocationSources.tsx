@@ -17,15 +17,15 @@ export default function LocationSources({ location }: { location: LocationEviden
   if (!location.sources?.length) return null;
   const text = labels[language];
   return (
-    <section className="border-t border-slate-200 px-5 py-5 sm:px-8" aria-label={text[0]}>
-      {location.imagePending && <p className="mb-3 text-sm text-slate-500">{text[3]}</p>}
-      <h2 className="font-semibold text-navy">{text[0]}</h2>
+    <section className="border-t border-hairline px-5 py-5 sm:px-8" aria-label={text[0]}>
+      {location.imagePending && <p className="mb-3 text-sm text-inkSubtle">{text[3]}</p>}
+      <h2 className="font-semibold text-ink">{text[0]}</h2>
       <ul className="mt-2 space-y-2 text-sm">
         {location.sources.map(source => (
-          <li key={source.url}><a className="text-ocean underline underline-offset-2" href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>
+          <li key={source.url}><a className="text-accent underline underline-offset-2" href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>
         ))}
       </ul>
-      {location.checkedAt && <p className="mt-3 text-sm text-slate-600">{text[1]}: <time dateTime={location.checkedAt}>{location.checkedAt}</time>. {text[2]}</p>}
+      {location.checkedAt && <p className="mt-3 text-sm text-inkMuted">{text[1]}: <time dateTime={location.checkedAt}>{location.checkedAt}</time>. {text[2]}</p>}
     </section>
   );
 }

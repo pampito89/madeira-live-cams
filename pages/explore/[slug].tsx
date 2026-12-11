@@ -64,7 +64,7 @@ function StandardLocationPage({ location, nearby }: Props) {
     const wazeUrl = destination
         ? `https://www.waze.com/ul?ll=${encodeURIComponent(navigationQuery)}&navigate=yes`
         : `https://www.waze.com/ul?q=${encodeURIComponent(navigationQuery)}&navigate=yes`;
-    const actionClass = 'inline-flex h-10 items-center justify-center rounded-lg border border-ocean px-3 text-sm font-semibold text-ocean transition hover:bg-ocean hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean focus-visible:ring-offset-2';
+    const actionClass = 'inline-flex h-10 items-center justify-center rounded-lg border border-accent px-3 text-sm font-semibold text-accent transition hover:bg-accentHover hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean focus-visible:ring-offset-2';
     const ticketLabel = { en: 'Tickets', pt: 'Bilhetes', de: 'Tickets', fr: 'Billets', es: 'Entradas', pl: 'Bilety', uk: 'Квитки' }[translationLanguage];
     const share = async () => {
         try {
@@ -102,43 +102,43 @@ function StandardLocationPage({ location, nearby }: Props) {
       </Head>
       <main className="page-shell">
 
-        <article className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="relative aspect-[16/9] bg-slate-100">
+        <article className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-hairline bg-surface1 shadow-sm">
+          <div className="relative aspect-[16/9] bg-surface2">
             <Image src={display.image} alt={localize(display.imageAlt)} fill priority className="object-cover" sizes="(max-width: 768px) 100vw, 768px"/>
           </div>
           <div className="p-5 sm:p-8">
-            <p className="text-sm font-medium text-ocean">{localize(display.category)}{localize(" \u00B7 ")}{localize(display.area)}</p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-navy sm:text-4xl">{localize(display.name)}</h1>
+            <p className="text-sm font-medium text-accent">{localize(display.category)}{localize(" \u00B7 ")}{localize(display.area)}</p>
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{localize(display.name)}</h1>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Link href={`/trip-plan?addLocation=${encodeURIComponent(display.slug)}`} className={`${actionClass} bg-ocean text-white`}>{localize("+ ")}{localize(uk ? 'До плану' : 'Add to plan')}</Link>
+              <Link href={`/trip-plan?addLocation=${encodeURIComponent(display.slug)}`} className={`${actionClass} bg-accent text-white`}>{localize("+ ")}{localize(uk ? 'До плану' : 'Add to plan')}</Link>
               <div className="relative">
-                <button type="button" onClick={() => setRouteOpen((current) => !current)} aria-expanded={routeOpen} aria-controls="location-route-options" className={`${actionClass} bg-ocean text-white`}>{localize("\uD83D\uDDFA\uFE0F")}{localize(uk ? 'Маршрут' : 'Route')}
+                <button type="button" onClick={() => setRouteOpen((current) => !current)} aria-expanded={routeOpen} aria-controls="location-route-options" className={`${actionClass} bg-accent text-white`}>{localize("\uD83D\uDDFA\uFE0F")}{localize(uk ? 'Маршрут' : 'Route')}
                 </button>
-                {localize(routeOpen && (<div id="location-route-options" className="absolute left-0 top-12 z-20 w-48 rounded-xl border border-slate-200 bg-white p-2 shadow-xl">
-                    <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="block rounded-lg px-3 py-2 text-sm hover:bg-panel">{localize("Google Maps")}</a>
-                    <a href={wazeUrl} target="_blank" rel="noopener noreferrer" className="block rounded-lg px-3 py-2 text-sm hover:bg-panel">{localize("Waze")}</a>
+                {localize(routeOpen && (<div id="location-route-options" className="absolute left-0 top-12 z-20 w-48 rounded-xl border border-hairline bg-surface1 p-2 shadow-xl">
+                    <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="block rounded-lg px-3 py-2 text-sm hover:bg-surface2">{localize("Google Maps")}</a>
+                    <a href={wazeUrl} target="_blank" rel="noopener noreferrer" className="block rounded-lg px-3 py-2 text-sm hover:bg-surface2">{localize("Waze")}</a>
                     <button type="button" onClick={() => setRouteOpen(false)} className="block w-full px-3 py-2 text-left text-sm">{localize(uk ? 'Закрити' : 'Close')}</button>
                   </div>))}
               </div>
               {display.slug === 'cabo-girao-skywalk' && (<a href="https://simplifica.madeira.gov.pt/services/78-79-256/start" target="_blank" rel="noopener noreferrer" className={actionClass}>{ticketLabel}</a>)}
               <button type="button" onClick={share} className={actionClass}>{localize(copied ? (uk ? 'Скопійовано' : 'Copied') : (uk ? 'Поділитися' : 'Share'))}</button>
             </div>
-            <p className="mt-5 text-base leading-7 text-slate-700">{localize(display.article.intro)}</p>
+            <p className="mt-5 text-base leading-7 text-inkMuted">{localize(display.article.intro)}</p>
             <section className="mt-8">
-              <h2 className="text-xl font-semibold text-navy">{localize(messages.location.history)}</h2>
-              <p className="mt-3 leading-7 text-slate-600">{localize(display.article.history)}</p>
+              <h2 className="text-xl font-semibold text-ink">{localize(messages.location.history)}</h2>
+              <p className="mt-3 leading-7 text-inkMuted">{localize(display.article.history)}</p>
             </section>
             {localize(display.slug === 'levada-nova-levada-do-moinho' ? (<LevadaNovaRoute locale={locale}/>) : (<section className="mt-8">
-                <h2 className="text-xl font-semibold text-navy">{localize(messages.location.whyVisit)}</h2>
-                <ul className="mt-3 space-y-2 text-slate-600">
+                <h2 className="text-xl font-semibold text-ink">{localize(messages.location.whyVisit)}</h2>
+                <ul className="mt-3 space-y-2 text-inkMuted">
                   {localize(display.article.highlights.map((highlight) => (<li key={highlight} className="flex gap-2 leading-6">
-                      <span className="font-bold text-ocean" aria-hidden="true">{localize("\u2022")}</span><span>{localize(highlight)}</span>
+                      <span className="font-bold text-accent" aria-hidden="true">{localize("\u2022")}</span><span>{localize(highlight)}</span>
                     </li>)))}
                 </ul>
               </section>))}
-            <section className="mt-8 rounded-xl bg-panel p-4">
-              <h2 className="font-semibold text-navy">{localize(messages.location.practicalTip)}</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-600">{localize(display.article.practicalTip)}</p>
+            <section className="mt-8 rounded-xl bg-surface2 p-4">
+              <h2 className="font-semibold text-ink">{localize(messages.location.practicalTip)}</h2>
+              <p className="mt-2 text-sm leading-6 text-inkMuted">{localize(display.article.practicalTip)}</p>
             </section>
             <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className={`${actionClass} mt-8`}>{localize("\uD83D\uDCCD ")}{localize(uk ? 'Відкрити точку на карті' : 'View location on map')}</a>
           </div>

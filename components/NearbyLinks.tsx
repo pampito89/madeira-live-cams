@@ -39,25 +39,25 @@ function LinkList({ heading, items, icon }: { heading: string; items: NearbyItem
   if (!items.length) return null;
   return (
     <div>
-      <h2 className="text-base font-semibold text-navy">{heading}</h2>
+      <h2 className="text-base font-semibold text-ink">{heading}</h2>
       <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         {items.map(item => (
           <li key={item.href} className="min-w-0">
             <Link
               href={item.href}
               locale={language}
-              className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-slate-200 bg-panel/60 px-3.5 py-2.5 text-sm transition hover:border-ocean hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean focus-visible:ring-offset-2"
+              className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-hairline bg-surface2/60 px-3.5 py-2.5 text-sm transition hover:border-hairlineStrong hover:bg-surface1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean focus-visible:ring-offset-2"
             >
               <span className="min-w-0">
-                <span className="block truncate font-semibold text-navy">
-                  <span aria-hidden="true" className="mr-1.5 text-ocean">{icon}</span>
+                <span className="block truncate font-semibold text-ink">
+                  <span aria-hidden="true" className="mr-1.5 text-accent">{icon}</span>
                   {locale === 'uk' ? item.name.uk : localize(item.name.en)}
                 </span>
-                <span className="mt-0.5 block truncate text-xs text-slate-500">
+                <span className="mt-0.5 block truncate text-xs text-inkSubtle">
                   {locale === 'uk' ? item.meta.uk : localize(item.meta.en)}
                 </span>
               </span>
-              <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-slate-200">
+              <span className="shrink-0 rounded-full bg-surface1 px-2.5 py-0.5 text-xs font-medium text-inkMuted ring-1 ring-hairline">
                 {formatDistance(item.distanceKm, siteLocale)}
               </span>
             </Link>
@@ -74,8 +74,8 @@ export default function NearbyLinks({ nearby, variant }: Props) {
   const labels = copy[siteLocale];
   const cameraFirst = variant === 'location';
   const containerClass = variant === 'camera'
-    ? 'mt-8 space-y-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6'
-    : 'mx-auto mt-8 max-w-3xl space-y-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6';
+    ? 'mt-8 space-y-6 rounded-2xl border border-hairline bg-surface1 p-5 shadow-sm sm:p-6'
+    : 'mx-auto mt-8 max-w-3xl space-y-6 rounded-2xl border border-hairline bg-surface1 p-5 shadow-sm sm:p-6';
   return (
     <nav aria-label={cameraFirst ? labels.exploreAround : labels.nearbyPlaces} className={containerClass}>
       {cameraFirst ? (
