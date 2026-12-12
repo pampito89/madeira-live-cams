@@ -87,8 +87,10 @@ export default function GuidePromoBanner() {
 
   return (
     <aside
+      id="private-guide"
+      tabIndex={-1}
       aria-label={copy.title}
-      className="border-t border-hairline bg-canvas px-4 py-8 sm:px-6 lg:px-8"
+      className="scroll-mt-24 border-t border-hairline bg-canvas px-4 py-8 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
