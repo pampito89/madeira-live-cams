@@ -93,9 +93,10 @@ const Layout: React.FC<{
         if (isAndroidDevice)
             setIsInstallGuideOpen(true);
     };
+    const liveCamLabels = { en: 'Live Webcams', pt: 'Webcams em direto', de: 'Live-Webcams', fr: 'Webcams en direct', es: 'Webcams en directo', pl: 'Kamery na żywo', uk: 'Живі вебкамери' };
     const navItems = [
         { href: '/', label: text.home, icon: '⌂' },
-        { href: '/live-cams', label: siteLocale === 'uk' ? 'Живі вебкамери' : 'Live Webcams', icon: '📹' },
+        { href: '/live-cams', label: liveCamLabels[siteLocale], icon: '📹' },
         { href: '/weather-guide', label: messages.nav.sunrise, icon: '☀' },
         { href: '/cameras', label: text.locations, icon: '⌖' },
         { href: '/trip-plan', label: text.tripPlan, icon: '🗺️' },

@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import type { PopularTrailDayLoad, PopularTrailLoadRow, PopularTrailsLoadPayload } from '../lib/popularTrailsLoad';
+import type { Locale } from '../lib/i18n/config';
+import { madeiraTodayUi } from '../lib/i18n/madeiraTodayUi';
 
 type Props = {
-  uk: boolean;
-  locale: string;
+  siteLocale: Locale;
+  linkLocale: string;
   initialData?: PopularTrailsLoadPayload | null;
 };
 
@@ -26,9 +28,9 @@ const CELL_STYLES: Record<LoadLevel, { bg: string; border: string; text: string;
   none: { bg: 'bg-surface2', border: 'border-hairline', text: 'text-inkTertiary', bar: 'bg-hairlineStrong' },
 };
 
-function formatDayHeader(dateStr: string, uk: boolean): { weekday: string; dayNum: string; full: string } {
+function formatDayHeader(dateStr: string, intlLocale: string): { weekday: string; dayNum: string; full: string } {
   const d = new Date(`${dateStr}T12:00:00Z`);
-  const weekday = new Intl.DateTimeFormat(uk ? 'uk-UA' : 'en-GB', {
+  const weekday = new Intl.DateTimeFormat(intlLocale, {
     weekday: 'short',
     timeZone: 'Atlantic/Madeira',
   }).format(d);
@@ -44,7 +46,11 @@ function pickInitialSelection(payload: PopularTrailsLoadPayload | null | undefin
   return firstTrail && firstDay ? { trail: firstTrail, day: firstDay } : null;
 }
 
-export default function PopularTrailsLoadChart({ uk, locale, initialData = null }: Props) {
+export default function PopularTrailsLoadChart({ siteLocale, linkLocale, initialData = null }: Props) {
+  const ui = madeiraTodayUi[siteLocale];
+  const t = ui.trailsLoad;
+  const trailLabel = (trail: PopularTrailLoadRow) => t.trailNames[trail.id] ?? trail.nameEn;
+
   const [data, setData] = useState<PopularTrailsLoadPayload | null>(initialData);
   const [loading, setLoading] = useState(!initialData);
   const [failed, setFailed] = useState(false);
@@ -59,7 +65,7 @@ export default function PopularTrailsLoadChart({ uk, locale, initialData = null 
       .then(res => (res.ok ? res.json() : Promise.reject(new Error('unavailable'))))
       .then((payload: PopularTrailsLoadPayload) => {
         if (!active) return;
-        const hasValues = payload.trails.some(t => t.days.some(d => d.avgPct !== null));
+        const hasValues = payload.trails.some(tr => tr.days.some(d => d.avgPct !== null));
         if (hasValues || !initialData) {
           setData(payload);
           setSelected(prev => prev ?? pickInitialSelection(payload));
@@ -82,31 +88,29 @@ export default function PopularTrailsLoadChart({ uk, locale, initialData = null 
       {/* Header */}
       <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
         <div>
-          <div className="text-xs font-medium uppercase tracking-wider text-accent">
-            {uk ? 'SIMplifica · 7 днів · 5 топ-маршрутів' : 'SIMplifica · 7 Days · Top 5 PR Trails'}
-          </div>
+          <div className="text-xs font-medium uppercase tracking-wider text-accent">{t.eyebrow}</div>
           <h2 id="popular-trails-load-title" className="mt-1 text-lg font-semibold tracking-tight text-ink sm:text-xl">
-            {uk ? 'Завантаженість популярних маршрутів' : '7-Day Load for Top 5 PR Trails'}
+            {t.title}
           </h2>
         </div>
         <Link
           href="/trail-availability"
-          locale={locale}
+          locale={linkLocale}
           className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-hairlineStrong bg-surface2 px-3 py-1.5 text-xs font-medium text-inkMuted transition hover:border-accent/60 hover:text-ink sm:self-center"
         >
-          <span>{uk ? 'Усі маршрути і слоти →' : 'All trails & slots →'}</span>
+          <span>{t.allSlotsBtn}</span>
         </Link>
       </div>
 
       {/* Legend */}
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] text-inkSubtle">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-statusOk" />{uk ? '< 40% · Вільно' : '< 40% · Low'}</span>
-          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-amber-400" />{uk ? '40–74% · Помірно' : '40–74% · Moderate'}</span>
-          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-orange-500" />{uk ? '75–94% · Високе' : '75–94% · Busy'}</span>
-          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-red-500" />{uk ? '95%+ · Зайнято' : '95%+ · Full'}</span>
+          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-statusOk" />{t.legendFree}</span>
+          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-amber-400" />{t.legendMod}</span>
+          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-orange-500" />{t.legendBusy}</span>
+          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-red-500" />{t.legendFull}</span>
         </div>
-        <span>{uk ? 'Середня завантаженість слотів за день (нерезиденти)' : 'Average daily slot load (visitors)'}</span>
+        <span>{t.subtitle}</span>
       </div>
 
       {/* Loading Skeleton */}
@@ -121,9 +125,7 @@ export default function PopularTrailsLoadChart({ uk, locale, initialData = null 
       {/* Unavailable Fallback */}
       {!loading && (failed || !data) && (
         <div className="rounded-lg border border-hairline bg-surface2 p-3.5 text-xs text-inkMuted" role="status">
-          {uk
-            ? 'Дані завантаженості SIMplifica тимчасово недоступні. Перевірте слоти на сторінці завантаженості маршрутів.'
-            : 'Live SIMplifica load data is temporarily unavailable. Check individual time slots on the trail availability page.'}
+          {t.unavailable}
         </div>
       )}
 
@@ -135,25 +137,25 @@ export default function PopularTrailsLoadChart({ uk, locale, initialData = null 
               <div className="flex min-w-0 flex-wrap items-center gap-2">
                 <span className={`h-2 w-2 shrink-0 rounded-full ${CELL_STYLES[classifyLoad(selected.day.avgPct)].bar}`} />
                 <span className="font-semibold text-ink">
-                  {selected.trail.code} · {uk ? selected.trail.nameUk : selected.trail.nameEn}
+                  {selected.trail.code} · {trailLabel(selected.trail)}
                 </span>
-                <span className="text-inkSubtle">{formatDayHeader(selected.day.date, uk).full}</span>
+                <span className="text-inkSubtle">{formatDayHeader(selected.day.date, ui.intlLocale).full}</span>
               </div>
               <div className="flex flex-wrap items-center gap-3 font-mono text-xs tabular-nums">
                 {selected.day.avgPct !== null ? (
                   <>
                     <span className="text-ink">
-                      {uk ? 'Середня' : 'Avg'}: <strong className={CELL_STYLES[classifyLoad(selected.day.avgPct)].text}>{selected.day.avgPct}%</strong>
+                      {t.avgLabel}: <strong className={CELL_STYLES[classifyLoad(selected.day.avgPct)].text}>{selected.day.avgPct}%</strong>
                     </span>
                     {selected.day.peakPct !== null && (
                       <span className="text-inkSubtle">
-                        {uk ? 'Пік' : 'Peak'}: {selected.day.peakPct}%
+                        {t.peakLabel}: {selected.day.peakPct}%
                         {selected.day.peakStart ? ` (${selected.day.peakStart})` : ''}
                       </span>
                     )}
                   </>
                 ) : (
-                  <span className="text-inkSubtle">{uk ? 'Немає відкритих слотів' : 'No open slots'}</span>
+                  <span className="text-inkSubtle">{t.noOpenSlots}</span>
                 )}
               </div>
             </div>
@@ -163,11 +165,9 @@ export default function PopularTrailsLoadChart({ uk, locale, initialData = null 
             <div className="min-w-[480px] space-y-1.5">
               {/* Day Column Headers */}
               <div className="grid grid-cols-[minmax(125px,1.5fr)_repeat(7,minmax(44px,1fr))] items-center gap-1 sm:gap-1.5 px-1">
-                <div className="text-[11px] font-medium text-inkSubtle">
-                  {uk ? 'Маршрут' : 'Trail'}
-                </div>
+                <div className="text-[11px] font-medium text-inkSubtle">{t.trailCol}</div>
                 {data.dates.map(date => {
-                  const { weekday, dayNum } = formatDayHeader(date, uk);
+                  const { weekday, dayNum } = formatDayHeader(date, ui.intlLocale);
                   return (
                     <div key={date} className="text-center">
                       <div className="text-[10px] leading-none text-inkSubtle">{weekday}</div>
@@ -185,7 +185,7 @@ export default function PopularTrailsLoadChart({ uk, locale, initialData = null 
                 >
                   <Link
                     href={`/trail-availability?route=${trail.id}&days=7&autoload=1#time-slots`}
-                    locale={locale}
+                    locale={linkLocale}
                     className="group min-w-0 rounded-lg px-1.5 py-1 transition hover:bg-surface2"
                   >
                     <div className="flex items-center gap-1.5">
@@ -193,7 +193,7 @@ export default function PopularTrailsLoadChart({ uk, locale, initialData = null 
                         {trail.code}
                       </span>
                       <span className="truncate text-xs font-medium text-ink group-hover:text-accentHover">
-                        {uk ? trail.nameUk : trail.nameEn}
+                        {trailLabel(trail)}
                       </span>
                     </div>
                   </Link>
