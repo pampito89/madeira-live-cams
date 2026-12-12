@@ -6,21 +6,13 @@ import Layout from '../components/Layout';
 import WeatherAtmosphereCanvas from '../components/WeatherAtmosphereCanvas';
 import AirportWindChart from '../components/AirportWindChart';
 import PopularTrailsLoadChart from '../components/PopularTrailsLoadChart';
-import ClosedPlacesCard, { type ClosedLocationItem, type ClosedRestaurantItem } from '../components/ClosedPlacesCard';
 import { useMessages } from '../lib/i18n/useMessages';
 import { useText } from '../lib/i18n/TranslationProvider';
 import { withStaticTranslations } from '../lib/i18n/pageTranslations';
 import { getFallbackMadeiraToday, getMadeiraTodayData, type MadeiraTodayData } from '../lib/madeiraToday';
-import { freshStatus, locationTrailIds } from '../lib/locationStatus';
-import { getLocationStatusFeed } from '../lib/locationStatusServer';
-import { locations as allPublicLocations } from '../data/locations';
-import { restaurants } from '../data/restaurants';
 
 type Props = {
   initialData: MadeiraTodayData;
-  initialClosedLocations: ClosedLocationItem[];
-  closedRestaurants: ClosedRestaurantItem[];
-  trailNamesMap: Record<string, { en: string; uk: string }>;
 };
 
 function getSeasonLabel(monthIndex: number, uk: boolean): string {
@@ -30,7 +22,7 @@ function getSeasonLabel(monthIndex: number, uk: boolean): string {
   return uk ? 'Сезон: Оксамитова осінь' : 'Season: Autumn';
 }
 
-export default function MadeiraTodayPage({ initialData, initialClosedLocations, closedRestaurants, trailNamesMap }: Props) {
+export default function MadeiraTodayPage({ initialData }: Props) {
   const { translate: localize, language: translationLanguage } = useText();
   const { siteLocale, messages } = useMessages();
   const uk = siteLocale === 'uk';
@@ -325,15 +317,6 @@ export default function MadeiraTodayPage({ initialData, initialClosedLocations, 
         {/* BLOCK 4C: TOP 5 SIMPLIFICA PR TRAILS 7-DAY LOAD */}
         <PopularTrailsLoadChart uk={uk} locale={translationLanguage} />
 
-        {/* BLOCK 4D: CLOSED LOCATIONS & NON-OPERATING RESTAURANTS */}
-        <ClosedPlacesCard
-          initialClosedLocations={initialClosedLocations}
-          closedRestaurants={closedRestaurants}
-          trailNamesMap={trailNamesMap}
-          uk={uk}
-          locale={translationLanguage}
-        />
-
         {/* BLOCK 5: PORTAL DEEP TOOLS (LIVE CAMS MOVED TO /live-cams) */}
         <section className="space-y-3">
           <div className="flex items-center justify-between">
@@ -392,59 +375,9 @@ export default function MadeiraTodayPage({ initialData, initialClosedLocations, 
 }
 
 export const getStaticProps: GetStaticProps<Props> = withStaticTranslations<Props>(async () => {
-  const [initialData, statusFeed] = await Promise.all([
-    getMadeiraTodayData().catch(() => getFallbackMadeiraToday()),
-    getLocationStatusFeed().catch(() => null),
-  ]);
-
-  const trailNamesMap: Record<string, { en: string; uk: string }> = {};
-  for (const slug of Object.keys(locationTrailIds)) {
-    const loc = allPublicLocations.find(item => item.slug === slug);
-    trailNamesMap[slug] = loc ? { en: loc.name.en, uk: loc.name.uk } : { en: slug, uk: slug };
-  }
-
-  const dynamicClosed: ClosedLocationItem[] = [];
-  if (statusFeed?.statuses) {
-    for (const [slug, raw] of Object.entries(statusFeed.statuses)) {
-      const st = freshStatus(raw);
-      if (!st || (st.state !== 'closed' && st.state !== 'restricted' && st.state !== 'maintenance')) continue;
-      const names = trailNamesMap[slug];
-      dynamicClosed.push({
-        slug,
-        nameEn: names?.en ?? slug,
-        nameUk: names?.uk ?? slug,
-        state: st.state,
-        detailUk: st.detail,
-        detailEn: st.detail,
-      });
-    }
-    const order = { closed: 0, maintenance: 1, restricted: 2 };
-    dynamicClosed.sort((a, b) => order[a.state] - order[b.state] || a.nameEn.localeCompare(b.nameEn));
-  }
-
-  const initialClosedLocations: ClosedLocationItem[] = [
-    ...dynamicClosed,
-    {
-      slug: 'anjos-waterfall',
-      nameEn: 'Anjos Waterfall (Cascata dos Anjos)',
-      nameUk: 'Водоспад Анжуш (Cascata dos Anjos)',
-      state: 'closed',
-      detailUk: 'Офіційно зачинено для проходу через ризик зсувів на старій дорозі ER101.',
-      detailEn: 'Officially closed due to landslide and slipping hazards on the old ER101 road.',
-    },
-  ];
-
-  const closedRestaurants: ClosedRestaurantItem[] = restaurants
-    .filter(r => r.temporarilyClosed)
-    .map(r => ({ slug: r.slug, name: r.name, area: r.area, checkedAt: r.checkedAt }));
-
+  const initialData = await getMadeiraTodayData().catch(() => getFallbackMadeiraToday());
   return {
-    props: {
-      initialData,
-      initialClosedLocations,
-      closedRestaurants,
-      trailNamesMap,
-    },
+    props: { initialData },
     revalidate: 600,
   };
 }, '/');
