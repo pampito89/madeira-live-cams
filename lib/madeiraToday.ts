@@ -106,17 +106,6 @@ function isMadeiraNightFallback(date: Date): boolean {
 
 export function getFallbackMadeiraToday(): MadeiraTodayData {
   const today = new Date();
-  const days: AirportDayForecast[] = Array.from({ length: 7 }, (_, i) => {
-    const d = new Date(today.getTime() + i * 86_400_000);
-    return {
-      date: d.toISOString().slice(0, 10),
-      windKnots: 13 + (i % 3) * 2,
-      windKmh: 24 + (i % 3) * 4,
-      rainMm: 0,
-      weatherCode: 1,
-      level: 'ok',
-    };
-  });
   return {
     updatedAt: today.toISOString(),
     source: 'fallback',
@@ -124,7 +113,7 @@ export function getFallbackMadeiraToday(): MadeiraTodayData {
     coast: { tempC: 20, feelsLikeC: 19, humidity: 68, windKmh: 14, rainPast7dMm: 12, rainNext7dMm: 8 },
     mountains: { tempC: 8, feelsLikeC: 4, humidity: 78, windKmh: 18, rainPast7dMm: 22, rainNext7dMm: 14 },
     ocean: { tempC: 19, waveHeightM: 1.1 },
-    airport: { days, warnings: [] },
+    airport: { days: [], warnings: [] },
     wardrobe: { summerPct: 50, winterPct: 50 },
     animMode: isMadeiraNightFallback(today) ? 'night' : 'sun',
   };
@@ -166,12 +155,6 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
     fetchJsonWithTimeout(ipmaWarningsUrl),
     fetchJsonWithTimeout(ipmaObsUrl),
   ]);
-
-  if (funchalRes.status !== 'fulfilled' && mountainRes.status !== 'fulfilled') {
-    const fb = getFallbackMadeiraToday();
-    cache = { expiresAt: Date.now() + 60_000, data: fb };
-    return fb;
-  }
 
   sourcesUsed.push('Open-Meteo Point & Marine');
 
@@ -246,25 +229,33 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
   const waveHeight = Number.isFinite(Number(marCur.wave_height)) ? Math.round(Number(marCur.wave_height) * 10) / 10 : 1.1;
 
   const hasRedWarning = warnings.some(w => w.level === 'red');
-  const airportDates = Array.isArray(aDaily.time) ? (aDaily.time as string[]) : [];
-  const airportGusts = Array.isArray(aDaily.wind_gusts_10m_max) ? (aDaily.wind_gusts_10m_max as number[]) : [];
-  const airportRain = Array.isArray(aDaily.precipitation_sum) ? (aDaily.precipitation_sum as number[]) : [];
-  const airportCodes = Array.isArray(aDaily.weather_code) ? (aDaily.weather_code as number[]) : [];
-
-  const airportDays: AirportDayForecast[] = (airportDates.length ? airportDates : getFallbackMadeiraToday().airport.days.map(d => d.date)).slice(0, 7).map((date, idx) => {
-    const kmh = round1(airportGusts[idx], 24);
+  const airportDates: unknown[] = Array.isArray(aDaily.time) ? aDaily.time : [];
+  const airportGusts: unknown[] = Array.isArray(aDaily.wind_gusts_10m_max) ? aDaily.wind_gusts_10m_max : [];
+  const airportRain = Array.isArray(aDaily.precipitation_sum) ? aDaily.precipitation_sum : [];
+  const airportCodes = Array.isArray(aDaily.weather_code) ? aDaily.weather_code : [];
+  const airportDays = airportDates.slice(0, 7).flatMap((date, idx): AirportDayForecast[] => {
+    const gust = airportGusts[idx];
+    // Missing gusts are not calm conditions. Keep genuine zero readings.
+    if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) ||
+        typeof gust !== 'number' || !Number.isFinite(gust) || gust < 0) return [];
+    const kmh = Math.round(gust);
     const code = round1(airportCodes[idx], 1);
     const rain = round1(airportRain[idx], 0);
-    return {
+    return [{
       date,
       windKmh: kmh,
       windKnots: Math.round(kmh * 0.539957),
       rainMm: rain,
       weatherCode: code,
       level: classifyAirportDay(kmh, code, idx === 0 && hasRedWarning),
-    };
+    }];
   });
-
+  const airport = { days: airportDays, warnings };
+  if (funchalRes.status !== 'fulfilled' && mountainRes.status !== 'fulfilled') {
+    const fb = { ...getFallbackMadeiraToday(), airport };
+    cache = { expiresAt: Date.now() + 60_000, data: fb };
+    return fb;
+  }
   // Dynamic Wardrobe Ratio
   let summerPct = 50;
   if (coastTemp >= 24 && mRainPast < 15 && mRainNext < 15) summerPct = 80;
@@ -313,7 +304,7 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
       rainNext7dMm: mRainNext,
     },
     ocean: { tempC: oceanTemp, waveHeightM: waveHeight },
-    airport: { days: airportDays, warnings },
+    airport,
     wardrobe: { summerPct, winterPct },
     animMode,
   };

@@ -324,7 +324,14 @@ export default function MadeiraTodayPage({ initialData }: Props) {
             </div>
           )}
 
-          <div className="grid grid-cols-7 gap-1 sm:gap-2">
+          {data.airport.days.length < 7 && (
+            <p className="rounded-lg border border-hairline bg-surface2 p-3 text-xs text-inkMuted" role="status">
+              {data.airport.days.length === 0
+                ? (uk ? 'Прогноз вітру для FNC тимчасово недоступний.' : 'The FNC wind forecast is temporarily unavailable.')
+                : (uk ? 'Прогноз вітру доступний не на всі 7 днів.' : 'Wind forecast data is unavailable for some of the next 7 days.')}
+            </p>
+          )}
+          <div className="grid grid-cols-7 gap-1 sm:gap-2 empty:hidden">
             {data.airport.days.map((day, idx) => {
               const st = RISK_STYLES[day.level];
               const dObj = new Date(`${day.date}T12:00:00Z`);
