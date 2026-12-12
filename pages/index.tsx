@@ -179,7 +179,7 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
                 {seasonLabel}
               </span>
             </div>
-            <h1 className="text-xl font-semibold tracking-tight text-ink sm:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">
               {uk
                 ? `Внизу +${data.coast.tempC}°C, у горах +${data.mountains.tempC}°C`
                 : `Coast +${data.coast.tempC}°C, Mountains +${data.mountains.tempC}°C`}
@@ -226,10 +226,10 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
 
         {/* BLOCK 2 & 3: WARDROBE BALANCE & PACKING CHECKLIST */}
         <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <div className="cockpit-card p-5 sm:p-6 space-y-5 lg:col-span-7">
+          <div className="cockpit-card p-4 sm:p-6 space-y-5 lg:col-span-7">
             <div>
               <div className="text-xs font-medium uppercase tracking-wider text-accent">{uk ? 'Гардероб у валізу' : 'Suitcase Balance'}</div>
-              <h2 className="mt-1 text-xl font-semibold text-ink">{uk ? 'Баланс одягу на поточну погоду' : 'Recommended Clothing Mix'}</h2>
+              <h2 className="mt-1 text-lg font-semibold tracking-tight text-ink sm:text-xl">{uk ? 'Баланс одягу на поточну погоду' : 'Recommended Clothing Mix'}</h2>
             </div>
 
             <div className="space-y-2">
@@ -249,10 +249,10 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
             </div>
           </div>
 
-          <div className="cockpit-card p-5 sm:p-6 space-y-4 lg:col-span-5">
+          <div className="cockpit-card p-4 sm:p-6 space-y-4 lg:col-span-5">
             <div>
               <div className="text-xs font-medium uppercase tracking-wider text-statusOk">{uk ? 'Рекомендації зараз' : 'Smart Checklist'}</div>
-              <h2 className="mt-1 text-xl font-semibold text-ink">{uk ? 'Що точно взяти з собою' : 'What to Pack Right Now'}</h2>
+              <h2 className="mt-1 text-lg font-semibold tracking-tight text-ink sm:text-xl">{uk ? 'Що точно взяти з собою' : 'What to Pack Right Now'}</h2>
             </div>
             <ul className="space-y-2.5 text-sm">
               {packingItems.map(item => (
@@ -277,16 +277,16 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
         />
 
         {/* BLOCK 4B: FLIGHT TRACKER (FLIGHTRADAR24) */}
-        <section className="cockpit-card p-4 sm:p-5" aria-labelledby="home-flight-tracker-title">
+        <section className="cockpit-card p-4 sm:p-6" aria-labelledby="home-flight-tracker-title">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
-              <div className="text-[11px] font-medium uppercase tracking-wider text-accent">
+              <div className="text-xs font-medium uppercase tracking-wider text-accent">
                 {uk ? 'Flightradar24 · Аеропорт FNC' : 'Flightradar24 · FNC Airport'}
               </div>
-              <h2 id="home-flight-tracker-title" className="mt-0.5 text-base font-semibold text-ink">
+              <h2 id="home-flight-tracker-title" className="mt-1 text-lg font-semibold tracking-tight text-ink sm:text-xl">
                 {localize(messages.home.flightTitle)}
               </h2>
-              <p className="mt-0.5 text-xs text-inkSubtle">
+              <p className="mt-1 text-xs text-inkSubtle sm:text-sm">
                 {uk
                   ? 'Перевірте статус рейсу, затримки та маршрут посадки в реальному часі.'
                   : 'Check live flight status, delays, and approach path to Madeira.'}
@@ -321,8 +321,8 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
 
         {/* BLOCK 5: PORTAL DEEP TOOLS (LIVE CAMS MOVED TO /live-cams) */}
         <section className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-ink">{uk ? 'Інструменти порталу в реальному часі' : 'Live Portal Tools'}</h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-lg font-semibold tracking-tight text-ink sm:text-xl">{uk ? 'Інструменти порталу в реальному часі' : 'Live Portal Tools'}</h2>
             <span className="text-xs text-inkSubtle">{data.sourcesUsed.join(' · ')}</span>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">

@@ -78,14 +78,14 @@ export default function PopularTrailsLoadChart({ uk, locale, initialData = null 
   }, [initialData]);
 
   return (
-    <section className="cockpit-card p-4 sm:p-5 space-y-3.5" aria-labelledby="popular-trails-load-title">
+    <section className="cockpit-card p-4 sm:p-6 space-y-3.5" aria-labelledby="popular-trails-load-title">
       {/* Header */}
       <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
         <div>
-          <div className="text-[11px] font-medium uppercase tracking-wider text-accent">
+          <div className="text-xs font-medium uppercase tracking-wider text-accent">
             {uk ? 'SIMplifica · 7 днів · 5 топ-маршрутів' : 'SIMplifica · 7 Days · Top 5 PR Trails'}
           </div>
-          <h2 id="popular-trails-load-title" className="text-base font-semibold text-ink sm:text-lg">
+          <h2 id="popular-trails-load-title" className="mt-1 text-lg font-semibold tracking-tight text-ink sm:text-xl">
             {uk ? 'Завантаженість популярних маршрутів' : '7-Day Load for Top 5 PR Trails'}
           </h2>
         </div>

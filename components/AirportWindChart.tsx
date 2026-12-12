@@ -241,14 +241,14 @@ export default function AirportWindChart({ days, hourly, warnings, uk }: Props) 
   const yTicks = [0, 30, 45, 60].concat(yMax >= 80 ? [80] : []);
 
   return (
-    <section className="cockpit-card p-4 sm:p-5 space-y-3.5">
+    <section className="cockpit-card p-4 sm:p-6 space-y-3.5">
       {/* Header + View Switcher */}
       <div className="flex flex-col justify-between gap-2.5 sm:flex-row sm:items-center">
         <div>
-          <div className="text-[11px] font-medium uppercase tracking-wider text-accent">
+          <div className="text-xs font-medium uppercase tracking-wider text-accent">
             {uk ? 'Аеропорт FNC · Вітер на 7 днів (км/год)' : 'Madeira Airport (FNC) · 7-Day Wind (km/h)'}
           </div>
-          <h2 className="text-base font-semibold text-ink sm:text-lg">
+          <h2 className="mt-1 text-lg font-semibold tracking-tight text-ink sm:text-xl">
             {uk ? 'Чи потрібна страховка на рейс?' : 'Do you need flight delay insurance?'}
           </h2>
         </div>
