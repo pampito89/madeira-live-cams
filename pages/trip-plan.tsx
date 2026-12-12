@@ -216,7 +216,7 @@ const locationCoordinates: Record<string, [
     "veu-da-noiva": [32.8027, -17.1144],
     "miradouro-sao-cristovao": [32.8225, -17.0368],
     "miradouro-terra-grande": [32.7356, -17.0122],
-    "bica-da-cana": [32.7544, -17.0387],
+    "bica-da-cana": [32.7561, -17.0553],
     "eira-da-achada": [32.848451520692365, -17.152944463369373],
     "pico-da-murta": [32.7399, -16.9905],
     "pr14-levada-dos-cedros": [32.8111, -17.1582],

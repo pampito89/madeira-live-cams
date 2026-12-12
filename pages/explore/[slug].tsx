@@ -11,12 +11,15 @@ import NearbyLinks from '../../components/NearbyLinks';
 import LevadaNovaRoute from '../../components/LevadaNovaRoute';
 import RestaurantPage from '../../components/RestaurantPage';
 import ActivityPage from '../../components/ActivityPage';
+import ViewpointVisibilityBlock from '../../components/ViewpointVisibilityBlock';
 import { getRestaurant, type Restaurant } from '../../data/restaurants';
 import { getActivity } from '../../data/activities';
 import { getLocalizedLocation, getLocationBySlug, locations, type Location, } from '../../data/plannerLocations';
 import { useMessages } from '../../lib/i18n/useMessages';
+import { bicaDaCanaSeoMeta } from '../../lib/i18n/viewpointVisibility';
 import { fitSeoDescription, fitSeoTitle } from '../../lib/seoMeta';
 import { getNearbyForLocation, type NearbyLinksData } from '../../lib/nearbyLinks';
+import { getViewpointVisibilityConfig } from '../../lib/visibilityForecast';
 type Props = {
     location: Location;
     restaurant?: Restaurant | null;
@@ -53,8 +56,12 @@ function StandardLocationPage({ location, nearby }: Props) {
     const url = `https://madeiralivecams.com${translationLanguage === "en" ? "" : "/" + translationLanguage}/explore/${display.slug}`;
     const image = `https://madeiralivecams.com${display.image}`;
     const hasSocialImage = Boolean(display.image) && !display.image.endsWith('.svg');
-    const seoTitle = fitSeoTitle([localize(display.name), localize(" | "), localize(messages.location.pageTitleSuffix)].join(""));
-    const seoDescription = fitSeoDescription(localize(display.summary), translationLanguage, 'explore');
+    const visibilityConfig = getViewpointVisibilityConfig(display.slug);
+    const customSeo = display.slug === 'bica-da-cana' ? bicaDaCanaSeoMeta[translationLanguage] : null;
+    const seoTitle = fitSeoTitle(customSeo ? customSeo.title : [localize(display.name), localize(" | "), localize(messages.location.pageTitleSuffix)].join(""));
+    const seoDescription = fitSeoDescription(customSeo ? customSeo.description : localize(display.summary), translationLanguage, 'explore');
+    const ogTitle = customSeo ? seoTitle : localize(`${localize(display.name)} | ${messages.location.ogTitleSuffix}`);
+    const twitterTitle = customSeo ? seoTitle : localize(localizeFormat("__VAR_0__ | Madeira Live Cams", localize(display.name)));
     const destination = navigationDestinations[display.slug];
     const navigationQuery = destination
         ? `${destination.latitude},${destination.longitude}`
@@ -90,13 +97,13 @@ function StandardLocationPage({ location, nearby }: Props) {
       <Head>
         <title>{seoTitle}</title>
         <meta name="description" content={seoDescription}/>
-        <meta property="og:title" content={localize(`${localize(display.name)} | ${messages.location.ogTitleSuffix}`)}/>
+        <meta property="og:title" content={ogTitle}/>
         <meta property="og:description" content={seoDescription}/>
         <meta property="og:type" content="article"/>
         {hasSocialImage && <meta key="og:image" property="og:image" content={image}/>}
         {hasSocialImage && <meta key="og:image:alt" property="og:image:alt" content={localize(display.imageAlt)}/>}
         <meta name="twitter:card" content="summary_large_image"/>
-        <meta name="twitter:title" content={localize(localizeFormat("__VAR_0__ | Madeira Live Cams", localize(display.name)))}/>
+        <meta name="twitter:title" content={twitterTitle}/>
         <meta name="twitter:description" content={seoDescription}/>
         {hasSocialImage && <meta key="twitter:image" name="twitter:image" content={image}/>}
       </Head>
@@ -123,6 +130,7 @@ function StandardLocationPage({ location, nearby }: Props) {
               {display.slug === 'cabo-girao-skywalk' && (<a href="https://simplifica.madeira.gov.pt/services/78-79-256/start" target="_blank" rel="noopener noreferrer" className={actionClass}>{ticketLabel}</a>)}
               <button type="button" onClick={share} className={actionClass}>{localize(copied ? (uk ? 'Скопійовано' : 'Copied') : (uk ? 'Поділитися' : 'Share'))}</button>
             </div>
+            {visibilityConfig && (<ViewpointVisibilityBlock config={visibilityConfig} locale={translationLanguage}/>)}
             <p className="mt-5 text-base leading-7 text-inkMuted">{localize(display.article.intro)}</p>
             <section className="mt-8">
               <h2 className="text-xl font-semibold text-ink">{localize(messages.location.history)}</h2>

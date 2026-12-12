@@ -33,7 +33,7 @@ export const locationCoordinates: Record<string, LocationCoordinates> = {
     'veu-da-noiva': { latitude: 32.8027, longitude: -17.1144 },
     'miradouro-sao-cristovao': { latitude: 32.8225, longitude: -17.0368 },
     'miradouro-terra-grande': { latitude: 32.7356, longitude: -17.0122 },
-    'bica-da-cana': { latitude: 32.7544, longitude: -17.0387 },
+    'bica-da-cana': { latitude: 32.7561, longitude: -17.0553 },
     'eira-da-achada': {
         "latitude": 32.848451520692365,
         "longitude": -17.152944463369373
