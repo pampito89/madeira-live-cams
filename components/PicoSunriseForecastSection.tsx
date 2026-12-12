@@ -112,10 +112,8 @@ export default function PicoSunriseForecastSection() {
                   </p>
                 )}
 
-                <div className="grid grid-cols-5 divide-x divide-hairline border-t border-hairline bg-surface2/50 text-center">
+                <div className="grid grid-cols-3 divide-x divide-hairline border-t border-hairline bg-surface2/50 text-center">
                   {([
-                    [ui.totalClouds, ui.totalClouds, day.totalClouds],
-                    ['2 000 m', ui.exactCloud, day.cloud2000],
                     [`☁️ ${ui.cloudLayers.low}`, `${localize(text.lowClouds)} (${ui.cloudLayers.low})`, day.lowClouds],
                     [`☁️ ${ui.cloudLayers.mid}`, `${localize(text.midClouds)} (${ui.cloudLayers.mid})`, day.midClouds],
                     [`☁️ ${ui.cloudLayers.high}`, `${localize(text.highClouds)} (${ui.cloudLayers.high})`, day.highClouds],
