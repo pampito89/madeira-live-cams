@@ -4,6 +4,7 @@ import LocationStatusBadge from '../components/LocationStatusBadge';
 import LocationQuickSearch, { locationSearchCopy, normalizeLocationSearch } from '../components/LocationQuickSearch';
 import { useLocationStatuses } from '../lib/useLocationStatuses';
 import type { LocationStatus } from '../lib/locationStatus';
+import { getVerifiedVenueOperations, type VenueOperation } from '../lib/venueOperation';
 import { useNavigationState, rememberNavigationPosition } from '../lib/useNavigationMemory';
 import { cableCarLabels } from '../lib/scenicLabels';
 import { withStaticTranslations } from "../lib/i18n/pageTranslations";
@@ -20,6 +21,7 @@ import { useMessages } from '../lib/i18n/useMessages';
 import { fitSeoDescription, fitSeoTitle } from '../lib/seoMeta';
 type Props = {
     initialStatuses: Record<string, LocationStatus>;
+    venueOperations: Record<string, VenueOperation>;
 };
 const visibleLocations = locations.filter(location => !location.hiddenFromExplore);
 function getWeatherDetails(code: number, locale: 'en' | 'uk') {
@@ -63,7 +65,7 @@ function formatUpdatedTime(time: string, locale: string) {
     const date = new Date(time);
     return Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone: 'Atlantic/Madeira' }).format(date);
 }
-export default function CamerasPage({ initialStatuses }: Props) {
+export default function CamerasPage({ initialStatuses, venueOperations }: Props) {
     const locationStatuses = useLocationStatuses(initialStatuses, true);
     const { translate: localize, language: translationLanguage } = useText();
     const { locale, messages } = useMessages();
@@ -160,7 +162,7 @@ export default function CamerasPage({ initialStatuses }: Props) {
                       </p>
                       <p className="mt-1 text-[10px] leading-3 text-inkTertiary">{localize(locale === 'uk' ? 'Оновлено' : 'Updated')} {formatUpdatedTime(weather.time, translationLanguage)}</p>
                     </div> : !isPracticalPlace && <div className="mt-2 flex items-center justify-center rounded-lg bg-surface2 px-1.5 py-1.5 text-center text-[11px] leading-tight text-inkSubtle break-normal" aria-busy={weather === undefined}>{weather === null ? localize(locale === "uk" ? "\u041F\u043E\u0433\u043E\u0434\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430" : "Weather unavailable") : <span className="animate-pulse" aria-hidden="true">…</span>}</div>}
-                  {!isPracticalPlace && <LocationStatusBadge status={locationStatuses[location.slug]}/>}
+                  {!isPracticalPlace && <LocationStatusBadge status={locationStatuses[location.slug]} operation={venueOperations[location.slug]}/>}
                 </div>
               </Link>;
         })}
@@ -168,4 +170,4 @@ export default function CamerasPage({ initialStatuses }: Props) {
       </main>
     </Layout>;
 }
-export const getStaticProps = withStaticTranslations<Props>(async () => ({ props: { initialStatuses: {} } }), "/cameras");
+export const getStaticProps = withStaticTranslations<Props>(async () => ({ props: { initialStatuses: {}, venueOperations: getVerifiedVenueOperations() }, revalidate: 3600 }), "/cameras");
