@@ -81,7 +81,7 @@ export default function ActivityPage({ restaurant: activity, hasPhoto, nearby }:
             <p className="mt-1 text-xs text-inkSubtle">
               {localize(uk ? 'Перевірено' : 'Checked')} <time dateTime={activity.checkedAt}>{localize(activity.checkedAt)}</time>{localize(" \u00B7 ")}{localize(uk ? 'Оцінка може змінюватися' : 'Rating may change')}
             </p>
-            {localize(activity.temporarilyClosed && (<p role="note" className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+            {localize(activity.temporarilyClosed && (<p role="note" className="mt-4 rounded-xl border border-amber-500/35 bg-amber-500/10 p-4 text-sm text-amber-200">
                 {localize(uk ? 'Google Maps позначає заклад як тимчасово закритий. Уточніть стан перед поїздкою.' : 'Google Maps marks this venue as temporarily closed. Confirm its status before travelling.')}
               </p>))}
             <div className="mt-5 flex flex-wrap gap-2">

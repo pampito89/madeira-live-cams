@@ -105,7 +105,7 @@ export default function RestaurantPage({ restaurant: r, hasPhoto, nearby }: Prop
             <p className="mt-1 text-xs text-inkSubtle">
               {localize(uk ? 'Перевірено' : 'Checked')} <time dateTime={r.checkedAt}>{localize(r.checkedAt)}</time>{localize(" \u00B7 ")}{localize(uk ? 'Оцінка може змінюватися' : 'Rating may change')}
             </p>
-            {localize(r.temporarilyClosed && (<p role="note" className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+            {localize(r.temporarilyClosed && (<p role="note" className="mt-4 rounded-xl border border-amber-500/35 bg-amber-500/10 p-4 text-sm text-amber-200">
                 {localize(uk ? 'Google Maps позначає заклад як тимчасово закритий. Перед поїздкою уточніть, чи він відновив роботу.' : 'Google Maps marks this venue as temporarily closed. Confirm that it has reopened before travelling.')}
               </p>))}
             <div className="mt-5 flex flex-wrap gap-2">

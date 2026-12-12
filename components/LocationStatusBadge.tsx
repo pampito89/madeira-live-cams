@@ -11,10 +11,10 @@ const labels = {
 };
 const states = ['open', 'closed', 'restricted', 'maintenance', 'unknown'] as const;
 const colors = {
-  open: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-  closed: 'border-red-200 bg-red-50 text-red-800',
-  restricted: 'border-amber-200 bg-amber-50 text-amber-900',
-  maintenance: 'border-orange-200 bg-orange-50 text-orange-900',
+  open: 'border-statusOk/35 bg-statusOk/15 text-[#6ee787]',
+  closed: 'border-red-500/35 bg-red-500/15 text-red-300',
+  restricted: 'border-amber-500/35 bg-amber-500/15 text-amber-300',
+  maintenance: 'border-orange-500/35 bg-orange-500/15 text-orange-300',
   unknown: 'border-hairline bg-surface2 text-inkMuted',
 };
 export default function LocationStatusBadge({ status }: { status?: LocationStatus }) {

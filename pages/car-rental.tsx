@@ -80,19 +80,19 @@ export default function CarRentalPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}/>
     </Head>
     <Layout>
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <div className="page-shell">
 
-        <header className="relative isolate mb-8 overflow-hidden rounded-2xl bg-forest px-5 py-6 text-white shadow-lg shadow-forest/15 sm:px-8 sm:py-7">
-          <img src="/images/car-rental/madeira-road-trip-1280.webp" srcSet={HERO_SRCSET} sizes={HERO_SIZES} alt="" width={1280} height={720} fetchPriority="high" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-[65%_65%]"/>
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#092b22]/95 via-[#092b22]/75 to-[#092b22]/20"/>
+        <header className="relative isolate mb-6 overflow-hidden rounded-xl border border-hairline bg-surface1 px-5 py-6 text-ink sm:px-8 sm:py-7">
+          <img src="/images/car-rental/madeira-road-trip-1280.webp" srcSet={HERO_SRCSET} sizes={HERO_SIZES} alt="" width={1280} height={720} fetchPriority="high" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-[65%_65%] opacity-35"/>
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-canvas/95 via-canvas/80 to-surface1/55"/>
           <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-moss">Мадейра у вашому темпі</p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Оренда авто на Мадейрі</h1>
-            <p className="mt-3 max-w-md text-sm leading-6 text-white/90 sm:text-base">Оберіть авто та уточніть доступність на ваші дати у Telegram або WhatsApp.</p>
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent">Мадейра у вашому темпі</p>
+            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Оренда авто на Мадейрі</h1>
+            <p className="mt-3 max-w-md text-sm leading-6 text-inkMuted sm:text-base">Оберіть авто та уточніть доступність на ваші дати у Telegram або WhatsApp.</p>
           </div>
         </header>
-        <section aria-label="Авто для оренди" className="grid gap-6 md:grid-cols-2">
-          {cars.map((item, index) => <article key={item.id} className="overflow-hidden rounded-3xl border border-hairline bg-surface1 shadow-sm">
+        <section aria-label="Авто для оренди" className="grid gap-5 md:grid-cols-2">
+          {cars.map((item, index) => <article key={item.id} className="overflow-hidden rounded-xl border border-hairline bg-surface1">
             <figure className="relative aspect-[16/9] overflow-hidden bg-surface2">
               <img src={item.image} srcSet={`${item.smallImage} 640w, ${item.image} 1080w`} sizes={CAR_SIZES} alt={`Ілюстративне фото: ${item.color.toLowerCase()} ${item.photoModel}`} width={960} height={540} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" className="absolute inset-0 h-full w-full object-cover"/>
               <span className="absolute bottom-3 left-3 rounded-full bg-surface1/95 px-3 py-1 text-xs font-medium text-inkMuted">Ілюстративне фото</span>
