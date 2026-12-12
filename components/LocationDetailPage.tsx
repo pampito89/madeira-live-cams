@@ -46,11 +46,28 @@ const navigationDestinations: Record<string, Coordinates> = {
         "longitude": -17.0681673
     }
 };
+const picoSectionLabels = {
+    en: ['On this page', 'Sunrise forecast', 'Webcams', 'Practical tips'],
+    pt: ['Nesta página', 'Previsão do nascer do sol', 'Webcams', 'Dicas práticas'],
+    de: ['Auf dieser Seite', 'Sonnenaufgang', 'Webcams', 'Praktische Tipps'],
+    fr: ['Sur cette page', 'Lever du soleil', 'Webcams', 'Conseils pratiques'],
+    es: ['En esta página', 'Previsión del amanecer', 'Webcams', 'Consejos prácticos'],
+    pl: ['Na tej stronie', 'Prognoza wschodu słońca', 'Kamery', 'Praktyczne wskazówki'],
+    uk: ['На цій сторінці', 'Прогноз світанку', 'Вебкамери', 'Практичні поради'],
+} as const;
+
 function StandardLocationPage({ location, nearby, initialForecast }: LocationDetailProps) {
     const { translate: localize, language: translationLanguage, format: localizeFormat } = useText();
     const { locale, messages } = useMessages();
     const display = getLocalizedLocation(location, locale);
     const uk = locale === 'uk';
+    const isPico = display.slug === 'pico-do-arieiro';
+    const [pageNavLabel, sunriseLabel, webcamsLabel, tipsLabel] = picoSectionLabels[translationLanguage];
+    const sectionLinks = [
+        { id: 'sunrise-forecast', label: sunriseLabel },
+        ...(nearby?.cameras.length ? [{ id: 'nearby-webcams', label: webcamsLabel }] : []),
+        { id: 'practical-tip', label: tipsLabel },
+    ];
     const [routeOpen, setRouteOpen] = useState(false);
     const [copied, setCopied] = useState(false);
     const url = `https://madeiralivecams.com${translationLanguage === "en" ? "" : "/" + translationLanguage}/explore/${display.slug}`;
@@ -116,6 +133,15 @@ function StandardLocationPage({ location, nearby, initialForecast }: LocationDet
             <div>
               <p className="text-xs font-medium uppercase tracking-wider text-accent">{localize(display.category)}{localize(" \u00B7 ")}{localize(display.area)}</p>
               <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">{localize(display.name)}</h1>
+              {isPico && (
+                <nav aria-label={pageNavLabel} className="mt-2">
+                  <ul className="flex flex-wrap gap-x-4 gap-y-1">
+                    {sectionLinks.map(({ id, label }) => (
+                      <li key={id}><a href={`#${id}`} className="inline-block py-1 text-sm font-medium text-accentHover underline underline-offset-2 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">{label}</a></li>
+                    ))}
+                  </ul>
+                </nav>
+              )}
               <p className="mt-3 text-sm leading-6 text-inkMuted sm:text-base sm:leading-7">{localize(display.article.intro)}</p>
             </div>
             <div className="mt-5 flex flex-wrap gap-2">
@@ -135,7 +161,7 @@ function StandardLocationPage({ location, nearby, initialForecast }: LocationDet
           </div>
         </header>
 
-        {display.slug === 'pico-do-arieiro' && (<PicoSunriseForecastSection />)}
+        {isPico && (<PicoSunriseForecastSection />)}
 
         {visibilityConfig && (<ViewpointVisibilityBlock config={visibilityConfig} locale={translationLanguage} initialForecast={initialForecast}/>)}
 
@@ -158,13 +184,13 @@ function StandardLocationPage({ location, nearby, initialForecast }: LocationDet
           </article>
 
           <aside className="min-w-0 border-t border-hairline pt-6 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-            <h2 className="text-lg font-bold tracking-tight text-ink sm:text-xl">{localize(messages.location.practicalTip)}</h2>
+            <h2 id={isPico ? 'practical-tip' : undefined} tabIndex={isPico ? -1 : undefined} className="scroll-mt-24 text-lg font-bold tracking-tight text-ink sm:text-xl">{localize(messages.location.practicalTip)}</h2>
             <p className="mt-2.5 text-sm leading-6 text-inkMuted">{localize(display.article.practicalTip)}</p>
             <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className={`${actionClass} mt-5 w-full`}>{localize("\uD83D\uDCCD ")}{localize(uk ? 'Відкрити точку на карті' : 'View location on map')}</a>
           </aside>
         </div>
 
-        <NearbyLinks nearby={nearby} variant="location"/>
+        <NearbyLinks nearby={nearby} variant="location" cameraHeadingId={isPico ? "nearby-webcams" : undefined}/>
       </main>
     </Layout>);
 }

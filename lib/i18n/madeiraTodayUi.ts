@@ -95,6 +95,11 @@ export type MadeiraTodayUi = {
     avgLabel: string;
     peakLabel: string;
     noOpenSlots: string;
+    noDayData: string;
+    slotListLabel: string;
+    slotLoadLabel: string;
+    passedSlotLabel: string;
+    cachedSlotsLabel: string;
     trailCol: string;
     trailNames: Record<number, string>;
   };
@@ -216,7 +221,12 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       unavailable: 'Live SIMplifica load data is temporarily unavailable. Check individual time slots on the trail availability page.',
       avgLabel: 'Avg',
       peakLabel: 'Peak',
-      noOpenSlots: 'No open slots',
+      noOpenSlots: "No remaining time slots",
+      noDayData: "No data",
+      slotListLabel: "All time slots · Madeira time",
+      slotLoadLabel: "Booked",
+      passedSlotLabel: "Passed",
+      cachedSlotsLabel: "Showing the last successful update.",
       trailCol: 'Trail',
       trailNames: {
         225: '1.2 km · Pedra Rija',
@@ -342,7 +352,12 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       unavailable: 'Os dados do SIMplifica estão temporariamente indisponíveis. Verifique os horários na página de disponibilidade.',
       avgLabel: 'Média',
       peakLabel: 'Pico',
-      noOpenSlots: 'Sem horários abertos',
+      noOpenSlots: "Sem horários restantes",
+      noDayData: "Sem dados",
+      slotListLabel: "Todos os horários · hora da Madeira",
+      slotLoadLabel: "Ocupação",
+      passedSlotLabel: "Já passou",
+      cachedSlotsLabel: "A mostrar a última atualização disponível.",
       trailCol: 'Trilho',
       trailNames: {
         225: '1,2 km · Pedra Rija',
@@ -468,7 +483,12 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       unavailable: 'SIMplifica-Daten sind vorübergehend nicht verfügbar. Prüfen Sie die einzelnen Zeitfenster direkt.',
       avgLabel: 'Schnitt',
       peakLabel: 'Spitze',
-      noOpenSlots: 'Keine freien Slots',
+      noOpenSlots: "Keine verbleibenden Zeitfenster",
+      noDayData: "Keine Daten",
+      slotListLabel: "Alle Zeitfenster · Madeira-Ortszeit",
+      slotLoadLabel: "Auslastung",
+      passedSlotLabel: "Vorbei",
+      cachedSlotsLabel: "Letzte erfolgreiche Aktualisierung.",
       trailCol: 'Route',
       trailNames: {
         225: '1,2 km · Pedra Rija',
@@ -594,7 +614,12 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       unavailable: 'Les données SIMplifica sont temporairement indisponibles. Consultez la page des créneaux.',
       avgLabel: 'Moy.',
       peakLabel: 'Pic',
-      noOpenSlots: 'Aucun créneau ouvert',
+      noOpenSlots: "Aucun créneau restant",
+      noDayData: "Pas de données",
+      slotListLabel: "Tous les créneaux · heure de Madère",
+      slotLoadLabel: "Occupé",
+      passedSlotLabel: "Passé",
+      cachedSlotsLabel: "Dernière mise à jour disponible.",
       trailCol: 'Sentier',
       trailNames: {
         225: '1,2 km · Pedra Rija',
@@ -720,7 +745,12 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       unavailable: 'Los datos de SIMplifica no están disponibles temporalmente. Revisa los horarios en la página de rutas.',
       avgLabel: 'Media',
       peakLabel: 'Pico',
-      noOpenSlots: 'Sin horarios abiertos',
+      noOpenSlots: "No quedan franjas horarias",
+      noDayData: "Sin datos",
+      slotListLabel: "Todos los horarios · hora de Madeira",
+      slotLoadLabel: "Ocupación",
+      passedSlotLabel: "Pasado",
+      cachedSlotsLabel: "Última actualización disponible.",
       trailCol: 'Ruta',
       trailNames: {
         225: '1,2 km · Pedra Rija',
@@ -846,7 +876,12 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       unavailable: 'Dane SIMplifica są chwilowo niedostępne. Sprawdź godziny na stronie dostępności szlaków.',
       avgLabel: 'Średnia',
       peakLabel: 'Szczyt',
-      noOpenSlots: 'Brak otwartych slotów',
+      noOpenSlots: "Brak pozostałych terminów",
+      noDayData: "Brak danych",
+      slotListLabel: "Wszystkie terminy · czas Madery",
+      slotLoadLabel: "Zajętość",
+      passedSlotLabel: "Minął",
+      cachedSlotsLabel: "Ostatnia dostępna aktualizacja.",
       trailCol: 'Szlak',
       trailNames: {
         225: '1,2 km · Pedra Rija',
@@ -972,7 +1007,12 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       unavailable: 'Дані завантаженості SIMplifica тимчасово недоступні. Перевірте слоти на сторінці завантаженості маршрутів.',
       avgLabel: 'Середня',
       peakLabel: 'Пік',
-      noOpenSlots: 'Немає відкритих слотів',
+      noOpenSlots: "На цей день слотів більше немає",
+      noDayData: "Немає даних",
+      slotListLabel: "Усі слоти · час Мадейри",
+      slotLoadLabel: "Зайнято",
+      passedSlotLabel: "Час минув",
+      cachedSlotsLabel: "Показано останні успішно завантажені дані.",
       trailCol: 'Маршрут',
       trailNames: {
         225: '1.2 км · Педра-Ріжа',

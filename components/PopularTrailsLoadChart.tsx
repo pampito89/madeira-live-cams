@@ -39,11 +39,18 @@ function formatDayHeader(dateStr: string, intlLocale: string): { weekday: string
   return { weekday, dayNum, full: `${weekday} ${dayNum}.${monthNum}` };
 }
 
-function pickInitialSelection(payload: PopularTrailsLoadPayload | null | undefined) {
+type Selection = { trailId: number; date: string };
+
+function resolveSelection(payload: PopularTrailsLoadPayload | null, selection: Selection | null) {
   if (!payload) return null;
-  const firstTrail = payload.trails.find(t => t.days.some(d => d.avgPct !== null));
-  const firstDay = firstTrail?.days.find(d => d.avgPct !== null);
-  return firstTrail && firstDay ? { trail: firstTrail, day: firstDay } : null;
+  const route = payload.trails.find(trail => trail.id === selection?.trailId);
+  const day = route?.days.find(day => day.date === selection?.date);
+  if (route && day) return { trail: route, day };
+  for (const trail of payload.trails) {
+    const next = trail.days.find(day => day.avgPct !== null) ?? trail.days.find(day => day.slots?.length);
+    if (next) return { trail, day: next };
+  }
+  return null;
 }
 
 export default function PopularTrailsLoadChart({ siteLocale, linkLocale, initialData = null }: Props) {
@@ -54,34 +61,72 @@ export default function PopularTrailsLoadChart({ siteLocale, linkLocale, initial
   const [data, setData] = useState<PopularTrailsLoadPayload | null>(initialData);
   const [loading, setLoading] = useState(!initialData);
   const [failed, setFailed] = useState(false);
-  const [selected, setSelected] = useState<{ trail: PopularTrailLoadRow; day: PopularTrailDayLoad } | null>(() =>
-    pickInitialSelection(initialData),
-  );
+  const [selection, setSelection] = useState<Selection | null>(null);
+  const selected = resolveSelection(data, selection);
 
   useEffect(() => {
+    let controller: AbortController | null = null;
     let active = true;
-    const controller = new AbortController();
-    fetch('/api/popular-trails-load', { signal: controller.signal })
-      .then(res => (res.ok ? res.json() : Promise.reject(new Error('unavailable'))))
-      .then((payload: PopularTrailsLoadPayload) => {
-        if (!active) return;
-        const hasValues = payload.trails.some(tr => tr.days.some(d => d.avgPct !== null));
-        if (hasValues || !initialData) {
-          setData(payload);
-          setSelected(prev => prev ?? pickInitialSelection(payload));
+    let retry: number | undefined;
+    function refresh(allowRetry: boolean) {
+      if (controller || document.visibilityState === 'hidden') return;
+      const request = new AbortController();
+      controller = request;
+      const timeout = window.setTimeout(() => request.abort(), 35000);
+      function retryOnce() {
+        if (allowRetry && active && retry === undefined) {
+          retry = window.setTimeout(() => {
+            retry = undefined;
+            refresh(false);
+          }, 25000);
         }
-        setLoading(false);
-      })
-      .catch(() => {
-        if (!active || controller.signal.aborted) return;
-        if (!initialData) setFailed(true);
-        setLoading(false);
-      });
+      }
+      fetch('/api/popular-trails-load', { signal: request.signal })
+        .then(res => (res.ok ? res.json() : Promise.reject(new Error('unavailable'))))
+        .then((payload: PopularTrailsLoadPayload) => {
+          if (!active || request.signal.aborted) return;
+          setData(previous => {
+            if (!previous || previous.startDate !== payload.startDate ||
+              Date.parse(payload.updatedAt) - Date.parse(previous.updatedAt) > 5 * 60_000) return payload;
+            // Keep a recent successful row if only this date failed to refresh.
+            // Never recover yesterday’s availability or override a successful empty day.
+            const rows = new Map(previous.trails.map(trail => [trail.id, trail]));
+            return {
+              ...payload,
+              trails: payload.trails.map(trail => {
+                const earlier = rows.get(trail.id);
+                return { ...trail, days: trail.days.map(day => {
+                  const prior = earlier?.days.find(old => old.date === day.date);
+                  return day.error && prior && !prior.error && prior.slots?.length && !prior.cached
+                    ? { ...prior, cached: true }
+                    : day;
+                }) };
+              }),
+            };
+          });
+          setFailed(false);
+          if (payload.trails.some(trail => trail.days.some(day => day.error))) retryOnce();
+        })
+        .catch(() => {
+          if (active) setFailed(true);
+          retryOnce();
+        })
+        .finally(() => {
+          window.clearTimeout(timeout);
+          if (controller === request) controller = null;
+          if (active) setLoading(false);
+        });
+    }
+    const refreshVisible = () => refresh(true);
+    refreshVisible();
+    document.addEventListener('visibilitychange', refreshVisible);
     return () => {
       active = false;
-      controller.abort();
+      controller?.abort();
+      window.clearTimeout(retry);
+      document.removeEventListener('visibilitychange', refreshVisible);
     };
-  }, [initialData]);
+  }, []);
 
   return (
     <section className="space-y-3.5" aria-labelledby="popular-trails-load-title">
@@ -123,7 +168,7 @@ export default function PopularTrailsLoadChart({ siteLocale, linkLocale, initial
       )}
 
       {/* Unavailable Fallback */}
-      {!loading && (failed || !data) && (
+      {!loading && (failed || !data || data.trails.every(tr => tr.days.every(day => day.error || !tr.available))) && (
         <div className="rounded-lg border border-hairline bg-surface2 p-3.5 text-xs text-inkMuted" role="status">
           {t.unavailable}
         </div>
@@ -155,7 +200,8 @@ export default function PopularTrailsLoadChart({ siteLocale, linkLocale, initial
                     )}
                   </>
                 ) : (
-                  <span className="text-inkSubtle">{t.noOpenSlots}</span>
+                  <span className="text-inkSubtle">{selected.day.error ? t.noDayData :
+                    selected.day.slots?.some(slot => !slot.passed) ? t.noDayData : t.noOpenSlots}</span>
                 )}
               </div>
             </div>
@@ -202,16 +248,18 @@ export default function PopularTrailsLoadChart({ siteLocale, linkLocale, initial
                     const level = classifyLoad(day.avgPct);
                     const st = CELL_STYLES[level];
                     const isSelected = selected?.trail.id === trail.id && selected?.day.date === day.date;
+                    const dayLabel = day.avgPct !== null ? `${day.avgPct}%` :
+                      day.error || day.slots?.some(slot => !slot.passed) ? t.noDayData : t.noOpenSlots;
                     return (
                       <button
                         key={day.date}
                         type="button"
-                        onClick={() => setSelected({ trail, day })}
-                        onMouseEnter={() => setSelected({ trail, day })}
+                        onClick={() => setSelection({ trailId: trail.id, date: day.date })}
                         className={`relative overflow-hidden rounded-lg border ${st.border} ${st.bg} px-1 py-2 text-center transition ${
                           isSelected ? 'ring-1 ring-accent' : 'hover:border-hairlineStrong'
                         }`}
-                        aria-label={`${trail.code} ${day.date}: ${day.avgPct !== null ? `${day.avgPct}%` : 'unavailable'}`}
+                        aria-label={`${trail.code} · ${trailLabel(trail)} · ${day.date}: ${dayLabel}`}
+                        aria-pressed={isSelected}
                       >
                         <span className={`block font-mono text-[11px] font-semibold tabular-nums leading-none ${st.text}`}>
                           {day.avgPct !== null ? `${day.avgPct}%` : '—'}
@@ -228,6 +276,25 @@ export default function PopularTrailsLoadChart({ siteLocale, linkLocale, initial
               ))}
             </div>
           </div>
+          {selected && selected.day.slots?.length > 0 && (
+            <div className="space-y-2 rounded-lg border border-hairline bg-surface2 px-3 py-2.5">
+              <h3 className="text-xs font-semibold text-ink">
+                {t.slotListLabel} · {selected.trail.code} · {trailLabel(selected.trail)} · {formatDayHeader(selected.day.date, ui.intlLocale).full}
+              </h3>
+              {selected.day.cached && <p className="text-xs text-inkSubtle">{t.cachedSlotsLabel}</p>}
+              <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-6">
+                {selected.day.slots.map((slot, index) => (
+                  <li key={`${slot.start}-${slot.end}-${index}`} className="rounded border border-hairline px-2 py-1 text-[11px]">
+                    <span className="block font-mono tabular-nums text-ink">{slot.start}–{slot.end}</span>
+                    <span className="text-inkSubtle">
+                      {slot.passed ? t.passedSlotLabel : slot.loadPct === null ? t.noDayData :
+                        `${t.slotLoadLabel}: ${new Intl.NumberFormat(ui.intlLocale, { maximumFractionDigits: 1 }).format(slot.loadPct)}%`}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </>
       )}
     </section>
