@@ -1,4 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import HomeWeatherMap, { sunnyAnswer } from '../components/HomeWeatherMap';
+import { weatherCopy } from '../lib/i18n/weatherMap';
+import { getSunshine, type Sunshine } from '../lib/sunshine.server';
 import Head from 'next/head';
 import Link from 'next/link';
 import type { GetStaticProps } from 'next';
@@ -14,6 +17,7 @@ import { getFallbackMadeiraToday, getMadeiraTodayData, type MadeiraTodayData } f
 import { getPopularTrailsLoad, type PopularTrailsLoadPayload } from '../lib/popularTrailsLoad';
 
 type Props = {
+  sunshine: Sunshine | null;
   initialData: MadeiraTodayData;
   initialTrailsLoad: PopularTrailsLoadPayload | null;
 };
@@ -25,7 +29,7 @@ function getSeasonLabel(monthIndex: number, seasons: MadeiraTodayUi['seasons']):
   return seasons.autumn;
 }
 
-export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Props) {
+export default function MadeiraTodayPage({ initialData, initialTrailsLoad, sunshine }: Props) {
   const { translate: localize, language: translationLanguage } = useText();
   const { siteLocale, messages } = useMessages();
   const ui = madeiraTodayUi[siteLocale];
@@ -102,6 +106,7 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
     },
   ];
 
+  const answer = sunnyAnswer(siteLocale, sunshine);
   const pageTitle = ui.seo.title;
   const pageDesc = ui.seo.description(dateLabel, data.coast.tempC, data.ocean.tempC, data.mountains.tempC);
 
@@ -117,6 +122,8 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
       {
         '@type': 'FAQPage',
         mainEntity: [
+          { '@type': 'Question', name: weatherCopy[siteLocale].title,
+            acceptedAnswer: { '@type': 'Answer', text: answer } },
           {
             '@type': 'Question',
             name: ui.seo.faqWeatherQ,
@@ -204,6 +211,8 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
             </div>
           </div>
         </section>
+
+        <HomeWeatherMap locale={siteLocale} answer={answer} />
 
         {/* BLOCK 2 & 3: WARDROBE BALANCE & PACKING CHECKLIST */}
         <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
@@ -348,12 +357,13 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
 }
 
 export const getStaticProps: GetStaticProps<Props> = withStaticTranslations<Props>(async () => {
-  const [initialData, initialTrailsLoad] = await Promise.all([
+  const [initialData, initialTrailsLoad, sunshine] = await Promise.all([
     getMadeiraTodayData().catch(() => getFallbackMadeiraToday()),
     getPopularTrailsLoad().catch(() => null),
+    getSunshine().catch(() => null),
   ]);
   return {
-    props: { initialData, initialTrailsLoad },
+    props: { initialData, initialTrailsLoad, sunshine },
     revalidate: 600,
   };
 }, '/');
