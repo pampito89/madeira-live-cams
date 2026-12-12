@@ -233,14 +233,9 @@ export default function MadeiraTodayPage({ initialData, initialClosedLocations, 
         {/* BLOCK 2 & 3: WARDROBE BALANCE & PACKING CHECKLIST */}
         <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           <div className="cockpit-card p-5 sm:p-6 space-y-5 lg:col-span-7">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <div className="text-xs font-medium uppercase tracking-wider text-accent">{uk ? 'Гардероб у валізу' : 'Suitcase Balance'}</div>
-                <h2 className="mt-1 text-xl font-semibold text-ink">{uk ? 'Баланс одягу на поточну погоду' : 'Recommended Clothing Mix'}</h2>
-              </div>
-              <span className="rounded-full border border-hairlineStrong bg-surface2 px-3 py-1 font-mono text-xs font-medium text-ink">
-                {data.wardrobe.summerPct}% {uk ? 'літо' : 'summer'} / {data.wardrobe.winterPct}% {uk ? 'тепле' : 'warm'}
-              </span>
+            <div>
+              <div className="text-xs font-medium uppercase tracking-wider text-accent">{uk ? 'Гардероб у валізу' : 'Suitcase Balance'}</div>
+              <h2 className="mt-1 text-xl font-semibold text-ink">{uk ? 'Баланс одягу на поточну погоду' : 'Recommended Clothing Mix'}</h2>
             </div>
 
             <div className="space-y-2">

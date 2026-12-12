@@ -75,7 +75,7 @@ export default function PopularTrailsLoadChart({ uk, locale }: Props) {
             {uk ? 'SIMplifica · 7 днів · 5 топ-маршрутів' : 'SIMplifica · 7 Days · Top 5 PR Trails'}
           </div>
           <h2 id="popular-trails-load-title" className="text-base font-semibold text-ink sm:text-lg">
-            {uk ? 'Завантаженість популярних маршрутів (бронювання)' : '7-Day Booking Load for Top 5 PR Trails'}
+            {uk ? 'Завантаженість популярних маршрутів' : '7-Day Load for Top 5 PR Trails'}
           </h2>
         </div>
         <Link
@@ -144,13 +144,6 @@ export default function PopularTrailsLoadChart({ uk, locale }: Props) {
                 ) : (
                   <span className="text-inkSubtle">{uk ? 'Немає відкритих слотів' : 'No open slots'}</span>
                 )}
-                <Link
-                  href={`/trail-availability?route=${selected.trail.id}&days=7&autoload=1#time-slots`}
-                  locale={locale}
-                  className="font-sans font-medium text-accentHover hover:underline"
-                >
-                  {uk ? 'Слоти →' : 'Slots →'}
-                </Link>
               </div>
             </div>
           )}
