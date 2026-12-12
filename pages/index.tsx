@@ -253,25 +253,6 @@ export default function MadeiraTodayPage({ initialData, initialClosedLocations, 
                   : 'Layering is key in Madeira: warm by the ocean, but temperatures drop 10–12°C as soon as you climb to levadas or mountain peaks.'}
               </p>
             </div>
-
-            <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
-              <div className="rounded-lg border border-hairline bg-surface2 p-3.5 space-y-1">
-                <div className="font-semibold text-ink">{uk ? 'Узбережжя та Фуншал' : 'Coast & Funchal'}</div>
-                <p className="text-inkSubtle leading-relaxed">
-                  {data.coast.tempC >= 22
-                    ? (uk ? 'Шорти, футболки, сукні, легке взуття.' : 'Shorts, t-shirts, light summer wear.')
-                    : (uk ? 'Футболка + легка кофта або джинсова куртка на вечір.' : 'T-shirt plus a light cardigan or jacket for evenings.')}
-                </p>
-              </div>
-              <div className="rounded-lg border border-hairline bg-surface2 p-3.5 space-y-1">
-                <div className="font-semibold text-ink">{uk ? 'Гори та левади' : 'Mountains & Levadas'}</div>
-                <p className="text-inkSubtle leading-relaxed">
-                  {uk
-                    ? 'Фліс або термокофта, вітрозахисна куртка та закрите взуття з протектором.'
-                    : 'Fleece or mid-layer, windproof shell, and closed shoes with good grip.'}
-                </p>
-              </div>
-            </div>
           </div>
 
           <div className="cockpit-card p-5 sm:p-6 space-y-4 lg:col-span-5">
