@@ -117,5 +117,5 @@ export function sunriseDays(data: ForecastResponse, now = new Date()): SunriseDa
             humidity800: readOptional('relative_humidity_800hPa'),
             pressureHpa: readOptional('pressure_msl'),
         };
-    }).filter(day => day.date > today).slice(0, 7);
+    }).filter(day => day.date > today).slice(0, 10);
 }

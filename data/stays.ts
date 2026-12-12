@@ -1,6 +1,7 @@
 export type Stay = {
   slug: string;
   name: string;
+  image: string;
   shortDescription: {
     en: string;
     uk: string;
@@ -14,6 +15,7 @@ export const stays: Stay[] = [
   {
     slug: 'villa-kent',
     name: 'Villa Kent',
+    image: '/images/stays/villa-kent.webp',
     shortDescription: {
       en: 'A stay in Monte, above Funchal, providing a practical starting and finishing point for a day on Madeira.',
       uk: 'Вілла в районі Monte над Фуншалом — зручна стартова та фінальна точка для дня на Мадейрі.',
@@ -25,6 +27,7 @@ export const stays: Stay[] = [
   {
     slug: 'casa-da-faja-alta-1',
     name: 'Casa da Fajã Alta 1',
+    image: '/images/stays/casa-da-faja-alta-1.webp',
     shortDescription: {
       en: 'A stay in the Fajã Alta area, suitable as a base for exploring the north and east of Madeira.',
       uk: 'Вілла в районі Fajã Alta, яка підходить як база для подорожей північчю та сходом Мадейри.',
@@ -36,6 +39,7 @@ export const stays: Stay[] = [
   {
     slug: 'villas-mediterraneo',
     name: 'Villas Mediterrâneo',
+    image: '/images/stays/villas-mediterraneo.webp',
     shortDescription: {
       en: 'A villa stay in Caniço, on Madeira’s east side, with convenient access to coastal routes and Funchal.',
       uk: 'Комплекс вілл у Caniço на сході Мадейри, зі зручним доступом до узбережжя та Фуншала.',
@@ -47,6 +51,7 @@ export const stays: Stay[] = [
   {
     slug: 'quinta-santo-antonio-da-serra',
     name: 'Quinta Santo Antonio da Serra',
+    image: '/images/stays/quinta-santo-antonio-da-serra.webp',
     shortDescription: {
       en: 'A stay in Santo António da Serra, a useful base for routes in eastern and central Madeira.',
       uk: 'Вілла в Santo António da Serra — зручна база для маршрутів східною та центральною Мадейрою.',
@@ -58,6 +63,7 @@ export const stays: Stay[] = [
   {
     slug: 'villa-orshak',
     name: 'Villa Lab Travels',
+    image: '/images/stays/villa-orshak.webp',
     shortDescription: {
       en: 'A villa in Calheta, useful as a starting and finishing point for day trips around Madeira.',
       uk: 'Вілла в Calheta — стартова та фінальна точка для одноденних маршрутів Мадейрою.',

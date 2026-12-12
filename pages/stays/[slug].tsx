@@ -65,7 +65,7 @@ export default function StayPage({ stay, nearby }: Props) {
 
         <article className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-hairline bg-surface1 shadow-sm">
           <div className="relative aspect-[16/9] bg-surface2">
-            <Image src="/images/cameras/madeira-camera-2.png" alt={localize(uk ? 'Карта Мадейри' : 'Madeira map')} fill priority className="object-cover" sizes="(max-width: 768px) 100vw, 768px"/>
+            <Image src={stay.image} alt={localize(stay.name)} fill priority className="object-cover" sizes="(max-width: 768px) 100vw, 768px"/>
           </div>
           <div className="p-5 sm:p-8">
             <p className="text-sm font-medium text-accent">{localize(uk ? 'Маршрут до вілли' : 'Route to the villa')}</p>

@@ -12,8 +12,8 @@ export const villaLocations: Location[] = stays.map(stay => ({
   tags: ['Villas'],
   hiddenFromExplore: true,
   summary: stay.shortDescription,
-  image: '/images/cameras/madeira-camera-2.png',
-  imageAlt: { en: 'Madeira map', uk: 'Карта Мадейри' },
+  image: stay.image,
+  imageAlt: { en: stay.name, uk: stay.name },
   mapQuery: `${stay.latitude},${stay.longitude}`,
   article: { intro: stay.shortDescription, history: stay.shortDescription, highlights: { en: [], uk: [] }, practicalTip: { en: 'Adjust the stop duration to your plans.', uk: 'Налаштуйте тривалість зупинки відповідно до ваших планів.' } },
 }));

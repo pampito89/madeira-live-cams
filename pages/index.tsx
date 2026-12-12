@@ -322,7 +322,7 @@ export default function MadeiraTodayPage({ initialData }: Props) {
               <span>{uk ? 'Камера смуги і табло FNC →' : 'FNC Runway Cam & Board →'}</span>
             </Link>
           </div>
-          <form onSubmit={trackFlight} className="mt-3 flex flex-col gap-2 sm:flex-row">
+          <form onSubmit={trackFlight} className="mt-3 flex items-stretch gap-2">
             <input
               type="text"
               value={flightNumber}
@@ -331,7 +331,7 @@ export default function MadeiraTodayPage({ initialData }: Props) {
               aria-label={localize(messages.home.flightAriaLabel)}
               className="min-w-0 flex-1 rounded-lg border border-hairline bg-surface2 px-3 py-2 text-sm text-ink outline-none placeholder:text-inkTertiary focus:border-accent focus:ring-2 focus:ring-accent/40"
             />
-            <button type="submit" className="cockpit-btn-primary shrink-0">
+            <button type="submit" className="cockpit-btn-primary shrink-0 whitespace-nowrap px-3.5 sm:px-4">
               {localize(messages.home.trackFlight)}
             </button>
           </form>
