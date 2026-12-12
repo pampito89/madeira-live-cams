@@ -40,9 +40,9 @@ export default function AirportFlightBoard({ locale }: { locale: Locale }) {
   }
   const format = (value: string | null) => value ? new Intl.DateTimeFormat(locale, { timeZone: 'Atlantic/Madeira', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(value)) : '—';
   const search = flightSearchKey(query);
-  return <section id="airport-flights" aria-labelledby="airport-flights-heading" className="mt-5 min-w-0 rounded-xl border border-hairline bg-surface1 p-3 shadow-sm sm:p-4">
+  return <section id="airport-flights" aria-labelledby="airport-flights-heading" className="mt-8 min-w-0 border-t border-hairline pt-6">
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <div><h2 id="airport-flights-heading" className="text-lg font-semibold text-ink">{text.heading}</h2><p className="text-xs text-inkSubtle">{copy.today}</p></div>
+      <div><h2 id="airport-flights-heading" className="text-xl font-bold tracking-tight text-ink sm:text-2xl">{text.heading}</h2><p className="text-xs text-inkSubtle">{copy.today}</p></div>
       <button type="button" onClick={() => void load()} disabled={loading} className="min-h-11 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accentHover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean disabled:opacity-60">{loading ? text.loading : data ? text.refresh : copy.show}</button>
     </div>
     <div role="status" aria-live="polite" className="mt-1 text-xs text-inkSubtle">{failed ? text.unavailable : data ? `${text.fetched}: ${format(data.fetchedAt)}${boardNeedsRefresh(data.fetchedAt, now) ? ` · ${copy.refreshNeeded}` : ''}` : ''}</div>

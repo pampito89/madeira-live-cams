@@ -156,57 +156,57 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad, sunsh
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(geoSchema).replace(/</g, '\\u003c') }} />
       </Head>
 
-      <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-4 sm:gap-6 sm:px-6 sm:py-6 lg:px-8">
-        {/* BLOCK 1: MADEIRA TODAY HERO + ATMOSPHERIC CANVAS */}
-        <section className="relative overflow-hidden rounded-xl border border-hairline bg-[#0a0b0e] p-4 sm:p-7">
-          <WeatherAtmosphereCanvas mode={data.animMode} />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-canvas/90 via-canvas/55 to-transparent" aria-hidden="true" />
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-5 sm:gap-10 sm:px-6 sm:py-8 lg:px-8">
+        {/* BLOCK 1: MADEIRA TODAY HERO (open on canvas, no outer card container) */}
+        <section className="relative space-y-5">
+          <div className="pointer-events-none absolute -inset-x-4 -top-5 bottom-0 overflow-hidden opacity-75 sm:-inset-x-6 sm:-top-8" aria-hidden="true">
+            <WeatherAtmosphereCanvas mode={data.animMode} />
+            <div className="absolute inset-0 bg-gradient-to-b from-canvas/30 via-canvas/70 to-canvas" />
+          </div>
 
-          <div className="relative z-10 space-y-4">
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-statusOk/40 bg-statusOk/15 px-2.5 py-0.5 text-[11px] font-medium text-[#6ee787] backdrop-blur-sm">
-                  <span className="h-1.5 w-1.5 rounded-full bg-statusOk" aria-hidden="true" />
-                  {ui.hero.badgePrefix} · {dateLabel}
-                </span>
-                <span className="rounded-full border border-hairlineStrong bg-surface2/80 px-2.5 py-0.5 text-[11px] font-medium text-inkMuted backdrop-blur-sm">
-                  {seasonLabel}
-                </span>
-              </div>
-              <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">
-                {ui.hero.heading(data.coast.tempC, data.mountains.tempC)}
-              </h1>
-              <p className="max-w-2xl text-xs text-inkMuted sm:text-sm">
-                {ui.hero.subtitle}
-              </p>
+          <div className="relative z-10 space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-statusOk/40 bg-statusOk/15 px-2.5 py-0.5 text-[11px] font-medium text-[#6ee787] backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-statusOk" aria-hidden="true" />
+                {ui.hero.badgePrefix} · {dateLabel}
+              </span>
+              <span className="rounded-full border border-hairlineStrong bg-surface2/80 px-2.5 py-0.5 text-[11px] font-medium text-inkMuted backdrop-blur-sm">
+                {seasonLabel}
+              </span>
+            </div>
+            <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">
+              {ui.hero.heading(data.coast.tempC, data.mountains.tempC)}
+            </h1>
+            <p className="max-w-2xl text-xs text-inkMuted sm:text-sm">
+              {ui.hero.subtitle}
+            </p>
+          </div>
+
+          {/* 4 Live Telemetry Cards (2 per row on mobile, 4 per row on desktop) */}
+          <div className="relative z-10 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+            <div className="rounded-xl border border-hairline bg-surface1/90 p-3 sm:p-4 backdrop-blur-md">
+              <div className="text-[11px] sm:text-xs text-inkSubtle truncate">{ui.hero.airFunchal}</div>
+              <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">+{data.coast.tempC}°C</div>
+              <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted truncate">58 {ui.m} · {data.coast.windKmh} {ui.kmh}</div>
             </div>
 
-            {/* 4 Live Telemetry Cards (2 per row on mobile, 4 per row on desktop) */}
-            <div className="relative z-10 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
-              <div className="rounded-xl border border-hairline bg-surface1/85 p-3 sm:p-4 backdrop-blur-md">
-                <div className="text-[11px] sm:text-xs text-inkSubtle truncate">{ui.hero.airFunchal}</div>
-                <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">+{data.coast.tempC}°C</div>
-                <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted truncate">58 {ui.m} · {data.coast.windKmh} {ui.kmh}</div>
-              </div>
+            <div className="rounded-xl border border-hairline bg-surface1/90 p-3 sm:p-4 backdrop-blur-md">
+              <div className="text-[11px] sm:text-xs text-inkSubtle truncate">{ui.hero.oceanWater}</div>
+              <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">+{data.ocean.tempC}°C</div>
+              <div className="mt-0.5 text-[11px] sm:text-xs text-[#6ee787] truncate">{waterFeelsText}</div>
+            </div>
 
-              <div className="rounded-xl border border-hairline bg-surface1/85 p-3 sm:p-4 backdrop-blur-md">
-                <div className="text-[11px] sm:text-xs text-inkSubtle truncate">{ui.hero.oceanWater}</div>
-                <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">+{data.ocean.tempC}°C</div>
-                <div className="mt-0.5 text-[11px] sm:text-xs text-[#6ee787] truncate">{waterFeelsText}</div>
-              </div>
+            <div className="rounded-xl border border-hairline bg-surface1/90 p-3 sm:p-4 backdrop-blur-md">
+              <div className="text-[11px] sm:text-xs text-inkSubtle truncate">{ui.hero.mountainsPico}</div>
+              <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">+{data.mountains.tempC}°C</div>
+              <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted truncate">1818 {ui.m} · {data.mountains.windKmh} {ui.kmh}</div>
+            </div>
 
-              <div className="rounded-xl border border-hairline bg-surface1/85 p-3 sm:p-4 backdrop-blur-md">
-                <div className="text-[11px] sm:text-xs text-inkSubtle truncate">{ui.hero.mountainsPico}</div>
-                <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">+{data.mountains.tempC}°C</div>
-                <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted truncate">1818 {ui.m} · {data.mountains.windKmh} {ui.kmh}</div>
-              </div>
-
-              <div className="rounded-xl border border-hairline bg-surface1/85 p-3 sm:p-4 backdrop-blur-md">
-                <div className="text-[11px] sm:text-xs text-inkSubtle truncate">{ui.hero.rainWindow}</div>
-                <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">{data.mountains.rainPast7dMm} → {data.mountains.rainNext7dMm} <span className="text-sm font-normal text-inkSubtle">{ui.mm}</span></div>
-                <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted truncate">
-                  {data.mountains.rainPast7dMm >= 25 ? ui.hero.levadasDamp : ui.hero.trailsDry}
-                </div>
+            <div className="rounded-xl border border-hairline bg-surface1/90 p-3 sm:p-4 backdrop-blur-md">
+              <div className="text-[11px] sm:text-xs text-inkSubtle truncate">{ui.hero.rainWindow}</div>
+              <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">{data.mountains.rainPast7dMm} → {data.mountains.rainNext7dMm} <span className="text-sm font-normal text-inkSubtle">{ui.mm}</span></div>
+              <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted truncate">
+                {data.mountains.rainPast7dMm >= 25 ? ui.hero.levadasDamp : ui.hero.trailsDry}
               </div>
             </div>
           </div>
@@ -214,15 +214,15 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad, sunsh
 
         <HomeWeatherMap locale={siteLocale} answer={answer} />
 
-        {/* BLOCK 2 & 3: WARDROBE BALANCE & PACKING CHECKLIST */}
-        <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <div className="cockpit-card p-4 sm:p-6 space-y-5 lg:col-span-7">
+        {/* BLOCK 2 & 3: WARDROBE BALANCE & PACKING CHECKLIST (no outer card containers) */}
+        <section className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-7">
             <div>
               <div className="text-xs font-medium uppercase tracking-wider text-accent">{ui.wardrobe.eyebrow}</div>
               <h2 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">{ui.wardrobe.title}</h2>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               <div className="flex flex-wrap justify-between gap-2 text-xs font-medium">
                 <span className="text-amber-300">☀️ {ui.wardrobe.summerLabel}: {data.wardrobe.summerPct}%</span>
                 <span className="text-accentHover">🧥 {ui.wardrobe.warmLabel}: {data.wardrobe.winterPct}%</span>
@@ -235,14 +235,14 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad, sunsh
             </div>
           </div>
 
-          <div className="cockpit-card p-4 sm:p-6 space-y-4 lg:col-span-5">
+          <div className="space-y-4 lg:col-span-5">
             <div>
               <div className="text-xs font-medium uppercase tracking-wider text-statusOk">{ui.packing.eyebrow}</div>
               <h2 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">{ui.packing.title}</h2>
             </div>
-            <ul className="divide-y divide-hairline text-sm">
+            <ul className="divide-y divide-hairline border-y border-hairline text-sm">
               {packingItems.map(item => (
-                <li key={item.title} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
+                <li key={item.title} className="flex items-start gap-3 py-3">
                   <span className="mt-0.5 shrink-0 text-lg leading-none" aria-hidden="true">{item.icon}</span>
                   <div className="min-w-0">
                     <div className="font-medium text-ink">{item.title}</div>
@@ -263,7 +263,7 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad, sunsh
         />
 
         {/* BLOCK 4B: FLIGHT TRACKER (FLIGHTRADAR24) */}
-        <section className="cockpit-card p-4 sm:p-6" aria-labelledby="home-flight-tracker-title">
+        <section className="space-y-3" aria-labelledby="home-flight-tracker-title">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
               <div className="text-xs font-medium uppercase tracking-wider text-accent">{ui.flightTracker.eyebrow}</div>
@@ -281,16 +281,16 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad, sunsh
               <span>{ui.flightTracker.camLink}</span>
             </Link>
           </div>
-          <form onSubmit={trackFlight} className="mt-3 flex items-stretch gap-2">
+          <form onSubmit={trackFlight} className="flex items-stretch gap-2">
             <input
               type="text"
               value={flightNumber}
               onChange={event => setFlightNumber(event.target.value)}
               placeholder={localize(messages.home.flightPlaceholder)}
               aria-label={localize(messages.home.flightAriaLabel)}
-              className="min-w-0 flex-1 rounded-lg border border-hairline bg-surface2 px-3 py-2 text-sm text-ink outline-none placeholder:text-inkTertiary focus:border-accent focus:ring-2 focus:ring-accent/40"
+              className="min-w-0 flex-1 rounded-lg border border-hairline bg-surface1 px-3 py-2.5 text-sm text-ink outline-none placeholder:text-inkTertiary focus:border-accent focus:ring-2 focus:ring-accent/40"
             />
-            <button type="submit" className="cockpit-btn-primary shrink-0 whitespace-nowrap px-3.5 sm:px-4">
+            <button type="submit" className="cockpit-btn-primary shrink-0 whitespace-nowrap px-4">
               {localize(messages.home.trackFlight)}
             </button>
           </form>

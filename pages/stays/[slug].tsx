@@ -61,40 +61,38 @@ export default function StayPage({ stay, nearby }: Props) {
         <meta name="twitter:title" content={localize(stay.name)}/>
         <meta name="twitter:description" content={seoDescription}/>
       </Head>
-      <main className="page-shell flex flex-col gap-5 sm:gap-6">
-        <header className="cockpit-card">
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-t-xl bg-surface2 lg:col-span-6 lg:aspect-auto lg:min-h-[300px] lg:rounded-l-xl lg:rounded-tr-none">
-              <Image src={stay.image} alt={localize(stay.name)} fill priority className="object-cover" sizes="(max-width: 1024px) 100vw, 576px"/>
+      <main className="page-shell flex flex-col gap-8 sm:gap-10">
+        <header className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-hairline bg-surface2 lg:col-span-6 lg:aspect-auto lg:min-h-[300px]">
+            <Image src={stay.image} alt={localize(stay.name)} fill priority className="object-cover" sizes="(max-width: 1024px) 100vw, 576px"/>
+          </div>
+          <div className="flex min-w-0 flex-col justify-between lg:col-span-6">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wider text-accent">{localize(uk ? 'Маршрут до вілли' : 'Route to the villa')}</p>
+              <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">{localize(stay.name)}</h1>
+              <p className="mt-3 text-sm leading-6 text-inkMuted sm:text-base sm:leading-7">{localize(description)}</p>
+              <p className="mt-2.5 text-sm leading-6 text-inkSubtle">
+                {localize(uk ? 'Інформація про віллу та точка повернення для програми подорожі.' : 'Villa information and a return point for a day-trip programme.')}
+              </p>
             </div>
-            <div className="flex min-w-0 flex-col justify-between p-4 sm:p-6 lg:col-span-6">
-              <div>
-                <p className="text-xs font-medium uppercase tracking-wider text-accent">{localize(uk ? 'Маршрут до вілли' : 'Route to the villa')}</p>
-                <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl lg:text-4xl">{localize(stay.name)}</h1>
-                <p className="mt-3 text-sm leading-6 text-inkMuted sm:text-base sm:leading-7">{localize(description)}</p>
-                <p className="mt-2.5 text-sm leading-6 text-inkSubtle">
-                  {localize(uk ? 'Інформація про віллу та точка повернення для програми подорожі.' : 'Villa information and a return point for a day-trip programme.')}
-                </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <div className="relative">
+                <button type="button" onClick={() => setRouteOpen((current) => !current)} aria-expanded={routeOpen} aria-controls="stay-route-options" className={`${actionClass} bg-accent text-white`}>{localize("\uD83D\uDDFA\uFE0F")}{localize(uk ? 'Маршрут' : 'Route')}
+                </button>
+                {localize(routeOpen && (<div id="stay-route-options" className="absolute left-0 top-12 z-20 w-48 rounded-xl border border-hairline bg-surface1 p-2 shadow-xl">
+                    <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="block rounded-lg px-3 py-2 text-sm hover:bg-surface2">{localize("Google Maps")}</a>
+                    <a href={wazeUrl} target="_blank" rel="noopener noreferrer" className="block rounded-lg px-3 py-2 text-sm hover:bg-surface2">{localize("Waze")}</a>
+                    <button type="button" onClick={() => setRouteOpen(false)} className="block w-full px-3 py-2 text-left text-sm">{localize(uk ? 'Закрити' : 'Close')}</button>
+                  </div>))}
               </div>
-              <div className="mt-5 flex flex-wrap gap-2">
-                <div className="relative">
-                  <button type="button" onClick={() => setRouteOpen((current) => !current)} aria-expanded={routeOpen} aria-controls="stay-route-options" className={`${actionClass} bg-accent text-white`}>{localize("\uD83D\uDDFA\uFE0F")}{localize(uk ? 'Маршрут' : 'Route')}
-                  </button>
-                  {localize(routeOpen && (<div id="stay-route-options" className="absolute left-0 top-12 z-20 w-48 rounded-xl border border-hairline bg-surface1 p-2 shadow-xl">
-                      <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="block rounded-lg px-3 py-2 text-sm hover:bg-surface2">{localize("Google Maps")}</a>
-                      <a href={wazeUrl} target="_blank" rel="noopener noreferrer" className="block rounded-lg px-3 py-2 text-sm hover:bg-surface2">{localize("Waze")}</a>
-                      <button type="button" onClick={() => setRouteOpen(false)} className="block w-full px-3 py-2 text-left text-sm">{localize(uk ? 'Закрити' : 'Close')}</button>
-                    </div>))}
-                </div>
-                <button type="button" onClick={share} className={actionClass}>{localize(copied ? (uk ? 'Скопійовано' : 'Copied') : (uk ? 'Поділитися' : 'Share'))}</button>
-              </div>
+              <button type="button" onClick={share} className={actionClass}>{localize(copied ? (uk ? 'Скопійовано' : 'Copied') : (uk ? 'Поділитися' : 'Share'))}</button>
             </div>
           </div>
         </header>
 
-        <section className="cockpit-card flex flex-wrap items-center justify-between gap-4 p-4 sm:p-6">
+        <section className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-6">
           <div>
-            <h2 className="text-base font-semibold text-ink">{localize(uk ? 'Координати' : 'Coordinates')}</h2>
+            <h2 className="text-lg font-bold tracking-tight text-ink sm:text-xl">{localize(uk ? 'Координати' : 'Coordinates')}</h2>
             <p className="mt-1 font-mono text-sm tabular-nums text-inkMuted">{localize(stay.latitude.toFixed(6))}{localize(", ")}{localize(stay.longitude.toFixed(6))}</p>
           </div>
           <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className={actionClass}>{localize("\uD83D\uDCCD ")}{localize(uk ? 'Відкрити точку на карті' : 'View location on map')}</a>

@@ -88,9 +88,9 @@ export default function GuidePromoBanner() {
   return (
     <aside
       aria-label={copy.title}
-      className="border-t border-hairline bg-canvas px-4 py-6 sm:px-6 lg:px-8"
+      className="border-t border-hairline bg-canvas px-4 py-8 sm:px-6 lg:px-8"
     >
-      <div className="mx-auto max-w-6xl rounded-xl border border-hairline bg-surface1 p-5 sm:p-6">
+      <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0 space-y-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-hairlineStrong bg-surface2 px-2.5 py-0.5 text-[11px] font-medium text-inkMuted">

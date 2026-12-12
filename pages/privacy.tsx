@@ -20,14 +20,14 @@ export default function PrivacyPage() {
         <meta property="og:type" content="website"/>
       <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={seoTitle}/><meta name="twitter:description" content={seoDescription}/></Head>
 
-      <main className="page-shell">
-        <section className="mb-6 rounded-xl border border-hairline bg-surface1 px-5 py-7 text-ink sm:px-8 sm:py-9">
+      <main className="page-shell flex flex-col gap-8">
+        <section>
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent">{localize("Madeira Live Cams")}</p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{localize(content.title)}</h1>
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">{localize(content.title)}</h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-inkMuted sm:text-base">{localize(content.lastUpdated)}</p>
         </section>
 
-        <article className="rounded-xl border border-hairline bg-surface1 p-5 text-sm leading-7 text-inkMuted sm:p-8 sm:text-base">
+        <article className="max-w-3xl border-t border-hairline pt-8 text-sm leading-7 text-inkMuted sm:text-base">
           {localize(content.sections.map((section, sectionIndex) => (<section key={section.heading} className={sectionIndex === 0 ? '' : 'mt-7'}>
               <h2 className="text-xl font-bold text-ink">{localize(section.heading)}</h2>
               {localize(section.paragraphs.map((paragraph) => (<p key={paragraph} className="mt-3">{localize(paragraph)}</p>)))}

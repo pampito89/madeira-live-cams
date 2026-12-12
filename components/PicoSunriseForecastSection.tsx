@@ -152,7 +152,7 @@ export default function PicoSunriseForecastSection() {
         </div>
       )}
 
-      <div className="cockpit-card px-4 py-3.5 text-xs leading-5 text-inkSubtle">
+      <div className="border-t border-hairline pt-4 text-xs leading-5 text-inkSubtle">
         <h3 className="text-sm font-semibold text-ink">{localize(ui.legend.title)}</h3>
         <div className="mt-2 grid gap-x-4 gap-y-1.5 sm:grid-cols-2">
           {([

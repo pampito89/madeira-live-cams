@@ -209,7 +209,7 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
   const yTicks = [0, 30, 45, 60].concat(yMax >= 80 ? [80] : []);
 
   return (
-    <section className="cockpit-card p-4 sm:p-6 space-y-3.5">
+    <section className="space-y-3.5">
       {/* Header + View Switcher */}
       <div className="flex flex-col justify-between gap-2.5 sm:flex-row sm:items-center">
         <div>
@@ -412,13 +412,13 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
                   >
                     {val}
                   </text>
-                  {val === 60 && (
+                  {!isMobile && val === 60 && (
                     <text
                       x={W - padR - 4}
                       y={y - 5}
                       textAnchor="end"
                       fill="#f87171"
-                      fontSize={isMobile ? '12' : '10.5'}
+                      fontSize="10.5"
                       fontWeight="600"
                       paintOrder="stroke"
                       stroke="#0b0c0f"
@@ -427,13 +427,13 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
                       {t.diversionLineLabel}
                     </text>
                   )}
-                  {val === 45 && (
+                  {!isMobile && val === 45 && (
                     <text
                       x={W - padR - 4}
                       y={y - 5}
                       textAnchor="end"
                       fill="#fb923c"
-                      fontSize={isMobile ? '12' : '10.5'}
+                      fontSize="10.5"
                       fontWeight="600"
                       paintOrder="stroke"
                       stroke="#0b0c0f"
@@ -634,16 +634,28 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
         })}
       </div>
 
-      {/* Mobile-only compact 2-line legend below day numbers */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:hidden">
-        <span className="inline-flex items-center gap-1.5 font-medium text-inkMuted">
-          <span className="h-0.5 w-4 rounded-full bg-gradient-to-r from-statusOk via-amber-400 to-red-500" />
-          {t.gustsKey}
-        </span>
-        <span className="inline-flex items-center gap-1.5 font-medium text-sky-300">
-          <span className="h-0.5 w-4 rounded-full bg-sky-400" />
-          {t.sustainedWind}
-        </span>
+      {/* Mobile-only compact 2-line legend + clear threshold range explanations below day numbers */}
+      <div className="space-y-2 text-xs sm:hidden">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span className="inline-flex items-center gap-1.5 font-medium text-inkMuted">
+            <span className="h-0.5 w-4 rounded-full bg-gradient-to-r from-statusOk via-amber-400 to-red-500" />
+            {t.gustsKey}
+          </span>
+          <span className="inline-flex items-center gap-1.5 font-medium text-sky-300">
+            <span className="h-0.5 w-4 rounded-full bg-sky-400" />
+            {t.sustainedWind}
+          </span>
+        </div>
+        <div className="space-y-1 text-[11px] leading-5 text-inkSubtle">
+          <p className="flex items-baseline gap-1.5">
+            <span className="shrink-0 font-mono font-semibold text-orange-400">45–60 {ui.kmh}</span>
+            <span>— {t.delayLineLabel}</span>
+          </p>
+          <p className="flex items-baseline gap-1.5">
+            <span className="shrink-0 font-mono font-semibold text-red-400">60+ {ui.kmh}</span>
+            <span>— {t.diversionLineLabel}</span>
+          </p>
+        </div>
       </div>
 
       {visiblePoints.length > 0 && <p className="hidden text-[11px] text-inkSubtle sm:block">{t.hint}</p>}

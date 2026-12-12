@@ -28,10 +28,10 @@ export default function AboutPage() {
       </Head>
 
       <Layout>
-        <main className="page-shell flex flex-col gap-5 sm:gap-6">
-          <section className="cockpit-card p-5 sm:p-8">
+        <main className="page-shell flex flex-col gap-8 sm:gap-10">
+          <section>
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent">{localize("Madeira Live Cams")}</p>
-            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{localize(content.title)}</h1>
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">{localize(content.title)}</h1>
 
             <div className="mt-5 max-w-3xl space-y-4 text-sm leading-7 text-inkMuted sm:text-base">
               <p>{localize(content.intro)}</p>
@@ -39,9 +39,9 @@ export default function AboutPage() {
             </div>
           </section>
 
-          <section id="contact" className="cockpit-card p-5 sm:p-8">
+          <section id="contact" className="border-t border-hairline pt-8">
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">{localize(content.feedback)}</p>
-            <h2 className="mt-2 text-xl font-semibold text-ink sm:text-2xl">{localize(content.idea)}</h2>
+            <h2 className="mt-2 text-xl font-bold text-ink sm:text-2xl">{localize(content.idea)}</h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-inkMuted">{localize(content.feedbackText)}</p>
             <a href={whatsappUrl} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition hover:bg-accentHover">
               {localize(content.whatsapp)}

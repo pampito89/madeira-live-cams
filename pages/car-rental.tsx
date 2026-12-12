@@ -114,7 +114,7 @@ export default function CarRentalPage() {
           </article>)}
         </section>
         <p className="mt-4 text-sm leading-6 text-inkMuted">На фото показані моделі авто, доступні для оренди. Комплектація та незначні деталі можуть відрізнятися.</p>
-        <section id="rental-contact" aria-labelledby="contact-title" className="mt-10 scroll-mt-24 rounded-3xl border border-hairline bg-surface1 p-5 shadow-sm sm:p-8">
+        <section id="rental-contact" aria-labelledby="contact-title" className="mt-10 scroll-mt-24 border-t border-hairline pt-8">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold uppercase tracking-widest text-accent">Зв’язок українською</p>
             <h2 id="contact-title" className="mt-2 text-2xl font-bold text-ink sm:text-3xl">Запитайте про вільні дати</h2>

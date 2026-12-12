@@ -84,7 +84,7 @@ export default function PopularTrailsLoadChart({ siteLocale, linkLocale, initial
   }, [initialData]);
 
   return (
-    <section className="cockpit-card p-4 sm:p-6 space-y-3.5" aria-labelledby="popular-trails-load-title">
+    <section className="space-y-3.5" aria-labelledby="popular-trails-load-title">
       {/* Header */}
       <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
         <div>
