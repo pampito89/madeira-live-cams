@@ -23,10 +23,13 @@ export default function PicoSunriseForecastSection() {
   const text = messages.weatherGuide;
 
   function sunriseRating(day: SunriseDay, hint: SummitCloudHint | null) {
-    const clear = hint !== 'fogRisk' && day.midClouds === 0 && day.highClouds === 0 && day.lowClouds <= 70 && day.rainChance === 0;
-    if (clear && day.windSpeed <= 5) return { ...text.ratings.excellent, className: 'border-statusOk/40 bg-statusOk/15 text-[#6ee787]', icon: '☀️' };
+    if ([day.summitCloud, day.lowClouds, day.midClouds, day.highClouds, day.rainChance, day.windSpeed].includes(null)) {
+      return { title: ui.unavailable, description: ui.unavailable, className: 'border-hairlineStrong text-inkMuted', icon: '—' };
+    }
+    const clear = hint !== 'fogRisk' && day.midClouds === 0 && day.highClouds === 0 && day.lowClouds! <= 70 && day.rainChance === 0;
+    if (clear && day.windSpeed! <= 5) return { ...text.ratings.excellent, className: 'border-statusOk/40 bg-statusOk/15 text-[#6ee787]', icon: '☀️' };
     if (clear) return { ...text.ratings.good, className: 'border-accent/40 bg-accent/15 text-ink', icon: '🌤️' };
-    if (day.rainChance > 0) return { ...text.ratings.cloudyRisk, className: 'border-amber-500/40 bg-amber-500/15 text-amber-300', icon: '🌧️' };
+    if (day.rainChance! > 0) return { ...text.ratings.cloudyRisk, className: 'border-amber-500/40 bg-amber-500/15 text-amber-300', icon: '🌧️' };
     return { ...text.ratings.mixed, className: 'border-hairlineStrong bg-surface2 text-inkMuted', icon: '☁️' };
   }
 
@@ -34,10 +37,7 @@ export default function PicoSunriseForecastSection() {
     const controller = new AbortController();
     async function loadForecast() {
       try {
-        const url = 'https://api.open-meteo.com/v1/forecast?latitude=32.7352&longitude=-16.928'
-          + '&hourly=cloud_cover_low,cloud_cover_mid,cloud_cover_high,cloud_cover_850hPa,cloud_cover_800hPa,relative_humidity_850hPa,relative_humidity_800hPa,precipitation_probability,wind_speed_10m,wind_direction_10m,pressure_msl'
-          + '&daily=sunrise&forecast_days=12&timezone=GMT';
-        const response = await fetch(url, { signal: controller.signal });
+        const response = await fetch('/api/pico-sunrise', { signal: controller.signal });
         if (!response.ok) throw new Error(text.errorFallback);
         const days = sunriseDays(await response.json());
         if (days.length === 0) throw new Error(text.errorFallback);
@@ -112,15 +112,17 @@ export default function PicoSunriseForecastSection() {
                   </p>
                 )}
 
-                <div className="grid grid-cols-3 divide-x divide-hairline border-t border-hairline bg-surface2/50 text-center">
+                <div className="grid grid-cols-5 divide-x divide-hairline border-t border-hairline bg-surface2/50 text-center">
                   {([
+                    [ui.totalClouds, ui.totalClouds, day.totalClouds],
+                    ['2 000 m', ui.exactCloud, day.cloud2000],
                     [`☁️ ${ui.cloudLayers.low}`, `${localize(text.lowClouds)} (${ui.cloudLayers.low})`, day.lowClouds],
                     [`☁️ ${ui.cloudLayers.mid}`, `${localize(text.midClouds)} (${ui.cloudLayers.mid})`, day.midClouds],
                     [`☁️ ${ui.cloudLayers.high}`, `${localize(text.highClouds)} (${ui.cloudLayers.high})`, day.highClouds],
                   ] as const).map(([label, title, value]) => (
                     <div key={title} className="px-1.5 py-2" title={title}>
                       <p className="whitespace-nowrap text-[11px] font-medium leading-4 text-inkSubtle" aria-hidden="true">{label}</p>
-                      <p className="mt-1 font-mono text-sm font-semibold tabular-nums leading-4 text-ink">{localize(value)}%</p>
+                      <p className="mt-1 font-mono text-sm font-semibold tabular-nums leading-4 text-ink">{value === null ? '—' : `${localize(value)}%`}</p>
                     </div>
                   ))}
                 </div>
@@ -128,17 +130,17 @@ export default function PicoSunriseForecastSection() {
                 <div className="grid grid-cols-3 divide-x divide-hairline border-t border-hairline bg-surface2/30">
                   <div className="flex items-center justify-center gap-1 px-1.5 py-2" title={localize(text.rainChance)}>
                     <span aria-hidden="true">🌧️</span>
-                    <span className="font-mono text-xs font-semibold tabular-nums leading-4 text-ink sm:text-sm">{localize(day.rainChance)}%</span>
+                    <span className="font-mono text-xs font-semibold tabular-nums leading-4 text-ink sm:text-sm">{day.rainChance === null ? '—' : `${localize(day.rainChance)}%`}</span>
                   </div>
                   <div className="flex items-center justify-center gap-1 px-1.5 py-2" title={localize(text.windAtSunrise)}>
                     <span aria-hidden="true">💨</span>
-                    <span className="whitespace-nowrap font-mono text-xs font-semibold tabular-nums leading-4 text-ink sm:text-sm">{localize(day.windSpeed)} {localize(ui.windUnit)}</span>
-                    <span
+                    <span className="whitespace-nowrap font-mono text-xs font-semibold tabular-nums leading-4 text-ink sm:text-sm">{day.windSpeed === null ? '—' : `${localize(day.windSpeed)} ${localize(ui.windUnit)}`}</span>
+                    {day.windDirection !== null && <span
                       className="inline-flex h-4 w-4 shrink-0 items-center justify-center text-sm font-bold leading-none text-accent sm:text-base"
                       style={{ transform: `rotate(${day.windDirection}deg)` }}
                       aria-label={`${day.windDirection}°`}
                       title={`${day.windDirection}°`}
-                    >↑</span>
+                    >↑</span>}
                   </div>
                   <div className="flex items-center justify-center gap-1 px-1.5 py-2" title={ui.pressureLabel}>
                     <span className="whitespace-nowrap font-mono text-xs font-semibold tabular-nums leading-4 text-ink sm:text-sm">
@@ -157,6 +159,7 @@ export default function PicoSunriseForecastSection() {
         <div className="mt-2 grid gap-x-4 gap-y-1.5 sm:grid-cols-2">
           {([
             ['☀️', ui.legend.sunrise],
+            ['2 000 m', ui.exactCloud],
             [`☁️ ${ui.cloudLayers.low}`, ui.legend.lowClouds],
             [`☁️ ${ui.cloudLayers.mid}`, ui.legend.midClouds],
             [`☁️ ${ui.cloudLayers.high}`, ui.legend.highClouds],
@@ -167,6 +170,7 @@ export default function PicoSunriseForecastSection() {
             <p key={label}><span className="font-medium text-inkMuted" aria-hidden="true">{icon}</span> — {label}</p>
           ))}
         </div>
+        <p className="mt-2 text-inkMuted">{ui.cloudMethod}</p>
         <p className="mt-2 text-inkTertiary">
           <span className="mr-1 inline-flex h-4 w-4 items-center justify-center text-base font-bold leading-none text-accent" aria-hidden="true">↑</span>
           {localize(ui.legend.arrow)}

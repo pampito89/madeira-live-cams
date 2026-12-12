@@ -1,0 +1,467 @@
+const $ = (q) => document.querySelector(q),
+  map = $('#map'),
+  ctx = map.getContext('2d'),
+  flow = $('#flow'),
+  ink = flow.getContext('2d'),
+  slider = $('#hour');
+if (!window.frameElement?.dataset.config) {
+  location.replace('/');
+  throw new Error('Embed only');
+}
+const { locale, copy, points } = JSON.parse(window.frameElement.dataset.config);
+document.documentElement.lang = locale;
+document.title = copy.title;
+$('#now').textContent = copy.controls[0];
+['home', 'minus', 'plus', 'play', 'hour'].forEach((id, i) => {
+  const el = $('#' + id);
+  el.title = copy.controls[i + 1];
+  el.setAttribute('aria-label', el.title);
+});
+const speedUnit = locale === 'uk' ? ' км/год' : ' km/h';
+const rainUnit = locale === 'uk' ? ' мм' : ' mm';
+const fmt = new Intl.DateTimeFormat(locale, {
+  hourCycle: 'h23',
+  timeZone: 'Atlantic/Madeira',
+  day: '2-digit',
+  month: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+});
+
+const land = new Image(),
+  raster = document.createElement('canvas'),
+  rc = raster.getContext('2d');
+const nx = (raster.width = 321),
+  ny = (raster.height = 225),
+  dim = nx * ny,
+  U = new Float32Array(dim),
+  V = new Float32Array(dim),
+  Z = new Float32Array(dim);
+const layers = copy.layers,
+  keys = ['cloud_cover_low', 'cloud_cover_mid', 'cloud_cover_high', 'wind_speed_10m', 'rain'];
+const svg = [
+  '<path d="M2 7H17Q21 7 20 4Q19 1 16 3M1 12H23M4 17H16Q21 17 19 21Q17 23 15 21"/>',
+  '<path d="M5 14Q-1 10 5 7Q8 -1 16 6Q24 5 22 13H5M7 17L5 21M13 17L11 21M19 17L17 21"/>',
+];
+let mode = 3,
+  data = null,
+  offline = true,
+  k = 0,
+  W,
+  H,
+  S,
+  ox,
+  oy,
+  zoom = 1,
+  dx = 0,
+  dy = 0,
+  spot = null,
+  timer,
+  particles = [];
+const dirs = copy.direction.split(' ');
+const xy = points.map((p) => [(p[2] + 16.921) * 93.5, (32.75 - p[1]) * 111]);
+const labels = [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  [-17.104, 32.68, 'Ponta do Sol'],
+  [-16.97, 32.65, 'Câmara de Lobos'],
+  [-16.78, 32.688, 'Santa Cruz'],
+  [-17.24, 32.81, 'Ponta do Pargo'],
+  [-16.735, 32.74, 'Caniçal'],
+  [-16.91, 32.677, 'Monte'],
+  [-17.11, 32.82, 'Seixal'],
+  [-17.06, 32.756, 'Bica da Cana'],
+].map((i) => {
+  const el = document.createElement('span');
+  $('#names').append(el);
+  return Number.isInteger(i)
+    ? [...xy[i], points[i][0], el]
+    : [(i[0] + 16.921) * 93.5, (32.75 - i[1]) * 111, i[2], el];
+});
+layers.forEach((name, i) => {
+  const b = document.createElement('button');
+  b.innerHTML =
+    name +
+    '<svg viewBox="0 0 25 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' +
+    (i < 3
+      ? '<path transform="translate(0 ' +
+        (8 - i * 4) +
+        ')" d="M5 13Q-1 9 5 6Q9 -1 16 5Q24 4 22 13Z"/><path opacity=".6" d="M2 23H23"/>'
+      : svg[i - 3]) +
+    '</svg>';
+  b.onclick = () => {
+    mode = i;
+    draw();
+  };
+  $('nav').append(b);
+});
+const weights = [],
+  ids = [];
+for (let j = 0; j < dim; j++) {
+  const x = (j % nx) * 0.5 - 80,
+    y = Math.floor(j / nx) * 0.5 - 56;
+  let sum = 0;
+  for (let i = 0; i < xy.length; i++) {
+    const d = (x - xy[i][0]) ** 2 + (y - xy[i][1]) ** 2;
+    if (d > 900) continue;
+    const w = (1 - d / 900) ** 2 / (1 + d) ** 1.25;
+    weights.push(w);
+    ids.push(i);
+    sum += w;
+  }
+  for (let l = weights.length - 1; l >= 0 && ids[l] !== -1; l--) weights[l] /= sum;
+  ids.push(-1);
+  weights.push(0);
+}
+const ramps = [
+  [
+    [0, '27486a'],
+    [20, '466d8a'],
+    [40, '7897ab'],
+    [60, 'a3b8c5'],
+    [80, 'c8d6dd'],
+    [100, 'f9faf7'],
+  ],
+  [
+    [0, '413076'],
+    [5, '395990'],
+    [10, '228fb1'],
+    [15, '22ad96'],
+    [20, '6bb96c'],
+    [30, 'ebce50'],
+    [40, 'ed8048'],
+    [60, 'bd3864'],
+  ],
+  [
+    [0, '243c59'],
+    [0.1, '316f9d'],
+    [0.5, '28aed2'],
+    [1, '33c494'],
+    [2, '9fce50'],
+    [5, 'efc746'],
+    [10, 'f06c46'],
+    [20, 'c43689'],
+  ],
+];
+function color(r, v) {
+  let j = 1;
+  while (j < r.length - 1 && r[j][0] < v) j++;
+  const [a, c] = r[j - 1],
+    [b, d] = r[j],
+    f = Math.min(1, (v - a) / (b - a));
+  return [0, 2, 4].map(
+    (i) => parseInt(c.slice(i, i + 2), 16) * (1 - f) + parseInt(d.slice(i, i + 2), 16) * f,
+  );
+}
+function sample(arr, x, y) {
+  x = (x + 80) * 2;
+  y = (y + 56) * 2;
+  if (x < 0 || y < 0 || x >= nx - 1 || y >= ny - 1) return NaN;
+  const j = Math.floor(y) * nx + Math.floor(x),
+    u = x % 1,
+    v = y % 1;
+  return (arr[j] * (1 - u) + arr[j + 1] * u) * (1 - v) + (arr[j + nx] * (1 - u) + arr[j + nx + 1] * u) * v;
+}
+function draw() {
+  if (!data) return;
+  const times = data[0].hourly.time,
+    base = Math.max(
+      0,
+      Math.min(times.length - 49, Math.floor((Date.now() - Date.parse(times[0] + 'Z')) / 3600000)),
+    );
+  k = base + Number(slider.value);
+  const date = (i) => fmt.format(new Date(times[i] + 'Z'));
+  $('#stamp').innerHTML = date(k) + '<small>Madeira</small>';
+  $('#ticks').innerHTML = Array.from(
+    { length: 9 },
+    (_, i) => '<span>' + date(base + 6 * i).slice(-5) + '</span>',
+  ).join('');
+  $('#status').textContent = offline ? copy.error : copy.forecast + ' · Open-Meteo';
+  document.querySelectorAll('nav button').forEach((el, i) => {
+    el.classList.toggle('active', mode === i);
+    el.setAttribute('aria-pressed', mode === i);
+  });
+  const ramp = ramps[mode < 3 ? 0 : mode - 2];
+  $('#bar').style.background = 'linear-gradient(90deg,' + ramp.map((a) => '#' + a[1]).join(',') + ')';
+  $('#scale').innerHTML = ramp.map((a) => '<span>' + a[0] + '</span>').join('');
+  $('#unit').textContent =
+    layers[mode] +
+    ' · ' +
+    (mode < 3
+      ? ['0–2', '2–6', '≥6'][mode] + (locale === 'uk' ? ' км' : ' km') + ' · ' + copy.maximum + ' (%)'
+      : mode === 3
+        ? (locale === 'uk' ? '10 м · ' : '10 m · ') + speedUnit
+        : rainUnit + (locale === 'uk' ? '/год' : '/h'));
+  const rows = data.map(({ hourly: h }) => {
+    const a = (h.wind_direction_10m[k] * Math.PI) / 180,
+      s = h.wind_speed_10m[k];
+    return [-s * Math.sin(a), s * Math.cos(a), h[keys[mode]][k]];
+  });
+  const pic = rc.createImageData(nx, ny);
+  let ptr = 0;
+  for (let j = 0; j < dim; j++) {
+    let u = 0,
+      v = 0,
+      z = 0,
+      sum = 0;
+    while (ids[ptr] !== -1) {
+      const row = rows[ids[ptr]],
+        w = weights[ptr++];
+      u += row[0] * w;
+      v += row[1] * w;
+      if (Number.isFinite(row[2])) {
+        z += row[2] * w;
+        sum += w;
+      }
+    }
+    ptr++;
+    U[j] = u;
+    V[j] = v;
+    Z[j] = mode === 3 ? Math.hypot(u, v) : sum ? z / sum : NaN;
+    pic.data.set(color(ramp, Z[j]), j * 4);
+    pic.data[j * 4 + 3] = Number.isFinite(Z[j]) ? 255 : 0;
+  }
+  rc.putImageData(pic, 0, 0);
+  paint();
+}
+function reading(x, y, full) {
+  const exact = xy.findIndex(([a, b]) => Math.hypot(x - a, y - b) < 0.001);
+  const v = exact >= 0 ? data[exact].hourly[keys[mode]][k] : sample(Z, x, y);
+  if (!Number.isFinite(v)) return '—';
+  if (mode === 3) {
+    const a = ((Math.atan2(-sample(U, x, y), sample(V, x, y)) * 180) / Math.PI + 360) % 360;
+    return v < 0.5
+      ? copy.calm
+      : full
+        ? v.toFixed(1) +
+          speedUnit +
+          '<small>' +
+          dirs[Math.round(a / 45) % 8] +
+          ' ' +
+          Math.round(a) +
+          '° → ' +
+          dirs[(Math.round(a / 45) + 4) % 8] +
+          '</small>'
+        : Math.round(v) + speedUnit;
+  }
+  return mode < 3 ? Math.round(v) + '%' : v.toFixed(1) + rainUnit;
+}
+function paint() {
+  if (!data) return;
+  const mobile = W < 740;
+  S = Math.min(W / (mobile ? 68 : 86), H / (mobile ? 53 : 50)) * zoom;
+  ox = W * (mobile ? 0.51 : 0.46) + dx;
+  oy = H * 0.49 + dy;
+  ctx.fillStyle = '#21334b';
+  ctx.fillRect(0, 0, W, H);
+  ctx.drawImage(raster, ox - 80.25 * S, oy - 56.25 * S, 160.5 * S, 112.5 * S);
+  if (land.naturalWidth) ctx.drawImage(land, ox - 35.45 * S, oy - 17.8 * S, 70.9 * S, 35.6 * S);
+  const boxes = [];
+  for (const [x, y, name, el] of labels) {
+    const l = ox + x * S,
+      t = oy + y * S;
+    el.innerHTML = name + '<small>' + reading(x, y, false) + '</small>';
+    el.style.left = l + 'px';
+    el.style.top = t + 'px';
+    const b = el.getBoundingClientRect(),
+      hide =
+        b.left < 0 ||
+        b.right > W ||
+        b.top < 65 ||
+        b.bottom > H - 76 ||
+        boxes.some(
+          (a) => b.left < a.right + 7 && b.right > a.left - 7 && b.top < a.bottom + 6 && b.bottom > a.top - 6,
+        );
+    el.style.visibility = hide ? 'hidden' : 'visible';
+    if (!hide) boxes.push(b);
+  }
+  const tip = $('#pick');
+  tip.hidden = !spot;
+  if (spot) {
+    tip.style.left = Math.max(105, Math.min(W - 105, ox + spot[0] * S)) + 'px';
+    tip.style.top = Math.max(85, oy + spot[1] * S) + 'px';
+    tip.innerHTML = reading(...spot, true) + detail(...spot);
+  }
+  ink.clearRect(0, 0, W, H);
+  flow.hidden = mode !== 3;
+}
+function resize() {
+  W = innerWidth;
+  H = innerHeight;
+  for (const c of [map, flow]) {
+    c.width = W;
+    c.height = H;
+  }
+  particles = Array.from({ length: Math.floor((W * H) / 340) }, () => [
+    Math.random() * W,
+    Math.random() * H,
+    Math.random() * 2,
+  ]);
+  draw();
+}
+let visible = true;
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  if (!visible) stop();
+}).observe(map);
+let last = 0;
+function animate(ms) {
+  requestAnimationFrame(animate);
+  if (mode !== 3 || !data || !visible || document.hidden || ms - last < 28) return;
+  const dt = Math.min(0.06, (ms - last) / 1000);
+  last = ms;
+  ink.globalCompositeOperation = 'destination-out';
+  ink.fillStyle = 'rgba(0,0,0,' + (1 - Math.exp(-dt * 3.6)) + ')';
+  ink.fillRect(0, 0, W, H);
+  ink.globalCompositeOperation = 'source-over';
+  ink.strokeStyle = '#ffffffb0';
+  ink.lineWidth = 1.35;
+  ink.lineCap = 'round';
+  ink.beginPath();
+  for (const p of particles) {
+    const x = (p[0] - ox) / S,
+      y = (p[1] - oy) / S,
+      u = sample(U, x, y),
+      v = sample(V, x, y);
+    if (!Number.isFinite(u) || p[0] < 0 || p[0] > W || p[1] < 0 || p[1] > H || (p[2] -= dt) < 0) {
+      p[0] = Math.random() * W;
+      p[1] = Math.random() * H;
+      p[2] = 1 + Math.random() * 2;
+      continue;
+    }
+    const d = dt * 5.7;
+    ink.moveTo(p[0], p[1]);
+    p[0] += u * d;
+    p[1] += v * d;
+    ink.lineTo(p[0], p[1]);
+  }
+  ink.stroke();
+}
+function scale(f, x = W / 2, y = H / 2) {
+  const n = Math.max(1, Math.min(6, zoom * f)),
+    ratio = n / zoom;
+  dx += (x - ox) * (1 - ratio);
+  dy += (y - oy) * (1 - ratio);
+  zoom = n;
+  map.style.touchAction = zoom > 1 ? 'none' : 'pan-y';
+  clamp();
+}
+function clamp() {
+  dx = Math.min(W * zoom * 0.36, Math.max(-W * zoom * 0.36, dx));
+  dy = Math.min(H * zoom * 0.33, Math.max(-H * zoom * 0.33, dy));
+  paint();
+}
+$('#plus').onclick = () => scale(1.3);
+$('#minus').onclick = () => scale(1 / 1.3);
+$('#home').onclick = () => {
+  zoom = 1;
+  map.style.touchAction = 'pan-y';
+  dx = dy = 0;
+  spot = null;
+  paint();
+};
+map.onwheel = (e) => {
+  if (!e.ctrlKey && !e.metaKey) return;
+  e.preventDefault();
+  scale(Math.exp(-e.deltaY * 0.001), e.clientX, e.clientY);
+};
+const pointers = new Map();
+let moved = false;
+map.onpointerdown = (e) => {
+  map.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, e);
+  moved = pointers.size > 1;
+};
+map.onpointermove = (e) => {
+  const a = pointers.get(e.pointerId);
+  if (!a) return;
+  const b = [...pointers.values()].find((t) => t !== a);
+  if (b) {
+    const dist = (t) => Math.hypot(t.clientX - b.clientX, t.clientY - b.clientY);
+    scale(dist(e) / Math.max(1, dist(a)), (e.clientX + b.clientX) / 2, (e.clientY + b.clientY) / 2);
+  } else {
+    let x = e.clientX - a.clientX,
+      y = e.clientY - a.clientY;
+    if (!moved && Math.hypot(x, y) < 4) return;
+    moved = true;
+    dx += x;
+    dy += y;
+    clamp();
+  }
+  pointers.set(e.pointerId, e);
+};
+map.onpointercancel = (e) => pointers.delete(e.pointerId);
+map.onpointerup = (e) => {
+  pointers.delete(e.pointerId);
+  if (!moved) {
+    spot = [(e.clientX - ox) / S, (e.clientY - oy) / S];
+    const nearest = xy.slice(0, 7).find(([a, b]) => Math.hypot(a - spot[0], b - spot[1]) * S < 24);
+    if (nearest) spot = nearest;
+    paint();
+  }
+};
+function stop() {
+  clearInterval(timer);
+  timer = null;
+  $('#play').textContent = '▶';
+}
+$('#play').onclick = () => {
+  if (timer) return stop();
+  $('#play').textContent = 'Ⅱ';
+  timer = setInterval(() => {
+    slider.value = (+slider.value + 1) % 49;
+    draw();
+  }, 850);
+};
+slider.oninput = () => {
+  stop();
+  draw();
+};
+function detail(x, y) {
+  if (mode > 2) return '';
+  const i = xy.findIndex(([a, b]) => a === x && b === y);
+  if (i < 0) return '';
+  const h = data[i].hourly;
+  const pct = (value) => (Number.isFinite(value) ? value + '%' : '—');
+  return (
+    '<small>' +
+    points[i][0] +
+    (locale === 'uk' ? ' · 2 000 м · ' : ' · 2 000 m · ') +
+    pct(h.cloud_2000m[k]) +
+    '</small><small>' +
+    copy.total +
+    ' ' +
+    pct(h.cloud_cover[k]) +
+    '</small>'
+  );
+}
+async function refresh() {
+  try {
+    const d = await (await fetch('/api/weather-map', { signal: AbortSignal.timeout(35000) })).json();
+    if (d.length !== points.length) throw Error();
+    data = d;
+    offline = false;
+  } catch {
+    offline = true;
+    $('#status').textContent = copy.error;
+  }
+  draw();
+}
+$('#now').onclick = () => {
+  stop();
+  slider.value = 0;
+  draw();
+  refresh();
+};
+land.onload = paint;
+land.src = './relief.webp';
+resize();
+addEventListener('resize', resize);
+requestAnimationFrame(animate);
+refresh();
+setInterval(refresh, 900000);

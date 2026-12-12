@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Madeira</title>
+    <link rel="stylesheet" href="./map.css" />
+  </head>
+  <body>
+    <canvas id="map"></canvas><canvas id="flow"></canvas>
+    <div id="names"></div>
+    <div id="pick" hidden></div>
+    <header>
+      <svg width="42" height="42" viewBox="0 0 44 44" fill="none" stroke="#ffca66" stroke-width="3">
+        <path d="M1 33L15 10L22 22L31 6L43 33H1M15 33L22 22" />
+      </svg>
+      <div><strong>Madeira</strong><small id="status">…</small></div>
+    </header>
+    <aside><button id="home">⌖</button><button id="minus">−</button><button id="plus">+</button></aside>
+    <nav></nav>
+    <div id="legend">
+      <span id="unit"></span>
+      <div id="bar"></div>
+      <div id="scale"></div>
+    </div>
+    <address><a href="https://open-meteo.com/">Open-Meteo</a> · Copernicus DEM</address>
+    <footer>
+      <button id="play">▶</button>
+      <div id="stamp"></div>
+      <section>
+        <input id="hour" type="range" min="0" max="48" value="0" />
+        <div id="ticks"></div>
+      </section>
+      <button id="now"></button>
+    </footer>
+    <script src="./map.js"></script>
+  </body>
+</html>
