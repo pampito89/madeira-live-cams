@@ -21,9 +21,10 @@ const summary = load('lib/popularTrailsLoad.ts', {
   './simplifica': {},
   './trailAvailability': trailDates,
 });
+const { madeiraTodayUi } = load('lib/i18n/madeiraTodayUi.ts');
 const chart = load('components/PopularTrailsLoadChart.tsx', {
-  'next/link': ({ children }) => React.createElement('a', {}, children),
-  '../lib/i18n/madeiraTodayUi': load('lib/i18n/madeiraTodayUi.ts'),
+  'next/link': ({ href, locale, children }) => React.createElement('a', { href, 'data-locale': locale }, children),
+  '../lib/i18n/madeiraTodayUi': { madeiraTodayUi },
 }).default;
 const date = '2026-12-12';
 const slot = (start, end, visitor) => ({ date, start, end, percentages: { visitor, resident: 100, operator: 50 } });
@@ -32,7 +33,7 @@ const example = { date, error: false, checkedAt: '2026-12-12T08:30:01Z', slots: 
   slot('09:30', '10:00', 100), slot('10:00', '10:30', null),
 ] };
 
-test('shows every reported slot, but daily usage excludes started and unknown slots', () => {
+test('keeps every reported slot in the data, but daily usage excludes started and unknown slots', () => {
   const result = summary.summarizeDay(example, date, '08:30');
   assert.equal(result.slots.length, 5);
   assert.deepEqual(result.slots.map(({ passed }) => passed), [true, true, false, false, false]);
@@ -42,19 +43,36 @@ test('shows every reported slot, but daily usage excludes started and unknown sl
   assert.equal(result.peakStart, '09:00');
 });
 
-test('after closing, all time windows still appear on the Ukrainian home chart', () => {
-  const row = summary.summarizeDay(example, date, '18:30');
-  assert.equal(row.avgPct, null);
-  const markup = renderToStaticMarkup(React.createElement(chart, {
-    siteLocale: 'uk', linkLocale: 'uk', initialData: {
+function renderChart(locale, row) {
+  return renderToStaticMarkup(React.createElement(chart, {
+    siteLocale: locale, linkLocale: locale, initialData: {
       updatedAt: example.checkedAt, startDate: date, dates: [date], source: trailDates.BOOKING_URL,
       trails: [{ ...summary.POPULAR_SIMPLIFICA_TRAILS[0], available: true, days: [row] }],
     },
   }));
-  assert.match(markup, /Усі слоти · час Мадейри/);
-  assert.equal((markup.match(/Час минув/g) || []).length, 5);
-  assert.match(markup, /08:00–08:30/);
-  assert.match(markup, /10:00–10:30/);
+}
+
+test('the homepage keeps the daily overview and links to the full calendar in every locale', () => {
+  const row = summary.summarizeDay(example, date, '08:30');
+  for (const [locale, ui] of Object.entries(madeiraTodayUi)) {
+    const markup = renderChart(locale, { ...row, cached: true });
+    assert.ok(markup.includes(renderToStaticMarkup(React.createElement(React.Fragment, null, ui.trailsLoad.title))), locale);
+    assert.ok(markup.includes(renderToStaticMarkup(React.createElement(React.Fragment, null, ui.trailsLoad.cachedSlotsLabel))), locale);
+    assert.ok(markup.includes(renderToStaticMarkup(React.createElement(React.Fragment, null, ui.trailsLoad.allSlotsBtn))), locale);
+    assert.ok(markup.includes(`href="/trail-availability" data-locale="${locale}"`), locale);
+    assert.match(markup, /aria-pressed/);
+    assert.match(markup, />50%<\/strong>/);
+    assert.doesNotMatch(markup, /08:00–08:30|10:00–10:30/);
+  }
+});
+
+test('the homepage shows an ended day without duplicating time windows', () => {
+  const row = summary.summarizeDay(example, date, '18:30');
+  assert.equal(row.slots.length, 5);
+  assert.equal(row.avgPct, null);
+  const markup = renderChart('uk', row);
+  assert.ok(markup.includes(madeiraTodayUi.uk.trailsLoad.noOpenSlots));
+  assert.doesNotMatch(markup, /Усі слоти · час Мадейри|Час минув|08:00–08:30/);
 });
 
 test('an upstream failure is not counted as an empty booking day', () => {

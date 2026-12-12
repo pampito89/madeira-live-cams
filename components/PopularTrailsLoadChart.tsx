@@ -185,6 +185,7 @@ export default function PopularTrailsLoadChart({ siteLocale, linkLocale, initial
                   {selected.trail.code} · {trailLabel(selected.trail)}
                 </span>
                 <span className="text-inkSubtle">{formatDayHeader(selected.day.date, ui.intlLocale).full}</span>
+                {selected.day.cached && <span className="text-inkSubtle">{t.cachedSlotsLabel}</span>}
               </div>
               <div className="flex flex-wrap items-center gap-3 font-mono text-xs tabular-nums">
                 {selected.day.avgPct !== null ? (
@@ -276,25 +277,6 @@ export default function PopularTrailsLoadChart({ siteLocale, linkLocale, initial
               ))}
             </div>
           </div>
-          {selected && selected.day.slots?.length > 0 && (
-            <div className="space-y-2 rounded-lg border border-hairline bg-surface2 px-3 py-2.5">
-              <h3 className="text-xs font-semibold text-ink">
-                {t.slotListLabel} · {selected.trail.code} · {trailLabel(selected.trail)} · {formatDayHeader(selected.day.date, ui.intlLocale).full}
-              </h3>
-              {selected.day.cached && <p className="text-xs text-inkSubtle">{t.cachedSlotsLabel}</p>}
-              <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-6">
-                {selected.day.slots.map((slot, index) => (
-                  <li key={`${slot.start}-${slot.end}-${index}`} className="rounded border border-hairline px-2 py-1 text-[11px]">
-                    <span className="block font-mono tabular-nums text-ink">{slot.start}–{slot.end}</span>
-                    <span className="text-inkSubtle">
-                      {slot.passed ? t.passedSlotLabel : slot.loadPct === null ? t.noDayData :
-                        `${t.slotLoadLabel}: ${new Intl.NumberFormat(ui.intlLocale, { maximumFractionDigits: 1 }).format(slot.loadPct)}%`}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </>
       )}
     </section>

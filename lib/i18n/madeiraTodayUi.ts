@@ -96,9 +96,6 @@ export type MadeiraTodayUi = {
     peakLabel: string;
     noOpenSlots: string;
     noDayData: string;
-    slotListLabel: string;
-    slotLoadLabel: string;
-    passedSlotLabel: string;
     cachedSlotsLabel: string;
     trailCol: string;
     trailNames: Record<number, string>;
@@ -223,9 +220,6 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       peakLabel: 'Peak',
       noOpenSlots: "No remaining time slots",
       noDayData: "No data",
-      slotListLabel: "All time slots · Madeira time",
-      slotLoadLabel: "Booked",
-      passedSlotLabel: "Passed",
       cachedSlotsLabel: "Showing the last successful update.",
       trailCol: 'Trail',
       trailNames: {
@@ -354,9 +348,6 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       peakLabel: 'Pico',
       noOpenSlots: "Sem horários restantes",
       noDayData: "Sem dados",
-      slotListLabel: "Todos os horários · hora da Madeira",
-      slotLoadLabel: "Ocupação",
-      passedSlotLabel: "Já passou",
       cachedSlotsLabel: "A mostrar a última atualização disponível.",
       trailCol: 'Trilho',
       trailNames: {
@@ -485,9 +476,6 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       peakLabel: 'Spitze',
       noOpenSlots: "Keine verbleibenden Zeitfenster",
       noDayData: "Keine Daten",
-      slotListLabel: "Alle Zeitfenster · Madeira-Ortszeit",
-      slotLoadLabel: "Auslastung",
-      passedSlotLabel: "Vorbei",
       cachedSlotsLabel: "Letzte erfolgreiche Aktualisierung.",
       trailCol: 'Route',
       trailNames: {
@@ -616,9 +604,6 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       peakLabel: 'Pic',
       noOpenSlots: "Aucun créneau restant",
       noDayData: "Pas de données",
-      slotListLabel: "Tous les créneaux · heure de Madère",
-      slotLoadLabel: "Occupé",
-      passedSlotLabel: "Passé",
       cachedSlotsLabel: "Dernière mise à jour disponible.",
       trailCol: 'Sentier',
       trailNames: {
@@ -747,9 +732,6 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       peakLabel: 'Pico',
       noOpenSlots: "No quedan franjas horarias",
       noDayData: "Sin datos",
-      slotListLabel: "Todos los horarios · hora de Madeira",
-      slotLoadLabel: "Ocupación",
-      passedSlotLabel: "Pasado",
       cachedSlotsLabel: "Última actualización disponible.",
       trailCol: 'Ruta',
       trailNames: {
@@ -878,9 +860,6 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       peakLabel: 'Szczyt',
       noOpenSlots: "Brak pozostałych terminów",
       noDayData: "Brak danych",
-      slotListLabel: "Wszystkie terminy · czas Madery",
-      slotLoadLabel: "Zajętość",
-      passedSlotLabel: "Minął",
       cachedSlotsLabel: "Ostatnia dostępna aktualizacja.",
       trailCol: 'Szlak',
       trailNames: {
@@ -1009,9 +988,6 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       peakLabel: 'Пік',
       noOpenSlots: "На цей день слотів більше немає",
       noDayData: "Немає даних",
-      slotListLabel: "Усі слоти · час Мадейри",
-      slotLoadLabel: "Зайнято",
-      passedSlotLabel: "Час минув",
       cachedSlotsLabel: "Показано останні успішно завантажені дані.",
       trailCol: 'Маршрут',
       trailNames: {
