@@ -13,6 +13,16 @@ import {
   type SunriseDay,
 } from '../lib/sunriseTime';
 
+const sunriseTravelNote = {
+  en: "Check clouds, rain and wind before planning an early mountain visit.",
+  pt: "Verifique nuvens, chuva e vento antes de sair cedo.",
+  de: "Prüfen Sie Wolken, Regen und Wind vor der frühen Abfahrt.",
+  fr: "Vérifiez nuages, pluie et vent avant de partir tôt.",
+  es: "Comprueba nubes, lluvia y viento antes de salir temprano.",
+  pl: "Sprawdź zachmurzenie, deszcz i wiatr przed zaplanowaniem wczesnego wyjazdu w góry.",
+  uk: "Перевіряйте хмарність, дощ і вітер перед ранньою поїздкою в гори.",
+} as const;
+
 type ForecastState = { loading: boolean; error: string | null; days: SunriseDay[] };
 
 export default function PicoSunriseForecastSection() {
@@ -53,16 +63,17 @@ export default function PicoSunriseForecastSection() {
   return (
     <section
       id="sunrise-forecast"
+      tabIndex={-1}
       aria-labelledby="pico-sunrise-heading"
       data-testid="pico-sunrise-forecast"
-      className="space-y-4"
+      className="scroll-mt-24 space-y-4"
     >
       <div className="space-y-1">
         <p className="text-xs font-medium uppercase tracking-wider text-accent">{localize(text.eyebrow)}</p>
         <h2 id="pico-sunrise-heading" className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
           {localize(text.title)}
         </h2>
-        <p className="max-w-3xl text-sm leading-6 text-inkMuted">{localize(text.intro)}</p>
+        <p className="max-w-3xl text-sm leading-6 text-inkMuted">{sunriseTravelNote[siteLocale]}</p>
       </div>
 
       {forecast.loading && (

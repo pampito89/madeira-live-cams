@@ -22,7 +22,9 @@ export type PopularTrailDayLoad = {
   peakPct: number | null;
   peakStart: string | null;
   slotsCount: number;
+  slots: { start: string; end: string; loadPct: number | null; passed: boolean }[];
   error: boolean;
+  cached?: boolean;
 };
 
 export type PopularTrailLoadRow = PopularTrailMeta & {
@@ -38,7 +40,8 @@ export type PopularTrailsLoadPayload = {
   trails: PopularTrailLoadRow[];
 };
 
-const CACHE_TTL_MS = 15 * 60_000;
+const CACHE_TTL_MS = 2 * 60_000;
+const RETRY_TTL_MS = 20_000;
 let cached: { startDate: string; expiresAt: number; data: PopularTrailsLoadPayload } | null = null;
 let pending: Promise<PopularTrailsLoadPayload> | null = null;
 
@@ -51,24 +54,29 @@ function madeiraNowTime(now = new Date()): string {
   }).format(now);
 }
 
-function summarizeDay(day: TrailDay, today: string, nowTime: string): PopularTrailDayLoad {
-  if (day.error) {
-    return { date: day.date, avgPct: null, peakPct: null, peakStart: null, slotsCount: 0, error: true };
-  }
-  // SIMplifica reports remaining availability % (100% = completely free, 0% = sold out).
-  // Convert to booked load % = 100 - available%. For today, ignore slots that already passed.
-  const visitorSlots = day.slots
-    .filter(slot => day.date > today || slot.start > nowTime)
-    .map(slot => {
-      const avail = slot.percentages.visitor;
-      if (typeof avail !== 'number' || !Number.isFinite(avail)) return null;
-      return { start: slot.start, loadPct: Math.max(0, Math.min(100, 100 - avail)) };
-    })
-    .filter((entry): entry is { start: string; loadPct: number } => entry !== null);
+function emptyDay(date: string, error: boolean): PopularTrailDayLoad {
+  return { date, avgPct: null, peakPct: null, peakStart: null, slotsCount: 0, slots: [], error };
+}
 
-  if (visitorSlots.length === 0) {
-    return { date: day.date, avgPct: null, peakPct: null, peakStart: null, slotsCount: 0, error: false };
-  }
+export function summarizeDay(day: TrailDay, today: string, nowTime: string): PopularTrailDayLoad {
+  if (day.error) return emptyDay(day.date, true);
+
+  const slots = day.slots.map(slot => {
+    const avail = slot.percentages.visitor;
+    return {
+      start: slot.start,
+      end: slot.end,
+      loadPct: typeof avail === 'number' && Number.isFinite(avail) ? Math.max(0, Math.min(100, 100 - avail)) : null,
+      passed: day.date < today || (day.date === today && slot.start <= nowTime),
+    };
+  });
+
+  // Preserve the full schedule for the selected date, but do not count elapsed
+  // slots (or unknown availability) towards the remaining day's average.
+  const visitorSlots = slots.filter(
+    (slot): slot is typeof slot & { loadPct: number } => !slot.passed && slot.loadPct !== null,
+  );
+  if (visitorSlots.length === 0) return { ...emptyDay(day.date, false), slots };
 
   let sum = 0;
   let peak = visitorSlots[0];
@@ -82,6 +90,7 @@ function summarizeDay(day: TrailDay, today: string, nowTime: string): PopularTra
     peakPct: Math.round(peak.loadPct),
     peakStart: peak.start,
     slotsCount: visitorSlots.length,
+    slots,
     error: false,
   };
 }
@@ -89,7 +98,6 @@ function summarizeDay(day: TrailDay, today: string, nowTime: string): PopularTra
 export async function getPopularTrailsLoad(): Promise<PopularTrailsLoadPayload> {
   const now = new Date();
   const startDate = madeiraDate(now);
-  const nowTime = madeiraNowTime(now);
   if (cached && cached.startDate === startDate && Date.now() < cached.expiresAt) {
     return cached.data;
   }
@@ -109,13 +117,14 @@ export async function getPopularTrailsLoad(): Promise<PopularTrailsLoadPayload> 
     const pairs = activeTrails.flatMap(meta => dates.map(date => ({ resourceId: meta.id, date })));
     const dayMap = await getDaysBatch(pairs, 12).catch(() => new Map<string, TrailDay>());
 
+    const nowTime = madeiraNowTime();
     const trails: PopularTrailLoadRow[] = POPULAR_SIMPLIFICA_TRAILS.map(meta => {
       const isAvailable = activeTrails.some(t => t.id === meta.id);
       if (!isAvailable) {
         return {
           ...meta,
           available: false,
-          days: dates.map(date => ({ date, avgPct: null, peakPct: null, peakStart: null, slotsCount: 0, error: false })),
+          days: dates.map(date => emptyDay(date, false)),
         };
       }
       return {
@@ -124,7 +133,7 @@ export async function getPopularTrailsLoad(): Promise<PopularTrailsLoadPayload> 
         days: dates.map(date => {
           const day = dayMap.get(`${meta.id}/${date}`);
           if (!day) {
-            return { date, avgPct: null, peakPct: null, peakStart: null, slotsCount: 0, error: true };
+            return emptyDay(date, true);
           }
           return summarizeDay(day, startDate, nowTime);
         }),
@@ -139,10 +148,10 @@ export async function getPopularTrailsLoad(): Promise<PopularTrailsLoadPayload> 
       trails,
     };
 
-    const hasAnyData = trails.some(t => t.days.some(d => d.avgPct !== null));
+    const incomplete = trails.some(t => t.days.some(d => d.error));
     cached = {
       startDate,
-      expiresAt: Date.now() + (hasAnyData ? CACHE_TTL_MS : 60_000),
+      expiresAt: Date.now() + (incomplete ? RETRY_TTL_MS : CACHE_TTL_MS),
       data: payload,
     };
     return payload;

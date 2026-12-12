@@ -7,6 +7,7 @@ import type { NearbyItem, NearbyLinksData } from '../lib/nearbyLinks';
 type Props = {
   nearby?: NearbyLinksData;
   variant: 'camera' | 'location';
+  cameraHeadingId?: string;
 };
 
 const copy: Record<Locale, {
@@ -33,13 +34,13 @@ function formatDistance(distanceKm: number, locale: Locale): string {
   return `${formatted} ${labels.km}`;
 }
 
-function LinkList({ heading, items, icon }: { heading: string; items: NearbyItem[]; icon: string }) {
+function LinkList({ heading, items, icon, headingId }: { heading: string; items: NearbyItem[]; icon: string; headingId?: string }) {
   const { translate: localize, language } = useText();
   const { locale, siteLocale } = useMessages();
   if (!items.length) return null;
   return (
     <div className="space-y-3">
-      <h2 className="text-lg font-semibold tracking-tight text-ink sm:text-xl">{heading}</h2>
+      <h2 id={headingId} tabIndex={headingId ? -1 : undefined} className="scroll-mt-24 text-lg font-semibold tracking-tight text-ink sm:text-xl">{heading}</h2>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map(item => (
           <li key={item.href} className="min-w-0">
@@ -68,7 +69,7 @@ function LinkList({ heading, items, icon }: { heading: string; items: NearbyItem
   );
 }
 
-export default function NearbyLinks({ nearby, variant }: Props) {
+export default function NearbyLinks({ nearby, variant, cameraHeadingId }: Props) {
   const { siteLocale } = useMessages();
   if (!nearby || (!nearby.cameras.length && !nearby.locations.length)) return null;
   const labels = copy[siteLocale];
@@ -77,7 +78,7 @@ export default function NearbyLinks({ nearby, variant }: Props) {
     <nav aria-label={cameraFirst ? labels.exploreAround : labels.nearbyPlaces} className={variant === 'camera' ? 'mt-8 space-y-6' : 'space-y-6'}>
       {cameraFirst ? (
         <>
-          <LinkList heading={labels.nearbyCameras} items={nearby.cameras} icon="◉" />
+          <LinkList heading={labels.nearbyCameras} items={nearby.cameras} icon="◉" headingId={cameraHeadingId} />
           <LinkList heading={labels.exploreAround} items={nearby.locations} icon="⌖" />
         </>
       ) : (
