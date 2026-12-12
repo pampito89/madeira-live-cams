@@ -240,35 +240,16 @@ export default function AirportWindChart({ days, hourly, warnings, uk }: Props) 
 
   const yTicks = [0, 30, 45, 60].concat(yMax >= 80 ? [80] : []);
 
-  const worstDay = useMemo(() => {
-    if (days.length === 0) return null;
-    return days.reduce((worst, cur) => (cur.windKmh > worst.windKmh ? cur : worst), days[0]);
-  }, [days]);
-
-  const maxSustainedWeek = useMemo(() => {
-    let m = 0;
-    for (const d of days) {
-      if (d.sustainedMaxKmh > m) m = d.sustainedMaxKmh;
-    }
-    return m;
-  }, [days]);
-
-  const insuranceRisk: 'high' | 'medium' | 'low' = useMemo(() => {
-    if (hasStormAlert || (worstDay && worstDay.windKmh >= 60) || maxSustainedWeek >= 40) return 'high';
-    if ((worstDay && worstDay.windKmh >= 45) || maxSustainedWeek >= 32) return 'medium';
-    return 'low';
-  }, [hasStormAlert, worstDay, maxSustainedWeek]);
-
   return (
     <section className="cockpit-card p-4 sm:p-5 space-y-3.5">
       {/* Header + View Switcher */}
       <div className="flex flex-col justify-between gap-2.5 sm:flex-row sm:items-center">
         <div>
           <div className="text-[11px] font-medium uppercase tracking-wider text-accent">
-            {uk ? 'Аеропорт FNC · 7 днів · по годинах' : 'Madeira Airport (FNC) · 7 Days · Hourly'}
+            {uk ? 'Аеропорт FNC · Вітер на 7 днів (км/год)' : 'Madeira Airport (FNC) · 7-Day Wind (km/h)'}
           </div>
           <h2 className="text-base font-semibold text-ink sm:text-lg">
-            {uk ? 'Графік вітру та умов для літаків (км/год)' : 'Flight Wind & Gust Forecast (km/h)'}
+            {uk ? 'Чи потрібна страховка на рейс?' : 'Do you need flight delay insurance?'}
           </h2>
         </div>
 
@@ -301,68 +282,6 @@ export default function AirportWindChart({ days, hourly, warnings, uk }: Props) 
           </div>
         </div>
       </div>
-
-      {/* Flight Diversion & Insurance Risk Verdict */}
-      {worstDay && (
-        <div
-          className={`flex items-start gap-2.5 rounded-lg border px-3 py-2 text-xs leading-relaxed ${
-            insuranceRisk === 'high'
-              ? 'border-red-500/45 bg-red-500/12 text-red-100'
-              : insuranceRisk === 'medium'
-                ? 'border-orange-500/40 bg-orange-500/10 text-orange-100'
-                : 'border-statusOk/35 bg-statusOk/10 text-[#d1fae5]'
-          }`}
-        >
-          <span className="mt-0.5 shrink-0 text-sm leading-none" aria-hidden="true">
-            {insuranceRisk === 'high' ? '✈️' : insuranceRisk === 'medium' ? '⚠️' : '✅'}
-          </span>
-          <div className="min-w-0">
-            {insuranceRisk === 'high' ? (
-              uk ? (
-                <>
-                  <strong>Високий ризик затримок або перенаправлення рейсу</strong> (пориви до{' '}
-                  <span className="font-mono font-semibold">{worstDay.windKmh} {unit}</span>, середній до{' '}
-                  <span className="font-mono font-semibold">{maxSustainedWeek} {unit}</span> · {formatShortDay(worstDay.date, uk).fullShort}).
-                  {' '}Якщо летите в ці дні — <strong>варто розглянути страховку або гнучкий тариф</strong>.
-                </>
-              ) : (
-                <>
-                  <strong>High delay or diversion risk</strong> (gusts up to{' '}
-                  <span className="font-mono font-semibold">{worstDay.windKmh} {unit}</span>, sustained{' '}
-                  <span className="font-mono font-semibold">{maxSustainedWeek} {unit}</span> · {formatShortDay(worstDay.date, uk).fullShort}).
-                  {' '}<strong>Consider flight delay insurance or a flexible ticket.</strong>
-                </>
-              )
-            ) : insuranceRisk === 'medium' ? (
-              uk ? (
-                <>
-                  <strong>Можливі затримки та кола очікування</strong> (пориви до{' '}
-                  <span className="font-mono font-semibold">{worstDay.windKmh} {unit}</span> · {formatShortDay(worstDay.date, uk).fullShort}).
-                  {' '}За короткої стиковки страховка або запас часу не завадять.
-                </>
-              ) : (
-                <>
-                  <strong>Possible delays or go-arounds</strong> (gusts up to{' '}
-                  <span className="font-mono font-semibold">{worstDay.windKmh} {unit}</span> · {formatShortDay(worstDay.date, uk).fullShort}).
-                  {' '}Allow extra buffer or consider insurance for tight connections.
-                </>
-              )
-            ) : uk ? (
-              <>
-                <strong>Ризик скасування посадки низький на 7 днів</strong> (макс. пориви{' '}
-                <span className="font-mono font-semibold">{worstDay.windKmh} {unit}</span>, середній{' '}
-                <span className="font-mono font-semibold">{maxSustainedWeek} {unit}</span>) — додаткова страховка саме через вітер не критична.
-              </>
-            ) : (
-              <>
-                <strong>Low diversion risk over the next 7 days</strong> (max gusts{' '}
-                <span className="font-mono font-semibold">{worstDay.windKmh} {unit}</span>, sustained{' '}
-                <span className="font-mono font-semibold">{maxSustainedWeek} {unit}</span>) — extra wind-related flight insurance is not critical.
-              </>
-            )}
-          </div>
-        </div>
-      )}
 
       {/* Legend with explicit km/h thresholds + Gusts vs Sustained separation */}
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-[11px] text-inkSubtle">
