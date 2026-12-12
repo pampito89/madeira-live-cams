@@ -70,10 +70,16 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
   const [viewMode, setViewMode] = useState<ViewMode>('week');
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [nowSlot, setNowSlot] = useState<{ date: string; hour: number } | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
   const svgRef = useRef<SVGSVGElement | null>(null);
 
   useEffect(() => {
     setNowSlot(getMadeiraNowDateHour());
+    const mq = window.matchMedia('(max-width: 639px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
   }, []);
 
   useEffect(() => {
@@ -94,13 +100,13 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
     return hourly;
   }, [hourly, selectedDay, viewMode]);
 
-  // SVG layout constants
-  const W = 720;
-  const H = 224;
-  const padL = 36;
-  const padR = 14;
-  const padT = 22;
-  const padB = 28;
+  // SVG layout constants (compact viewBox on mobile keeps labels & numbers large and readable)
+  const W = isMobile ? 390 : 720;
+  const H = isMobile ? 228 : 236;
+  const padL = isMobile ? 34 : 38;
+  const padR = isMobile ? 10 : 14;
+  const padT = isMobile ? 24 : 22;
+  const padB = isMobile ? 30 : 28;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
   const plotBottom = padT + plotH;
@@ -126,21 +132,21 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
     return visiblePoints
       .map((p, i) => `${i === 0 ? 'M' : 'L'}${xForIndex(i).toFixed(1)},${yForKmh(p.gustKmh).toFixed(1)}`)
       .join(' ');
-  }, [visiblePoints, yMax]);
+  }, [visiblePoints, yMax, W, H]);
 
   const gustAreaPath = useMemo(() => {
     if (visiblePoints.length === 0) return '';
     const firstX = xForIndex(0).toFixed(1);
     const lastX = xForIndex(visiblePoints.length - 1).toFixed(1);
     return `${gustLinePath} L${lastX},${plotBottom.toFixed(1)} L${firstX},${plotBottom.toFixed(1)} Z`;
-  }, [gustLinePath, visiblePoints.length]);
+  }, [gustLinePath, visiblePoints.length, W, H]);
 
   const sustainedLinePath = useMemo(() => {
     if (visiblePoints.length === 0) return '';
     return visiblePoints
       .map((p, i) => `${i === 0 ? 'M' : 'L'}${xForIndex(i).toFixed(1)},${yForKmh(p.windKmh).toFixed(1)}`)
       .join(' ');
-  }, [visiblePoints, yMax]);
+  }, [visiblePoints, yMax, W, H]);
 
   const daySpans = useMemo(() => {
     if (viewMode !== 'week') return [];
@@ -241,8 +247,8 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
         </div>
       </div>
 
-      {/* Legend with explicit km/h thresholds + Gusts vs Sustained separation */}
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-[11px] text-inkSubtle">
+      {/* Legend with explicit km/h thresholds + Gusts vs Sustained separation (desktop/tablet only) */}
+      <div className="hidden flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-[11px] text-inkSubtle sm:flex">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-statusOk" />{t.legendNormal}</span>
           <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-amber-400" />{t.legendMod}</span>
@@ -326,7 +332,7 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
 
       {/* Interactive SVG Hourly Wind Chart */}
       {visiblePoints.length > 0 && (
-        <div className="relative overflow-hidden rounded-xl border border-hairline bg-[#0b0c0f] px-1 py-2 sm:px-2">
+        <div className="relative -mx-4 overflow-hidden border-y border-hairline bg-[#0b0c0f] py-2 sm:mx-0 sm:rounded-xl sm:border sm:px-2">
           <svg
             ref={svgRef}
             viewBox={`0 0 ${W} ${H}`}
@@ -395,23 +401,44 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
                     strokeDasharray={val === 0 ? undefined : '3 4'}
                   />
                   <text
-                    x={padL - 6}
-                    y={y + 3.5}
+                    x={padL - 5}
+                    y={y + 4}
                     textAnchor="end"
-                    fill={val >= 30 ? lineColor : '#62666d'}
-                    fillOpacity={val >= 30 ? 0.85 : 1}
-                    fontSize="10"
+                    fill={val >= 30 ? lineColor : '#8a8f98'}
+                    fillOpacity={val >= 30 ? 0.95 : 1}
+                    fontSize={isMobile ? '12.5' : '11'}
+                    fontWeight={val >= 30 ? '600' : '500'}
                     fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                   >
                     {val}
                   </text>
                   {val === 60 && (
-                    <text x={W - padR - 4} y={y - 4} textAnchor="end" fill="#f87171" fillOpacity="0.9" fontSize="9" fontWeight="600">
+                    <text
+                      x={W - padR - 4}
+                      y={y - 5}
+                      textAnchor="end"
+                      fill="#f87171"
+                      fontSize={isMobile ? '12' : '10.5'}
+                      fontWeight="600"
+                      paintOrder="stroke"
+                      stroke="#0b0c0f"
+                      strokeWidth="3"
+                    >
                       {t.diversionLineLabel}
                     </text>
                   )}
                   {val === 45 && (
-                    <text x={W - padR - 4} y={y - 4} textAnchor="end" fill="#fb923c" fillOpacity="0.82" fontSize="9" fontWeight="500">
+                    <text
+                      x={W - padR - 4}
+                      y={y - 5}
+                      textAnchor="end"
+                      fill="#fb923c"
+                      fontSize={isMobile ? '12' : '10.5'}
+                      fontWeight="600"
+                      paintOrder="stroke"
+                      stroke="#0b0c0f"
+                      strokeWidth="3"
+                    >
                       {t.delayLineLabel}
                     </text>
                   )}
@@ -431,7 +458,14 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
                     {idx > 0 && (
                       <line x1={xStart} y1={padT} x2={xStart} y2={plotBottom} stroke="#23252a" strokeWidth="1" strokeDasharray="2 3" />
                     )}
-                    <text x={xMid} y={H - 8} textAnchor="middle" fill={isSel ? '#f7f8f8' : '#8a8f98'} fontWeight={isSel ? '600' : '400'} fontSize="10.5">
+                    <text
+                      x={xMid}
+                      y={H - 8}
+                      textAnchor="middle"
+                      fill={isSel ? '#f7f8f8' : '#a0a6b1'}
+                      fontWeight={isSel ? '700' : '500'}
+                      fontSize={isMobile ? '12' : '11'}
+                    >
                       {weekday} {dayNum}
                     </text>
                   </g>
@@ -441,12 +475,20 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
             {/* Vertical Hour Dividers & Labels (24h Day Mode) */}
             {viewMode === 'day' &&
               visiblePoints.map((pt, i) => {
-                if (pt.hour % 3 !== 0 && i !== visiblePoints.length - 1) return null;
+                const step = isMobile ? 4 : 3;
+                if (pt.hour % step !== 0 && i !== visiblePoints.length - 1) return null;
                 const x = xForIndex(i);
                 return (
                   <g key={`hr-${pt.time}`}>
                     <line x1={x} y1={padT} x2={x} y2={plotBottom} stroke="#23252a" strokeWidth="1" strokeDasharray="2 3" />
-                    <text x={x} y={H - 8} textAnchor="middle" fill="#8a8f98" fontSize="10" fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace">
+                    <text
+                      x={x}
+                      y={H - 8}
+                      textAnchor="middle"
+                      fill="#a0a6b1"
+                      fontSize={isMobile ? '12' : '11'}
+                      fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                    >
                       {pad2(pt.hour)}:00
                     </text>
                   </g>
@@ -456,8 +498,15 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
             {/* "Now" Vertical Indicator */}
             {nowIdx >= 0 && (
               <g>
-                <line x1={xForIndex(nowIdx)} y1={padT} x2={xForIndex(nowIdx)} y2={plotBottom} stroke="#828fff" strokeWidth="1.2" strokeDasharray="3 2" strokeOpacity="0.85" />
-                <text x={Math.min(W - padR - 18, Math.max(padL + 16, xForIndex(nowIdx)))} y={padT - 6} textAnchor="middle" fill="#828fff" fontSize="9.5" fontWeight="600">
+                <line x1={xForIndex(nowIdx)} y1={padT} x2={xForIndex(nowIdx)} y2={plotBottom} stroke="#828fff" strokeWidth="1.4" strokeDasharray="3 2" strokeOpacity="0.9" />
+                <text
+                  x={Math.min(W - padR - 22, Math.max(padL + 20, xForIndex(nowIdx)))}
+                  y={padT - 7}
+                  textAnchor="middle"
+                  fill="#9ca6ff"
+                  fontSize={isMobile ? '11.5' : '10.5'}
+                  fontWeight="600"
+                >
                   {t.nowLabel}
                 </text>
               </g>
@@ -466,10 +515,10 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
             {/* Area & Curves */}
             {gustAreaPath && <path d={gustAreaPath} fill="url(#fnc-wind-fill)" />}
             {sustainedLinePath && (
-              <path d={sustainedLinePath} fill="none" stroke="#38bdf8" strokeWidth="1.75" strokeOpacity="0.92" strokeLinejoin="round" strokeLinecap="round" />
+              <path d={sustainedLinePath} fill="none" stroke="#38bdf8" strokeWidth={isMobile ? '2' : '1.75'} strokeOpacity="0.92" strokeLinejoin="round" strokeLinecap="round" />
             )}
             {gustLinePath && (
-              <path d={gustLinePath} fill="none" stroke="url(#fnc-wind-stroke)" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
+              <path d={gustLinePath} fill="none" stroke="url(#fnc-wind-stroke)" strokeWidth={isMobile ? '2.5' : '2.2'} strokeLinejoin="round" strokeLinecap="round" />
             )}
 
             {/* Peak Markers (Week Mode) */}
@@ -486,22 +535,26 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
                 .sort((a, b) => b.pt.gustKmh - a.pt.gustKmh || a.span.peakIdx - b.span.peakIdx);
 
               const kept: typeof candidates = [];
+              const minDx = isMobile ? 28 : 26;
               for (const c of candidates) {
-                if (kept.every(k => Math.abs(k.cx - c.cx) >= 26)) kept.push(c);
+                if (kept.every(k => Math.abs(k.cx - c.cx) >= minDx)) kept.push(c);
               }
 
               return kept.map(({ span, pt, isGlobalMax, cx, cy }) => {
                 const st = RISK_STYLES[pt.level];
                 return (
                   <g key={`pk-${span.day.date}`}>
-                    <circle cx={cx} cy={cy} r={isGlobalMax ? 4 : 3} fill={st.hex} stroke="#0b0c0f" strokeWidth="1.5" />
+                    <circle cx={cx} cy={cy} r={isGlobalMax ? 4.5 : 3.5} fill={st.hex} stroke="#0b0c0f" strokeWidth="1.5" />
                     <text
                       x={Math.min(W - padR - 14, Math.max(padL + 14, cx))}
-                      y={Math.max(padT + 10, cy - 7)}
+                      y={Math.max(padT + 12, cy - 8)}
                       textAnchor="middle"
                       fill={st.hex}
-                      fontSize={isGlobalMax ? '10.5' : '9.5'}
-                      fontWeight="600"
+                      fontSize={isMobile ? (isGlobalMax ? '13.5' : '12') : (isGlobalMax ? '11.5' : '10.5')}
+                      fontWeight="700"
+                      paintOrder="stroke"
+                      stroke="#0b0c0f"
+                      strokeWidth="3"
                       fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                     >
                       {pt.gustKmh}
@@ -519,14 +572,17 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
               const st = RISK_STYLES[pt.level];
               return (
                 <g>
-                  <circle cx={cx} cy={cy} r="4.5" fill={st.hex} stroke="#0b0c0f" strokeWidth="1.5" />
+                  <circle cx={cx} cy={cy} r="5" fill={st.hex} stroke="#0b0c0f" strokeWidth="1.5" />
                   <text
-                    x={Math.min(W - padR - 22, Math.max(padL + 22, cx))}
-                    y={Math.max(padT + 10, cy - 8)}
+                    x={Math.min(W - padR - 28, Math.max(padL + 28, cx))}
+                    y={Math.max(padT + 12, cy - 9)}
                     textAnchor="middle"
                     fill={st.hex}
-                    fontSize="10.5"
-                    fontWeight="600"
+                    fontSize={isMobile ? '13.5' : '11.5'}
+                    fontWeight="700"
+                    paintOrder="stroke"
+                    stroke="#0b0c0f"
+                    strokeWidth="3"
                     fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                   >
                     {pt.gustKmh} {ui.kmhShort}
@@ -578,7 +634,19 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
         })}
       </div>
 
-      {visiblePoints.length > 0 && <p className="text-[11px] text-inkSubtle">{t.hint}</p>}
+      {/* Mobile-only compact 2-line legend below day numbers */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:hidden">
+        <span className="inline-flex items-center gap-1.5 font-medium text-inkMuted">
+          <span className="h-0.5 w-4 rounded-full bg-gradient-to-r from-statusOk via-amber-400 to-red-500" />
+          {t.gustsKey}
+        </span>
+        <span className="inline-flex items-center gap-1.5 font-medium text-sky-300">
+          <span className="h-0.5 w-4 rounded-full bg-sky-400" />
+          {t.sustainedWind}
+        </span>
+      </div>
+
+      {visiblePoints.length > 0 && <p className="hidden text-[11px] text-inkSubtle sm:block">{t.hint}</p>}
     </section>
   );
 }

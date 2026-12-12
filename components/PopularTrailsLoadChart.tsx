@@ -104,7 +104,7 @@ export default function PopularTrailsLoadChart({ siteLocale, linkLocale, initial
 
       {/* Legend */}
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] text-inkSubtle">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <div className="hidden flex-wrap items-center gap-x-3 gap-y-1 sm:flex">
           <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-statusOk" />{t.legendFree}</span>
           <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-amber-400" />{t.legendMod}</span>
           <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-orange-500" />{t.legendBusy}</span>
