@@ -38,15 +38,15 @@ function LinkList({ heading, items, icon }: { heading: string; items: NearbyItem
   const { locale, siteLocale } = useMessages();
   if (!items.length) return null;
   return (
-    <div>
-      <h2 className="text-base font-semibold text-ink">{heading}</h2>
-      <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+    <div className="space-y-3">
+      <h2 className="text-lg font-semibold tracking-tight text-ink sm:text-xl">{heading}</h2>
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map(item => (
           <li key={item.href} className="min-w-0">
             <Link
               href={item.href}
               locale={language}
-              className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-hairline bg-surface2/60 px-3.5 py-2.5 text-sm transition hover:border-hairlineStrong hover:bg-surface1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean focus-visible:ring-offset-2"
+              className="cockpit-card-interactive flex min-h-11 items-center justify-between gap-3 px-3.5 py-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean focus-visible:ring-offset-2"
             >
               <span className="min-w-0">
                 <span className="block truncate font-semibold text-ink">
@@ -57,7 +57,7 @@ function LinkList({ heading, items, icon }: { heading: string; items: NearbyItem
                   {locale === 'uk' ? item.meta.uk : localize(item.meta.en)}
                 </span>
               </span>
-              <span className="shrink-0 rounded-full bg-surface1 px-2.5 py-0.5 text-xs font-medium text-inkMuted ring-1 ring-hairline">
+              <span className="shrink-0 rounded-full bg-surface2 px-2.5 py-0.5 text-xs font-medium text-inkMuted ring-1 ring-hairline">
                 {formatDistance(item.distanceKm, siteLocale)}
               </span>
             </Link>
@@ -73,11 +73,8 @@ export default function NearbyLinks({ nearby, variant }: Props) {
   if (!nearby || (!nearby.cameras.length && !nearby.locations.length)) return null;
   const labels = copy[siteLocale];
   const cameraFirst = variant === 'location';
-  const containerClass = variant === 'camera'
-    ? 'mt-8 space-y-6 rounded-2xl border border-hairline bg-surface1 p-5 shadow-sm sm:p-6'
-    : 'mx-auto mt-8 max-w-3xl space-y-6 rounded-2xl border border-hairline bg-surface1 p-5 shadow-sm sm:p-6';
   return (
-    <nav aria-label={cameraFirst ? labels.exploreAround : labels.nearbyPlaces} className={containerClass}>
+    <nav aria-label={cameraFirst ? labels.exploreAround : labels.nearbyPlaces} className={variant === 'camera' ? 'mt-8 space-y-6' : 'space-y-6'}>
       {cameraFirst ? (
         <>
           <LinkList heading={labels.nearbyCameras} items={nearby.cameras} icon="◉" />

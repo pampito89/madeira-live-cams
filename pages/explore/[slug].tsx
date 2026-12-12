@@ -7,7 +7,7 @@ import { getLocationDetailProps } from '../../lib/locationDetailProps.server';
 export { default } from '../../components/LocationDetailPage';
 
 export const getStaticPaths: GetStaticPaths = async () => ({
-    paths: locations.filter(location => location.slug !== 'bica-da-cana' && !location.tags.includes('Villas'))
+    paths: locations.filter(location => location.slug !== 'bica-da-cana' && location.slug !== 'pico-ruivo' && !location.tags.includes('Villas'))
         .flatMap(location => ['en', 'pt', 'de', 'fr', 'es', 'pl', 'uk'].map(locale => ({ params: { slug: location.slug }, locale }))),
     fallback: false,
 });

@@ -92,80 +92,93 @@ export default function RestaurantPage({ restaurant: r, hasPhoto, nearby }: Prop
         {hasPhoto && <meta key="twitter:image" name="twitter:image" content={`${ORIGIN}${r.image}`}/>}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localizeStructuredData(schema, localize)).replace(/</g, '\\u003c') }}/>
       </Head>
-      <main className="page-shell">
-
-        <article className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-hairline bg-surface1 shadow-sm">
-          <RestaurantPhoto src={r.image} name={r.name} locale={locale} available={hasPhoto}/>
-          <div className="p-5 sm:p-8">
-            <p className="text-sm font-medium text-accent">{localize(uk ? 'Ресторан' : 'Restaurant')}{localize(" \u00B7 ")}{localize(r.area)}</p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{localize(r.name)}</h1>
-            <p className="mt-4 text-lg font-semibold text-ink">
-              <span aria-hidden="true">{localize("\u2605 ")}</span>{localize(r.rating.toLocaleString(translationLanguage, { minimumFractionDigits: 1 }))}{localize("/ 5")}<span className="text-sm font-normal text-inkMuted">{localize(" \u00B7 ")}{localize(r.reviewCount.toLocaleString(translationLanguage))} {localize(uk ? 'відгуків у Google Maps' : 'Google Maps reviews')}</span>
-            </p>
-            <p className="mt-1 text-xs text-inkSubtle">
-              {localize(uk ? 'Перевірено' : 'Checked')} <time dateTime={r.checkedAt}>{localize(r.checkedAt)}</time>{localize(" \u00B7 ")}{localize(uk ? 'Оцінка може змінюватися' : 'Rating may change')}
-            </p>
-            {localize(r.temporarilyClosed && (<p role="note" className="mt-4 rounded-xl border border-amber-500/35 bg-amber-500/10 p-4 text-sm text-amber-200">
-                {localize(uk ? 'Google Maps позначає заклад як тимчасово закритий. Перед поїздкою уточніть, чи він відновив роботу.' : 'Google Maps marks this venue as temporarily closed. Confirm that it has reopened before travelling.')}
-              </p>))}
-            <div className="mt-5 flex flex-wrap gap-2">
-              <Link href={planner} className={`${actionClass} bg-accent text-white`}>{localize("+ ")}{localize(uk ? 'До плану' : 'Add to plan')}</Link>
-              <div className="relative">
-                <button type="button" onClick={() => setRouteOpen((current) => !current)} aria-expanded={routeOpen} aria-controls="restaurant-route-options" className={`${actionClass} bg-accent text-white`}>{localize("\uD83D\uDDFA\uFE0F")}{localize(uk ? 'Маршрут' : 'Route')}
-                </button>
-                {localize(routeOpen && (<div id="restaurant-route-options" className="absolute left-0 top-12 z-20 w-48 rounded-xl border border-hairline bg-surface1 p-2 shadow-xl">
-                    <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(position)}&travelmode=driving`} target="_blank" rel="noopener noreferrer" className="block rounded-lg px-3 py-2 text-sm hover:bg-surface2">{localize("Google Maps")}</a>
-                    <a href={`https://www.waze.com/ul?ll=${encodeURIComponent(position)}&navigate=yes`} target="_blank" rel="noopener noreferrer" className="block rounded-lg px-3 py-2 text-sm hover:bg-surface2">{localize("Waze")}</a>
-                    <button type="button" onClick={() => setRouteOpen(false)} className="block w-full px-3 py-2 text-left text-sm">{localize(uk ? 'Закрити' : 'Close')}</button>
-                  </div>))}
-              </div>
-              <button type="button" onClick={share} className={actionClass}>{localize(copied ? (uk ? 'Скопійовано' : 'Copied') : (uk ? 'Поділитися' : 'Share'))}</button>
+      <main className="page-shell flex flex-col gap-5 sm:gap-6">
+        <header className="cockpit-card">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            <div className="overflow-hidden rounded-t-xl lg:col-span-5 lg:rounded-l-xl lg:rounded-tr-none [&>div]:h-full [&>div]:lg:aspect-auto [&>div]:lg:min-h-[300px]">
+              <RestaurantPhoto src={r.image} name={r.name} locale={locale} available={hasPhoto}/>
             </div>
-            <p className="mt-6 leading-7 text-inkMuted">{localize(r.summary[locale])}</p>
+            <div className="flex min-w-0 flex-col justify-between p-4 sm:p-6 lg:col-span-7">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wider text-accent">{localize(uk ? 'Ресторан' : 'Restaurant')}{localize(" \u00B7 ")}{localize(r.area)}</p>
+                <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl lg:text-4xl">{localize(r.name)}</h1>
+                <p className="mt-3 text-base font-semibold text-ink sm:text-lg">
+                  <span aria-hidden="true">{localize("\u2605 ")}</span>{localize(r.rating.toLocaleString(translationLanguage, { minimumFractionDigits: 1 }))}{localize("/ 5")}<span className="text-sm font-normal text-inkMuted">{localize(" \u00B7 ")}{localize(r.reviewCount.toLocaleString(translationLanguage))} {localize(uk ? 'відгуків у Google Maps' : 'Google Maps reviews')}</span>
+                </p>
+                <p className="mt-1 text-xs text-inkSubtle">
+                  {localize(uk ? 'Перевірено' : 'Checked')} <time dateTime={r.checkedAt}>{localize(r.checkedAt)}</time>{localize(" \u00B7 ")}{localize(uk ? 'Оцінка може змінюватися' : 'Rating may change')}
+                </p>
+                {localize(r.temporarilyClosed && (<p role="note" className="mt-3 rounded-lg border border-amber-500/35 bg-amber-500/10 px-3 py-2.5 text-sm text-amber-200">
+                    {localize(uk ? 'Google Maps позначає заклад як тимчасово закритий. Перед поїздкою уточніть, чи він відновив роботу.' : 'Google Maps marks this venue as temporarily closed. Confirm that it has reopened before travelling.')}
+                  </p>))}
+                <p className="mt-4 text-sm leading-6 text-inkMuted sm:text-base sm:leading-7">{localize(r.summary[locale])}</p>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <Link href={planner} className={`${actionClass} bg-accent text-white`}>{localize("+ ")}{localize(uk ? 'До плану' : 'Add to plan')}</Link>
+                <div className="relative">
+                  <button type="button" onClick={() => setRouteOpen((current) => !current)} aria-expanded={routeOpen} aria-controls="restaurant-route-options" className={`${actionClass} bg-accent text-white`}>{localize("\uD83D\uDDFA\uFE0F")}{localize(uk ? 'Маршрут' : 'Route')}
+                  </button>
+                  {localize(routeOpen && (<div id="restaurant-route-options" className="absolute left-0 top-12 z-20 w-48 rounded-xl border border-hairline bg-surface1 p-2 shadow-xl">
+                      <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(position)}&travelmode=driving`} target="_blank" rel="noopener noreferrer" className="block rounded-lg px-3 py-2 text-sm hover:bg-surface2">{localize("Google Maps")}</a>
+                      <a href={`https://www.waze.com/ul?ll=${encodeURIComponent(position)}&navigate=yes`} target="_blank" rel="noopener noreferrer" className="block rounded-lg px-3 py-2 text-sm hover:bg-surface2">{localize("Waze")}</a>
+                      <button type="button" onClick={() => setRouteOpen(false)} className="block w-full px-3 py-2 text-left text-sm">{localize(uk ? 'Закрити' : 'Close')}</button>
+                    </div>))}
+                </div>
+                <button type="button" onClick={share} className={actionClass}>{localize(copied ? (uk ? 'Скопійовано' : 'Copied') : (uk ? 'Поділитися' : 'Share'))}</button>
+              </div>
+            </div>
+          </div>
+        </header>
 
-            <section className="mt-8 rounded-xl border border-hairline bg-surface2 p-4" aria-labelledby="restaurant-menu">
-              <h2 id="restaurant-menu" className="font-semibold text-ink">{localize(uk ? 'Меню та години роботи' : 'Menu and opening hours')}</h2>
-              <p className="mt-2 text-sm leading-6 text-inkMuted">
-                {localize(officialInfo
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          <section className="cockpit-card min-w-0 p-4 sm:p-6 lg:col-span-7" aria-labelledby="restaurant-menu">
+            <h2 id="restaurant-menu" className="text-base font-semibold text-ink sm:text-lg">{localize(uk ? 'Меню та години роботи' : 'Menu and opening hours')}</h2>
+            <p className="mt-2 text-sm leading-6 text-inkMuted">
+              {localize(officialInfo
             ? officialInfo.menuSummary[locale]
             : uk
                 ? 'Меню, ціни та години роботи можуть змінюватися. Перевірте актуальну інформацію безпосередньо у закладі або в його профілі Google Maps перед поїздкою.'
                 : 'Menus, prices and opening hours can change. Confirm the latest information directly with the venue or on its Google Maps listing before travelling.')}
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {localize(officialInfo && (<a href={officialInfo.website} target="_blank" rel="noopener noreferrer" className={actionClass}>
-                    {localize(uk ? 'Офіційний сайт і меню' : 'Official website and menu')}{localize("\u2197")}</a>))}
-                <a href={r.googleMapsUrl} target="_blank" rel="noopener noreferrer" className={actionClass}>
-                  {localize(uk ? 'Актуальні години в Google Maps' : 'Current hours on Google Maps')}{localize("\u2197")}</a>
-              </div>
-            </section>
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {localize(officialInfo && (<a href={officialInfo.website} target="_blank" rel="noopener noreferrer" className={actionClass}>
+                  {localize(uk ? 'Офіційний сайт і меню' : 'Official website and menu')}{localize("\u2197")}</a>))}
+              <a href={r.googleMapsUrl} target="_blank" rel="noopener noreferrer" className={actionClass}>
+                {localize(uk ? 'Актуальні години в Google Maps' : 'Current hours on Google Maps')}{localize("\u2197")}</a>
+            </div>
+          </section>
 
-            <section className="mt-8" aria-labelledby="restaurant-reviews">
-              <h2 id="restaurant-reviews" className="text-xl font-semibold text-ink">{localize(uk ? 'Що кажуть відвідувачі' : 'What visitors say')}</h2>
-              <p className="mt-2 text-sm leading-6 text-inkSubtle">
-                {localize(uk
+          <section className="cockpit-card flex min-w-0 flex-col justify-between p-4 sm:p-6 lg:col-span-5">
+            <div>
+              <h2 className="text-base font-semibold text-ink sm:text-lg">{localize(uk ? 'Перед відвідуванням' : 'Before visiting')}</h2>
+              <p className="mt-2 text-sm leading-6 text-inkMuted">{localize(uk ? 'Уточніть години роботи, меню та наявність столика. Позначка прийому їжі у планувальнику не підтверджує графік закладу.' : 'Confirm opening hours, menu and table availability. Meal labels in the planner do not confirm opening hours.')}</p>
+            </div>
+            <a href={r.googleMapsUrl} target="_blank" rel="noopener noreferrer" className={`${actionClass} mt-4 w-full`}>{localize("\uD83D\uDCCD ")}{localize(uk ? 'Відкрити точку на карті' : 'View location on map')}</a>
+          </section>
+        </div>
+
+        <section className="space-y-3" aria-labelledby="restaurant-reviews">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="restaurant-reviews" className="text-lg font-semibold tracking-tight text-ink sm:text-xl">{localize(uk ? 'Що кажуть відвідувачі' : 'What visitors say')}</h2>
+            <a href={r.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-accent hover:underline">{localize(uk ? 'Переглянути відгуки в Google Maps' : 'Read reviews on Google Maps')}{localize(" \u2197")}</a>
+          </div>
+          <p className="text-xs leading-5 text-inkSubtle sm:text-sm">
+            {localize(uk
             ? `Редакційний підсумок вибірки з ${r.reviewSampleSize} доступних відгуків у Google Maps. Він не визначає думки серед усіх ${r.reviewCount.toLocaleString(translationLanguage)} відгуків.`
             : localizeFormat("An editorial summary of __VAR_0__ available Google Maps reviews. It does not represent all __VAR_1__ reviews.", r.reviewSampleSize, r.reviewCount.toLocaleString(translationLanguage)))}
-              </p>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-xl bg-surface2 p-4">
-                  <h3 className="font-semibold text-ink">{localize(uk ? 'Що хвалять' : 'What guests praise')}</h3>
-                  <p className="mt-2 text-sm leading-6 text-inkMuted">{localize(r.praised[locale] || (uk ? 'Текстів відгуків поки недостатньо для висновку.' : 'Not enough review text is available to draw a conclusion.'))}</p>
-                </div>
-                <div className="rounded-xl bg-surface2 p-4">
-                  <h3 className="font-semibold text-ink">{localize(uk ? 'Зауваження гостей' : 'Guest criticisms')}</h3>
-                  <p className="mt-2 text-sm leading-6 text-inkMuted">{localize(r.criticism?.[locale] ?? (uk ? 'У прочитаній вибірці конкретних зауважень не виявлено. Це не означає, що негативних відгуків немає.' : 'No specific criticism was found in the sample read. This does not mean there are no negative reviews.'))}</p>
-                </div>
-              </div>
-              <a href={r.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm font-semibold text-accent underline">{localize(uk ? 'Переглянути відгуки в Google Maps' : 'Read reviews on Google Maps')}{localize(" \u2197")}</a>
-            </section>
-            <section className="mt-8 rounded-xl bg-surface2 p-4">
-              <h2 className="font-semibold text-ink">{localize(uk ? 'Перед відвідуванням' : 'Before visiting')}</h2>
-              <p className="mt-2 text-sm leading-6 text-inkMuted">{localize(uk ? 'Уточніть години роботи, меню та наявність столика. Позначка прийому їжі у планувальнику не підтверджує графік закладу.' : 'Confirm opening hours, menu and table availability. Meal labels in the planner do not confirm opening hours.')}</p>
-            </section>
-            <a href={r.googleMapsUrl} target="_blank" rel="noopener noreferrer" className={`${actionClass} mt-8`}>{localize("\uD83D\uDCCD ")}{localize(uk ? 'Відкрити точку на карті' : 'View location on map')}</a>
+          </p>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="cockpit-card min-w-0 p-4 sm:p-5">
+              <h3 className="font-semibold text-ink">{localize(uk ? 'Що хвалять' : 'What guests praise')}</h3>
+              <p className="mt-2 text-sm leading-6 text-inkMuted">{localize(r.praised[locale] || (uk ? 'Текстів відгуків поки недостатньо для висновку.' : 'Not enough review text is available to draw a conclusion.'))}</p>
+            </div>
+            <div className="cockpit-card min-w-0 p-4 sm:p-5">
+              <h3 className="font-semibold text-ink">{localize(uk ? 'Зауваження гостей' : 'Guest criticisms')}</h3>
+              <p className="mt-2 text-sm leading-6 text-inkMuted">{localize(r.criticism?.[locale] ?? (uk ? 'У прочитаній вибірці конкретних зауважень не виявлено. Це не означає, що негативних відгуків немає.' : 'No specific criticism was found in the sample read. This does not mean there are no negative reviews.'))}</p>
+            </div>
           </div>
-        </article>
+        </section>
+
         <NearbyLinks nearby={nearby} variant="location"/>
       </main>
     </Layout>);

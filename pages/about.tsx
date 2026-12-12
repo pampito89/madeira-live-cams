@@ -28,8 +28,8 @@ export default function AboutPage() {
       </Head>
 
       <Layout>
-        <main className="page-shell">
-          <section className="rounded-xl border border-hairline bg-surface1 p-5 sm:p-8">
+        <main className="page-shell flex flex-col gap-5 sm:gap-6">
+          <section className="cockpit-card p-5 sm:p-8">
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent">{localize("Madeira Live Cams")}</p>
             <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{localize(content.title)}</h1>
 
@@ -37,17 +37,15 @@ export default function AboutPage() {
               <p>{localize(content.intro)}</p>
               <p>{localize(content.purpose)}</p>
             </div>
+          </section>
 
-            <div id="contact" className="mt-8 border-t border-hairline pt-6">
-              <div className="rounded-xl border border-hairlineStrong bg-surface2 p-5 sm:p-7">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">{localize(content.feedback)}</p>
-                <h2 className="mt-2 text-xl font-semibold text-ink sm:text-2xl">{localize(content.idea)}</h2>
-                <p className="mt-2 max-w-2xl text-sm leading-6 text-inkMuted">{localize(content.feedbackText)}</p>
-                <a href={whatsappUrl} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition hover:bg-accentHover">
-                  {localize(content.whatsapp)}
-                </a>
-              </div>
-            </div>
+          <section id="contact" className="cockpit-card p-5 sm:p-8">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">{localize(content.feedback)}</p>
+            <h2 className="mt-2 text-xl font-semibold text-ink sm:text-2xl">{localize(content.idea)}</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-inkMuted">{localize(content.feedbackText)}</p>
+            <a href={whatsappUrl} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition hover:bg-accentHover">
+              {localize(content.whatsapp)}
+            </a>
           </section>
         </main>
       </Layout>

@@ -210,7 +210,7 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
           <div className="cockpit-card p-4 sm:p-6 space-y-5 lg:col-span-7">
             <div>
               <div className="text-xs font-medium uppercase tracking-wider text-accent">{ui.wardrobe.eyebrow}</div>
-              <h2 className="mt-1 text-lg font-semibold tracking-tight text-ink sm:text-xl">{ui.wardrobe.title}</h2>
+              <h2 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">{ui.wardrobe.title}</h2>
             </div>
 
             <div className="space-y-2">
@@ -229,13 +229,13 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
           <div className="cockpit-card p-4 sm:p-6 space-y-4 lg:col-span-5">
             <div>
               <div className="text-xs font-medium uppercase tracking-wider text-statusOk">{ui.packing.eyebrow}</div>
-              <h2 className="mt-1 text-lg font-semibold tracking-tight text-ink sm:text-xl">{ui.packing.title}</h2>
+              <h2 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">{ui.packing.title}</h2>
             </div>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="divide-y divide-hairline text-sm">
               {packingItems.map(item => (
-                <li key={item.title} className="flex items-start gap-3 rounded-lg border border-hairline bg-surface2 p-3">
+                <li key={item.title} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
                   <span className="mt-0.5 shrink-0 text-lg leading-none" aria-hidden="true">{item.icon}</span>
-                  <div>
+                  <div className="min-w-0">
                     <div className="font-medium text-ink">{item.title}</div>
                     <div className="mt-0.5 text-xs leading-relaxed text-inkSubtle">{item.why}</div>
                   </div>
@@ -258,7 +258,7 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
               <div className="text-xs font-medium uppercase tracking-wider text-accent">{ui.flightTracker.eyebrow}</div>
-              <h2 id="home-flight-tracker-title" className="mt-1 text-lg font-semibold tracking-tight text-ink sm:text-xl">
+              <h2 id="home-flight-tracker-title" className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">
                 {localize(messages.home.flightTitle)}
               </h2>
               <p className="mt-1 text-xs text-inkSubtle sm:text-sm">{ui.flightTracker.subtitle}</p>
@@ -293,7 +293,7 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
         {/* BLOCK 5: PORTAL DEEP TOOLS (LIVE CAMS MOVED TO /live-cams) */}
         <section className="space-y-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-lg font-semibold tracking-tight text-ink sm:text-xl">{ui.tools.title}</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">{ui.tools.title}</h2>
             <span className="text-xs text-inkSubtle">{data.sourcesUsed.join(' · ')}</span>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -308,7 +308,7 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
               <p className="text-xs text-inkSubtle">{ui.tools.camsDesc}</p>
             </Link>
 
-            <Link href="/weather-guide" locale={translationLanguage} className="cockpit-card-interactive p-4 space-y-1.5">
+            <Link href="/explore/pico-do-arieiro" locale={translationLanguage} className="cockpit-card-interactive p-4 space-y-1.5">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2">
                   <span className="shrink-0 text-base leading-none" aria-hidden="true">☀️</span>

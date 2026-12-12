@@ -85,6 +85,8 @@ export const viewpointVisibilityCopy: Record<Locale, ViewpointVisibilityCopy> = 
     cameraNames: {
       rabacal: 'Rabaçal',
       boaventura: 'Boaventura',
+      'achada-do-teixeira': 'Achada do Teixeira',
+      'pico-do-arieiro': 'Pico do Arieiro',
     },
     distanceAway: (km) => `${km} km away`,
     alternativeHeading: 'Separate mountain viewpoint',
@@ -133,6 +135,8 @@ export const viewpointVisibilityCopy: Record<Locale, ViewpointVisibilityCopy> = 
     cameraNames: {
       rabacal: 'Rabaçal',
       boaventura: 'Boaventura',
+      'achada-do-teixeira': 'Achada do Teixeira',
+      'pico-do-arieiro': 'Pico do Arieiro',
     },
     distanceAway: (km) => `a ${km} km`,
     alternativeHeading: 'Outro miradouro de montanha',
@@ -181,6 +185,8 @@ export const viewpointVisibilityCopy: Record<Locale, ViewpointVisibilityCopy> = 
     cameraNames: {
       rabacal: 'Rabaçal',
       boaventura: 'Boaventura',
+      'achada-do-teixeira': 'Achada do Teixeira',
+      'pico-do-arieiro': 'Pico do Arieiro',
     },
     distanceAway: (km) => `${km} km entfernt`,
     alternativeHeading: 'Anderer Berg-Aussichtspunkt',
@@ -229,6 +235,8 @@ export const viewpointVisibilityCopy: Record<Locale, ViewpointVisibilityCopy> = 
     cameraNames: {
       rabacal: 'Rabaçal',
       boaventura: 'Boaventura',
+      'achada-do-teixeira': 'Achada do Teixeira',
+      'pico-do-arieiro': 'Pico do Arieiro',
     },
     distanceAway: (km) => `à ${km} km`,
     alternativeHeading: 'Autre belvédère de montagne',
@@ -277,6 +285,8 @@ export const viewpointVisibilityCopy: Record<Locale, ViewpointVisibilityCopy> = 
     cameraNames: {
       rabacal: 'Rabaçal',
       boaventura: 'Boaventura',
+      'achada-do-teixeira': 'Achada do Teixeira',
+      'pico-do-arieiro': 'Pico do Arieiro',
     },
     distanceAway: (km) => `a ${km} km`,
     alternativeHeading: 'Otro mirador de montaña',
@@ -325,6 +335,8 @@ export const viewpointVisibilityCopy: Record<Locale, ViewpointVisibilityCopy> = 
     cameraNames: {
       rabacal: 'Rabaçal',
       boaventura: 'Boaventura',
+      'achada-do-teixeira': 'Achada do Teixeira',
+      'pico-do-arieiro': 'Pico do Arieiro',
     },
     distanceAway: (km) => `${km} km stąd`,
     alternativeHeading: 'Osobny punkt w górach',
@@ -373,6 +385,8 @@ export const viewpointVisibilityCopy: Record<Locale, ViewpointVisibilityCopy> = 
     cameraNames: {
       rabacal: 'Рабасал',
       boaventura: 'Боавентура',
+      'achada-do-teixeira': 'Ашада-ду-Тейшейра',
+      'pico-do-arieiro': 'Піку-ду-Аріейру',
     },
     distanceAway: (km) => `${km} км поруч`,
     alternativeHeading: 'Окремий гірський оглядовий',

@@ -49,7 +49,7 @@ export default function LiveCamsPage() {
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-inkMuted sm:text-base">{localize(text.description)}</p>
           </div>
           <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            <Link href="/weather-guide" locale={translationLanguage} className="rounded-lg border border-hairline bg-surface1/90 px-3 py-2.5 text-xs font-medium text-ink transition hover:border-hairlineStrong hover:bg-surface2">
+            <Link href="/explore/pico-do-arieiro" locale={translationLanguage} className="rounded-lg border border-hairline bg-surface1/90 px-3 py-2.5 text-xs font-medium text-ink transition hover:border-hairlineStrong hover:bg-surface2">
               <span className="block text-[11px] text-inkSubtle">Pico do Arieiro</span>
               <span className="mt-0.5 block truncate text-ink">☀ {localize(messages.nav.sunrise)}</span>
             </Link>

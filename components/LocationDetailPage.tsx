@@ -10,6 +10,7 @@ import LevadaNovaRoute from './LevadaNovaRoute';
 import RestaurantPage from './RestaurantPage';
 import ActivityPage from './ActivityPage';
 import ViewpointVisibilityBlock from './ViewpointVisibilityBlock';
+import PicoSunriseForecastSection from './PicoSunriseForecastSection';
 import { getRestaurant, type Restaurant } from '../data/restaurants';
 import { getActivity } from '../data/activities';
 import { getLocalizedLocation, type Location, } from '../data/plannerLocations';
@@ -106,50 +107,65 @@ function StandardLocationPage({ location, nearby, initialForecast }: LocationDet
         <meta name="twitter:description" content={seoDescription}/>
         {hasSocialImage && <meta key="twitter:image" name="twitter:image" content={image}/>}
       </Head>
-      <main className="page-shell">
-
-        <article className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-hairline bg-surface1 shadow-sm">
-          <div className="relative aspect-[16/9] bg-surface2">
-            <Image src={display.image} alt={localize(display.imageAlt)} fill priority className="object-cover" sizes="(max-width: 768px) 100vw, 768px"/>
-          </div>
-          <div className="p-5 sm:p-8">
-            <p className="text-sm font-medium text-accent">{localize(display.category)}{localize(" \u00B7 ")}{localize(display.area)}</p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{localize(display.name)}</h1>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <Link href={`/trip-plan?addLocation=${encodeURIComponent(display.slug)}`} className={`${actionClass} bg-accent text-white`}>{localize("+ ")}{localize(uk ? 'До плану' : 'Add to plan')}</Link>
-              <div className="relative">
-                <button type="button" onClick={() => setRouteOpen((current) => !current)} aria-expanded={routeOpen} aria-controls="location-route-options" className={`${actionClass} bg-accent text-white`}>{localize("\uD83D\uDDFA\uFE0F")}{localize(uk ? 'Маршрут' : 'Route')}
-                </button>
-                {localize(routeOpen && (<div id="location-route-options" className="absolute left-0 top-12 z-20 w-48 rounded-xl border border-hairline bg-surface1 p-2 shadow-xl">
-                    <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="block rounded-lg px-3 py-2 text-sm hover:bg-surface2">{localize("Google Maps")}</a>
-                    <a href={wazeUrl} target="_blank" rel="noopener noreferrer" className="block rounded-lg px-3 py-2 text-sm hover:bg-surface2">{localize("Waze")}</a>
-                    <button type="button" onClick={() => setRouteOpen(false)} className="block w-full px-3 py-2 text-left text-sm">{localize(uk ? 'Закрити' : 'Close')}</button>
-                  </div>))}
-              </div>
-              {display.slug === 'cabo-girao-skywalk' && (<a href="https://simplifica.madeira.gov.pt/services/78-79-256/start" target="_blank" rel="noopener noreferrer" className={actionClass}>{ticketLabel}</a>)}
-              <button type="button" onClick={share} className={actionClass}>{localize(copied ? (uk ? 'Скопійовано' : 'Copied') : (uk ? 'Поділитися' : 'Share'))}</button>
+      <main className="page-shell flex flex-col gap-5 sm:gap-6">
+        <header className="cockpit-card">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-t-xl bg-surface2 lg:col-span-6 lg:aspect-auto lg:min-h-[320px] lg:rounded-l-xl lg:rounded-tr-none">
+              <Image src={display.image} alt={localize(display.imageAlt)} fill priority className="object-cover" sizes="(max-width: 1024px) 100vw, 576px"/>
             </div>
-            {visibilityConfig && (<ViewpointVisibilityBlock config={visibilityConfig} locale={translationLanguage} initialForecast={initialForecast}/>)}
-            <p className="mt-5 text-base leading-7 text-inkMuted">{localize(display.article.intro)}</p>
-            <section className="mt-8">
-              <h2 className="text-xl font-semibold text-ink">{localize(messages.location.history)}</h2>
-              <p className="mt-3 leading-7 text-inkMuted">{localize(display.article.history)}</p>
-            </section>
-            {localize(display.slug === 'levada-nova-levada-do-moinho' ? (<LevadaNovaRoute locale={locale}/>) : (<section className="mt-8">
-                <h2 className="text-xl font-semibold text-ink">{localize(messages.location.whyVisit)}</h2>
-                <ul className="mt-3 space-y-2 text-inkMuted">
-                  {localize(display.article.highlights.map((highlight) => (<li key={highlight} className="flex gap-2 leading-6">
-                      <span className="font-bold text-accent" aria-hidden="true">{localize("\u2022")}</span><span>{localize(highlight)}</span>
-                    </li>)))}
-                </ul>
-              </section>))}
-            <section className="mt-8 rounded-xl bg-surface2 p-4">
-              <h2 className="font-semibold text-ink">{localize(messages.location.practicalTip)}</h2>
-              <p className="mt-2 text-sm leading-6 text-inkMuted">{localize(display.article.practicalTip)}</p>
-            </section>
-            <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className={`${actionClass} mt-8`}>{localize("\uD83D\uDCCD ")}{localize(uk ? 'Відкрити точку на карті' : 'View location on map')}</a>
+            <div className="flex min-w-0 flex-col justify-between p-4 sm:p-6 lg:col-span-6">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wider text-accent">{localize(display.category)}{localize(" \u00B7 ")}{localize(display.area)}</p>
+                <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl lg:text-4xl">{localize(display.name)}</h1>
+                <p className="mt-3 text-sm leading-6 text-inkMuted sm:text-base sm:leading-7">{localize(display.article.intro)}</p>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <Link href={`/trip-plan?addLocation=${encodeURIComponent(display.slug)}`} className={`${actionClass} bg-accent text-white`}>{localize("+ ")}{localize(uk ? 'До плану' : 'Add to plan')}</Link>
+                <div className="relative">
+                  <button type="button" onClick={() => setRouteOpen((current) => !current)} aria-expanded={routeOpen} aria-controls="location-route-options" className={`${actionClass} bg-accent text-white`}>{localize("\uD83D\uDDFA\uFE0F")}{localize(uk ? 'Маршрут' : 'Route')}
+                  </button>
+                  {localize(routeOpen && (<div id="location-route-options" className="absolute left-0 top-12 z-20 w-48 rounded-xl border border-hairline bg-surface1 p-2 shadow-xl">
+                      <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="block rounded-lg px-3 py-2 text-sm hover:bg-surface2">{localize("Google Maps")}</a>
+                      <a href={wazeUrl} target="_blank" rel="noopener noreferrer" className="block rounded-lg px-3 py-2 text-sm hover:bg-surface2">{localize("Waze")}</a>
+                      <button type="button" onClick={() => setRouteOpen(false)} className="block w-full px-3 py-2 text-left text-sm">{localize(uk ? 'Закрити' : 'Close')}</button>
+                    </div>))}
+                </div>
+                {display.slug === 'cabo-girao-skywalk' && (<a href="https://simplifica.madeira.gov.pt/services/78-79-256/start" target="_blank" rel="noopener noreferrer" className={actionClass}>{ticketLabel}</a>)}
+                <button type="button" onClick={share} className={actionClass}>{localize(copied ? (uk ? 'Скопійовано' : 'Copied') : (uk ? 'Поділитися' : 'Share'))}</button>
+              </div>
+            </div>
           </div>
-        </article>
+        </header>
+
+        {display.slug === 'pico-do-arieiro' && (<PicoSunriseForecastSection />)}
+
+        {visibilityConfig && (<ViewpointVisibilityBlock config={visibilityConfig} locale={translationLanguage} initialForecast={initialForecast}/>)}
+
+        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+          <article className="cockpit-card min-w-0 p-4 sm:p-6 lg:col-span-8">
+            <section>
+              <h2 className="text-lg font-semibold tracking-tight text-ink sm:text-xl">{localize(messages.location.history)}</h2>
+              <p className="mt-3 text-sm leading-7 text-inkMuted sm:text-base">{localize(display.article.history)}</p>
+            </section>
+            <div className="mt-6 border-t border-hairline pt-6">
+              {localize(display.slug === 'levada-nova-levada-do-moinho' ? (<LevadaNovaRoute locale={locale}/>) : (<section>
+                  <h2 className="text-lg font-semibold tracking-tight text-ink sm:text-xl">{localize(messages.location.whyVisit)}</h2>
+                  <ul className="mt-3 space-y-2.5 text-sm text-inkMuted sm:text-base">
+                    {localize(display.article.highlights.map((highlight) => (<li key={highlight} className="flex gap-2.5 leading-6">
+                        <span className="font-bold text-accent" aria-hidden="true">{localize("\u2022")}</span><span>{localize(highlight)}</span>
+                      </li>)))}
+                  </ul>
+                </section>))}
+            </div>
+          </article>
+
+          <aside className="cockpit-card min-w-0 p-4 sm:p-6 lg:col-span-4">
+            <h2 className="text-base font-semibold text-ink sm:text-lg">{localize(messages.location.practicalTip)}</h2>
+            <p className="mt-2.5 text-sm leading-6 text-inkMuted">{localize(display.article.practicalTip)}</p>
+            <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className={`${actionClass} mt-5 w-full`}>{localize("\uD83D\uDCCD ")}{localize(uk ? 'Відкрити точку на карті' : 'View location on map')}</a>
+          </aside>
+        </div>
+
         <NearbyLinks nearby={nearby} variant="location"/>
       </main>
     </Layout>);

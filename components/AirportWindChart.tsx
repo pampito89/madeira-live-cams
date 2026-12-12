@@ -208,7 +208,7 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
       <div className="flex flex-col justify-between gap-2.5 sm:flex-row sm:items-center">
         <div>
           <div className="text-xs font-medium uppercase tracking-wider text-accent">{t.eyebrow}</div>
-          <h2 className="mt-1 text-lg font-semibold tracking-tight text-ink sm:text-xl">{t.title}</h2>
+          <h2 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">{t.title}</h2>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end">

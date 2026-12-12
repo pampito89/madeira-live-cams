@@ -94,3 +94,5 @@ spacing:
 3. **Scarce Accent (`#5e6ad2`)**: Lavender-blue is reserved for primary CTAs, active focus rings, and brand mark. Operational status uses `#27a644` (clear/open) and muted neutral/amber/red only for telemetry states.
 4. **Tabular Monospace Numbers**: Altitudes (`1818 m`), wind speeds (`14 kt`), sunrise times (`07:14`), and trail slot counts use `tabular-nums` monospace typography for instant visual alignment.
 5. **Responsive Guide Ergonomics**: Minimum 40px touch targets on primary actions, horizontal pill filters on mobile, and 3-up -> 2-up -> 1-up card grids.
+6. **Flat 1-Layer Architecture (No Nested Containers)**: Every page uses the full-width `max-w-6xl` `.page-shell` with sibling top-level sections/cards directly on the `#010102` canvas. Never wrap a whole page in a narrow `max-w-3xl` card, and never nest padded/bordered cards inside other cards ("matryoshka"). Inside a card, separate content with `1px` hairline dividers or edge-to-edge flush tables on mobile.
+

@@ -22,7 +22,7 @@ function urlEntry(path: string, locale: Locale, alternates: readonly Locale[]) {
 }
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   const paths = Array.from(new Set([
-    '/', '/about', '/parties', '/privacy', '/weather-guide', '/cameras', '/trip-plan', '/trail-availability', '/car-rental',
+    '/', '/about', '/parties', '/privacy', '/cameras', '/trip-plan', '/trail-availability', '/car-rental',
     ...cameras.map(camera => `/cameras/${camera.id}`),
     ...locations.filter(location => !location.hiddenFromExplore).map(location => `/explore/${location.slug}`),
     ...stays.map(stay => `/stays/${stay.slug}`),

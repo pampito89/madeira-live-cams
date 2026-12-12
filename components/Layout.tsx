@@ -97,7 +97,6 @@ const Layout: React.FC<{
     const navItems = [
         { href: '/', label: text.home, icon: '⌂' },
         { href: '/live-cams', label: liveCamLabels[siteLocale], icon: '📹' },
-        { href: '/weather-guide', label: messages.nav.sunrise, icon: '☀' },
         { href: '/cameras', label: text.locations, icon: '⌖' },
         { href: '/trip-plan', label: text.tripPlan, icon: '🗺️' },
         { href: '/trail-availability', label: text.trails, icon: '📈' },

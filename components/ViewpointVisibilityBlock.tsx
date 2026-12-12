@@ -73,15 +73,15 @@ function HourlyTable({
   const hasWind = hours.some((h) => h.windSpeedKmh !== null);
 
   return (
-    <div className="mt-3 overflow-x-auto rounded-lg border border-hairline bg-surface1">
+    <div className="mt-3 -mx-3.5 overflow-x-auto border-t border-hairline sm:mx-0 sm:rounded-lg sm:border">
       <table className="w-full border-collapse text-left text-[11px] sm:text-xs">
         <thead>
-          <tr className="border-b border-hairline text-[10px] font-medium text-inkSubtle sm:text-[11px]">
-            <th scope="col" className="px-2 py-1.5 sm:px-2.5">{copy.columns.time}</th>
-            {hasVisibility && <th scope="col" className="px-1.5 py-1.5 sm:px-2.5">{copy.columns.visibility}</th>}
-            {hasLowClouds && <th scope="col" className="px-1.5 py-1.5 sm:px-2.5">{copy.columns.lowClouds}</th>}
-            {hasPrecip && <th scope="col" className="px-1.5 py-1.5 sm:px-2.5">{copy.columns.precipitation}</th>}
-            {hasWind && <th scope="col" className="px-2 py-1.5 sm:px-2.5">{copy.columns.wind}</th>}
+          <tr className="border-b border-hairline bg-surface2/60 text-[10px] font-medium text-inkSubtle sm:text-[11px]">
+            <th scope="col" className="px-2.5 py-2 sm:px-3">{copy.columns.time}</th>
+            {hasVisibility && <th scope="col" className="px-2 py-2 sm:px-3">{copy.columns.visibility}</th>}
+            {hasLowClouds && <th scope="col" className="px-2 py-2 sm:px-3">{copy.columns.lowClouds}</th>}
+            {hasPrecip && <th scope="col" className="px-2 py-2 sm:px-3">{copy.columns.precipitation}</th>}
+            {hasWind && <th scope="col" className="px-2.5 py-2 sm:px-3">{copy.columns.wind}</th>}
           </tr>
         </thead>
         <tbody className="divide-y divide-hairline font-mono tabular-nums text-ink">
@@ -89,24 +89,24 @@ function HourlyTable({
             const vis = formatVisibilityDistance(hour.visibilityMeters, copy.units.km, copy.units.m);
             return (
               <tr key={hour.time}>
-                <td className="whitespace-nowrap px-2 py-1.5 font-semibold text-ink sm:px-2.5">
+                <td className="whitespace-nowrap px-2.5 py-2 font-semibold text-ink sm:px-3">
                   <time dateTime={hour.time}>{formatMadeiraHour(hour.time, copy.intlLocale)}</time>
                 </td>
                 {hasVisibility && (
-                  <td className="whitespace-nowrap px-1.5 py-1.5 text-inkMuted sm:px-2.5">{vis ?? '—'}</td>
+                  <td className="whitespace-nowrap px-2 py-2 text-inkMuted sm:px-3">{vis ?? '—'}</td>
                 )}
                 {hasLowClouds && (
-                  <td className="whitespace-nowrap px-1.5 py-1.5 text-inkMuted sm:px-2.5">
+                  <td className="whitespace-nowrap px-2 py-2 text-inkMuted sm:px-3">
                     {hour.lowCloudPct !== null ? `${Math.round(hour.lowCloudPct)}%` : '—'}
                   </td>
                 )}
                 {hasPrecip && (
-                  <td className="whitespace-nowrap px-1.5 py-1.5 text-inkMuted sm:px-2.5">
+                  <td className="whitespace-nowrap px-2 py-2 text-inkMuted sm:px-3">
                     {formatPrecipitation(hour, copy)}
                   </td>
                 )}
                 {hasWind && (
-                  <td className="whitespace-nowrap px-2 py-1.5 text-inkMuted sm:px-2.5">
+                  <td className="whitespace-nowrap px-2.5 py-2 text-inkMuted sm:px-3">
                     {hour.windSpeedKmh !== null ? `${Math.round(hour.windSpeedKmh)} ${copy.units.kmh}` : '—'}
                   </td>
                 )}
@@ -171,23 +171,24 @@ export default function ViewpointVisibilityBlock({ config, locale, initialForeca
     <section
       aria-labelledby="viewpoint-visibility-heading"
       data-testid="viewpoint-visibility-block"
-      className="mt-6 rounded-2xl border border-hairline bg-surface2/80 p-4 sm:p-5"
+      className="space-y-4"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="viewpoint-visibility-heading" className="text-lg font-semibold tracking-tight text-ink sm:text-xl">
-          {copy.heading(config.shortName)}
-        </h2>
-        <span className="text-xs text-inkSubtle">{copy.madeiraTimeNote}</span>
+      <div className="space-y-1.5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="viewpoint-visibility-heading" className="text-lg font-semibold tracking-tight text-ink sm:text-xl">
+            {copy.heading(config.shortName)}
+          </h2>
+          <span className="text-xs text-inkSubtle">{copy.madeiraTimeNote}</span>
+        </div>
+        <p className="max-w-3xl text-sm leading-6 text-inkMuted">{copy.ssrLead(config.shortName)}</p>
       </div>
 
-      <p className="mt-2 text-sm leading-6 text-inkMuted">{copy.ssrLead(config.shortName)}</p>
-
-      <div className="mt-4 grid grid-cols-1 gap-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* Next few hours */}
-        <div className="min-w-0 rounded-xl border border-hairline bg-surface1 p-3.5">
+        <div className="cockpit-card min-w-0 p-3.5 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-semibold text-ink">{copy.nextHoursTitle}</h3>
+              <h3 className="text-sm font-semibold text-ink sm:text-base">{copy.nextHoursTitle}</h3>
               {nextHoursDateLabel && (
                 <p className="text-xs text-inkSubtle">{nextHoursDateLabel}</p>
               )}
@@ -202,7 +203,7 @@ export default function ViewpointVisibilityBlock({ config, locale, initialForeca
 
           {forecast?.nextHours.cloudLayer && (
             <p
-              className={`mt-2 inline-flex rounded-md border px-2 py-1 text-xs font-medium ${cloudLayerClass(forecast.nextHours.cloudLayer)}`}
+              className={`mt-2.5 inline-flex rounded-md border px-2 py-1 text-xs font-medium ${cloudLayerClass(forecast.nextHours.cloudLayer)}`}
             >
               {copy.cloudLayers[forecast.nextHours.cloudLayer]}
             </p>
@@ -224,10 +225,10 @@ export default function ViewpointVisibilityBlock({ config, locale, initialForeca
         </div>
 
         {/* Next sunrise */}
-        <div className="min-w-0 rounded-xl border border-hairline bg-surface1 p-3.5">
+        <div className="cockpit-card min-w-0 p-3.5 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-semibold text-ink">{copy.nextSunriseTitle}</h3>
+              <h3 className="text-sm font-semibold text-ink sm:text-base">{copy.nextSunriseTitle}</h3>
               {sunriseHeadingMeta && (
                 <p className="font-mono text-xs tabular-nums text-inkSubtle">{sunriseHeadingMeta}</p>
               )}
@@ -242,7 +243,7 @@ export default function ViewpointVisibilityBlock({ config, locale, initialForeca
 
           {forecast?.nextSunrise.cloudLayer && (
             <p
-              className={`mt-2 inline-flex rounded-md border px-2 py-1 text-xs font-medium ${cloudLayerClass(forecast.nextSunrise.cloudLayer)}`}
+              className={`mt-2.5 inline-flex rounded-md border px-2 py-1 text-xs font-medium ${cloudLayerClass(forecast.nextSunrise.cloudLayer)}`}
             >
               {copy.cloudLayers[forecast.nextSunrise.cloudLayer]}
             </p>
@@ -265,8 +266,8 @@ export default function ViewpointVisibilityBlock({ config, locale, initialForeca
       </div>
 
       {/* Source, update time & honest forecast disclaimer */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-hairline pt-2.5 text-xs text-inkSubtle">
-        <span>
+      <div className="space-y-1 text-xs text-inkSubtle">
+        <p>
           {copy.sourceLabel}: Open-Meteo
           {forecast?.fetchedAt ? (
             <>
@@ -277,55 +278,55 @@ export default function ViewpointVisibilityBlock({ config, locale, initialForeca
               </time>
             </>
           ) : null}
-        </span>
+        </p>
+        <p className="leading-5">{copy.forecastNotice}</p>
       </div>
-      <p className="mt-1.5 text-xs leading-5 text-inkSubtle">{copy.forecastNotice}</p>
 
-      {/* Verified nearby cameras (always present in server HTML) */}
-      <div className="mt-4 border-t border-hairline pt-4">
-        <h3 className="text-sm font-semibold text-ink">{copy.nearbyCamerasTitle(config.shortName)}</h3>
-        <p className="mt-1 text-xs leading-5 text-inkMuted">{copy.nearbyCamerasNote(config.shortName)}</p>
-        <ul className="mt-2.5 grid gap-2 sm:grid-cols-2">
+      {/* Verified nearby cameras + separate mountain viewpoint link */}
+      <div className="space-y-3 pt-1">
+        <div>
+          <h3 className="text-sm font-semibold text-ink sm:text-base">{copy.nearbyCamerasTitle(config.shortName)}</h3>
+          <p className="mt-0.5 text-xs leading-5 text-inkMuted">{copy.nearbyCamerasNote(config.shortName)}</p>
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {config.nearbyCameras.map((camera) => {
             const label = copy.cameraNames[camera.id] ?? camera.id;
             const kindLabel = copy.cameraKindLabels[camera.kind];
             return (
-              <li key={camera.id} className="min-w-0">
-                <Link
-                  href={camera.href}
-                  locale={locale}
-                  className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-hairline bg-surface1 px-3 py-2 text-sm transition hover:border-hairlineStrong hover:bg-surface3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean focus-visible:ring-offset-2"
-                >
-                  <span className="min-w-0">
-                    <span className="block truncate font-semibold text-ink">
-                      <span aria-hidden="true" className="mr-1.5 text-accent">◉</span>
-                      {label}
-                    </span>
-                    <span className="block truncate text-xs text-inkSubtle">{kindLabel}</span>
+              <Link
+                key={camera.id}
+                href={camera.href}
+                locale={locale}
+                className="cockpit-card-interactive flex min-h-11 min-w-0 items-center justify-between gap-2 px-3.5 py-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean focus-visible:ring-offset-2"
+              >
+                <span className="min-w-0">
+                  <span className="block truncate font-semibold text-ink">
+                    <span aria-hidden="true" className="mr-1.5 text-accent">◉</span>
+                    {label}
                   </span>
-                  <span className="shrink-0 rounded-full bg-surface2 px-2 py-0.5 text-xs font-medium text-inkMuted ring-1 ring-hairline">
-                    {copy.distanceAway(camera.distanceKm.toFixed(1))}
-                  </span>
-                </Link>
-              </li>
+                  <span className="block truncate text-xs text-inkSubtle">{kindLabel}</span>
+                </span>
+                <span className="shrink-0 rounded-full bg-surface2 px-2.5 py-0.5 text-xs font-medium text-inkMuted ring-1 ring-hairline">
+                  {copy.distanceAway(camera.distanceKm.toFixed(1))}
+                </span>
+              </Link>
             );
           })}
-        </ul>
-      </div>
 
-      {/* Separate mountain viewpoint link without claiming better visibility */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-hairline bg-surface1 px-3 py-2.5 text-xs">
-        <div className="min-w-0">
-          <p className="font-medium text-ink">{copy.alternativeHeading}</p>
-          <p className="text-inkSubtle">{copy.alternativeNote}</p>
+          <div className="cockpit-card flex min-w-0 flex-col justify-between gap-2 px-3.5 py-3 text-xs">
+            <div className="min-w-0">
+              <p className="font-medium text-ink">{copy.alternativeHeading}</p>
+              <p className="mt-0.5 leading-5 text-inkSubtle">{copy.alternativeNote}</p>
+            </div>
+            <Link
+              href={config.alternativeGuideHref}
+              locale={locale}
+              className="inline-block font-semibold text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean"
+            >
+              {copy.alternativeLinkLabel} →
+            </Link>
+          </div>
         </div>
-        <Link
-          href={config.alternativeGuideHref}
-          locale={locale}
-          className="shrink-0 font-semibold text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean"
-        >
-          {copy.alternativeLinkLabel} →
-        </Link>
       </div>
     </section>
   );

@@ -115,10 +115,10 @@ export default function CameraPage({ camera, nearby }: CameraPageProps) {
                 <a href={displayCamera.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex w-full items-center justify-center rounded-lg border border-hairline bg-surface2 px-4 py-3 text-sm font-semibold text-ink transition hover:bg-surface2">{localize(messages.cameraCard.openOriginalSource)}</a>
               </aside>)}
           </section>
-          {isAirport ? <><AirportUpdatesPanel locale={siteLocale}/><AirportFlightBoard locale={siteLocale}/></> : (<section className="mt-8 max-w-3xl rounded-xl border border-hairline bg-surface1 p-5">
+          {isAirport ? <><AirportUpdatesPanel locale={siteLocale}/><AirportFlightBoard locale={siteLocale}/></> : (<section className="mt-8 rounded-xl border border-hairline bg-surface1 p-5 sm:p-6">
               <h2 className="text-lg font-semibold text-ink">{localize(text.checkHeading)}</h2>
-              <p className="mt-2 leading-7 text-inkMuted">{localize(text.cameraCheck)}</p>
-              <Link href="/weather-guide" className="mt-3 inline-flex text-sm font-semibold text-accent hover:underline">{localize(text.weatherLink)} →</Link>
+              <p className="mt-2 max-w-3xl leading-7 text-inkMuted">{localize(text.cameraCheck)}</p>
+              <Link href="/explore/pico-do-arieiro" className="mt-3 inline-flex text-sm font-semibold text-accent hover:underline">{localize(text.weatherLink)} →</Link>
             </section>)}
           <NearbyLinks nearby={nearby} variant="camera"/>
         </article>

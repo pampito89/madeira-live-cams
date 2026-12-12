@@ -97,9 +97,10 @@ export const OPEN_METEO_HOURLY_FIELDS = [
   'relative_humidity_800hPa',
 ] as const;
 
-// Reusable configuration registry; currently enabled only for Bica da Cana.
-// Coordinates verified against OSM Bica da Cana peak (32.7561, -17.0553, ~1580 m)
-// and Madeira Geodiversity PS02 (32°45'16.9"N 17°03'30.9"W, 1566 m).
+// Reusable configuration registry for viewpoints with model visibility & sunrise forecasts.
+// Coordinates verified against OSM/IGP peaks:
+// - Bica da Cana (32.7561, -17.0553, ~1580 m)
+// - Pico Ruivo summit (32.7586, -16.9422, 1862 m)
 export const VIEWPOINT_VISIBILITY_CONFIGS: Record<string, ViewpointVisibilityConfig> = {
   'bica-da-cana': {
     slug: 'bica-da-cana',
@@ -111,7 +112,19 @@ export const VIEWPOINT_VISIBILITY_CONFIGS: Record<string, ViewpointVisibilityCon
       { id: 'rabacal', href: '/cameras/rabacal', kind: 'video', distanceKm: 7.7 },
       { id: 'boaventura', href: '/cameras/boaventura', kind: 'snapshot', distanceKm: 8.7 },
     ],
-    alternativeGuideHref: '/weather-guide',
+    alternativeGuideHref: '/explore/pico-do-arieiro',
+  },
+  'pico-ruivo': {
+    slug: 'pico-ruivo',
+    shortName: 'Pico Ruivo',
+    latitude: 32.7586,
+    longitude: -16.9422,
+    elevationMeters: 1862,
+    nearbyCameras: [
+      { id: 'achada-do-teixeira', href: '/cameras/achada-do-teixeira', kind: 'snapshot', distanceKm: 2.0 },
+      { id: 'pico-do-arieiro', href: '/cameras/pico-do-arieiro', kind: 'snapshot', distanceKm: 2.9 },
+    ],
+    alternativeGuideHref: '/explore/pico-do-arieiro',
   },
 };
 
