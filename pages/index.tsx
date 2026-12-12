@@ -5,13 +5,22 @@ import type { GetStaticProps } from 'next';
 import Layout from '../components/Layout';
 import WeatherAtmosphereCanvas from '../components/WeatherAtmosphereCanvas';
 import AirportWindChart from '../components/AirportWindChart';
+import PopularTrailsLoadChart from '../components/PopularTrailsLoadChart';
+import ClosedPlacesCard, { type ClosedLocationItem, type ClosedRestaurantItem } from '../components/ClosedPlacesCard';
 import { useMessages } from '../lib/i18n/useMessages';
 import { useText } from '../lib/i18n/TranslationProvider';
 import { withStaticTranslations } from '../lib/i18n/pageTranslations';
 import { getFallbackMadeiraToday, getMadeiraTodayData, type MadeiraTodayData } from '../lib/madeiraToday';
+import { freshStatus, locationTrailIds } from '../lib/locationStatus';
+import { getLocationStatusFeed } from '../lib/locationStatusServer';
+import { locations as allPublicLocations } from '../data/locations';
+import { restaurants } from '../data/restaurants';
 
 type Props = {
   initialData: MadeiraTodayData;
+  initialClosedLocations: ClosedLocationItem[];
+  closedRestaurants: ClosedRestaurantItem[];
+  trailNamesMap: Record<string, { en: string; uk: string }>;
 };
 
 function getSeasonLabel(monthIndex: number, uk: boolean): string {
@@ -21,7 +30,7 @@ function getSeasonLabel(monthIndex: number, uk: boolean): string {
   return uk ? 'Сезон: Оксамитова осінь' : 'Season: Autumn';
 }
 
-export default function MadeiraTodayPage({ initialData }: Props) {
+export default function MadeiraTodayPage({ initialData, initialClosedLocations, closedRestaurants, trailNamesMap }: Props) {
   const { translate: localize, language: translationLanguage } = useText();
   const { siteLocale, messages } = useMessages();
   const uk = siteLocale === 'uk';
@@ -337,6 +346,18 @@ export default function MadeiraTodayPage({ initialData }: Props) {
           </form>
         </section>
 
+        {/* BLOCK 4C: TOP 5 SIMPLIFICA PR TRAILS 7-DAY LOAD */}
+        <PopularTrailsLoadChart uk={uk} locale={translationLanguage} />
+
+        {/* BLOCK 4D: CLOSED LOCATIONS & NON-OPERATING RESTAURANTS */}
+        <ClosedPlacesCard
+          initialClosedLocations={initialClosedLocations}
+          closedRestaurants={closedRestaurants}
+          trailNamesMap={trailNamesMap}
+          uk={uk}
+          locale={translationLanguage}
+        />
+
         {/* BLOCK 5: PORTAL DEEP TOOLS (LIVE CAMS MOVED TO /live-cams) */}
         <section className="space-y-3">
           <div className="flex items-center justify-between">
@@ -344,39 +365,47 @@ export default function MadeiraTodayPage({ initialData }: Props) {
             <span className="text-xs text-inkSubtle">{data.sourcesUsed.join(' · ')}</span>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <Link href="/live-cams" locale={translationLanguage} className="cockpit-card-interactive p-4 space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-lg" aria-hidden="true">📹</span>
-                <span className="rounded-full border border-statusOk/30 bg-statusOk/15 px-2 py-0.5 text-[10px] font-medium text-[#6ee787]">LIVE</span>
+            <Link href="/live-cams" locale={translationLanguage} className="cockpit-card-interactive p-4 space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="shrink-0 text-base leading-none" aria-hidden="true">📹</span>
+                  <span className="truncate text-sm font-semibold text-ink">{uk ? 'Усі вебкамери Мадейри' : 'All Live Webcams'}</span>
+                </div>
+                <span className="shrink-0 rounded-full border border-statusOk/30 bg-statusOk/15 px-2 py-0.5 text-[10px] font-medium text-[#6ee787]">LIVE</span>
               </div>
-              <div className="text-sm font-semibold text-ink">{uk ? 'Усі вебкамери Мадейри' : 'All Live Webcams'}</div>
               <p className="text-xs text-inkSubtle">{uk ? 'Подивитися наживо, де зараз сонце, а де хмари.' : 'Check live mountain and coast cameras.'}</p>
             </Link>
 
-            <Link href="/weather-guide" locale={translationLanguage} className="cockpit-card-interactive p-4 space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-lg" aria-hidden="true">☀️</span>
-                <span className="font-mono text-[11px] text-inkSubtle">1818 m</span>
+            <Link href="/weather-guide" locale={translationLanguage} className="cockpit-card-interactive p-4 space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="shrink-0 text-base leading-none" aria-hidden="true">☀️</span>
+                  <span className="truncate text-sm font-semibold text-ink">{uk ? 'Схід на Піку-ду-Аріейру' : 'Pico Sunrise Radar'}</span>
+                </div>
+                <span className="shrink-0 font-mono text-[11px] text-inkSubtle">1818 m</span>
               </div>
-              <div className="text-sm font-semibold text-ink">{uk ? 'Схід на Піку-ду-Аріейру' : 'Pico Sunrise Radar'}</div>
-              <p className="text-xs text-inkSubtle">{uk ? 'Радар хмарності та інверсії на 7 днів.' : '7-day cloud inversion & sunrise outlook.'}</p>
+              <p className="text-xs text-inkSubtle">{uk ? 'Радар хмарності та інверсії на 10 днів.' : '10-day cloud inversion & sunrise outlook.'}</p>
             </Link>
 
-            <Link href="/trail-availability" locale={translationLanguage} className="cockpit-card-interactive p-4 space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-lg" aria-hidden="true">📈</span>
-                <span className="text-[11px] text-accentHover">SIMplifica</span>
+            <Link href="/trail-availability" locale={translationLanguage} className="cockpit-card-interactive p-4 space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="shrink-0 text-base leading-none" aria-hidden="true">📈</span>
+                  <span className="truncate text-sm font-semibold text-ink">{uk ? 'Слоти маршрутів PR' : 'PR Trail Availability'}</span>
+                </div>
+                <span className="shrink-0 text-[11px] text-accentHover">SIMplifica</span>
               </div>
-              <div className="text-sm font-semibold text-ink">{uk ? 'Слоти маршрутів PR' : 'PR Trail Availability'}</div>
               <p className="text-xs text-inkSubtle">{uk ? 'Вільні вікна на PR1, PR6, PR8 та інші стежки.' : 'Check live entry slots for Madeira PR trails.'}</p>
             </Link>
 
-            <Link href="/cameras/madeira-airport" locale={translationLanguage} className="cockpit-card-interactive p-4 space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-lg" aria-hidden="true">✈️</span>
-                <span className="font-mono text-[11px] text-[#6ee787]">LPMA</span>
+            <Link href="/cameras/madeira-airport" locale={translationLanguage} className="cockpit-card-interactive p-4 space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="shrink-0 text-base leading-none" aria-hidden="true">✈️</span>
+                  <span className="truncate text-sm font-semibold text-ink">{uk ? 'Аеропорт і вітер (FNC)' : 'FNC Airport & Wind'}</span>
+                </div>
+                <span className="shrink-0 font-mono text-[11px] text-[#6ee787]">LPMA</span>
               </div>
-              <div className="text-sm font-semibold text-ink">{uk ? 'Аеропорт і вітер (FNC)' : 'FNC Airport & Wind'}</div>
               <p className="text-xs text-inkSubtle">{uk ? 'Жива камера смуги, METAR та табло рейсів.' : 'Live runway stream, METAR & flight board.'}</p>
             </Link>
           </div>
@@ -387,9 +416,59 @@ export default function MadeiraTodayPage({ initialData }: Props) {
 }
 
 export const getStaticProps: GetStaticProps<Props> = withStaticTranslations<Props>(async () => {
-  const initialData = await getMadeiraTodayData().catch(() => getFallbackMadeiraToday());
+  const [initialData, statusFeed] = await Promise.all([
+    getMadeiraTodayData().catch(() => getFallbackMadeiraToday()),
+    getLocationStatusFeed().catch(() => null),
+  ]);
+
+  const trailNamesMap: Record<string, { en: string; uk: string }> = {};
+  for (const slug of Object.keys(locationTrailIds)) {
+    const loc = allPublicLocations.find(item => item.slug === slug);
+    trailNamesMap[slug] = loc ? { en: loc.name.en, uk: loc.name.uk } : { en: slug, uk: slug };
+  }
+
+  const dynamicClosed: ClosedLocationItem[] = [];
+  if (statusFeed?.statuses) {
+    for (const [slug, raw] of Object.entries(statusFeed.statuses)) {
+      const st = freshStatus(raw);
+      if (!st || (st.state !== 'closed' && st.state !== 'restricted' && st.state !== 'maintenance')) continue;
+      const names = trailNamesMap[slug];
+      dynamicClosed.push({
+        slug,
+        nameEn: names?.en ?? slug,
+        nameUk: names?.uk ?? slug,
+        state: st.state,
+        detailUk: st.detail,
+        detailEn: st.detail,
+      });
+    }
+    const order = { closed: 0, maintenance: 1, restricted: 2 };
+    dynamicClosed.sort((a, b) => order[a.state] - order[b.state] || a.nameEn.localeCompare(b.nameEn));
+  }
+
+  const initialClosedLocations: ClosedLocationItem[] = [
+    ...dynamicClosed,
+    {
+      slug: 'anjos-waterfall',
+      nameEn: 'Anjos Waterfall (Cascata dos Anjos)',
+      nameUk: 'Водоспад Анжуш (Cascata dos Anjos)',
+      state: 'closed',
+      detailUk: 'Офіційно зачинено для проходу через ризик зсувів на старій дорозі ER101.',
+      detailEn: 'Officially closed due to landslide and slipping hazards on the old ER101 road.',
+    },
+  ];
+
+  const closedRestaurants: ClosedRestaurantItem[] = restaurants
+    .filter(r => r.temporarilyClosed)
+    .map(r => ({ slug: r.slug, name: r.name, area: r.area, checkedAt: r.checkedAt }));
+
   return {
-    props: { initialData },
+    props: {
+      initialData,
+      initialClosedLocations,
+      closedRestaurants,
+      trailNamesMap,
+    },
     revalidate: 600,
   };
 }, '/');
