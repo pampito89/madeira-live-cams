@@ -46,8 +46,8 @@ export default function LiveCamsPage() {
       </Head>
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
         <header className="relative isolate overflow-hidden rounded-xl border border-hairline bg-surface1 px-5 py-6 text-ink sm:px-7 sm:py-7">
-          <Image src="/images/madeira-coast-heading-v1.png" alt="" fill priority sizes="(max-width: 1152px) calc(100vw - 32px), 1120px" className="pointer-events-none -z-20 object-cover object-right opacity-35"/>
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-canvas/95 via-canvas/80 to-surface1/55"/>
+          <Image src="/images/madeira-coast-heading-v1.png" alt="" fill priority sizes="(max-width: 1152px) calc(100vw - 32px), 1120px" className="pointer-events-none -z-20 object-cover object-right"/>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-canvas/85 via-canvas/45 to-canvas/10"/>
           <div className="max-w-3xl sm:pr-16">
             <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-hairlineStrong bg-surface2/90 px-2.5 py-0.5 text-[11px] font-medium text-inkMuted">
               <span className="h-1.5 w-1.5 rounded-full bg-statusOk" aria-hidden="true" />

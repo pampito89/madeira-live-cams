@@ -109,9 +109,9 @@ export default function WeatherGuidePage() {
         </Head>
         <main className="page-shell">
             <section className="relative isolate mb-6 overflow-hidden rounded-xl border border-hairline bg-surface1 px-5 py-7 text-ink sm:px-8 sm:py-9">
-                <div aria-hidden="true" className="absolute inset-0 -z-20 bg-cover bg-center opacity-30 md:hidden" style={{ backgroundImage: "url('/images/pico-radar-mobile.png')" }} />
-                <div aria-hidden="true" className="absolute inset-0 -z-20 hidden bg-cover bg-center opacity-30 md:block" style={{ backgroundImage: "url('/images/pico-radar-desktop.png')" }} />
-                <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-br from-canvas/95 via-canvas/85 to-surface1/70" />
+                <div aria-hidden="true" className="absolute inset-0 -z-20 bg-cover bg-center md:hidden" style={{ backgroundImage: "url('/images/pico-radar-mobile.png')" }} />
+                <div aria-hidden="true" className="absolute inset-0 -z-20 hidden bg-cover bg-center md:block" style={{ backgroundImage: "url('/images/pico-radar-desktop.png')" }} />
+                <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-canvas/80 via-canvas/45 to-canvas/10" />
                 <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent">{localize(text.eyebrow)}</p>
                 <h1 className="mt-2 max-w-2xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{localize(text.title)}</h1>
                 <p className="mt-3 max-w-2xl text-sm leading-6 text-inkMuted sm:text-base">{localize(text.intro)}</p>

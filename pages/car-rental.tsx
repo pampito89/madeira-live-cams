@@ -83,8 +83,8 @@ export default function CarRentalPage() {
       <div className="page-shell">
 
         <header className="relative isolate mb-6 overflow-hidden rounded-xl border border-hairline bg-surface1 px-5 py-6 text-ink sm:px-8 sm:py-7">
-          <img src="/images/car-rental/madeira-road-trip-1280.webp" srcSet={HERO_SRCSET} sizes={HERO_SIZES} alt="" width={1280} height={720} fetchPriority="high" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-[65%_65%] opacity-35"/>
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-canvas/95 via-canvas/80 to-surface1/55"/>
+          <img src="/images/car-rental/madeira-road-trip-1280.webp" srcSet={HERO_SRCSET} sizes={HERO_SIZES} alt="" width={1280} height={720} fetchPriority="high" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-[65%_65%]"/>
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-canvas/80 via-canvas/40 to-canvas/10"/>
           <div className="max-w-xl">
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent">Мадейра у вашому темпі</p>
             <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Оренда авто на Мадейрі</h1>

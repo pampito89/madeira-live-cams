@@ -6,11 +6,11 @@
   overflow: hidden;
   background-color: #0f1011;
 }
-.image { object-fit: cover; object-position: 65% center; z-index: -1; opacity: 0.4; }
+.image { object-fit: cover; object-position: 65% center; z-index: -1; }
 .content {
   position: relative;
   padding: 28px 20px;
-  background: linear-gradient(90deg, rgba(1, 1, 2, .92), rgba(1, 1, 2, .65));
+  background: linear-gradient(90deg, rgba(1, 1, 2, .74), rgba(1, 1, 2, .35) 60%, rgba(1, 1, 2, .08));
 }
 .content > p:first-child { color: #5e6ad2; font-size: 12px; letter-spacing: .2em; }
 .content > h1 { color: #f7f8f8; max-width: 672px; }
