@@ -116,7 +116,7 @@ export const VIEWPOINT_VISIBILITY_CONFIGS: Record<string, ViewpointVisibilityCon
 };
 
 export function getViewpointVisibilityConfig(slug: string): ViewpointVisibilityConfig | null {
-  return VIEWPOINT_VISIBILITY_CONFIGS[slug] ?? null;
+  return Object.prototype.hasOwnProperty.call(VIEWPOINT_VISIBILITY_CONFIGS, slug) ? VIEWPOINT_VISIBILITY_CONFIGS[slug] : null;
 }
 
 export function buildOpenMeteoVisibilityUrl(config: ViewpointVisibilityConfig): string {

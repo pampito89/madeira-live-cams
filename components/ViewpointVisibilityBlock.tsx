@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import type { Locale } from '../lib/i18n/config';
+import { fetchViewpointVisibility, isUsableVisibilityForecast } from '../lib/viewpointVisibilityClient';
 import { viewpointVisibilityCopy, type ViewpointVisibilityCopy } from '../lib/i18n/viewpointVisibility';
 import {
   formatMadeiraDate,
@@ -19,11 +20,6 @@ type Props = {
   locale: Locale;
   initialForecast?: ViewpointVisibilityForecast | null;
 };
-
-type FetchState =
-  | { status: 'loading'; data: null }
-  | { status: 'ready'; data: ViewpointVisibilityForecast }
-  | { status: 'error'; data: null };
 
 function verdictBadgeClass(verdict: VisibilityVerdict): string {
   if (verdict === 'good') {
@@ -125,45 +121,41 @@ function HourlyTable({
 
 export default function ViewpointVisibilityBlock({ config, locale, initialForecast = null }: Props) {
   const copy = viewpointVisibilityCopy[locale];
-  const [state, setState] = useState<FetchState>(
-    initialForecast
-      ? { status: 'ready', data: initialForecast }
-      : { status: 'loading', data: null },
-  );
+  const [forecast, setForecast] = useState(initialForecast);
 
   useEffect(() => {
-    if (initialForecast) return;
-    const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 8_000);
-
-    async function load() {
+    const lifetime = new AbortController();
+    let pending = false;
+    const load = async () => {
+      if (pending) return;
+      pending = true;
       try {
-        const response = await fetch(
-          `/api/viewpoint-visibility?slug=${encodeURIComponent(config.slug)}`,
-          { signal: controller.signal },
-        );
-        if (!response.ok) throw new Error('Forecast unavailable');
-        const payload = (await response.json()) as ViewpointVisibilityForecast;
-        if (!controller.signal.aborted) {
-          setState({ status: 'ready', data: payload });
-        }
+        const payload = await fetchViewpointVisibility(config.slug, lifetime.signal);
+        if (!lifetime.signal.aborted) setForecast(payload);
       } catch {
-        if (!controller.signal.aborted) {
-          setState({ status: 'error', data: null });
+        if (!lifetime.signal.aborted) {
+          setForecast(current => isUsableVisibilityForecast(current, config.slug) ? current : null);
         }
       } finally {
-        window.clearTimeout(timeoutId);
+        pending = false;
       }
-    }
-
-    load();
+    };
+    setForecast(isUsableVisibilityForecast(initialForecast, config.slug) ? initialForecast : null);
+    if (!isUsableVisibilityForecast(initialForecast, config.slug)) void load();
+    const interval = window.setInterval(() => { if (!document.hidden) void load(); }, 60_000);
+    const onVisible = () => {
+      if (document.hidden) return;
+      setForecast(current => isUsableVisibilityForecast(current, config.slug) ? current : null);
+      void load();
+    };
+    document.addEventListener('visibilitychange', onVisible);
     return () => {
-      window.clearTimeout(timeoutId);
-      controller.abort();
+      lifetime.abort();
+      window.clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisible);
     };
   }, [config.slug, initialForecast]);
 
-  const forecast = state.status === 'ready' ? state.data : null;
   const nextHoursVerdict: VisibilityVerdict = forecast ? forecast.nextHours.verdict : 'insufficient_data';
   const nextSunriseVerdict: VisibilityVerdict = forecast ? forecast.nextSunrise.verdict : 'insufficient_data';
 
@@ -216,10 +208,7 @@ export default function ViewpointVisibilityBlock({ config, locale, initialForeca
             </p>
           )}
 
-          {state.status === 'loading' && (
-            <p className="mt-3 text-xs text-inkSubtle">{copy.loadingNote}</p>
-          )}
-          {state.status === 'error' && (
+          {!forecast && (
             <p className="mt-3 text-xs text-inkSubtle">{copy.unavailableNote}</p>
           )}
           {forecast?.stale && (
@@ -259,10 +248,7 @@ export default function ViewpointVisibilityBlock({ config, locale, initialForeca
             </p>
           )}
 
-          {state.status === 'loading' && (
-            <p className="mt-3 text-xs text-inkSubtle">{copy.loadingNote}</p>
-          )}
-          {state.status === 'error' && (
+          {!forecast && (
             <p className="mt-3 text-xs text-inkSubtle">{copy.unavailableNote}</p>
           )}
           {forecast?.stale && (
