@@ -53,6 +53,7 @@ export type SunriseDay = {
     cloud800: number | null;
     humidity850: number | null;
     humidity800: number | null;
+    pressureHpa: number | null;
 };
 
 export function summitCloudHint(day: SunriseDay): SummitCloudHint | null {
@@ -114,6 +115,7 @@ export function sunriseDays(data: ForecastResponse, now = new Date()): SunriseDa
             cloud800: readOptional('cloud_cover_800hPa'),
             humidity850: readOptional('relative_humidity_850hPa'),
             humidity800: readOptional('relative_humidity_800hPa'),
+            pressureHpa: readOptional('pressure_msl'),
         };
     }).filter(day => day.date > today).slice(0, 7);
 }

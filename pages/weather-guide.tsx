@@ -38,7 +38,7 @@ export default function WeatherGuidePage() {
         async function loadForecast() {
             try {
                 const url = 'https://api.open-meteo.com/v1/forecast?latitude=32.7352&longitude=-16.928'
-                    + '&hourly=cloud_cover_low,cloud_cover_mid,cloud_cover_high,cloud_cover_850hPa,cloud_cover_800hPa,relative_humidity_850hPa,relative_humidity_800hPa,precipitation_probability,wind_speed_10m,wind_direction_10m'
+                    + '&hourly=cloud_cover_low,cloud_cover_mid,cloud_cover_high,cloud_cover_850hPa,cloud_cover_800hPa,relative_humidity_850hPa,relative_humidity_800hPa,precipitation_probability,wind_speed_10m,wind_direction_10m,pressure_msl'
                     + '&daily=sunrise&forecast_days=9&timezone=GMT';
                 const response = await fetch(url, { signal: controller.signal });
                 if (!response.ok) throw new Error(text.errorFallback);
@@ -116,24 +116,6 @@ export default function WeatherGuidePage() {
                 <h1 className="mt-2 max-w-2xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{localize(text.title)}</h1>
                 <p className="mt-3 max-w-2xl text-sm leading-6 text-inkMuted sm:text-base">{localize(text.intro)}</p>
             </section>
-            {today && todayRating && (
-                <section aria-label={isUk ? 'Оперативне зведення по Піку-ду-Аріейру' : 'Pico do Arieiro Quick Answer'} className="mb-4 rounded-xl border border-hairlineStrong bg-surface1 p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-medium uppercase tracking-wider text-inkSubtle">
-                            {isUk ? 'Швидке зведення · Піку-ду-Аріейру (1818 м)' : 'Live Summary · Pico do Arieiro (1,818 m)'}
-                        </span>
-                        <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium ${todayRating.className}`}>
-                            <span>{todayRating.icon}</span>
-                            <span>{localize(todayRating.title)}</span>
-                        </span>
-                    </div>
-                    <p className="mt-2 text-sm leading-relaxed text-inkMuted">
-                        {isUk
-                            ? `Найближчий схід сонця о ${formatSunrise(today.sunrise, ui.intlLocale)}: низькі хмари ${today.lowClouds}%, середні ${today.midClouds}%, високі ${today.highClouds}%, ймовірність дощу ${today.rainChance}%, вітер ${today.windSpeed} ${ui.windUnit}.`
-                            : `Next sunrise at ${formatSunrise(today.sunrise, ui.intlLocale)}: low clouds ${today.lowClouds}%, mid clouds ${today.midClouds}%, high clouds ${today.highClouds}%, rain probability ${today.rainChance}%, wind ${today.windSpeed} ${ui.windUnit}.`}
-                    </p>
-                </section>
-            )}
             <section className="rounded-xl border border-hairline bg-surface1 p-3 sm:p-4">
                 {forecast.loading && <div className="rounded-lg border border-hairline bg-surface2 p-4 text-sm text-inkSubtle">{localize(text.loading)}</div>}
                 {forecast.error && <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300">{localize(forecast.error)} {localize(text.errorRetry)}</div>}
@@ -150,9 +132,6 @@ export default function WeatherGuidePage() {
                                     <p className="font-mono text-xs tabular-nums text-inkSubtle">☀️ <time dateTime={day.sunrise}>{formatSunrise(day.sunrise, ui.intlLocale)}</time></p>
                                 </div>
                                 <div className="flex shrink-0 items-center gap-1.5">
-                                    {hint && <div className={`flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${hint === 'fogRisk' ? 'border-hairlineStrong bg-surface2 text-inkMuted' : 'border-statusOk/40 bg-statusOk/15 text-[#6ee787]'}`} aria-label={ui.summitHints[hint]} title={ui.summitHints[hint]}>
-                                        <span aria-hidden="true">{hint === 'fogRisk' ? '☁️⬆️🏔️' : '☁️⬇️🏔️'}</span>
-                                    </div>}
                                     <div className={`flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${rating.className}`} aria-label={localize(`${rating.title}: ${rating.description}`)} title={localize(`${rating.title}: ${rating.description}`)}>
                                         <span aria-hidden="true">{rating.icon}</span><span>{localize(rating.title)}</span>
                                     </div>
@@ -161,16 +140,29 @@ export default function WeatherGuidePage() {
                             {change && <p role="note" className="mt-2 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-1.5 text-xs leading-4 text-amber-200"><span aria-hidden="true">↻ </span>{clockMessages[siteLocale][change]}</p>}
                             <div className="mt-2.5 grid grid-cols-3 overflow-hidden rounded-lg border border-hairline bg-surface1 text-center">
                                 {([
-                                    ['☁️⬇️', text.lowClouds, day.lowClouds],
-                                    ['☁️', text.midClouds, day.midClouds],
-                                    ['☁️⬆️', text.highClouds, day.highClouds],
-                                ] as const).map(([icon, title, value], index) => <div key={title} className={`${index < 2 ? 'border-r border-hairline ' : ''}px-1.5 py-2`} title={localize(title)}>
-                                    <p className="text-sm leading-4" aria-hidden="true">{icon}</p><p className="mt-1 font-mono text-sm font-semibold tabular-nums leading-4 text-ink">{localize(value)}%</p>
+                                    [`☁️ ${ui.cloudLayers.low}`, `${localize(text.lowClouds)} (${ui.cloudLayers.low})`, day.lowClouds],
+                                    [`☁️ ${ui.cloudLayers.mid}`, `${localize(text.midClouds)} (${ui.cloudLayers.mid})`, day.midClouds],
+                                    [`☁️ ${ui.cloudLayers.high}`, `${localize(text.highClouds)} (${ui.cloudLayers.high})`, day.highClouds],
+                                ] as const).map(([label, title, value], index) => <div key={title} className={`${index < 2 ? 'border-r border-hairline ' : ''}px-1.5 py-2`} title={title}>
+                                    <p className="whitespace-nowrap text-[11px] font-medium leading-4 text-inkSubtle" aria-hidden="true">{label}</p>
+                                    <p className="mt-1 font-mono text-sm font-semibold tabular-nums leading-4 text-ink">{localize(value)}%</p>
                                 </div>)}
                             </div>
-                            <div className="mt-2 grid grid-cols-2 overflow-hidden rounded-lg border border-hairline bg-surface1">
-                                <div className="flex items-center justify-center gap-1.5 border-r border-hairline px-2 py-2" title={localize(text.rainChance)}><span aria-hidden="true">🌧️</span><span className="font-mono text-sm font-semibold tabular-nums leading-4 text-ink">{localize(day.rainChance)}%</span></div>
-                                <div className="flex items-center justify-center gap-1.5 px-2 py-2" title={localize(text.windAtSunrise)}><span aria-hidden="true">💨</span><span className="font-mono text-sm font-semibold tabular-nums leading-4 text-ink">{localize(day.windSpeed)} {localize(ui.windUnit)}</span><span className="inline-flex h-4 w-4 items-center justify-center text-base font-bold leading-none text-accent" style={{ transform: `rotate(${day.windDirection}deg)` }} aria-label={`${day.windDirection}°`} title={`${day.windDirection}°`}>↑</span></div>
+                            <div className="mt-2 grid grid-cols-3 overflow-hidden rounded-lg border border-hairline bg-surface1">
+                                <div className="flex items-center justify-center gap-1 border-r border-hairline px-1.5 py-2" title={localize(text.rainChance)}>
+                                    <span aria-hidden="true">🌧️</span>
+                                    <span className="font-mono text-xs font-semibold tabular-nums leading-4 text-ink sm:text-sm">{localize(day.rainChance)}%</span>
+                                </div>
+                                <div className="flex items-center justify-center gap-1 border-r border-hairline px-1.5 py-2" title={localize(text.windAtSunrise)}>
+                                    <span aria-hidden="true">💨</span>
+                                    <span className="whitespace-nowrap font-mono text-xs font-semibold tabular-nums leading-4 text-ink sm:text-sm">{localize(day.windSpeed)} {localize(ui.windUnit)}</span>
+                                    <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center text-sm font-bold leading-none text-accent sm:text-base" style={{ transform: `rotate(${day.windDirection}deg)` }} aria-label={`${day.windDirection}°`} title={`${day.windDirection}°`}>↑</span>
+                                </div>
+                                <div className="flex items-center justify-center gap-1 px-1.5 py-2" title={ui.pressureLabel}>
+                                    <span className="whitespace-nowrap font-mono text-xs font-semibold tabular-nums leading-4 text-ink sm:text-sm">
+                                        {day.pressureHpa !== null ? `${day.pressureHpa} hPa` : '—'}
+                                    </span>
+                                </div>
                             </div>
                             <div className="mt-2.5 flex gap-2">
                                 <a href={availabilityUrl} className="cockpit-btn-secondary flex-1 py-1.5 text-xs">{availabilityLabels[siteLocale]}</a>
@@ -181,10 +173,19 @@ export default function WeatherGuidePage() {
                 </div>}
                 <section className="mt-4 rounded-lg border border-hairline bg-surface2 px-3.5 py-3 text-xs leading-5 text-inkSubtle">
                     <h2 className="text-sm font-semibold text-ink">{localize(ui.legend.title)}</h2>
-                    <div className="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-2">
-                        {([['☀️', ui.legend.sunrise], ['☁️⬇️', ui.legend.lowClouds], ['☁️', ui.legend.midClouds], ['☁️⬆️', ui.legend.highClouds], ['🌧️', ui.legend.rain], ['💨', ui.legend.wind]] as const).map(([icon, label]) => <p key={label}><span aria-hidden="true">{icon}</span> — {localize(label)}</p>)}
+                    <div className="mt-2 grid gap-x-4 gap-y-1.5 sm:grid-cols-2">
+                        {([
+                            ['☀️', ui.legend.sunrise],
+                            [`☁️ ${ui.cloudLayers.low}`, ui.legend.lowClouds],
+                            [`☁️ ${ui.cloudLayers.mid}`, ui.legend.midClouds],
+                            [`☁️ ${ui.cloudLayers.high}`, ui.legend.highClouds],
+                            ['🌧️', ui.legend.rain],
+                            ['💨', ui.legend.wind],
+                            ['hPa', ui.legend.pressure],
+                        ] as const).map(([icon, label]) => <p key={label}><span className="font-medium text-inkMuted" aria-hidden="true">{icon}</span> — {label}</p>)}
                     </div>
                     <p className="mt-2 text-inkTertiary"><span className="mr-1 inline-flex h-4 w-4 items-center justify-center text-base font-bold leading-none text-accent" aria-hidden="true">↑</span>{localize(ui.legend.arrow)}</p>
+                    <p className="mt-1.5 border-t border-hairline pt-2 text-inkMuted">{ui.legend.ratings}</p>
                 </section>
             </section>
         </main>
