@@ -96,7 +96,6 @@ const Layout: React.FC<{
     const navItems = [
         { href: '/', label: text.home, icon: '⌂' },
         { href: '/live-cams', label: siteLocale === 'uk' ? 'Живі вебкамери' : 'Live Webcams', icon: '📹' },
-        { href: '/cameras/madeira-airport', label: text.weatherWarnings, icon: '⚠️' },
         { href: '/weather-guide', label: messages.nav.sunrise, icon: '☀' },
         { href: '/cameras', label: text.locations, icon: '⌖' },
         { href: '/trip-plan', label: text.tripPlan, icon: '🗺️' },
@@ -105,14 +104,11 @@ const Layout: React.FC<{
         ...(siteLocale === 'uk' ? [{ href: '/car-rental', label: 'Оренда авто', icon: '🚘' }] : []),
         { href: '/about', label: messages.nav.about, icon: 'ⓘ' },
     ];
-    const isAirportWarningsPage = router.pathname === '/cameras/[id]' && router.query.id === 'madeira-airport';
     const isActivePage = (href: string) => {
         if (href === '/')
             return router.pathname === '/';
-        if (href === '/cameras/madeira-airport')
-            return isAirportWarningsPage;
         if (href === '/cameras')
-            return router.pathname === '/cameras' || (router.pathname.startsWith('/cameras/') && !isAirportWarningsPage);
+            return router.pathname === '/cameras' || router.pathname.startsWith('/cameras/');
         return router.pathname === href || router.pathname.startsWith(`${href}/`);
     };
     const installButtonLabel = isIosDevice ? text.addIphone : text.installApp;

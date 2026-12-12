@@ -23,9 +23,17 @@ function getSeasonLabel(monthIndex: number, uk: boolean): string {
 
 export default function MadeiraTodayPage({ initialData }: Props) {
   const { translate: localize, language: translationLanguage } = useText();
-  const { siteLocale } = useMessages();
+  const { siteLocale, messages } = useMessages();
   const uk = siteLocale === 'uk';
   const [data, setData] = useState<MadeiraTodayData>(initialData);
+  const [flightNumber, setFlightNumber] = useState('');
+
+  const trackFlight = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const cleanFlightNumber = flightNumber.trim().replace(/\s+/g, '').toUpperCase();
+    if (!cleanFlightNumber) return;
+    window.open(`https://www.flightradar24.com/${cleanFlightNumber.toLowerCase()}`, '_blank', 'noopener,noreferrer');
+  };
 
   useEffect(() => {
     let active = true;
@@ -288,6 +296,46 @@ export default function MadeiraTodayPage({ initialData }: Props) {
           warnings={data.airport.warnings}
           uk={uk}
         />
+
+        {/* BLOCK 4B: FLIGHT TRACKER (FLIGHTRADAR24) */}
+        <section className="cockpit-card p-4 sm:p-5" aria-labelledby="home-flight-tracker-title">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <div className="text-[11px] font-medium uppercase tracking-wider text-accent">
+                {uk ? 'Flightradar24 · Аеропорт FNC' : 'Flightradar24 · FNC Airport'}
+              </div>
+              <h2 id="home-flight-tracker-title" className="mt-0.5 text-base font-semibold text-ink">
+                {localize(messages.home.flightTitle)}
+              </h2>
+              <p className="mt-0.5 text-xs text-inkSubtle">
+                {uk
+                  ? 'Перевірте статус рейсу, затримки та маршрут посадки в реальному часі.'
+                  : 'Check live flight status, delays, and approach path to Madeira.'}
+              </p>
+            </div>
+            <Link
+              href="/cameras/madeira-airport"
+              locale={translationLanguage}
+              className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-hairlineStrong bg-surface2 px-3 py-1.5 text-xs font-medium text-inkMuted transition hover:border-accent/60 hover:text-ink sm:self-center"
+            >
+              <span aria-hidden="true">✈️</span>
+              <span>{uk ? 'Камера смуги і табло FNC →' : 'FNC Runway Cam & Board →'}</span>
+            </Link>
+          </div>
+          <form onSubmit={trackFlight} className="mt-3 flex flex-col gap-2 sm:flex-row">
+            <input
+              type="text"
+              value={flightNumber}
+              onChange={event => setFlightNumber(event.target.value)}
+              placeholder={localize(messages.home.flightPlaceholder)}
+              aria-label={localize(messages.home.flightAriaLabel)}
+              className="min-w-0 flex-1 rounded-lg border border-hairline bg-surface2 px-3 py-2 text-sm text-ink outline-none placeholder:text-inkTertiary focus:border-accent focus:ring-2 focus:ring-accent/40"
+            />
+            <button type="submit" className="cockpit-btn-primary shrink-0">
+              {localize(messages.home.trackFlight)}
+            </button>
+          </form>
+        </section>
 
         {/* BLOCK 5: PORTAL DEEP TOOLS (LIVE CAMS MOVED TO /live-cams) */}
         <section className="space-y-3">
