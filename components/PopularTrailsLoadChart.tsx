@@ -95,7 +95,7 @@ export default function PopularTrailsLoadChart({ uk, locale }: Props) {
           <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-orange-500" />{uk ? '75–94% · Високе' : '75–94% · Busy'}</span>
           <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-red-500" />{uk ? '95%+ · Зайнято' : '95%+ · Full'}</span>
         </div>
-        <span>{uk ? 'Пікова завантаженість слотів (нерезиденти)' : 'Peak daily slot load (visitors)'}</span>
+        <span>{uk ? 'Середня завантаженість слотів за день (нерезиденти)' : 'Average daily slot load (visitors)'}</span>
       </div>
 
       {/* Loading Skeleton */}
@@ -122,22 +122,22 @@ export default function PopularTrailsLoadChart({ uk, locale }: Props) {
           {selected && (
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-hairline bg-surface2 px-3 py-2 text-xs">
               <div className="flex min-w-0 flex-wrap items-center gap-2">
-                <span className={`h-2 w-2 shrink-0 rounded-full ${CELL_STYLES[classifyLoad(selected.day.peakPct)].bar}`} />
+                <span className={`h-2 w-2 shrink-0 rounded-full ${CELL_STYLES[classifyLoad(selected.day.avgPct)].bar}`} />
                 <span className="font-semibold text-ink">
                   {selected.trail.code} · {uk ? selected.trail.nameUk : selected.trail.nameEn}
                 </span>
                 <span className="text-inkSubtle">{formatDayHeader(selected.day.date, uk).full}</span>
               </div>
               <div className="flex flex-wrap items-center gap-3 font-mono text-xs tabular-nums">
-                {selected.day.peakPct !== null ? (
+                {selected.day.avgPct !== null ? (
                   <>
                     <span className="text-ink">
-                      {uk ? 'Пік' : 'Peak'}: <strong className={CELL_STYLES[classifyLoad(selected.day.peakPct)].text}>{selected.day.peakPct}%</strong>
-                      {selected.day.peakStart ? <span className="text-inkSubtle"> ({selected.day.peakStart})</span> : null}
+                      {uk ? 'Середня' : 'Avg'}: <strong className={CELL_STYLES[classifyLoad(selected.day.avgPct)].text}>{selected.day.avgPct}%</strong>
                     </span>
-                    {selected.day.avgPct !== null && (
+                    {selected.day.peakPct !== null && (
                       <span className="text-inkSubtle">
-                        {uk ? 'Середня' : 'Avg'}: {selected.day.avgPct}%
+                        {uk ? 'Пік' : 'Peak'}: {selected.day.peakPct}%
+                        {selected.day.peakStart ? ` (${selected.day.peakStart})` : ''}
                       </span>
                     )}
                   </>
@@ -195,7 +195,7 @@ export default function PopularTrailsLoadChart({ uk, locale }: Props) {
                   </Link>
 
                   {trail.days.map(day => {
-                    const level = classifyLoad(day.peakPct);
+                    const level = classifyLoad(day.avgPct);
                     const st = CELL_STYLES[level];
                     const isSelected = selected?.trail.id === trail.id && selected?.day.date === day.date;
                     return (
@@ -207,15 +207,15 @@ export default function PopularTrailsLoadChart({ uk, locale }: Props) {
                         className={`relative overflow-hidden rounded-lg border ${st.border} ${st.bg} px-1 py-2 text-center transition ${
                           isSelected ? 'ring-1 ring-accent' : 'hover:border-hairlineStrong'
                         }`}
-                        aria-label={`${trail.code} ${day.date}: ${day.peakPct !== null ? `${day.peakPct}%` : 'unavailable'}`}
+                        aria-label={`${trail.code} ${day.date}: ${day.avgPct !== null ? `${day.avgPct}%` : 'unavailable'}`}
                       >
                         <span className={`block font-mono text-[11px] font-semibold tabular-nums leading-none ${st.text}`}>
-                          {day.peakPct !== null ? `${day.peakPct}%` : '—'}
+                          {day.avgPct !== null ? `${day.avgPct}%` : '—'}
                         </span>
                         <span
                           aria-hidden="true"
                           className={`absolute bottom-0 left-0 h-0.5 ${st.bar}`}
-                          style={{ width: `${day.peakPct !== null ? Math.max(8, day.peakPct) : 0}%` }}
+                          style={{ width: `${day.avgPct !== null ? Math.max(8, day.avgPct) : 0}%` }}
                         />
                       </button>
                     );
