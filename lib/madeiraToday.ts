@@ -2,10 +2,24 @@ import type { WeatherAnimMode } from '../components/WeatherAtmosphereCanvas';
 
 export type AirportRiskLevel = 'ok' | 'mod' | 'hard' | 'danger';
 
+export type AirportHourForecast = {
+  time: string;
+  date: string;
+  hour: number;
+  windKmh: number;
+  gustKmh: number;
+  weatherCode: number;
+  level: AirportRiskLevel;
+};
+
 export type AirportDayForecast = {
   date: string;
   windKnots: number;
   windKmh: number;
+  sustainedMaxKmh: number;
+  peakHour: string;
+  windyHours: number;
+  windyWindow: string | null;
   rainMm: number;
   weatherCode: number;
   level: AirportRiskLevel;
@@ -45,6 +59,7 @@ export type MadeiraTodayData = {
   };
   airport: {
     days: AirportDayForecast[];
+    hourly: AirportHourForecast[];
     warnings: IpmaWarning[];
   };
   wardrobe: {
@@ -85,13 +100,40 @@ function round1(value: unknown, fallback: number): number {
   return Number.isFinite(n) ? Math.round(n) : fallback;
 }
 
-function classifyAirportDay(windKmh: number, weatherCode: number, hasSevereWarning: boolean): AirportRiskLevel {
-  const knots = windKmh * 0.539957;
+function pad2(n: number): string {
+  return String(n).padStart(2, '0');
+}
+
+export function classifyAirportWind(gustKmh: number, weatherCode: number, hasSevereWarning = false): AirportRiskLevel {
   const isStormCode = weatherCode >= 95;
-  if (hasSevereWarning || isStormCode || knots >= 32) return 'danger';
-  if (knots >= 24) return 'hard';
-  if (knots >= 16) return 'mod';
+  if (hasSevereWarning || isStormCode || gustKmh >= 60) return 'danger';
+  if (gustKmh >= 45) return 'hard';
+  if (gustKmh >= 30) return 'mod';
   return 'ok';
+}
+
+function formatWindyWindow(hours: AirportHourForecast[]): string | null {
+  const elevated = hours.filter(h => h.level !== 'ok').map(h => h.hour);
+  if (elevated.length === 0) return null;
+
+  const segments: Array<[number, number]> = [];
+  let start = elevated[0];
+  let end = elevated[0];
+  for (let i = 1; i < elevated.length; i++) {
+    if (elevated[i] <= end + 2) {
+      end = elevated[i];
+    } else {
+      segments.push([start, end]);
+      start = elevated[i];
+      end = elevated[i];
+    }
+  }
+  segments.push([start, end]);
+
+  return segments
+    .slice(0, 2)
+    .map(([s, e]) => `${pad2(s)}:00–${e + 1 >= 24 ? '24:00' : `${pad2(e + 1)}:00`}`)
+    .join(', ');
 }
 
 function isMadeiraNightFallback(date: Date): boolean {
@@ -113,7 +155,7 @@ export function getFallbackMadeiraToday(): MadeiraTodayData {
     coast: { tempC: 20, feelsLikeC: 19, humidity: 68, windKmh: 14, rainPast7dMm: 12, rainNext7dMm: 8 },
     mountains: { tempC: 8, feelsLikeC: 4, humidity: 78, windKmh: 18, rainPast7dMm: 22, rainNext7dMm: 14 },
     ocean: { tempC: 19, waveHeightM: 1.1 },
-    airport: { days: [], warnings: [] },
+    airport: { days: [], hourly: [], warnings: [] },
     wardrobe: { summerPct: 50, winterPct: 50 },
     animMode: isMadeiraNightFallback(today) ? 'night' : 'sun',
   };
@@ -138,7 +180,9 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
 
   const airportUrl =
     'https://api.open-meteo.com/v1/forecast?latitude=32.6933&longitude=-16.7745' +
-    '&daily=wind_gusts_10m_max,precipitation_sum,weather_code&forecast_days=7&timezone=Atlantic%2FMadeira';
+    '&daily=wind_gusts_10m_max,wind_speed_10m_max,precipitation_sum,weather_code' +
+    '&hourly=wind_speed_10m,wind_gusts_10m,weather_code' +
+    '&wind_speed_unit=kmh&forecast_days=7&timezone=Atlantic%2FMadeira';
 
   const marineUrl =
     'https://marine-api.open-meteo.com/v1/marine?latitude=32.64&longitude=-16.91' +
@@ -209,6 +253,7 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
   const mCur = (mData.current ?? {}) as Record<string, unknown>;
   const mDaily = (mData.daily ?? {}) as Record<string, unknown>;
   const aDaily = (aData.daily ?? {}) as Record<string, unknown>;
+  const aHourly = (aData.hourly ?? {}) as Record<string, unknown>;
   const marCur = (marData.current ?? {}) as Record<string, unknown>;
 
   const coastTemp = ipmaFunchalTemp ?? round1(fCur.temperature_2m, 20);
@@ -231,26 +276,97 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
   const hasRedWarning = warnings.some(w => w.level === 'red');
   const airportDates: unknown[] = Array.isArray(aDaily.time) ? aDaily.time : [];
   const airportGusts: unknown[] = Array.isArray(aDaily.wind_gusts_10m_max) ? aDaily.wind_gusts_10m_max : [];
+  const airportSustained: unknown[] = Array.isArray(aDaily.wind_speed_10m_max) ? aDaily.wind_speed_10m_max : [];
   const airportRain = Array.isArray(aDaily.precipitation_sum) ? aDaily.precipitation_sum : [];
   const airportCodes = Array.isArray(aDaily.weather_code) ? aDaily.weather_code : [];
+
+  const hourlyTimes: unknown[] = Array.isArray(aHourly.time) ? aHourly.time : [];
+  const hourlyWinds: unknown[] = Array.isArray(aHourly.wind_speed_10m) ? aHourly.wind_speed_10m : [];
+  const hourlyGusts: unknown[] = Array.isArray(aHourly.wind_gusts_10m) ? aHourly.wind_gusts_10m : [];
+  const hourlyCodes: unknown[] = Array.isArray(aHourly.weather_code) ? aHourly.weather_code : [];
+
+  const validDateSet = new Set(
+    airportDates
+      .slice(0, 7)
+      .filter((d): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d))),
+  );
+
+  const airportHourly: AirportHourForecast[] = [];
+  for (let i = 0; i < hourlyTimes.length; i++) {
+    const time = hourlyTimes[i];
+    if (typeof time !== 'string' || time.length < 13) continue;
+    const date = time.slice(0, 10);
+    if (!validDateSet.has(date)) continue;
+    const hour = Number.parseInt(time.slice(11, 13), 10);
+    if (!Number.isFinite(hour) || hour < 0 || hour > 23) continue;
+    const gustRaw = hourlyGusts[i];
+    if (typeof gustRaw !== 'number' || !Number.isFinite(gustRaw) || gustRaw < 0) continue;
+    const gustKmh = Math.round(gustRaw);
+    const windRaw = hourlyWinds[i];
+    const windKmh =
+      typeof windRaw === 'number' && Number.isFinite(windRaw) && windRaw >= 0
+        ? Math.min(gustKmh, Math.round(windRaw))
+        : Math.round(gustKmh * 0.65);
+    const weatherCode = round1(hourlyCodes[i], 1);
+    airportHourly.push({
+      time,
+      date,
+      hour,
+      windKmh,
+      gustKmh,
+      weatherCode,
+      level: classifyAirportWind(gustKmh, weatherCode, false),
+    });
+  }
+
+  const hourlyByDate = new Map<string, AirportHourForecast[]>();
+  for (const item of airportHourly) {
+    const bucket = hourlyByDate.get(item.date);
+    if (bucket) bucket.push(item);
+    else hourlyByDate.set(item.date, [item]);
+  }
+
   const airportDays = airportDates.slice(0, 7).flatMap((date, idx): AirportDayForecast[] => {
     const gust = airportGusts[idx];
     // Missing gusts are not calm conditions. Keep genuine zero readings.
-    if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) ||
-        typeof gust !== 'number' || !Number.isFinite(gust) || gust < 0) return [];
-    const kmh = Math.round(gust);
-    const code = round1(airportCodes[idx], 1);
+    if (
+      typeof date !== 'string' ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+      !Number.isFinite(Date.parse(date)) ||
+      typeof gust !== 'number' ||
+      !Number.isFinite(gust) ||
+      gust < 0
+    ) {
+      return [];
+    }
+    const dayHours = hourlyByDate.get(date) ?? [];
+    const peakEntry = dayHours.reduce<AirportHourForecast | null>(
+      (best, cur) => (!best || cur.gustKmh > best.gustKmh ? cur : best),
+      null,
+    );
+    const kmh = Math.max(Math.round(gust), peakEntry?.gustKmh ?? 0);
+    const sustainedFromHours = dayHours.reduce((m, cur) => Math.max(m, cur.windKmh), 0);
+    const sustainedMaxKmh = Math.max(
+      round1(airportSustained[idx], sustainedFromHours || Math.round(kmh * 0.65)),
+      sustainedFromHours,
+    );
+    const code = round1(airportCodes[idx], peakEntry?.weatherCode ?? 1);
     const rain = round1(airportRain[idx], 0);
+    const peakHour = peakEntry ? `${pad2(peakEntry.hour)}:00` : '14:00';
     return [{
       date,
       windKmh: kmh,
       windKnots: Math.round(kmh * 0.539957),
+      sustainedMaxKmh,
+      peakHour,
+      windyHours: dayHours.filter(h => h.level !== 'ok').length,
+      windyWindow: formatWindyWindow(dayHours),
       rainMm: rain,
       weatherCode: code,
-      level: classifyAirportDay(kmh, code, idx === 0 && hasRedWarning),
+      level: classifyAirportWind(kmh, code, idx === 0 && hasRedWarning),
     }];
   });
-  const airport = { days: airportDays, warnings };
+  const airport = { days: airportDays, hourly: airportHourly, warnings };
   if (funchalRes.status !== 'fulfilled' && mountainRes.status !== 'fulfilled') {
     const fb = { ...getFallbackMadeiraToday(), airport };
     cache = { expiresAt: Date.now() + 60_000, data: fb };

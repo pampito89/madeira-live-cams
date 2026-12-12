@@ -4,10 +4,11 @@ import Link from 'next/link';
 import type { GetStaticProps } from 'next';
 import Layout from '../components/Layout';
 import WeatherAtmosphereCanvas from '../components/WeatherAtmosphereCanvas';
+import AirportWindChart from '../components/AirportWindChart';
 import { useMessages } from '../lib/i18n/useMessages';
 import { useText } from '../lib/i18n/TranslationProvider';
 import { withStaticTranslations } from '../lib/i18n/pageTranslations';
-import { getFallbackMadeiraToday, getMadeiraTodayData, type AirportRiskLevel, type MadeiraTodayData } from '../lib/madeiraToday';
+import { getFallbackMadeiraToday, getMadeiraTodayData, type MadeiraTodayData } from '../lib/madeiraToday';
 
 type Props = {
   initialData: MadeiraTodayData;
@@ -20,22 +21,11 @@ function getSeasonLabel(monthIndex: number, uk: boolean): string {
   return uk ? 'Сезон: Оксамитова осінь' : 'Season: Autumn';
 }
 
-const RISK_STYLES: Record<AirportRiskLevel, { border: string; bg: string; bar: string; text: string; uk: string; en: string; noteUk: string; noteEn: string }> = {
-  ok: { border: 'border-statusOk/35', bg: 'bg-statusOk/10', bar: 'bg-statusOk', text: 'text-[#6ee787]', uk: 'Штатно', en: 'Normal', noteUk: 'Посадки без затримок', noteEn: 'Normal operations' },
-  mod: { border: 'border-amber-400/35', bg: 'bg-amber-400/10', bar: 'bg-amber-400', text: 'text-amber-300', uk: 'Помірно', en: 'Moderate', noteUk: 'Можливі пориви та кола очікування', noteEn: 'Gusts / possible go-arounds' },
-  hard: { border: 'border-orange-500/40', bg: 'bg-orange-500/10', bar: 'bg-orange-500', text: 'text-orange-300', uk: 'Складно', en: 'Difficult', noteUk: 'Сильний вітер · ризик затримок', noteEn: 'Strong wind · delay risk' },
-  danger: { border: 'border-red-500/50', bg: 'bg-red-500/15', bar: 'bg-red-500', text: 'text-red-300', uk: 'Шторм', en: 'Severe', noteUk: 'Штормові пориви / циклон', noteEn: 'Storm / cyclone gusts' },
-};
-
 export default function MadeiraTodayPage({ initialData }: Props) {
   const { translate: localize, language: translationLanguage } = useText();
   const { siteLocale } = useMessages();
   const uk = siteLocale === 'uk';
   const [data, setData] = useState<MadeiraTodayData>(initialData);
-  const [selectedAirportIdx, setSelectedAirportIdx] = useState(() => {
-    const idx = initialData.airport.days.findIndex(d => d.level === 'danger' || d.level === 'hard');
-    return idx >= 0 ? idx : 0;
-  });
 
   useEffect(() => {
     let active = true;
@@ -44,8 +34,6 @@ export default function MadeiraTodayPage({ initialData }: Props) {
       .then((fresh: MadeiraTodayData | null) => {
         if (!active || !fresh) return;
         setData(fresh);
-        const idx = fresh.airport.days.findIndex(d => d.level === 'danger' || d.level === 'hard');
-        if (idx >= 0) setSelectedAirportIdx(idx);
       })
       .catch(() => {});
     return () => { active = false; };
@@ -113,10 +101,6 @@ export default function MadeiraTodayPage({ initialData }: Props) {
         : `Ocean is +${data.ocean.tempC}°C (${data.ocean.waveHeightM} m swell) — great for Porto Moniz pools & south beaches.`,
     },
   ];
-
-  const selectedAirportDay = data.airport.days[selectedAirportIdx] || data.airport.days[0];
-  const selectedRisk = selectedAirportDay ? RISK_STYLES[selectedAirportDay.level] : RISK_STYLES.ok;
-  const hasStormAlert = data.airport.warnings.length > 0 || data.airport.days.some(d => d.level === 'danger');
 
   const pageTitle = uk ? 'Мадейра сьогодні: погода, вода, що взяти та аеропорт | Madeira Live Cams' : 'Madeira Today: Live Weather, Water, Packing & FNC Airport | Madeira Live Cams';
   const pageDesc = uk
@@ -297,78 +281,13 @@ export default function MadeiraTodayPage({ initialData }: Props) {
           </div>
         </section>
 
-        {/* BLOCK 4: ULTRA-COMPACT 7-DAY AIRPORT (FNC) RISK STRIP */}
-        <section className="cockpit-card p-4 sm:p-5 space-y-3">
-          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-            <div>
-              <div className="text-[11px] font-medium uppercase tracking-wider text-accent">{uk ? 'Аеропорт FNC · 7 днів' : 'Madeira Airport (FNC) · 7 Days'}</div>
-              <h2 className="text-base font-semibold text-ink sm:text-lg">{uk ? 'Умови для літаків, вітер і шторми' : 'Flight Wind & Storm Risk Scale'}</h2>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-inkSubtle">
-              <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-statusOk" />{uk ? 'Штатно' : 'Normal'}</span>
-              <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-amber-400" />{uk ? 'Помірно' : 'Moderate'}</span>
-              <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-orange-500" />{uk ? 'Складно' : 'Difficult'}</span>
-              <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-red-500" />{uk ? 'Шторм' : 'Storm'}</span>
-            </div>
-          </div>
-
-          {hasStormAlert && (
-            <div className="flex items-center gap-2.5 rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-200">
-              <span className="shrink-0 text-base leading-none" aria-hidden="true">🌀</span>
-              <div className="min-w-0">
-                <span className="font-semibold text-red-100">
-                  {uk ? 'Увага: попередження по вітру/шторму в найближчі 7 днів.' : 'Alert: Strong wind or storm warning within the next 7 days.'}
-                </span>
-                {data.airport.warnings[0]?.text ? <span className="ml-1 text-red-200/85">{data.airport.warnings[0].text}</span> : null}
-              </div>
-            </div>
-          )}
-
-          {data.airport.days.length < 7 && (
-            <p className="rounded-lg border border-hairline bg-surface2 p-3 text-xs text-inkMuted" role="status">
-              {data.airport.days.length === 0
-                ? (uk ? 'Прогноз вітру для FNC тимчасово недоступний.' : 'The FNC wind forecast is temporarily unavailable.')
-                : (uk ? 'Прогноз вітру доступний не на всі 7 днів.' : 'Wind forecast data is unavailable for some of the next 7 days.')}
-            </p>
-          )}
-          <div className="grid grid-cols-7 gap-1 sm:gap-2 empty:hidden">
-            {data.airport.days.map((day, idx) => {
-              const st = RISK_STYLES[day.level];
-              const dObj = new Date(`${day.date}T12:00:00Z`);
-              const weekday = new Intl.DateTimeFormat(uk ? 'uk-UA' : 'en-GB', { weekday: 'short', timeZone: 'Atlantic/Madeira' }).format(dObj);
-              const dayNum = day.date.slice(8, 10);
-              const active = idx === selectedAirportIdx ? 'ring-1 ring-accent' : '';
-              return (
-                <button
-                  key={day.date}
-                  type="button"
-                  onClick={() => setSelectedAirportIdx(idx)}
-                  className={`flex flex-col items-center gap-1 rounded-lg border ${st.border} ${st.bg} ${active} px-1 py-2 text-center transition`}
-                >
-                  <span className="text-[10px] leading-none text-inkSubtle">{weekday}</span>
-                  <span className="text-xs font-semibold leading-none text-ink">{dayNum}</span>
-                  <span className={`my-0.5 h-1.5 w-5 rounded-full sm:w-8 ${st.bar}`} />
-                  <span className={`font-mono text-[10px] font-semibold leading-none sm:text-xs ${st.text}`}>
-                    {day.windKnots}<span className="hidden sm:inline"> kt</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {selectedAirportDay && (
-            <div className="flex items-center justify-between gap-2 rounded-lg border border-hairline bg-surface2 px-3 py-2 text-xs">
-              <div className="flex min-w-0 items-center gap-2">
-                <span className={`h-2 w-2 shrink-0 rounded-full ${selectedRisk.bar}`} />
-                <span className="shrink-0 font-semibold text-ink">{selectedAirportDay.date}:</span>
-                <span className={`truncate font-medium ${selectedRisk.text}`}>
-                  {uk ? `${selectedRisk.uk} · ${selectedRisk.noteUk}` : `${selectedRisk.en} · ${selectedRisk.noteEn}`}
-                </span>
-              </div>
-              <span className="shrink-0 font-mono font-semibold text-inkMuted">{selectedAirportDay.windKnots} kt</span>
-            </div>
-          )}
-        </section>
+        {/* BLOCK 4: 7-DAY HOURLY AIRPORT (FNC) WIND CHART */}
+        <AirportWindChart
+          days={data.airport.days}
+          hourly={data.airport.hourly ?? []}
+          warnings={data.airport.warnings}
+          uk={uk}
+        />
 
         {/* BLOCK 5: PORTAL DEEP TOOLS (LIVE CAMS MOVED TO /live-cams) */}
         <section className="space-y-3">
