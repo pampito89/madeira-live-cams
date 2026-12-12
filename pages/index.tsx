@@ -10,9 +10,11 @@ import { useMessages } from '../lib/i18n/useMessages';
 import { useText } from '../lib/i18n/TranslationProvider';
 import { withStaticTranslations } from '../lib/i18n/pageTranslations';
 import { getFallbackMadeiraToday, getMadeiraTodayData, type MadeiraTodayData } from '../lib/madeiraToday';
+import { getPopularTrailsLoad, type PopularTrailsLoadPayload } from '../lib/popularTrailsLoad';
 
 type Props = {
   initialData: MadeiraTodayData;
+  initialTrailsLoad: PopularTrailsLoadPayload | null;
 };
 
 function getSeasonLabel(monthIndex: number, uk: boolean): string {
@@ -22,7 +24,7 @@ function getSeasonLabel(monthIndex: number, uk: boolean): string {
   return uk ? 'Сезон: Оксамитова осінь' : 'Season: Autumn';
 }
 
-export default function MadeiraTodayPage({ initialData }: Props) {
+export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Props) {
   const { translate: localize, language: translationLanguage } = useText();
   const { siteLocale, messages } = useMessages();
   const uk = siteLocale === 'uk';
@@ -315,7 +317,7 @@ export default function MadeiraTodayPage({ initialData }: Props) {
         </section>
 
         {/* BLOCK 4C: TOP 5 SIMPLIFICA PR TRAILS 7-DAY LOAD */}
-        <PopularTrailsLoadChart uk={uk} locale={translationLanguage} />
+        <PopularTrailsLoadChart uk={uk} locale={translationLanguage} initialData={initialTrailsLoad} />
 
         {/* BLOCK 5: PORTAL DEEP TOOLS (LIVE CAMS MOVED TO /live-cams) */}
         <section className="space-y-3">
@@ -375,9 +377,12 @@ export default function MadeiraTodayPage({ initialData }: Props) {
 }
 
 export const getStaticProps: GetStaticProps<Props> = withStaticTranslations<Props>(async () => {
-  const initialData = await getMadeiraTodayData().catch(() => getFallbackMadeiraToday());
+  const [initialData, initialTrailsLoad] = await Promise.all([
+    getMadeiraTodayData().catch(() => getFallbackMadeiraToday()),
+    getPopularTrailsLoad().catch(() => null),
+  ]);
   return {
-    props: { initialData },
+    props: { initialData, initialTrailsLoad },
     revalidate: 600,
   };
 }, '/');

@@ -1,4 +1,4 @@
-import { getTrails, getWeek } from './simplifica';
+import { getDaysBatch, getTrails } from './simplifica';
 import { addDays, BOOKING_URL, madeiraDate, type TrailDay } from './trailAvailability';
 
 export type PopularTrailMeta = {
@@ -100,38 +100,36 @@ export async function getPopularTrailsLoad(): Promise<PopularTrailsLoadPayload> 
     const catalog = await getTrails().catch(() => []);
     const byId = new Map(catalog.map(t => [t.id, t]));
 
-    const trails: PopularTrailLoadRow[] = [];
-    // Fetch sequentially in small pairs to avoid overwhelming SIMplifica or hitting pending limit.
-    for (let i = 0; i < POPULAR_SIMPLIFICA_TRAILS.length; i += 2) {
-      const batch = POPULAR_SIMPLIFICA_TRAILS.slice(i, i + 2);
-      const results = await Promise.all(
-        batch.map(async (meta): Promise<PopularTrailLoadRow> => {
-          const catalogEntry = byId.get(meta.id);
-          if (catalog.length > 0 && (!catalogEntry || catalogEntry.available === false)) {
-            return {
-              ...meta,
-              available: false,
-              days: dates.map(date => ({ date, avgPct: null, peakPct: null, peakStart: null, slotsCount: 0, error: false })),
-            };
+    const activeTrails = POPULAR_SIMPLIFICA_TRAILS.filter(meta => {
+      if (catalog.length === 0) return true;
+      const entry = byId.get(meta.id);
+      return Boolean(entry && entry.available !== false);
+    });
+
+    const pairs = activeTrails.flatMap(meta => dates.map(date => ({ resourceId: meta.id, date })));
+    const dayMap = await getDaysBatch(pairs, 12).catch(() => new Map<string, TrailDay>());
+
+    const trails: PopularTrailLoadRow[] = POPULAR_SIMPLIFICA_TRAILS.map(meta => {
+      const isAvailable = activeTrails.some(t => t.id === meta.id);
+      if (!isAvailable) {
+        return {
+          ...meta,
+          available: false,
+          days: dates.map(date => ({ date, avgPct: null, peakPct: null, peakStart: null, slotsCount: 0, error: false })),
+        };
+      }
+      return {
+        ...meta,
+        available: true,
+        days: dates.map(date => {
+          const day = dayMap.get(`${meta.id}/${date}`);
+          if (!day) {
+            return { date, avgPct: null, peakPct: null, peakStart: null, slotsCount: 0, error: true };
           }
-          try {
-            const week = await getWeek(meta.id, startDate);
-            return {
-              ...meta,
-              available: true,
-              days: week.map(d => summarizeDay(d, startDate, nowTime)),
-            };
-          } catch {
-            return {
-              ...meta,
-              available: true,
-              days: dates.map(date => ({ date, avgPct: null, peakPct: null, peakStart: null, slotsCount: 0, error: true })),
-            };
-          }
+          return summarizeDay(day, startDate, nowTime);
         }),
-      );
-      trails.push(...results);
-    }
+      };
+    });
 
     const payload: PopularTrailsLoadPayload = {
       updatedAt: new Date().toISOString(),

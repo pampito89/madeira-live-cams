@@ -240,6 +240,25 @@ export default function AirportWindChart({ days, hourly, warnings, uk }: Props) 
 
   const yTicks = [0, 30, 45, 60].concat(yMax >= 80 ? [80] : []);
 
+  const worstDay = useMemo(() => {
+    if (days.length === 0) return null;
+    return days.reduce((worst, cur) => (cur.windKmh > worst.windKmh ? cur : worst), days[0]);
+  }, [days]);
+
+  const maxSustainedWeek = useMemo(() => {
+    let m = 0;
+    for (const d of days) {
+      if (d.sustainedMaxKmh > m) m = d.sustainedMaxKmh;
+    }
+    return m;
+  }, [days]);
+
+  const insuranceRisk: 'high' | 'medium' | 'low' = useMemo(() => {
+    if (hasStormAlert || (worstDay && worstDay.windKmh >= 60) || maxSustainedWeek >= 40) return 'high';
+    if ((worstDay && worstDay.windKmh >= 45) || maxSustainedWeek >= 32) return 'medium';
+    return 'low';
+  }, [hasStormAlert, worstDay, maxSustainedWeek]);
+
   return (
     <section className="cockpit-card p-4 sm:p-5 space-y-3.5">
       {/* Header + View Switcher */}
@@ -283,7 +302,69 @@ export default function AirportWindChart({ days, hourly, warnings, uk }: Props) 
         </div>
       </div>
 
-      {/* Legend with explicit km/h thresholds */}
+      {/* Flight Diversion & Insurance Risk Verdict */}
+      {worstDay && (
+        <div
+          className={`flex items-start gap-2.5 rounded-lg border px-3 py-2 text-xs leading-relaxed ${
+            insuranceRisk === 'high'
+              ? 'border-red-500/45 bg-red-500/12 text-red-100'
+              : insuranceRisk === 'medium'
+                ? 'border-orange-500/40 bg-orange-500/10 text-orange-100'
+                : 'border-statusOk/35 bg-statusOk/10 text-[#d1fae5]'
+          }`}
+        >
+          <span className="mt-0.5 shrink-0 text-sm leading-none" aria-hidden="true">
+            {insuranceRisk === 'high' ? '✈️' : insuranceRisk === 'medium' ? '⚠️' : '✅'}
+          </span>
+          <div className="min-w-0">
+            {insuranceRisk === 'high' ? (
+              uk ? (
+                <>
+                  <strong>Високий ризик затримок або перенаправлення рейсу</strong> (пориви до{' '}
+                  <span className="font-mono font-semibold">{worstDay.windKmh} {unit}</span>, середній до{' '}
+                  <span className="font-mono font-semibold">{maxSustainedWeek} {unit}</span> · {formatShortDay(worstDay.date, uk).fullShort}).
+                  {' '}Якщо летите в ці дні — <strong>варто розглянути страховку або гнучкий тариф</strong>.
+                </>
+              ) : (
+                <>
+                  <strong>High delay or diversion risk</strong> (gusts up to{' '}
+                  <span className="font-mono font-semibold">{worstDay.windKmh} {unit}</span>, sustained{' '}
+                  <span className="font-mono font-semibold">{maxSustainedWeek} {unit}</span> · {formatShortDay(worstDay.date, uk).fullShort}).
+                  {' '}<strong>Consider flight delay insurance or a flexible ticket.</strong>
+                </>
+              )
+            ) : insuranceRisk === 'medium' ? (
+              uk ? (
+                <>
+                  <strong>Можливі затримки та кола очікування</strong> (пориви до{' '}
+                  <span className="font-mono font-semibold">{worstDay.windKmh} {unit}</span> · {formatShortDay(worstDay.date, uk).fullShort}).
+                  {' '}За короткої стиковки страховка або запас часу не завадять.
+                </>
+              ) : (
+                <>
+                  <strong>Possible delays or go-arounds</strong> (gusts up to{' '}
+                  <span className="font-mono font-semibold">{worstDay.windKmh} {unit}</span> · {formatShortDay(worstDay.date, uk).fullShort}).
+                  {' '}Allow extra buffer or consider insurance for tight connections.
+                </>
+              )
+            ) : uk ? (
+              <>
+                <strong>Ризик скасування посадки низький на 7 днів</strong> (макс. пориви{' '}
+                <span className="font-mono font-semibold">{worstDay.windKmh} {unit}</span>, середній{' '}
+                <span className="font-mono font-semibold">{maxSustainedWeek} {unit}</span>) — додаткова страховка саме через вітер не критична.
+              </>
+            ) : (
+              <>
+                <strong>Low diversion risk over the next 7 days</strong> (max gusts{' '}
+                <span className="font-mono font-semibold">{worstDay.windKmh} {unit}</span>, sustained{' '}
+                <span className="font-mono font-semibold">{maxSustainedWeek} {unit}</span>) — extra wind-related flight insurance is not critical.
+              </>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Legend with explicit km/h thresholds + Gusts vs Sustained separation */}
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-[11px] text-inkSubtle">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="inline-flex items-center gap-1">
@@ -296,32 +377,32 @@ export default function AirportWindChart({ days, hourly, warnings, uk }: Props) 
           </span>
           <span className="inline-flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-orange-500" />
-            {uk ? '45–59 · Складно' : '45–59 · Difficult'}
+            {uk ? '45–59 · Затримки' : '45–59 · Delays'}
           </span>
           <span className="inline-flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-red-500" />
-            {uk ? '60+ · Шторм' : '60+ · Storm'}
+            {uk ? '60+ · Ризик не сісти' : '60+ · Diversion risk'}
           </span>
         </div>
-        <div className="flex items-center gap-3 text-[11px]">
-          <span className="inline-flex items-center gap-1.5 text-inkMuted">
-            <span className="h-0.5 w-3.5 rounded-full bg-amber-400" />
-            {uk ? 'Пориви' : 'Gusts'}
+        <div className="flex flex-wrap items-center gap-3 text-[11px]">
+          <span className="inline-flex items-center gap-1.5 font-medium text-inkMuted">
+            <span className="h-0.5 w-4 rounded-full bg-gradient-to-r from-statusOk via-amber-400 to-red-500" />
+            {uk ? 'Пориви (ключові)' : 'Gusts (key)'}
           </span>
-          <span className="inline-flex items-center gap-1.5 text-inkSubtle">
-            <span className="h-0.5 w-3.5 border-t border-dashed border-inkSubtle" />
-            {uk ? 'Середній вітер' : 'Sustained'}
+          <span className="inline-flex items-center gap-1.5 font-medium text-sky-300">
+            <span className="h-0.5 w-4 rounded-full bg-sky-400" />
+            {uk ? 'Середній вітер' : 'Sustained wind'}
           </span>
         </div>
       </div>
 
       {/* IPMA / Storm Banner */}
-      {hasStormAlert && (
+      {warnings.length > 0 && (
         <div className="flex items-center gap-2.5 rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-200">
           <span className="shrink-0 text-base leading-none" aria-hidden="true">🌀</span>
           <div className="min-w-0">
             <span className="font-semibold text-red-100">
-              {uk ? 'Увага: попередження по вітру/шторму в найближчі 7 днів.' : 'Alert: Strong wind or storm warning within the next 7 days.'}
+              {uk ? 'Попередження IPMA:' : 'IPMA Warning:'}
             </span>
             {warnings[0]?.text ? <span className="ml-1 text-red-200/85">{warnings[0].text}</span> : null}
           </div>
@@ -467,6 +548,32 @@ export default function AirportWindChart({ days, hourly, warnings, uk }: Props) 
                 >
                   {val}
                 </text>
+                {val === 60 && (
+                  <text
+                    x={W - padR - 4}
+                    y={y - 4}
+                    textAnchor="end"
+                    fill="#f87171"
+                    fillOpacity="0.9"
+                    fontSize="9"
+                    fontWeight="600"
+                  >
+                    {uk ? '✈️ Ризик не сісти · страховка' : '✈️ Diversion risk · insurance'}
+                  </text>
+                )}
+                {val === 45 && (
+                  <text
+                    x={W - padR - 4}
+                    y={y - 4}
+                    textAnchor="end"
+                    fill="#fb923c"
+                    fillOpacity="0.82"
+                    fontSize="9"
+                    fontWeight="500"
+                  >
+                    {uk ? '⚠️ Ризик затримок / кіл' : '⚠️ Delay / go-around risk'}
+                  </text>
+                )}
               </g>
             );
           })}
@@ -567,10 +674,11 @@ export default function AirportWindChart({ days, hourly, warnings, uk }: Props) 
             <path
               d={sustainedLinePath}
               fill="none"
-              stroke="#8a8f98"
-              strokeWidth="1.25"
-              strokeOpacity="0.65"
-              strokeDasharray="3 3"
+              stroke="#38bdf8"
+              strokeWidth="1.75"
+              strokeOpacity="0.92"
+              strokeLinejoin="round"
+              strokeLinecap="round"
             />
           )}
           {gustLinePath && (
@@ -578,7 +686,7 @@ export default function AirportWindChart({ days, hourly, warnings, uk }: Props) 
               d={gustLinePath}
               fill="none"
               stroke="url(#fnc-wind-stroke)"
-              strokeWidth="2.1"
+              strokeWidth="2.2"
               strokeLinejoin="round"
               strokeLinecap="round"
             />
@@ -664,8 +772,8 @@ export default function AirportWindChart({ days, hourly, warnings, uk }: Props) 
               <circle
                 cx={xForIndex(hoveredIdx)}
                 cy={yForKmh(activePoint.windKmh)}
-                r="3"
-                fill="#8a8f98"
+                r="3.5"
+                fill="#38bdf8"
                 stroke="#0b0c0f"
                 strokeWidth="1.5"
               />

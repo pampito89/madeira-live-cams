@@ -5,6 +5,7 @@ import type { PopularTrailDayLoad, PopularTrailLoadRow, PopularTrailsLoadPayload
 type Props = {
   uk: boolean;
   locale: string;
+  initialData?: PopularTrailsLoadPayload | null;
 };
 
 type LoadLevel = 'free' | 'mod' | 'high' | 'full' | 'none';
@@ -36,11 +37,20 @@ function formatDayHeader(dateStr: string, uk: boolean): { weekday: string; dayNu
   return { weekday, dayNum, full: `${weekday} ${dayNum}.${monthNum}` };
 }
 
-export default function PopularTrailsLoadChart({ uk, locale }: Props) {
-  const [data, setData] = useState<PopularTrailsLoadPayload | null>(null);
-  const [loading, setLoading] = useState(true);
+function pickInitialSelection(payload: PopularTrailsLoadPayload | null | undefined) {
+  if (!payload) return null;
+  const firstTrail = payload.trails.find(t => t.days.some(d => d.avgPct !== null));
+  const firstDay = firstTrail?.days.find(d => d.avgPct !== null);
+  return firstTrail && firstDay ? { trail: firstTrail, day: firstDay } : null;
+}
+
+export default function PopularTrailsLoadChart({ uk, locale, initialData = null }: Props) {
+  const [data, setData] = useState<PopularTrailsLoadPayload | null>(initialData);
+  const [loading, setLoading] = useState(!initialData);
   const [failed, setFailed] = useState(false);
-  const [selected, setSelected] = useState<{ trail: PopularTrailLoadRow; day: PopularTrailDayLoad } | null>(null);
+  const [selected, setSelected] = useState<{ trail: PopularTrailLoadRow; day: PopularTrailDayLoad } | null>(() =>
+    pickInitialSelection(initialData),
+  );
 
   useEffect(() => {
     let active = true;
@@ -49,22 +59,23 @@ export default function PopularTrailsLoadChart({ uk, locale }: Props) {
       .then(res => (res.ok ? res.json() : Promise.reject(new Error('unavailable'))))
       .then((payload: PopularTrailsLoadPayload) => {
         if (!active) return;
-        setData(payload);
+        const hasValues = payload.trails.some(t => t.days.some(d => d.avgPct !== null));
+        if (hasValues || !initialData) {
+          setData(payload);
+          setSelected(prev => prev ?? pickInitialSelection(payload));
+        }
         setLoading(false);
-        const firstTrail = payload.trails.find(t => t.days.some(d => d.peakPct !== null));
-        const firstDay = firstTrail?.days.find(d => d.peakPct !== null);
-        if (firstTrail && firstDay) setSelected({ trail: firstTrail, day: firstDay });
       })
       .catch(() => {
         if (!active || controller.signal.aborted) return;
-        setFailed(true);
+        if (!initialData) setFailed(true);
         setLoading(false);
       });
     return () => {
       active = false;
       controller.abort();
     };
-  }, []);
+  }, [initialData]);
 
   return (
     <section className="cockpit-card p-4 sm:p-5 space-y-3.5" aria-labelledby="popular-trails-load-title">

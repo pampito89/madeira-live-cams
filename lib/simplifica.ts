@@ -82,6 +82,46 @@ async function getDay(resourceId: number, date: string, session: Session): Promi
   return result;
 }
 
+export async function getDaysBatch(
+  pairs: Array<{ resourceId: number; date: string }>,
+  concurrency = 10,
+): Promise<Map<string, TrailDay>> {
+  const results = new Map<string, TrailDay>();
+  const missing: Array<{ resourceId: number; date: string }> = [];
+  const now = Date.now();
+
+  for (const pair of pairs) {
+    const key = `${pair.resourceId}/${pair.date}`;
+    const cached = calendarCache.get(key);
+    if (cached && cached.expires > now) {
+      results.set(key, cached.day);
+    } else {
+      missing.push(pair);
+    }
+  }
+
+  if (missing.length === 0) return results;
+
+  const session = await anonymousSession();
+  for (let offset = 0; offset < missing.length; offset += concurrency) {
+    const slice = missing.slice(offset, offset + concurrency);
+    const settled = await Promise.allSettled(
+      slice.map(({ resourceId, date }) => getDay(resourceId, date, session)),
+    );
+    settled.forEach((res, idx) => {
+      const { resourceId, date } = slice[idx];
+      const key = `${resourceId}/${date}`;
+      results.set(
+        key,
+        res.status === 'fulfilled'
+          ? res.value
+          : { date, slots: [], checkedAt: null, error: true },
+      );
+    });
+  }
+  return results;
+}
+
 export async function getWeek(resourceId: number, start: string): Promise<TrailDay[]> {
   const key = `${resourceId}/${start}`;
   const existing = pending.get(key);
