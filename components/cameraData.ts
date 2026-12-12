@@ -50,7 +50,7 @@ export const cameras: Camera[] = [
         id: 'madeira-airport', name: { en: 'Madeira Airport (FNC)', uk: 'Аеропорт Мадейри (FNC)' },
         region: { en: 'East Coast', uk: 'Східне узбережжя' }, category: ['Towns', 'East Coast'],
         latitude: 32.6979, longitude: -16.7745,
-        sourceUrl: 'https://www.youtube.com/watch?v=STpCvDHD__I', youtubeId: '1_1svopiuqg',
+        sourceUrl: 'https://www.youtube.com/watch?v=1_1svopiuqg', youtubeId: '1_1svopiuqg',
     },
     {
         id: 'pico-do-arieiro', name: { en: 'Pico do Arieiro', uk: 'Піку-ду-Аріейру' },
@@ -65,7 +65,7 @@ export const cameras: Camera[] = [
     {
         id: 'canical', name: { en: 'Caniçal', uk: 'Канісал' },
         region: { en: 'East Coast', uk: 'Східне узбережжя' }, category: ['Towns', 'East Coast'],
-        latitude: 32.738, longitude: -16.737, sourceUrl: 'https://www.netmadeira.com/webcams-madeira/canical', youtubeId: 'Tj2WhfjIOqo',
+        latitude: 32.738, longitude: -16.737, sourceUrl: 'https://www.netmadeira.com/webcams-madeira/canical',
     },
     {
         id: 'seixal', name: { en: 'Seixal', uk: 'Сейшал' },
@@ -100,12 +100,12 @@ export const cameras: Camera[] = [
     {
         id: 'calheta-beach', name: { en: 'Calheta Beach', uk: 'Пляж Кальєта' },
         region: { en: 'South Coast', uk: 'Південне узбережжя' }, category: ['Beaches', 'South Coast'],
-        latitude: 32.7189, longitude: -17.1744, sourceUrl: 'https://www.youtube.com/watch?v=4dbXjCzI5FU', youtubeId: '-fYPQ44qgXM',
+        latitude: 32.7189, longitude: -17.1744, sourceUrl: 'https://www.youtube.com/watch?v=-fYPQ44qgXM', youtubeId: '-fYPQ44qgXM',
     },
     {
         id: 'doca-do-cavacas', name: { en: 'Doca do Cavacas Pools', uk: 'Басейни Дока-ду-Кавакаш' },
         region: { en: 'South Coast', uk: 'Південне узбережжя' }, category: ['Beaches', 'Towns', 'South Coast'],
-        latitude: 32.6353, longitude: -16.9481, sourceUrl: 'https://www.youtube.com/watch?v=8ZmLLUPqlPM', youtubeId: 'QsExsE3GScU',
+        latitude: 32.6353, longitude: -16.9481, sourceUrl: 'https://www.youtube.com/watch?v=QsExsE3GScU', youtubeId: 'QsExsE3GScU',
         hiddenFromHome: true,
     },
     {
@@ -131,12 +131,12 @@ export const cameras: Camera[] = [
     {
         id: 'machico-beach', name: { en: 'Machico Beach', uk: 'Пляж Машіку' },
         region: { en: 'East Coast', uk: 'Східне узбережжя' }, category: ['Beaches', 'East Coast'],
-        latitude: 32.7224, longitude: -16.7648, sourceUrl: 'https://www.youtube.com/watch?v=Vr5lrM2oIHo', youtubeId: 'deKoS3UnrcA',
+        latitude: 32.7224, longitude: -16.7648, sourceUrl: 'https://www.youtube.com/watch?v=deKoS3UnrcA', youtubeId: 'deKoS3UnrcA',
     },
     {
         id: 'santo-da-serra-golf', name: { en: 'Santo da Serra Golf Club', uk: 'Гольф-клуб Санту-да-Серра' },
         region: { en: 'East Coast', uk: 'Східне узбережжя' }, category: ['Mountains', 'East Coast'],
-        latitude: 32.7222, longitude: -16.8039, sourceUrl: 'https://www.youtube.com/watch?v=xiQC5Qbi3qE', youtubeId: 'hODDER3QVq8',
+        latitude: 32.7222, longitude: -16.8039, sourceUrl: 'https://www.netmadeira.com/webcams-madeira/santo-da-serra-golf',
     },
     {
         id: 'boaventura', name: { en: 'Boaventura', uk: 'Боавентура' },
