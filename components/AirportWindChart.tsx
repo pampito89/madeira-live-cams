@@ -412,36 +412,6 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
                   >
                     {val}
                   </text>
-                  {!isMobile && val === 60 && (
-                    <text
-                      x={W - padR - 4}
-                      y={y - 5}
-                      textAnchor="end"
-                      fill="#f87171"
-                      fontSize="10.5"
-                      fontWeight="600"
-                      paintOrder="stroke"
-                      stroke="#0b0c0f"
-                      strokeWidth="3"
-                    >
-                      {t.diversionLineLabel}
-                    </text>
-                  )}
-                  {!isMobile && val === 45 && (
-                    <text
-                      x={W - padR - 4}
-                      y={y - 5}
-                      textAnchor="end"
-                      fill="#fb923c"
-                      fontSize="10.5"
-                      fontWeight="600"
-                      paintOrder="stroke"
-                      stroke="#0b0c0f"
-                      strokeWidth="3"
-                    >
-                      {t.delayLineLabel}
-                    </text>
-                  )}
                 </g>
               );
             })}
@@ -634,9 +604,9 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
         })}
       </div>
 
-      {/* Mobile-only compact 2-line legend + clear threshold range explanations below day numbers */}
-      <div className="space-y-2 text-xs sm:hidden">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+      {/* Compact legend (mobile) + clear threshold range explanations below day numbers */}
+      <div className="space-y-2 text-xs">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 sm:hidden">
           <span className="inline-flex items-center gap-1.5 font-medium text-inkMuted">
             <span className="h-0.5 w-4 rounded-full bg-gradient-to-r from-statusOk via-amber-400 to-red-500" />
             {t.gustsKey}
@@ -646,7 +616,7 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
             {t.sustainedWind}
           </span>
         </div>
-        <div className="space-y-1 text-[11px] leading-5 text-inkSubtle">
+        <div className="space-y-1 text-[11px] leading-5 text-inkSubtle sm:flex sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-1 sm:space-y-0">
           <p className="flex items-baseline gap-1.5">
             <span className="shrink-0 font-mono font-semibold text-orange-400">45–60 {ui.kmh}</span>
             <span>— {t.delayLineLabel}</span>
