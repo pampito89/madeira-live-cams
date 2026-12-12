@@ -18,6 +18,11 @@ $('#now').textContent = copy.controls[0];
   el.setAttribute('aria-label', el.title);
 });
 const speedUnit = locale === 'uk' ? ' км/год' : ' km/h';
+const windLabel = {
+  uk: 'Вітер на висоті 10 м', en: 'Wind at 10 m above ground', de: 'Wind in 10 m Höhe',
+  pt: 'Vento a 10 m de altura', fr: 'Vent à 10 m du sol', es: 'Viento a 10 m del suelo',
+  pl: 'Wiatr na wysokości 10 m',
+}[locale];
 const rainUnit = locale === 'uk' ? ' мм' : ' mm';
 const fmt = new Intl.DateTimeFormat(locale, {
   hourCycle: 'h23',
@@ -32,7 +37,7 @@ const land = new Image(),
   raster = document.createElement('canvas'),
   rc = raster.getContext('2d');
 const nx = (raster.width = 321),
-  ny = (raster.height = 225),
+  ny = (raster.height = 321),
   dim = nx * ny,
   U = new Float32Array(dim),
   V = new Float32Array(dim),
@@ -104,7 +109,7 @@ const weights = [],
   ids = [];
 for (let j = 0; j < dim; j++) {
   const x = (j % nx) * 0.5 - 80,
-    y = Math.floor(j / nx) * 0.5 - 56;
+    y = Math.floor(j / nx) * 0.5 - 80;
   let sum = 0;
   for (let i = 0; i < xy.length; i++) {
     const d = (x - xy[i][0]) ** 2 + (y - xy[i][1]) ** 2;
@@ -160,7 +165,7 @@ function color(r, v) {
 }
 function sample(arr, x, y) {
   x = (x + 80) * 2;
-  y = (y + 56) * 2;
+  y = (y + 80) * 2;
   if (x < 0 || y < 0 || x >= nx - 1 || y >= ny - 1) return NaN;
   const j = Math.floor(y) * nx + Math.floor(x),
     u = x % 1,
@@ -190,12 +195,12 @@ function draw() {
   $('#bar').style.background = 'linear-gradient(90deg,' + ramp.map((a) => '#' + a[1]).join(',') + ')';
   $('#scale').innerHTML = ramp.map((a) => '<span>' + a[0] + '</span>').join('');
   $('#unit').textContent =
-    layers[mode] +
+    (mode === 3 ? windLabel : layers[mode]) +
     ' · ' +
     (mode < 3
       ? ['0–2', '2–6', '≥6'][mode] + (locale === 'uk' ? ' км' : ' km') + ' · ' + copy.maximum + ' (%)'
       : mode === 3
-        ? (locale === 'uk' ? '10 м · ' : '10 m · ') + speedUnit
+        ? speedUnit.trim()
         : rainUnit + (locale === 'uk' ? '/год' : '/h'));
   const rows = data.map(({ hourly: h }) => {
     const a = (h.wind_direction_10m[k] * Math.PI) / 180,
@@ -252,14 +257,26 @@ function reading(x, y, full) {
   return mode < 3 ? Math.round(v) + '%' : v.toFixed(1) + rainUnit;
 }
 function paint() {
-  if (!data) return;
   const mobile = W < 740;
-  S = Math.min(W / (mobile ? 68 : 86), H / (mobile ? 53 : 50)) * zoom;
-  ox = W * (mobile ? 0.51 : 0.46) + dx;
-  oy = H * 0.49 + dy;
+  const cx = W * (mobile ? 0.51 : 0.46);
+  const cy = H * 0.49;
+  // Stay inside the interpolable grid, with a pixel of margin on every edge.
+  const extent = (nx - 1) / 4;
+  const fit = Math.min(W / (mobile ? 68 : 86), H / (mobile ? 53 : 50));
+  S = Math.max(fit, (Math.max(cx, W - cx, cy, H - cy) + 1) / extent) * zoom;
+  const limit = extent * S - 1;
+  function bound(offset, size, center) {
+    const travel = size * (zoom - 1) / 2;
+    return Math.max(-travel, size - center - limit, Math.min(offset, travel, limit - center));
+  }
+  dx = bound(dx, W, cx);
+  dy = bound(dy, H, cy);
+  ox = cx + dx;
+  oy = cy + dy;
+  if (!data) return;
   ctx.fillStyle = '#21334b';
   ctx.fillRect(0, 0, W, H);
-  ctx.drawImage(raster, ox - 80.25 * S, oy - 56.25 * S, 160.5 * S, 112.5 * S);
+  ctx.drawImage(raster, ox - 80.25 * S, oy - 80.25 * S, 160.5 * S, 160.5 * S);
   if (land.naturalWidth) ctx.drawImage(land, ox - 35.45 * S, oy - 17.8 * S, 70.9 * S, 35.6 * S);
   const boxes = [];
   for (const [x, y, name, el] of labels) {
@@ -302,7 +319,8 @@ function resize() {
     Math.random() * H,
     Math.random() * 2,
   ]);
-  draw();
+  if (data) draw();
+  else paint();
 }
 let visible = true;
 new IntersectionObserver(([entry]) => {
@@ -349,11 +367,6 @@ function scale(f, x = W / 2, y = H / 2) {
   dy += (y - oy) * (1 - ratio);
   zoom = n;
   map.style.touchAction = zoom > 1 ? 'none' : 'pan-y';
-  clamp();
-}
-function clamp() {
-  dx = Math.min(W * zoom * 0.36, Math.max(-W * zoom * 0.36, dx));
-  dy = Math.min(H * zoom * 0.33, Math.max(-H * zoom * 0.33, dy));
   paint();
 }
 $('#plus').onclick = () => scale(1.3);
@@ -391,7 +404,7 @@ map.onpointermove = (e) => {
     moved = true;
     dx += x;
     dy += y;
-    clamp();
+    paint();
   }
   pointers.set(e.pointerId, e);
 };
@@ -408,11 +421,11 @@ map.onpointerup = (e) => {
 function stop() {
   clearInterval(timer);
   timer = null;
-  $('#play').textContent = '▶';
+  $('#play').classList.remove('playing');
 }
 $('#play').onclick = () => {
   if (timer) return stop();
-  $('#play').textContent = 'Ⅱ';
+  $('#play').classList.add('playing');
   timer = setInterval(() => {
     slider.value = (+slider.value + 1) % 49;
     draw();
