@@ -2,8 +2,11 @@ import type { Locale } from './config';
 
 type WeatherCopy = {
   title: string;
-  lead: string;
-  fallback: string;
+  intro: string;
+  camerasLink: string;
+  or: string;
+  guideLink: string;
+  outro: string;
   layers: string[];
   controls: string[];
   forecast: string;
@@ -16,9 +19,11 @@ type WeatherCopy = {
 export const weatherCopy: Record<Locale, WeatherCopy> = {
   en: {
     title: 'Where is it sunny in Madeira today?',
-    lead: 'Most sunshine forecast today among seven locations',
-    fallback:
-      'Compare Funchal, Calheta and Porto Moniz on the map. Check all three cloud layers and rain before choosing a beach or a hike.',
+    intro: "To see where it’s sunny right now, check the",
+    camerasLink: "Madeira webcams",
+    or: "or",
+    guideLink: "book a trip with a private guide",
+    outro: " who can plan your route around the weather.",
     layers: ['Low clouds', 'Mid clouds', 'High clouds', 'Wind', 'Rain'],
     controls: ['Now', 'Show island', 'Zoom out', 'Zoom in', 'Play or pause forecast', 'Forecast hour'],
     forecast: 'Forecast',
@@ -30,9 +35,11 @@ export const weatherCopy: Record<Locale, WeatherCopy> = {
   },
   uk: {
     title: 'Де сьогодні сонячно на Мадейрі?',
-    lead: 'Найбільше сонячних годин за прогнозом серед семи локацій',
-    fallback:
-      'Порівняйте Фуншал, Кальєту й Порту-Моніш на карті. Перед поїздкою на пляж або в гори перевірте всі три шари хмар і дощ.',
+    intro: "Перевірте, де зараз сонячно, на",
+    camerasLink: "вебкамерах Мадейри",
+    or: "або",
+    guideLink: "замовте поїздку з гідом",
+    outro: ", який підбере маршрут під погоду.",
     layers: ['Низькі хмари', 'Середні хмари', 'Високі хмари', 'Вітер', 'Дощ'],
     controls: [
       'Зараз',
@@ -51,9 +58,11 @@ export const weatherCopy: Record<Locale, WeatherCopy> = {
   },
   pt: {
     title: 'Onde está sol hoje na Madeira?',
-    lead: 'Locais com mais horas de sol previstas para hoje entre os sete analisados',
-    fallback:
-      'Compare o Funchal, a Calheta e o Porto Moniz no mapa. Consulte a nebulosidade nos três níveis e a chuva antes de escolher uma praia ou um trilho.',
+    intro: "Veja onde está sol agora nas",
+    camerasLink: "webcams da Madeira",
+    or: "ou",
+    guideLink: "reserve um passeio com um guia",
+    outro: " que adapte o itinerário à meteorologia.",
     layers: ['Nuvens baixas', 'Nuvens médias', 'Nuvens altas', 'Vento', 'Chuva'],
     controls: [
       'Agora',
@@ -72,9 +81,11 @@ export const weatherCopy: Record<Locale, WeatherCopy> = {
   },
   de: {
     title: 'Wo ist es heute auf Madeira sonnig?',
-    lead: 'Für diese Orte sind heute im Vergleich der sieben Standorte die meisten Sonnenstunden vorhergesagt',
-    fallback:
-      'Vergleiche Funchal, Calheta und Porto Moniz auf der Karte. Prüfe vor dem Strandbesuch oder der Wanderung alle drei Wolkenschichten und den Regen.',
+    intro: "Prüfe das aktuelle Wetter mit den",
+    camerasLink: "Webcams auf Madeira",
+    or: "oder",
+    guideLink: "buche eine Tour mit einem Guide",
+    outro: ", der die Route dem Wetter anpasst.",
     layers: ['Tiefe Wolken', 'Mittelhohe Wolken', 'Hohe Wolken', 'Wind', 'Regen'],
     controls: [
       'Jetzt',
@@ -93,9 +104,11 @@ export const weatherCopy: Record<Locale, WeatherCopy> = {
   },
   fr: {
     title: 'Où fait-il soleil à Madère aujourd’hui ?',
-    lead: 'Parmi les sept sites comparés, les plus ensoleillés selon les prévisions du jour',
-    fallback:
-      'Comparez Funchal, Calheta et Porto Moniz sur la carte. Vérifiez les trois couches de nuages et la pluie avant de choisir une plage ou une randonnée.',
+    intro: "Pour voir où il fait soleil en ce moment, consultez les",
+    camerasLink: "webcams de Madère",
+    or: "ou",
+    guideLink: "réservez une excursion avec un guide",
+    outro: " qui adaptera l’itinéraire à la météo.",
     layers: ['Nuages bas', 'Nuages moyens', 'Nuages hauts', 'Vent', 'Pluie'],
     controls: [
       'Maintenant',
@@ -114,9 +127,11 @@ export const weatherCopy: Record<Locale, WeatherCopy> = {
   },
   es: {
     title: '¿Dónde hace sol hoy en Madeira?',
-    lead: 'Lugares con más horas de sol previstas hoy entre los siete analizados',
-    fallback:
-      'Compara Funchal, Calheta y Porto Moniz en el mapa. Consulta las tres capas de nubes y la lluvia antes de elegir una playa o una ruta.',
+    intro: "Comprueba dónde hace sol ahora en las",
+    camerasLink: "webcams de Madeira",
+    or: "o",
+    guideLink: "reserva una excursión con un guía",
+    outro: " que adapte la ruta al tiempo.",
     layers: ['Nubes bajas', 'Nubes medias', 'Nubes altas', 'Viento', 'Lluvia'],
     controls: [
       'Ahora',
@@ -135,9 +150,11 @@ export const weatherCopy: Record<Locale, WeatherCopy> = {
   },
   pl: {
     title: 'Gdzie dziś na Maderze jest słonecznie?',
-    lead: 'Najwięcej godzin słońca w dzisiejszej prognozie dla siedmiu miejsc',
-    fallback:
-      'Porównaj Funchal, Calhetę i Porto Moniz na mapie. Przed wyjściem na plażę lub szlak sprawdź zachmurzenie na trzech wysokościach i opady deszczu.',
+    intro: "Sprawdź, gdzie teraz świeci słońce, na",
+    camerasLink: "kamerach internetowych z Madery",
+    or: "lub",
+    guideLink: "zarezerwuj wycieczkę z przewodnikiem",
+    outro: ", który dopasuje trasę do pogody.",
     layers: ['Chmury niskie', 'Chmury średnie', 'Chmury wysokie', 'Wiatr', 'Deszcz'],
     controls: [
       'Teraz',

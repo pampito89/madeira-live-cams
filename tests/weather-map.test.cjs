@@ -16,21 +16,29 @@ function load(file, dependencies = {}) {
 }
 
 const messages = load('lib/i18n/weatherMap.ts');
-const { sunnyAnswer } = load('components/HomeWeatherMap.tsx', {
+const React = require('react');
+const { renderToStaticMarkup } = require('react-dom/server');
+const HomeWeatherMap = load('components/HomeWeatherMap.tsx', {
   '../lib/i18n/weatherMap': messages, '../lib/mapPoints.json': { default: points },
-});
+  'next/link': { default: ({ href, locale, ...props }) => React.createElement(
+    'a', { ...props, href: (locale === 'en' ? '' : '/' + locale) + href },
+  ) },
+}).default;
 
-test('each site locale has a localized question, five layers and a ranked daily answer', () => {
+test('each site locale has a localized question, five forecast layers and two actionable links', () => {
   const { supportedLocales } = load('lib/i18n/config.ts');
   assert.equal(messages.weatherCopy.en.title, 'Where is it sunny in Madeira today?');
   assert.equal(messages.weatherCopy.uk.title, 'Де сьогодні сонячно на Мадейрі?');
   for (const locale of supportedLocales) {
     const copy = messages.weatherCopy[locale];
     assert.equal(copy.layers.length, 5);
-    assert.equal(sunnyAnswer(locale, null), copy.fallback);
-    const answer = sunnyAnswer(locale, {date:'2026-12-13',hours:[2,5,4,0,9,3,1]});
-    assert.match(answer, /Machico.*Porto Moniz.*Calheta/);
-    assert.doesNotMatch(answer, /Santana/);
+    const html = renderToStaticMarkup(React.createElement(HomeWeatherMap, { locale }));
+    const camsPath = (locale === 'en' ? '' : '/' + locale) + '/live-cams';
+    assert.ok(html.includes('href="' + camsPath + '"'));
+    assert.ok(html.includes('href="#private-guide"'));
+    assert.ok(html.includes(copy.camerasLink));
+    assert.ok(html.includes(copy.guideLink));
+    assert.ok(html.includes('src="/weather/map.html"'));
   }
 });
 
