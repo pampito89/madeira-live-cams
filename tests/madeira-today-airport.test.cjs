@@ -11,7 +11,11 @@ function loadForecast() {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   });
   const result = { exports: {} };
-  new Function('module', 'exports', outputText)(result, result.exports);
+  const clouds = {};
+  const code = fs.readFileSync(require.resolve('../lib/cloudForecast.ts'), 'utf8');
+  new Function('exports', ts.transpile(code, { module: ts.ModuleKind.CommonJS }))(clouds);
+  new Function('module', 'exports', 'require', outputText)(result, result.exports, name =>
+    name === './cloudForecast' ? clouds : require(name));
   return result.exports;
 }
 
@@ -68,4 +72,25 @@ test('land weather outage does not hide a valid airport forecast or IPMA alert',
   assert.equal(result.source, 'fallback');
   assert.equal(result.airport.days[0]?.level, 'danger');
   assert.equal(result.airport.warnings[0]?.level, 'red');
+});
+
+test('hero separates the last and next 168 hourly amounts and preserves light showers', async t => {
+  const values = () => Array(336).fill(0);
+  const hourly = { time: values(), rain: values(), showers: values(), snowfall: values(), precipitation: values() };
+  hourly.precipitation[167] = 4;
+  hourly.precipitation[168] = hourly.showers[168] = 0.21;
+  hourly.precipitation[335] = 0.05;
+  t.mock.method(globalThis, 'fetch', async input => {
+    const params = new URL(input).searchParams;
+    if (!params.has('past_hours')) return Response.json({});
+    assert.equal(params.get('past_hours'), '167');
+    assert.equal(params.get('forecast_hours'), '169');
+    return Response.json({ hourly });
+  });
+  const result = await loadForecast().getMadeiraTodayData();
+  assert.equal(result.mountains.rainPast7dMm, 4);
+  assert.equal(result.mountains.rainNext7dMm, 0.26);
+  hourly.precipitation[200] = hourly.rain[200] = hourly.showers[200] = null;
+  assert.equal((await loadForecast().getMadeiraTodayData()).mountains.rainNext7dMm, null);
+  assert.equal(loadForecast().getFallbackMadeiraToday().mountains.rainNext7dMm, null);
 });

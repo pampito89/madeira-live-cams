@@ -21,6 +21,7 @@ export type MadeiraTodayUi = {
     oceanWater: string;
     mountainsPico: string;
     rainWindow: string;
+    pastRain: string;
     levadasDamp: string;
     trailsDry: string;
     waterIdeal: string;
@@ -139,7 +140,8 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       airFunchal: 'Air · Funchal',
       oceanWater: 'Ocean Water',
       mountainsPico: 'Mountains · Pico',
-      rainWindow: 'Rain (−7d → +7d)',
+      rainWindow: 'Rain · next 7 days',
+      pastRain: 'Past 7 days',
       levadasDamp: 'Damp on levadas',
       trailsDry: 'Trails mostly dry',
       waterIdeal: 'ideal for swimming',
@@ -267,7 +269,8 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       airFunchal: 'Ar · Funchal',
       oceanWater: 'Água do oceano',
       mountainsPico: 'Montanha · Pico',
-      rainWindow: 'Chuva (−7d → +7d)',
+      rainWindow: 'Chuva · próximos 7 dias',
+      pastRain: 'Últimos 7 dias',
       levadasDamp: 'Levadas húmidas',
       trailsDry: 'Trilhos maioritariamente secos',
       waterIdeal: 'ideal para nadar',
@@ -395,7 +398,8 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       airFunchal: 'Luft · Funchal',
       oceanWater: 'Meerwasser',
       mountainsPico: 'Berge · Pico',
-      rainWindow: 'Regen (−7T → +7T)',
+      rainWindow: 'Regen · nächste 7 Tage',
+      pastRain: 'Letzte 7 Tage',
       levadasDamp: 'Feucht an Levadas',
       trailsDry: 'Wege meist trocken',
       waterIdeal: 'ideal zum Schwimmen',
@@ -523,7 +527,8 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       airFunchal: 'Air · Funchal',
       oceanWater: 'Eau de l’océan',
       mountainsPico: 'Montagnes · Pico',
-      rainWindow: 'Pluie (−7j → +7j)',
+      rainWindow: 'Pluie · 7 prochains jours',
+      pastRain: '7 derniers jours',
       levadasDamp: 'Levadas humides',
       trailsDry: 'Sentiers plutôt secs',
       waterIdeal: 'idéale pour nager',
@@ -651,7 +656,8 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       airFunchal: 'Aire · Funchal',
       oceanWater: 'Agua del océano',
       mountainsPico: 'Montaña · Pico',
-      rainWindow: 'Lluvia (−7d → +7d)',
+      rainWindow: 'Lluvia · próximos 7 días',
+      pastRain: 'Últimos 7 días',
       levadasDamp: 'Levadas húmedas',
       trailsDry: 'Rutas mayormente secas',
       waterIdeal: 'ideal para nadar',
@@ -779,7 +785,8 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       airFunchal: 'Powietrze · Funchal',
       oceanWater: 'Woda w oceanie',
       mountainsPico: 'Góry · Pico',
-      rainWindow: 'Opady (−7d → +7d)',
+      rainWindow: 'Deszcz · kolejne 7 dni',
+      pastRain: 'Ostatnie 7 dni',
       levadasDamp: 'Wilgotno na lewadach',
       trailsDry: 'Szlaki głównie suche',
       waterIdeal: 'idealna do kąpieli',
@@ -907,7 +914,8 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       airFunchal: 'Повітря · Фуншал',
       oceanWater: 'Вода в океані',
       mountainsPico: 'Гори · Піку',
-      rainWindow: 'Опади (−7д → +7д)',
+      rainWindow: 'Дощ · наступні 7 днів',
+      pastRain: 'Минулі 7 днів',
       levadasDamp: 'Волого на левадах',
       trailsDry: 'Стежки сухі',
       waterIdeal: 'ідеально для купання',

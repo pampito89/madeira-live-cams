@@ -66,23 +66,27 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
       ? ui.hero.waterRefreshing
       : ui.hero.waterCool;
 
+  const { rainPast7dMm: past, rainNext7dMm: next } = data.mountains;
+  const rainText = (value: number | null) => value == null ? '—' :
+    new Intl.NumberFormat(siteLocale, { maximumFractionDigits: 2 }).format(value) + ' ' + ui.mm;
+  const maxRain = Math.max(next ?? 0, data.coast.rainNext7dMm ?? 0);
   const packingItems = [
-    ...(data.mountains.rainPast7dMm >= 25 || data.mountains.rainNext7dMm >= 20
+    ...(past == null ? [] : (past >= 25 || (next ?? 0) >= 20)
       ? [{
           icon: '🥾',
           title: ui.packing.gaitersTitle,
-          why: ui.packing.gaitersWhy(data.mountains.rainPast7dMm),
+          why: ui.packing.gaitersWhy(past),
         }]
       : [{
           icon: '👟',
           title: ui.packing.shoesTitle,
-          why: ui.packing.shoesWhy(data.mountains.rainPast7dMm),
+          why: ui.packing.shoesWhy(past),
         }]),
-    ...(data.mountains.rainNext7dMm >= 15 || data.coast.rainNext7dMm >= 15
+    ...(maxRain >= 15
       ? [{
           icon: '🌧️',
           title: ui.packing.rainJacketTitle,
-          why: ui.packing.rainJacketWhy(Math.max(data.mountains.rainNext7dMm, data.coast.rainNext7dMm)),
+          why: ui.packing.rainJacketWhy(maxRain),
         }]
       : [{
           icon: '🧥',
@@ -197,11 +201,9 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
             </div>
 
             <div className="rounded-xl border border-hairline bg-surface1/90 p-3 sm:p-4 backdrop-blur-md">
-              <div className="text-[11px] sm:text-xs text-inkSubtle truncate">{ui.hero.rainWindow}</div>
-              <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">{data.mountains.rainPast7dMm} → {data.mountains.rainNext7dMm} <span className="text-sm font-normal text-inkSubtle">{ui.mm}</span></div>
-              <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted truncate">
-                {data.mountains.rainPast7dMm >= 25 ? ui.hero.levadasDamp : ui.hero.trailsDry}
-              </div>
+              <div className="text-[11px] sm:text-xs text-inkSubtle">{ui.hero.rainWindow} · Pico do Arieiro</div>
+              <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">{rainText(next)}</div>
+              <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted">{ui.hero.pastRain} · {rainText(past)}</div>
             </div>
           </div>
         </section>
