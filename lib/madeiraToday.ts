@@ -1,3 +1,4 @@
+import points from './mapPoints.json';
 import { liquidRain, type Hourly } from './cloudForecast';
 import type { WeatherAnimMode } from '../components/WeatherAtmosphereCanvas';
 
@@ -38,6 +39,7 @@ export type MadeiraTodayData = {
   updatedAt: string;
   source: 'live' | 'fallback';
   sourcesUsed: string[];
+  islandRain: IslandRain;
   coast: {
     tempC: number;
     feelsLikeC: number;
@@ -99,6 +101,50 @@ function rainWeek(data: Record<string, unknown> | undefined, start: number): num
   return Math.round(total * 100) / 100;
 }
 
+type IslandRain = { past: number | null; next: number | null };
+const noRainData: IslandRain = { past: null, next: null };
+const land = points.filter(p => Number(p[3]) > 0);
+// Copernicus DEM, largest connected land mass above 1 m, 1/900° cells.
+// Assign each cell to its nearest land point in km (93.5 km/° lon, 111 km/° lat).
+// Regenerate these counts if the land coordinates in mapPoints change.
+const landCells = [
+  510, 1138, 2162, 215, 1537, 1183, 2006, 457, 1866, 3179, 2913, 6607, 1698, 2060, 4101, 4598, 1406, 1875, 531, 3772, 4013, 2693, 3978, 1011, 1252, 420, 1084,
+];
+const totalCells = landCells.reduce((sum, cells) => sum + cells, 0);
+let islandCache: { hour: number; pending: Promise<IslandRain> } | undefined;
+
+function islandForecast(query: string): Promise<IslandRain> {
+  const hour = Math.floor(Date.now() / 3600000);
+  if (islandCache?.hour === hour) return islandCache.pending;
+  const params = new URLSearchParams({
+    latitude: land.map(p => p[1]).join(','),
+    longitude: land.map(p => p[2]).join(','),
+    elevation: land.map(p => p[3]).join(','),
+  });
+  const pending = fetchJsonWithTimeout('https://api.open-meteo.com/v1/forecast?' + params + query)
+    .then(rows => {
+      if (!Array.isArray(rows) || rows.length !== land.length || land.length !== landCells.length) {
+        throw new Error('Incomplete island forecast');
+      }
+      const mean = (start: number) => {
+        let weighted = 0;
+        for (let i = 0; i < landCells.length; i++) {
+          const cells = landCells[i];
+          const mm = rainWeek(rows[i]?.hourly, start);
+          if (mm === null) return null;
+          weighted += mm * cells;
+        }
+        return Math.round(weighted * 100 / totalCells) / 100;
+      };
+      return { past: mean(0), next: mean(168) };
+    }).catch(() => {
+      if (islandCache?.hour === hour) islandCache = undefined;
+      return noRainData;
+    });
+  islandCache = { hour, pending };
+  return pending;
+}
+
 function round1(value: unknown, fallback: number): number {
   const n = Number(value);
   return Number.isFinite(n) ? Math.round(n) : fallback;
@@ -155,6 +201,7 @@ export function getFallbackMadeiraToday(): MadeiraTodayData {
   return {
     updatedAt: today.toISOString(),
     source: 'fallback',
+    islandRain: noRainData,
     sourcesUsed: ['Open-Meteo', 'IPMA'],
     coast: { tempC: 20, feelsLikeC: 19, humidity: 68, windKmh: 14, rainPast7dMm: null, rainNext7dMm: null },
     mountains: { tempC: 8, feelsLikeC: 4, humidity: 78, windKmh: 18, rainPast7dMm: null, rainNext7dMm: null },
@@ -197,7 +244,8 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
   const ipmaWarningsUrl = 'https://api.ipma.pt/open-data/forecast/warnings/warnings_www.json';
   const ipmaObsUrl = 'https://api.ipma.pt/open-data/observation/meteorology/stations/observations.json';
 
-  const [funchalRes, mountainRes, airportRes, marineRes, warningsRes, ipmaObsRes] = await Promise.allSettled([
+  const [islandRes, funchalRes, mountainRes, airportRes, marineRes, warningsRes, ipmaObsRes] = await Promise.allSettled([
+    islandForecast(rainQuery),
     fetchJsonWithTimeout(funchalUrl),
     fetchJsonWithTimeout(mountainUrl),
     fetchJsonWithTimeout(airportUrl),
@@ -206,6 +254,7 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
     fetchJsonWithTimeout(ipmaObsUrl),
   ]);
 
+  const islandRain = islandRes.status === 'fulfilled' ? islandRes.value : noRainData;
   sourcesUsed.push('Open-Meteo Point & Marine');
 
   // Parse IPMA Madeira Warnings (MCS = South Coast, MCN = North Coast, MRM = Mountains)
@@ -372,7 +421,7 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
   });
   const airport = { days: airportDays, hourly: airportHourly, warnings };
   if (funchalRes.status !== 'fulfilled' && mountainRes.status !== 'fulfilled') {
-    const fb = { ...getFallbackMadeiraToday(), airport };
+    const fb = { ...getFallbackMadeiraToday(), airport, islandRain };
     cache = { expiresAt: Date.now() + 60_000, data: fb };
     return fb;
   }
@@ -406,6 +455,7 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
   const data: MadeiraTodayData = {
     updatedAt: new Date().toISOString(),
     source: 'live',
+    islandRain,
     sourcesUsed: Array.from(new Set(sourcesUsed)),
     coast: {
       tempC: coastTemp,

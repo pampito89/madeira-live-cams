@@ -15,7 +15,7 @@ function loadForecast() {
   const code = fs.readFileSync(require.resolve('../lib/cloudForecast.ts'), 'utf8');
   new Function('exports', ts.transpile(code, { module: ts.ModuleKind.CommonJS }))(clouds);
   new Function('module', 'exports', 'require', outputText)(result, result.exports, name =>
-    name === './cloudForecast' ? clouds : require(name));
+    name === './cloudForecast' ? clouds : { default: require('../lib/mapPoints.json') });
   return result.exports;
 }
 
@@ -85,12 +85,25 @@ test('hero separates the last and next 168 hourly amounts and preserves light sh
     if (!params.has('past_hours')) return Response.json({});
     assert.equal(params.get('past_hours'), '167');
     assert.equal(params.get('forecast_hours'), '169');
+    if (params.get('latitude').includes(',')) {
+      const elevations = params.get('elevation').split(',').map(Number);
+      assert.equal(elevations.length, 27);
+      assert.ok(elevations.every(h => h > 0));
+      return Response.json(elevations.map((_, i) => {
+        const precipitation = [...hourly.precipitation];
+        if (i === 0) precipitation[170] = 100;
+        return { hourly: { ...hourly, precipitation } };
+      }));
+    }
     return Response.json({ hourly });
   });
   const result = await loadForecast().getMadeiraTodayData();
+  assert.deepEqual(result.islandRain, { past: 4, next: 1.14 }); // 0.26 + 100 × 510 / 58265
   assert.equal(result.mountains.rainPast7dMm, 4);
   assert.equal(result.mountains.rainNext7dMm, 0.26);
   hourly.precipitation[200] = hourly.rain[200] = hourly.showers[200] = null;
-  assert.equal((await loadForecast().getMadeiraTodayData()).mountains.rainNext7dMm, null);
+  const incomplete = await loadForecast().getMadeiraTodayData();
+  assert.equal(incomplete.islandRain.next, null);
+  assert.equal(incomplete.mountains.rainNext7dMm, null);
   assert.equal(loadForecast().getFallbackMadeiraToday().mountains.rainNext7dMm, null);
 });

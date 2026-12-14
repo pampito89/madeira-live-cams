@@ -201,9 +201,9 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
             </div>
 
             <div className="rounded-xl border border-hairline bg-surface1/90 p-3 sm:p-4 backdrop-blur-md">
-              <div className="text-[11px] sm:text-xs text-inkSubtle">{ui.hero.rainWindow} · Pico do Arieiro</div>
-              <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">{rainText(next)}</div>
-              <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted">{ui.hero.pastRain} · {rainText(past)}</div>
+              <div className="text-[11px] sm:text-xs text-inkSubtle">{ui.hero.rainWindow}</div>
+              <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">{rainText(data.islandRain?.next ?? null)}</div>
+              <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted">{ui.hero.pastRain} · {rainText(data.islandRain?.past ?? null)}</div>
             </div>
           </div>
         </section>
