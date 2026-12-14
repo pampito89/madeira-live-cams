@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { AirportDayForecast, AirportHourForecast, AirportRiskLevel, IpmaWarning } from '../lib/madeiraToday';
 import type { Locale } from '../lib/i18n/config';
+import { localizeIpmaWarning, pickPrimaryIpmaWarning } from '../lib/i18n/ipmaWarnings';
 import { madeiraTodayUi } from '../lib/i18n/madeiraTodayUi';
 
 type Props = {
@@ -268,15 +269,30 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
       </div>
 
       {/* IPMA / Storm Banner */}
-      {warnings.length > 0 && (
-        <div className="flex items-center gap-2.5 rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-200">
-          <span className="shrink-0 text-base leading-none" aria-hidden="true">🌀</span>
-          <div className="min-w-0">
-            <span className="font-semibold text-red-100">{t.ipmaWarning}</span>
-            {warnings[0]?.text ? <span className="ml-1 text-red-200/85">{warnings[0].text}</span> : null}
+      {(() => {
+        const primaryWarning = pickPrimaryIpmaWarning(warnings);
+        if (!primaryWarning) return null;
+        const localized = localizeIpmaWarning(primaryWarning, locale);
+        const tone =
+          localized.severity === 'red'
+            ? { box: 'border-red-500/40 bg-red-500/10 text-red-200', title: 'text-red-100', desc: 'text-red-200/90' }
+            : localized.severity === 'orange'
+              ? { box: 'border-orange-500/40 bg-orange-500/10 text-orange-200', title: 'text-orange-100', desc: 'text-orange-200/90' }
+              : { box: 'border-amber-400/35 bg-amber-400/10 text-amber-100', title: 'text-amber-100', desc: 'text-amber-200/90' };
+        const metaParts = [localized.levelLabel, localized.areaLabel].filter(Boolean).join(' · ');
+        return (
+          <div className={`flex items-start gap-2.5 rounded-lg border px-3 py-2 text-xs ${tone.box}`}>
+            <span className="mt-0.5 shrink-0 text-sm leading-none" aria-hidden="true">⚠️</span>
+            <div className="min-w-0 leading-relaxed">
+              <span className={`font-semibold ${tone.title}`}>
+                {t.ipmaWarning.replace(/\s*:$/, '')}
+                {metaParts ? ` (${metaParts})` : ''}:
+              </span>{' '}
+              <span className={tone.desc}>{localized.description}</span>
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {days.length < 7 && (
         <p className="rounded-lg border border-hairline bg-surface2 p-3 text-xs text-inkMuted" role="status">
