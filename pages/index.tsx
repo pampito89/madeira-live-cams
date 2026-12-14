@@ -4,6 +4,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import type { GetStaticProps } from 'next';
 import Layout from '../components/Layout';
+import MadeiraGreeting from '../components/MadeiraGreeting';
 import WeatherAtmosphereCanvas from '../components/WeatherAtmosphereCanvas';
 import AirportWindChart from '../components/AirportWindChart';
 import PopularTrailsLoadChart from '../components/PopularTrailsLoadChart';
@@ -156,6 +157,8 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
       </Head>
 
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-5 sm:gap-10 sm:px-6 sm:py-8 lg:px-8">
+        <MadeiraGreeting locale={siteLocale} />
+
         {/* BLOCK 1: MADEIRA TODAY HERO (open on canvas, no outer card container) */}
         <section className="relative space-y-5">
           <div className="pointer-events-none absolute -inset-x-4 -top-5 bottom-0 overflow-hidden opacity-75 sm:-inset-x-6 sm:-top-8" aria-hidden="true">
