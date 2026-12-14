@@ -26,7 +26,8 @@ test('every locale has a complete greeting with drawable letters and translated 
       assert.ok(pause && play && pause !== play, locale);
       const outline = drawMadeiraGreeting(locale, layout);
       assert.doesNotMatch(outline, /NaN|undefined|Infinity/, `${locale}:${layout}`);
-      assert.ok(outline.split('M').length - 1 >= lines.join('').length, `${locale}:${layout}`);
+      const letterCount = lines.join('').replace(/\s+/g, '').length;
+      assert.ok(outline.split('M').length - 1 >= letterCount, `${locale}:${layout}`);
       outlines.add(outline);
     }
     assert.equal(outlines.size, supportedLocales.length, layout);

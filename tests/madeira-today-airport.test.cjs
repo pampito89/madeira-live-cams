@@ -11,11 +11,14 @@ function loadForecast() {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   });
   const result = { exports: {} };
+  const packing = {};
+  const packingCode = fs.readFileSync(require.resolve('../lib/packing.ts'), 'utf8');
+  new Function('exports', ts.transpile(packingCode, { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 }))(packing);
   const clouds = {};
   const code = fs.readFileSync(require.resolve('../lib/cloudForecast.ts'), 'utf8');
   new Function('exports', ts.transpile(code, { module: ts.ModuleKind.CommonJS }))(clouds);
   new Function('module', 'exports', 'require', outputText)(result, result.exports, name =>
-    name === './cloudForecast' ? clouds : { default: require('../lib/mapPoints.json') });
+    name === './packing' ? packing : name === './cloudForecast' ? clouds : { default: require('../lib/mapPoints.json') });
   return result.exports;
 }
 
@@ -84,8 +87,8 @@ test('hero uses tomorrow in Madeira and packing separates the last and next 168 
     const params = new URL(input).searchParams;
     if (params.get('latitude')?.includes(',')) {
       assert.equal(params.get('timezone'), 'Atlantic/Madeira');
-      assert.equal(params.get('forecast_days'), '2');
-      assert.equal(params.get('daily'), 'precipitation_sum');
+      assert.equal(params.get('forecast_days'), '7');
+      assert.ok(params.get('daily').split(',').includes('precipitation_sum'));
       const heights = params.get('elevation').split(',').map(Number);
       assert.equal(heights.length, 27);
       assert.ok(heights.every(h => h > 0));
@@ -113,4 +116,25 @@ test('four regional daily maxima distinguish dry areas from missing totals', () 
   totals[5] = null;
   assert.equal(regionalRain(totals).mountains, null);
   assert.equal(regionalRain([]).east, null);
+});
+
+test('only relevant unexpired Madeira rain warnings override a dry packing forecast', async t => {
+  const hour = 3600000;
+  const alert = {
+    awarenessTypeName: 'Precipitação', awarenessLevelID: 'yellow', idAreaAviso: 'MRM',
+    startTime: new Date(Date.now()+hour).toISOString().slice(0,19),
+    endTime: new Date(Date.now()+2*hour).toISOString().slice(0,19),
+  };
+  const warnings = [{ ...alert, idAreaAviso:'MPS' }, { ...alert, endTime:new Date(Date.now()-hour).toISOString() }];
+  mockWeather(t, {warnings});
+  const first = await loadForecast().getMadeiraTodayData();
+  assert.equal(first.packing.jacket, false);
+  assert.equal(first.packing.gaiters, false);
+  warnings.push(alert);
+  const next = await loadForecast().getMadeiraTodayData();
+  assert.equal(next.packing.mountainWarning, true);
+  assert.equal(next.packing.jacket, true);
+  assert.equal(next.packing.gaiters, true);
+  assert.equal(next.packing.summerPct, null);
+  assert.equal(next.ocean.tempC, null);
 });

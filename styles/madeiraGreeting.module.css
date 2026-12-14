@@ -14,7 +14,7 @@
 
 .artDesktop {
   display: none;
-  aspect-ratio: 2480 / 376;
+  aspect-ratio: 3400 / 376;
 }
 
 .outline {
@@ -36,8 +36,8 @@
 }
 
 .artDesktop .footage {
-  /* The media tracks the 2400 × 320 artwork coordinates inside its viewBox. */
-  inset: 5.319149% 1.612903% 9.574468%;
+  /* The media tracks the 3320 × 320 artwork coordinates inside its viewBox. */
+  inset: 5.319149% 1.176471% 9.574468%;
 }
 
 .footage video {
