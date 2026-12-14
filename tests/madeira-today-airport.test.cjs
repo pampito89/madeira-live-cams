@@ -98,7 +98,7 @@ test('hero separates the last and next 168 hourly amounts and preserves light sh
     return Response.json({ hourly });
   });
   const result = await loadForecast().getMadeiraTodayData();
-  assert.deepEqual(result.islandRain, { past: 4, next: 1.14 }); // 0.26 + 100 × 510 / 58265
+  assert.deepEqual(result.islandRain, { past: 4, next: 1.14, range: [0.26, 100.26] }); // 0.26 + 100 × 510 / 58265
   assert.equal(result.mountains.rainPast7dMm, 4);
   assert.equal(result.mountains.rainNext7dMm, 0.26);
   hourly.precipitation[200] = hourly.rain[200] = hourly.showers[200] = null;

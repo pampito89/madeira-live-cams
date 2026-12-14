@@ -21,6 +21,7 @@ export type MadeiraTodayUi = {
     oceanWater: string;
     mountainsPico: string;
     rainWindow: string;
+    localRain: string;
     pastRain: string;
     levadasDamp: string;
     trailsDry: string;
@@ -141,6 +142,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       oceanWater: 'Ocean Water',
       mountainsPico: 'Mountains · Pico',
       rainWindow: 'Island average rainfall · next 7 days',
+      localRain: 'By location',
       pastRain: 'Past 7 days',
       levadasDamp: 'Damp on levadas',
       trailsDry: 'Trails mostly dry',
@@ -270,6 +272,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       oceanWater: 'Água do oceano',
       mountainsPico: 'Montanha · Pico',
       rainWindow: 'Chuva média na ilha · próximos 7 dias',
+      localRain: 'Por localidade',
       pastRain: 'Últimos 7 dias',
       levadasDamp: 'Levadas húmidas',
       trailsDry: 'Trilhos maioritariamente secos',
@@ -399,6 +402,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       oceanWater: 'Meerwasser',
       mountainsPico: 'Berge · Pico',
       rainWindow: 'Regen im Inselmittel · nächste 7 Tage',
+      localRain: 'Je nach Ort',
       pastRain: 'Letzte 7 Tage',
       levadasDamp: 'Feucht an Levadas',
       trailsDry: 'Wege meist trocken',
@@ -528,6 +532,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       oceanWater: 'Eau de l’océan',
       mountainsPico: 'Montagnes · Pico',
       rainWindow: 'Pluie moyenne sur l’île · 7 prochains jours',
+      localRain: 'Selon le lieu',
       pastRain: '7 derniers jours',
       levadasDamp: 'Levadas humides',
       trailsDry: 'Sentiers plutôt secs',
@@ -657,6 +662,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       oceanWater: 'Agua del océano',
       mountainsPico: 'Montaña · Pico',
       rainWindow: 'Lluvia media en la isla · próximos 7 días',
+      localRain: 'Por localidad',
       pastRain: 'Últimos 7 días',
       levadasDamp: 'Levadas húmedas',
       trailsDry: 'Rutas mayormente secas',
@@ -786,6 +792,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       oceanWater: 'Woda w oceanie',
       mountainsPico: 'Góry · Pico',
       rainWindow: 'Średni opad na wyspie · kolejne 7 dni',
+      localRain: 'Zależnie od miejsca',
       pastRain: 'Ostatnie 7 dni',
       levadasDamp: 'Wilgotno na lewadach',
       trailsDry: 'Szlaki głównie suche',
@@ -914,7 +921,8 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       airFunchal: 'Повітря · Фуншал',
       oceanWater: 'Вода в океані',
       mountainsPico: 'Гори · Піку',
-      rainWindow: 'Опади в середньому по острову · наступні 7 днів',
+      rainWindow: 'Опади за наступні 7 днів · середнє по острову',
+      localRain: 'За локаціями',
       pastRain: 'Минулі 7 днів',
       levadasDamp: 'Волого на левадах',
       trailsDry: 'Стежки сухі',

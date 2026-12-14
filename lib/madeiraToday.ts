@@ -101,8 +101,8 @@ function rainWeek(data: Record<string, unknown> | undefined, start: number): num
   return Math.round(total * 100) / 100;
 }
 
-type IslandRain = { past: number | null; next: number | null };
-const noRainData: IslandRain = { past: null, next: null };
+type IslandRain = { range: [number, number] | null; past: number | null; next: number | null };
+const noRainData: IslandRain = { range: null, past: null, next: null };
 const land = points.filter(p => Number(p[3]) > 0);
 // Copernicus DEM, largest connected land mass above 1 m, 1/900° cells.
 // Assign each cell to its nearest land point in km (93.5 km/° lon, 111 km/° lat).
@@ -126,17 +126,21 @@ function islandForecast(query: string): Promise<IslandRain> {
       if (!Array.isArray(rows) || rows.length !== land.length || land.length !== landCells.length) {
         throw new Error('Incomplete island forecast');
       }
+      const amounts: number[] = [];
       const mean = (start: number) => {
         let weighted = 0;
         for (let i = 0; i < landCells.length; i++) {
           const cells = landCells[i];
           const mm = rainWeek(rows[i]?.hourly, start);
           if (mm === null) return null;
+          if (start === 168) amounts.push(mm);
           weighted += mm * cells;
         }
         return Math.round(weighted * 100 / totalCells) / 100;
       };
-      return { past: mean(0), next: mean(168) };
+      const next = mean(168);
+      const range: IslandRain['range'] = next === null ? null : [Math.min(...amounts), Math.max(...amounts)];
+      return { past: mean(0), next, range };
     }).catch(() => {
       if (islandCache?.hour === hour) islandCache = undefined;
       return noRainData;

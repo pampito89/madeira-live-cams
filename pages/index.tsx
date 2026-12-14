@@ -67,6 +67,7 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
       : ui.hero.waterCool;
 
   const { rainPast7dMm: past, rainNext7dMm: next } = data.mountains;
+  const localRange = data.islandRain?.range;
   const rainText = (value: number | null) => value == null ? '—' :
     new Intl.NumberFormat(siteLocale, { maximumFractionDigits: 2 }).format(value) + ' ' + ui.mm;
   const maxRain = Math.max(next ?? 0, data.coast.rainNext7dMm ?? 0);
@@ -203,6 +204,11 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
             <div className="rounded-xl border border-hairline bg-surface1/90 p-3 sm:p-4 backdrop-blur-md">
               <div className="text-[11px] sm:text-xs text-inkSubtle">{ui.hero.rainWindow}</div>
               <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">{rainText(data.islandRain?.next ?? null)}</div>
+              {localRange && (
+                <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted">
+                  {ui.hero.localRain} · <span className="whitespace-nowrap">{localRange[0] !== localRange[1] && localRange[0].toLocaleString(siteLocale) + '–'}{rainText(localRange[1])}</span>
+                </div>
+              )}
               <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted">{ui.hero.pastRain} · {rainText(data.islandRain?.past ?? null)}</div>
             </div>
           </div>
