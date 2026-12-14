@@ -14,8 +14,8 @@ const VARIANTS = [
   {
     layout: 'inline' as const,
     className: styles.artDesktop,
-    viewBox: '-40 -20 2480 376',
-    clipTransform: 'scale(.00041666666667 .003125)',
+    viewBox: '-40 -20 3400 376',
+    clipTransform: 'scale(.00030120481928 .003125)',
   },
 ];
 
