@@ -202,27 +202,15 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
             </div>
 
             <div className="rounded-xl border border-hairline bg-surface1/90 p-3 sm:p-4 backdrop-blur-md">
-              <div className="text-[11px] sm:text-xs text-inkSubtle">{ui.hero.rainWindow}</div>
-              <table className="mt-1 w-full text-[11px] leading-4 sm:text-xs tabular-nums [overflow-wrap:anywhere]">
-                <thead className="text-inkMuted">
-                  <tr>
-                    <th scope="col" className="text-left font-normal">{ui.hero.rainMax}, {ui.mm}</th>
-                    <th scope="col" className="text-right font-normal">{ui.hero.rainBefore}</th>
-                    <th aria-hidden="true" className="px-1 text-center font-normal">→</th>
-                    <th scope="col" className="text-right font-normal">{ui.hero.rainAfter}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {Array.isArray(data.islandRain) && data.islandRain.length ? data.islandRain.map(row => (
-                    <tr key={row.place || row.region}>
-                      <th scope="row" className="text-left font-normal text-inkMuted">{row.place || ui.hero.rainRegions[row.region]}</th>
-                      <td className="text-right">{rainText(row.past)}</td>
-                      <td aria-hidden="true" />
-                      <td className="text-right font-semibold text-sky-300">{rainText(row.next)}</td>
-                    </tr>
-                  )) : <tr><td colSpan={4}>—</td></tr>}
-                </tbody>
-              </table>
+              <div className="text-[11px] sm:text-xs text-inkSubtle">{ui.hero.rainWindow}, {ui.mm}</div>
+              <dl className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1">
+                {(['north', 'east', 'south', 'mountains'] as const).map(region => (
+                  <div key={region} className="flex flex-wrap items-baseline justify-between gap-x-1">
+                    <dt className="text-[11px] leading-4 text-inkMuted sm:text-xs">{ui.hero.rainRegions[region]}</dt>
+                    <dd className="font-mono text-sm font-semibold tabular-nums text-ink">{rainText(data.islandRain?.[region] ?? null)}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </section>

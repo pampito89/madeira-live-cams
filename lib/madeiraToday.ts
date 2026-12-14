@@ -101,77 +101,57 @@ function rainWeek(data: Record<string, unknown> | undefined, start: number): num
   return Math.round(total * 100) / 100;
 }
 
-type Region = 'north' | 'east' | 'south' | 'mountains' | 'southwest' | 'northwest' | 'island';
-type RainRow = { region: Region; place?: string; past: number | null; next: number | null };
-type IslandRain = RainRow[];
-const noRainData: IslandRain = [];
+type Region = 'north' | 'east' | 'south' | 'mountains';
+type IslandRain = Record<Region, number | null>;
+const noRainData: IslandRain = { north: null, east: null, south: null, mountains: null };
 const land = points.filter(p => Number(p[3]) > 0);
 
 // Match map locations by name, including the stations that share a town.
 const districts: Record<string, Region> = {
-  'Porto Moniz': 'northwest', 'Lombo da Terça': 'northwest',
+  'Porto Moniz': 'north', 'Lombo da Terça': 'north',
   'São Vicente': 'north', Santana: 'north', 'S. Jorge, Santana': 'north',
   Machico: 'east', 'S. Lourenço': 'east', 'Santa Catarina (Aeródromo)': 'east', 'Santo da Serra': 'east',
   'Pico do Arieiro': 'mountains', 'Pico do Areeiro': 'mountains', Areeiro: 'mountains',
   'Bica da Cana': 'mountains', 'Pico Alto': 'mountains',
   Funchal: 'south', 'Funchal, Lido': 'south', Monte: 'south', Cancela: 'south',
-  'Quinta Grande': 'south', 'Ponta do Sol/Lugar de Baixo': 'southwest',
-  'Prazeres (Calheta)': 'southwest', Calheta: 'southwest',
+  'Quinta Grande': 'south', 'Ponta do Sol/Lugar de Baixo': 'south',
+  'Prazeres (Calheta)': 'south', Calheta: 'south',
 };
 
-export function regionalRain(past: (number | null)[], next: (number | null)[]): IslandRain {
-  if (past.length !== land.length || next.length !== land.length) return [];
-  if (past.every(v => v === null) && next.every(v => v === null)) return [];
-  const all = land.map((_, i) => i);
-  const wet = all.filter(i => (past[i] ?? 0) > 0 || (next[i] ?? 0) > 0);
-  const everywhere = (week: (number | null)[]) => week.every(v => v !== null && v > 0);
-  const uniform = (week: (number | null)[]) => everywhere(week) || week.every(v => v === 0);
-  const peak = (values: (number | null)[], ids: number[]) =>
-    ids.some(i => values[i] === null) ? null : Math.max(...ids.map(i => values[i] as number));
-  if (uniform(past) && uniform(next)) {
-    return [{ region: 'island', past: peak(past, all), next: peak(next, all) }];
-  }
-  const groups = new Map<string, { region: Region; ids: number[] }>();
-  for (const i of all) {
-    const name = String(land[i][0]);
-    let region = name === 'Calheta' && Number(land[i][1]) > 32.8 ? 'northwest' : districts[name];
-    if (!region) return [];
-    if (wet.length > 4) {
-      if (region === 'northwest') region = 'north';
-      if (region === 'southwest') region = 'south';
-    }
-    const key = wet.length <= 2 && !past.includes(null) && !next.includes(null) ? name : region;
-    const group = groups.get(key) ?? { region, ids: [] as number[] };
-    group.ids.push(i);
-    groups.set(key, group);
-  }
-  const result: RainRow[] = [];
-  for (const { region, ids } of Array.from(groups.values())) {
-    const names = new Set(ids.filter(i => wet.includes(i)).map(i => String(land[i][0]).split('/')[0]));
-    const before = peak(past, ids), after = peak(next, ids);
-    if (before === 0 && after === 0) continue;
-    const place = names.size === 1 && before !== null && after !== null ? Array.from(names)[0] : null;
-    result.push({ region, ...(place ? { place } : {}), past: before, next: after });
-  }
-  return result.sort((a, b) => (b.next ?? -1) - (a.next ?? -1) || (b.past ?? -1) - (a.past ?? -1));
+// Largest point total in each region for the next local calendar day.
+export function regionalRain(amounts: (number | null)[]): IslandRain {
+  if (amounts.length !== land.length) return noRainData;
+  const result = { ...noRainData };
+  const missing = new Set<Region>();
+  land.forEach(([name, lat], i) => {
+    const region = name === 'Calheta' && Number(lat) > 32.8 ? 'north' : districts[String(name)];
+    const mm = amounts[i];
+    if (mm == null || !Number.isFinite(mm) || mm < 0) missing.add(region);
+    else result[region] = Math.max(result[region] ?? 0, mm);
+  });
+  missing.forEach(region => { result[region] = null; });
+  return result;
 }
 
 let islandCache: { hour: number; pending: Promise<IslandRain> } | undefined;
 
-function islandForecast(query: string): Promise<IslandRain> {
+function islandForecast(): Promise<IslandRain> {
   const hour = Math.floor(Date.now() / 3600000);
   if (islandCache?.hour === hour) return islandCache.pending;
   const params = new URLSearchParams({
+    daily: 'precipitation_sum',
+    forecast_days: '2',
+    timezone: 'Atlantic/Madeira',
     latitude: land.map(p => p[1]).join(','),
     longitude: land.map(p => p[2]).join(','),
     elevation: land.map(p => p[3]).join(','),
   });
-  const pending = fetchJsonWithTimeout('https://api.open-meteo.com/v1/forecast?' + params + query)
+  const pending = fetchJsonWithTimeout('https://api.open-meteo.com/v1/forecast?' + params)
     .then(rows => {
       if (!Array.isArray(rows) || rows.length !== land.length) {
         throw new Error('Incomplete island forecast');
       }
-      return regionalRain(rows.map(r => rainWeek(r?.hourly, 0)), rows.map(r => rainWeek(r?.hourly, 168)));
+      return regionalRain(rows.map(r => r?.daily?.precipitation_sum?.[1] ?? null));
     }).catch(() => {
       if (islandCache?.hour === hour) islandCache = undefined;
       return noRainData;
@@ -280,7 +260,7 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
   const ipmaObsUrl = 'https://api.ipma.pt/open-data/observation/meteorology/stations/observations.json';
 
   const [islandRes, funchalRes, mountainRes, airportRes, marineRes, warningsRes, ipmaObsRes] = await Promise.allSettled([
-    islandForecast(rainQuery),
+    islandForecast(),
     fetchJsonWithTimeout(funchalUrl),
     fetchJsonWithTimeout(mountainUrl),
     fetchJsonWithTimeout(airportUrl),

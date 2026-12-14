@@ -74,7 +74,7 @@ test('land weather outage does not hide a valid airport forecast or IPMA alert',
   assert.equal(result.airport.warnings[0]?.level, 'red');
 });
 
-test('hero separates the last and next 168 hourly amounts and preserves light showers', async t => {
+test('hero uses tomorrow in Madeira and packing separates the last and next 168 hourly amounts and preserves light showers', async t => {
   const values = () => Array(336).fill(0);
   const hourly = { time: values(), rain: values(), showers: values(), snowfall: values(), precipitation: values() };
   hourly.precipitation[167] = 4;
@@ -82,45 +82,35 @@ test('hero separates the last and next 168 hourly amounts and preserves light sh
   hourly.precipitation[335] = 0.05;
   t.mock.method(globalThis, 'fetch', async input => {
     const params = new URL(input).searchParams;
+    if (params.get('latitude')?.includes(',')) {
+      assert.equal(params.get('timezone'), 'Atlantic/Madeira');
+      assert.equal(params.get('forecast_days'), '2');
+      assert.equal(params.get('daily'), 'precipitation_sum');
+      const heights = params.get('elevation').split(',').map(Number);
+      assert.equal(heights.length, 27);
+      assert.ok(heights.every(h => h > 0));
+      return Response.json(heights.map((_, i) => ({ daily: { precipitation_sum: [99, i === 3 ? 1.2 : 0] } })));
+    }
     if (!params.has('past_hours')) return Response.json({});
     assert.equal(params.get('past_hours'), '167');
     assert.equal(params.get('forecast_hours'), '169');
-    if (params.get('latitude').includes(',')) {
-      const elevations = params.get('elevation').split(',').map(Number);
-      assert.equal(elevations.length, 27);
-      assert.ok(elevations.every(h => h > 0));
-      return Response.json(elevations.map((_, i) => {
-        const precipitation = [...hourly.precipitation];
-        if (i === 0) precipitation[170] = 100;
-        return { hourly: { ...hourly, precipitation } };
-      }));
-    }
     return Response.json({ hourly });
   });
   const result = await loadForecast().getMadeiraTodayData();
-  assert.deepEqual(result.islandRain, [{ region: 'island', past: 4, next: 100.26 }]);
+  assert.deepEqual(result.islandRain, { north: 1.2, east: 0, south: 0, mountains: 0 });
   assert.equal(result.mountains.rainPast7dMm, 4);
   assert.equal(result.mountains.rainNext7dMm, 0.26);
   hourly.precipitation[200] = hourly.rain[200] = hourly.showers[200] = null;
   const incomplete = await loadForecast().getMadeiraTodayData();
-  assert.ok(incomplete.islandRain.length && incomplete.islandRain.every(r => r.next === null));
   assert.equal(incomplete.mountains.rainNext7dMm, null);
   assert.equal(loadForecast().getFallbackMadeiraToday().mountains.rainNext7dMm, null);
 });
 
-test('rain summary names isolated towns, groups nearby locations and keeps weekly maxima separate', () => {
+test('four regional daily maxima distinguish dry areas from missing totals', () => {
   const { regionalRain } = loadForecast();
-  const rain = values => Object.assign(Array(27).fill(0), values);
-  assert.deepEqual(regionalRain(rain({}), rain({})), [{ region: 'island', past: 0, next: 0 }]);
-  assert.deepEqual(regionalRain(rain({}), rain({3: 3})), [
-    { region: 'north', place: 'Santana', past: 0, next: 3 },
-  ]);
-  assert.deepEqual(regionalRain(rain({0: 2}), rain({3: 0.4})), [
-    { region: 'north', place: 'Santana', past: 0, next: 0.4 },
-    { region: 'south', place: 'Funchal', past: 2, next: 0 },
-  ]);
-  assert.deepEqual(regionalRain(rain({2: 5}), rain({21: 3, 22: 4})), [
-    { region: 'southwest', past: 5, next: 4 },
-  ]);
-  assert.deepEqual(regionalRain(Array(27).fill(null), Array(27).fill(null)), []);
+  const totals = Object.assign(Array(27).fill(0), { 0: 1, 3: 3, 5: 2, 6: 4, 23: 5 });
+  assert.deepEqual(regionalRain(totals), { north: 5, east: 0, south: 1, mountains: 2 });
+  totals[5] = null;
+  assert.equal(regionalRain(totals).mountains, null);
+  assert.equal(regionalRain([]).east, null);
 });
