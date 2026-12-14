@@ -89,11 +89,11 @@ function drawInlineRow(greeting: string, island: string) {
   const wordGap = 130;
   const totalGlyphWidth = allLetters.reduce((sum, letter) => sum + letter.width, 0);
   const totalGapWidth = gap * (allLetters.length - 2) + wordGap;
-  const rowWidth = Math.min(2400, totalGlyphWidth + totalGapWidth);
+  const rowWidth = 2400;
   const hasAccents = allLetters.some(letter => letter.accent);
   const top = hasAccents ? 84 : 0;
   const height = 320 - top;
-  let x = (2400 - rowWidth) / 2;
+  let x = 0;
   const paths: string[] = [];
   words.forEach((letters, wordIndex) => {
     if (wordIndex > 0) x += wordGap - gap;

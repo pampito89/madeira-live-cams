@@ -49,7 +49,7 @@
 
 @media (min-width: 640px) {
   .banner {
-    width: min(100%, 60rem);
+    width: 100%;
   }
 
   .artMobile {
