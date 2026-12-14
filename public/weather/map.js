@@ -24,6 +24,10 @@ const windLabel = {
   pl: 'Wiatr na wysokości 10 m',
 }[locale];
 const rainUnit = locale === 'uk' ? ' мм' : ' mm';
+const horizon = Number(slider.max);
+const dayLabel = new Intl.DateTimeFormat(locale, {
+  timeZone: 'Atlantic/Madeira', month: '2-digit', day: '2-digit',
+});
 const fmt = new Intl.DateTimeFormat(locale, {
   hourCycle: 'h23',
   timeZone: 'Atlantic/Madeira',
@@ -144,7 +148,7 @@ const ramps = [
   ],
   [
     [0, '243c59'],
-    [0.1, '316f9d'],
+    [0.1, '2689d9'],
     [0.5, '28aed2'],
     [1, '33c494'],
     [2, '9fce50'],
@@ -174,18 +178,20 @@ function sample(arr, x, y) {
 }
 function draw() {
   if (!data) return;
-  const times = data[0].hourly.time,
-    base = Math.max(
-      0,
-      Math.min(times.length - 49, Math.floor((Date.now() - Date.parse(times[0] + 'Z')) / 3600000)),
-    );
+  const times = data[0].hourly.time;
+  const elapsed = Math.floor((Date.now() - Date.parse(times[0] + 'Z')) / 3600000);
+  const base = Math.max(0, Math.min(times.length - 1, elapsed));
+  const hours = Math.min(horizon, times.length - 1 - base);
+  slider.max = String(hours);
   k = base + Number(slider.value);
-  const date = (i) => fmt.format(new Date(times[i] + 'Z'));
-  $('#stamp').innerHTML = date(k) + '<small>Madeira</small>';
-  $('#ticks').innerHTML = Array.from(
-    { length: 9 },
-    (_, i) => '<span>' + date(base + 6 * i).slice(-5) + '</span>',
-  ).join('');
+  const date = fmt.format(new Date(times[k] + 'Z'));
+  slider.setAttribute('aria-valuetext', date);
+  $('#stamp').innerHTML = date + '<small>Madeira</small>';
+  const intervals = Math.ceil(hours / 24);
+  $('#ticks').innerHTML = Array.from({ length: intervals + 1 }, (_, i) => {
+    const index = base + Math.round(i * hours / (intervals || 1));
+    return '<span>' + dayLabel.format(new Date(times[index] + 'Z')) + '</span>';
+  }).join('');
   $('#status').textContent = offline ? copy.error : copy.forecast + ' · Open-Meteo';
   document.querySelectorAll('nav button').forEach((el, i) => {
     el.classList.toggle('active', mode === i);
@@ -254,7 +260,8 @@ function reading(x, y, full) {
           '</small>'
         : Math.round(v) + speedUnit;
   }
-  return mode < 3 ? Math.round(v) + '%' : v.toFixed(1) + rainUnit;
+  if (mode < 3) return Math.round(v) + '%';
+  return (v > 0 && v < 0.1 ? '&lt;0.1' : v.toFixed(1)) + rainUnit;
 }
 function paint() {
   const mobile = W < 740;
@@ -277,7 +284,11 @@ function paint() {
   ctx.fillStyle = '#21334b';
   ctx.fillRect(0, 0, W, H);
   ctx.drawImage(raster, ox - 80.25 * S, oy - 80.25 * S, 160.5 * S, 160.5 * S);
-  if (land.naturalWidth) ctx.drawImage(land, ox - 35.45 * S, oy - 17.8 * S, 70.9 * S, 35.6 * S);
+  if (land.naturalWidth) {
+    ctx.globalAlpha = mode === 4 ? 0.58 : 1;
+    ctx.drawImage(land, ox - 35.45 * S, oy - 17.8 * S, 70.9 * S, 35.6 * S);
+    ctx.globalAlpha = 1;
+  }
   const boxes = [];
   for (const [x, y, name, el] of labels) {
     const l = ox + x * S,
@@ -427,7 +438,7 @@ $('#play').onclick = () => {
   if (timer) return stop();
   $('#play').classList.add('playing');
   timer = setInterval(() => {
-    slider.value = (+slider.value + 1) % 49;
+    slider.value = (+slider.value + 1) % (Number(slider.max) + 1);
     draw();
   }, 850);
 };

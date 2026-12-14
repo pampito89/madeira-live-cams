@@ -11,7 +11,11 @@ function loadForecast() {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   });
   const result = { exports: {} };
-  new Function('module', 'exports', outputText)(result, result.exports);
+  const clouds = {};
+  const code = fs.readFileSync(require.resolve('../lib/cloudForecast.ts'), 'utf8');
+  new Function('exports', ts.transpile(code, { module: ts.ModuleKind.CommonJS }))(clouds);
+  new Function('module', 'exports', 'require', outputText)(result, result.exports, name =>
+    name === './cloudForecast' ? clouds : { default: require('../lib/mapPoints.json') });
   return result.exports;
 }
 
@@ -68,4 +72,45 @@ test('land weather outage does not hide a valid airport forecast or IPMA alert',
   assert.equal(result.source, 'fallback');
   assert.equal(result.airport.days[0]?.level, 'danger');
   assert.equal(result.airport.warnings[0]?.level, 'red');
+});
+
+test('hero uses tomorrow in Madeira and packing separates the last and next 168 hourly amounts and preserves light showers', async t => {
+  const values = () => Array(336).fill(0);
+  const hourly = { time: values(), rain: values(), showers: values(), snowfall: values(), precipitation: values() };
+  hourly.precipitation[167] = 4;
+  hourly.precipitation[168] = hourly.showers[168] = 0.21;
+  hourly.precipitation[335] = 0.05;
+  t.mock.method(globalThis, 'fetch', async input => {
+    const params = new URL(input).searchParams;
+    if (params.get('latitude')?.includes(',')) {
+      assert.equal(params.get('timezone'), 'Atlantic/Madeira');
+      assert.equal(params.get('forecast_days'), '2');
+      assert.equal(params.get('daily'), 'precipitation_sum');
+      const heights = params.get('elevation').split(',').map(Number);
+      assert.equal(heights.length, 27);
+      assert.ok(heights.every(h => h > 0));
+      return Response.json(heights.map((_, i) => ({ daily: { precipitation_sum: [99, i === 3 ? 1.2 : 0] } })));
+    }
+    if (!params.has('past_hours')) return Response.json({});
+    assert.equal(params.get('past_hours'), '167');
+    assert.equal(params.get('forecast_hours'), '169');
+    return Response.json({ hourly });
+  });
+  const result = await loadForecast().getMadeiraTodayData();
+  assert.deepEqual(result.islandRain, { north: 1.2, east: 0, south: 0, mountains: 0 });
+  assert.equal(result.mountains.rainPast7dMm, 4);
+  assert.equal(result.mountains.rainNext7dMm, 0.26);
+  hourly.precipitation[200] = hourly.rain[200] = hourly.showers[200] = null;
+  const incomplete = await loadForecast().getMadeiraTodayData();
+  assert.equal(incomplete.mountains.rainNext7dMm, null);
+  assert.equal(loadForecast().getFallbackMadeiraToday().mountains.rainNext7dMm, null);
+});
+
+test('four regional daily maxima distinguish dry areas from missing totals', () => {
+  const { regionalRain } = loadForecast();
+  const totals = Object.assign(Array(27).fill(0), { 0: 1, 3: 3, 5: 2, 6: 4, 23: 5 });
+  assert.deepEqual(regionalRain(totals), { north: 5, east: 0, south: 1, mountains: 2 });
+  totals[5] = null;
+  assert.equal(regionalRain(totals).mountains, null);
+  assert.equal(regionalRain([]).east, null);
 });

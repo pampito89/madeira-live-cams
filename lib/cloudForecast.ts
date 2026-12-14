@@ -9,6 +9,16 @@ export type Hourly = { time: string[] } & { [field: string]: (Numeric | string)[
 export type CloudPoint = [string, number, number, number];
 export type RawWeather = { hourly: Hourly; daily?: { time: string[]; sunrise: string[] } };
 type Profile = [number, number][];
+// Open-Meteo separates showers from rain. Total precipitation also includes snow.
+export function liquidRain(hourly: Hourly, index: number): Numeric {
+  const total = readNumber(hourly, 'precipitation', index);
+  if (total !== null && readNumber(hourly, 'snowfall', index) === 0) return total;
+  const rain = readNumber(hourly, 'rain', index);
+  const showers = readNumber(hourly, 'showers', index);
+  if (rain === null && showers === null) return total === 0 ? 0 : null;
+  return (rain ?? 0) + (showers ?? 0);
+}
+
 export function readNumber(hourly: Hourly, key: string, index: number): Numeric {
   const value = hourly[key]?.[index];
   return typeof value === 'number' && Number.isFinite(value) ? value : null;

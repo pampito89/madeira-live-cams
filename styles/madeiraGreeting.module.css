@@ -1,0 +1,93 @@
+.banner {
+  position: relative;
+  width: min(100%, 38rem);
+  margin-inline: auto;
+}
+
+.art {
+  position: relative;
+}
+
+.artMobile {
+  aspect-ratio: 1280 / 616;
+}
+
+.artDesktop {
+  display: none;
+  aspect-ratio: 2480 / 376;
+}
+
+.outline {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.footage {
+  position: absolute;
+  background: url('/hello-madeira/poster.webp') center / cover no-repeat;
+}
+
+.artMobile .footage {
+  /* The media tracks the 1200 × 560 artwork coordinates inside its viewBox. */
+  inset: 3.246753% 3.125% 5.844156%;
+}
+
+.artDesktop .footage {
+  /* The media tracks the 2400 × 320 artwork coordinates inside its viewBox. */
+  inset: 5.319149% 1.612903% 9.574468%;
+}
+
+.footage video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 640px) {
+  .banner {
+    width: 100%;
+  }
+
+  .artMobile {
+    display: none;
+  }
+
+  .artDesktop {
+    display: block;
+  }
+}
+
+.motionToggle {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  inset-inline-end: 0;
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border: 1px solid #ffffff50;
+  border-radius: 50%;
+  background: #0a1c2a;
+  color: #ffffff;
+}
+
+.motionToggle:hover {
+  border-color: currentColor;
+}
+
+.motionToggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footage video,
+  .motionToggle {
+    display: none;
+  }
+}

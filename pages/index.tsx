@@ -4,7 +4,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import type { GetStaticProps } from 'next';
 import Layout from '../components/Layout';
-import WeatherAtmosphereCanvas from '../components/WeatherAtmosphereCanvas';
+import MadeiraGreeting from '../components/MadeiraGreeting';
 import AirportWindChart from '../components/AirportWindChart';
 import PopularTrailsLoadChart from '../components/PopularTrailsLoadChart';
 import { useMessages } from '../lib/i18n/useMessages';
@@ -66,23 +66,28 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
       ? ui.hero.waterRefreshing
       : ui.hero.waterCool;
 
+  const { rainPast7dMm: past, rainNext7dMm: next } = data.mountains;
+  const rainNumber = new Intl.NumberFormat(siteLocale, { maximumFractionDigits: 1 });
+  const rainText = (mm: number | null) => mm == null ? '—' :
+    mm > 0 && mm < 0.1 ? '<' + rainNumber.format(0.1) : rainNumber.format(mm);
+  const maxRain = Math.max(next ?? 0, data.coast.rainNext7dMm ?? 0);
   const packingItems = [
-    ...(data.mountains.rainPast7dMm >= 25 || data.mountains.rainNext7dMm >= 20
+    ...(past == null ? [] : (past >= 25 || (next ?? 0) >= 20)
       ? [{
           icon: '🥾',
           title: ui.packing.gaitersTitle,
-          why: ui.packing.gaitersWhy(data.mountains.rainPast7dMm),
+          why: ui.packing.gaitersWhy(past),
         }]
       : [{
           icon: '👟',
           title: ui.packing.shoesTitle,
-          why: ui.packing.shoesWhy(data.mountains.rainPast7dMm),
+          why: ui.packing.shoesWhy(past),
         }]),
-    ...(data.mountains.rainNext7dMm >= 15 || data.coast.rainNext7dMm >= 15
+    ...(maxRain >= 15
       ? [{
           icon: '🌧️',
           title: ui.packing.rainJacketTitle,
-          why: ui.packing.rainJacketWhy(Math.max(data.mountains.rainNext7dMm, data.coast.rainNext7dMm)),
+          why: ui.packing.rainJacketWhy(maxRain),
         }]
       : [{
           icon: '🧥',
@@ -150,15 +155,11 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(geoSchema).replace(/</g, '\\u003c') }} />
       </Head>
 
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-5 sm:gap-10 sm:px-6 sm:py-8 lg:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 pb-5 pt-1 sm:gap-10 sm:px-6 sm:pb-8 lg:px-8">
         {/* BLOCK 1: MADEIRA TODAY HERO (open on canvas, no outer card container) */}
-        <section className="relative space-y-5">
-          <div className="pointer-events-none absolute -inset-x-4 -top-5 bottom-0 overflow-hidden opacity-75 sm:-inset-x-6 sm:-top-8" aria-hidden="true">
-            <WeatherAtmosphereCanvas mode={data.animMode} />
-            <div className="absolute inset-0 bg-gradient-to-b from-canvas/30 via-canvas/70 to-canvas" />
-          </div>
-
-          <div className="relative z-10 space-y-2">
+        <section className="space-y-5">
+          <div className="space-y-2">
+            <MadeiraGreeting locale={siteLocale} />
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-statusOk/40 bg-statusOk/15 px-2.5 py-0.5 text-[11px] font-medium text-[#6ee787] backdrop-blur-sm">
                 <span className="h-1.5 w-1.5 rounded-full bg-statusOk" aria-hidden="true" />
@@ -197,11 +198,15 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
             </div>
 
             <div className="rounded-xl border border-hairline bg-surface1/90 p-3 sm:p-4 backdrop-blur-md">
-              <div className="text-[11px] sm:text-xs text-inkSubtle truncate">{ui.hero.rainWindow}</div>
-              <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">{data.mountains.rainPast7dMm} → {data.mountains.rainNext7dMm} <span className="text-sm font-normal text-inkSubtle">{ui.mm}</span></div>
-              <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted truncate">
-                {data.mountains.rainPast7dMm >= 25 ? ui.hero.levadasDamp : ui.hero.trailsDry}
-              </div>
+              <div className="text-[11px] sm:text-xs text-inkSubtle">{ui.hero.rainWindow}, {ui.mm}</div>
+              <dl className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1">
+                {(['north', 'east', 'south', 'mountains'] as const).map(region => (
+                  <div key={region} className="flex flex-wrap items-baseline justify-between gap-x-1">
+                    <dt className="text-[11px] leading-4 text-inkMuted sm:text-xs">{ui.hero.rainRegions[region]}</dt>
+                    <dd className="font-mono text-sm font-semibold tabular-nums text-ink">{rainText(data.islandRain?.[region] ?? null)}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </section>
