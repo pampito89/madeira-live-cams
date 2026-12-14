@@ -23,8 +23,7 @@ test('every locale has a complete greeting with drawable letters and translated 
   for (const locale of supportedLocales) {
     const { lines, pause, play } = messages.madeiraGreeting[locale];
     assert.ok(pause && play && pause !== play, locale);
-    const { outline, wingX } = drawMadeiraGreeting(locale);
-    assert.ok(Number.isFinite(wingX) && wingX >= 0, locale);
+    const outline = drawMadeiraGreeting(locale);
     assert.doesNotMatch(outline, /NaN|undefined|Infinity/, locale);
     assert.ok(outline.split('M').length - 1 >= lines.join('').length, locale);
     outlines.add(outline);

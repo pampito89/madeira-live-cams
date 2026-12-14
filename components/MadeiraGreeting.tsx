@@ -6,13 +6,12 @@ import styles from '../styles/madeiraGreeting.module.css';
 
 export default function MadeiraGreeting({ locale }: { locale: Locale }) {
   const { lines, pause, play } = madeiraGreeting[locale];
-  const { outline, wingX } = drawMadeiraGreeting(locale);
+  const outline = drawMadeiraGreeting(locale);
   const label = lines.join(' ');
   const id = useId();
   const shapeId = `${id}-shape`;
   const clipId = `${id}-clip`;
   const edgeId = `${id}-edge`;
-  const wingId = `${id}-wing`;
   const edge = `url(#${edgeId})`;
   const videoRef = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
@@ -62,19 +61,16 @@ export default function MadeiraGreeting({ locale }: { locale: Locale }) {
               <path clipRule="evenodd" transform="scale(.00083333333333 .00178571428571)" d={outline} />
             </clipPath>
             <linearGradient id={edgeId} x2="0" y2="1">
-              <stop stopColor="#fffadf" />
+              <stop stopColor="#ffffff" />
               <stop offset=".48" stopColor="#ffbf9b" />
-              <stop offset="1" stopColor="#ff4599" />
+              <stop offset="1" stopColor="#ff806d" />
             </linearGradient>
-            <path id={wingId} fill={edge} d="M0 79H107V93H24ZM20 106H107V120H44ZM40 133H107V147H64Z" />
           </defs>
-          <use href={`#${wingId}`} x={wingX} />
-          <use href={`#${wingId}`} x={wingX} transform="translate(1200 0) scale(-1 1)" />
-          <g strokeLinejoin="round" fill="#260f38">
-            <use href={`#${shapeId}`} stroke="#1b0c2e" strokeWidth="31" y="13" />
+          <g strokeLinejoin="round" fill="#0a1c2a">
+            <use href={`#${shapeId}`} stroke="#0a1c2a" strokeWidth="31" y="13" />
             <use href={`#${shapeId}`} stroke={edge} strokeWidth="17" y="12" />
-            <use href={`#${shapeId}`} stroke="#210c36" strokeWidth="19" />
-            <use href={`#${shapeId}`} stroke="#fff4dd" strokeWidth="9" />
+            <use href={`#${shapeId}`} stroke="#0a1c2a" strokeWidth="19" />
+            <use href={`#${shapeId}`} stroke="#ffffff" strokeWidth="7" />
           </g>
         </svg>
         <div className={styles.footage} style={{ clipPath: `url("#${clipId}")` }} aria-hidden="true">

@@ -71,21 +71,16 @@ function drawRow(text: string, topRow: boolean) {
   const hasAccents = letters.some(letter => letter.accent);
   const top = topRow ? (hasAccents ? 56 : 0) : (hasAccents ? 316 : 240);
   const height = (topRow ? 216 : 560) - top;
-  const left = (1200 - rowWidth) / 2;
-  let x = left;
-  const outline = letters.map(letter => {
+  let x = (1200 - rowWidth) / 2;
+  return letters.map(letter => {
     const width = letter.width * (rowWidth - gapWidth) / totalGlyphWidth;
     const path = positionOutline((letter.accent ?? '') + letter.outline, x, top, width, height);
     x += width + gap;
     return path;
   }).join('');
-
-  return { left, outline };
 }
 
 export function drawMadeiraGreeting(locale: Locale) {
   const [greeting, island] = madeiraGreeting[locale].lines;
-  const first = drawRow(greeting, true);
-  const second = drawRow(island, false);
-  return { outline: first.outline + second.outline, wingX: first.left - 128 };
+  return drawRow(greeting, true) + drawRow(island, false);
 }

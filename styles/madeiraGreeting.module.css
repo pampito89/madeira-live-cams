@@ -34,16 +34,16 @@
 .motionToggle {
   position: absolute;
   z-index: 20;
-  top: 100%;
+  top: 0;
   inset-inline-end: 0;
   display: grid;
   width: 1.75rem;
   height: 1.75rem;
   place-items: center;
-  border: 1px solid #fff4dd50;
+  border: 1px solid #ffffff50;
   border-radius: 50%;
-  background: #210c36;
-  color: #fff4dd;
+  background: #0a1c2a;
+  color: #ffffff;
 }
 
 .motionToggle:hover {
