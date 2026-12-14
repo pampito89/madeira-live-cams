@@ -148,7 +148,7 @@ const ramps = [
   ],
   [
     [0, '243c59'],
-    [0.1, '316f9d'],
+    [0.1, '2689d9'],
     [0.5, '28aed2'],
     [1, '33c494'],
     [2, '9fce50'],
@@ -260,7 +260,8 @@ function reading(x, y, full) {
           '</small>'
         : Math.round(v) + speedUnit;
   }
-  return mode < 3 ? Math.round(v) + '%' : v.toFixed(1) + rainUnit;
+  if (mode < 3) return Math.round(v) + '%';
+  return (v > 0 && v < 0.1 ? '&lt;0.1' : v.toFixed(1)) + rainUnit;
 }
 function paint() {
   const mobile = W < 740;
@@ -283,7 +284,11 @@ function paint() {
   ctx.fillStyle = '#21334b';
   ctx.fillRect(0, 0, W, H);
   ctx.drawImage(raster, ox - 80.25 * S, oy - 80.25 * S, 160.5 * S, 160.5 * S);
-  if (land.naturalWidth) ctx.drawImage(land, ox - 35.45 * S, oy - 17.8 * S, 70.9 * S, 35.6 * S);
+  if (land.naturalWidth) {
+    ctx.globalAlpha = mode === 4 ? 0.58 : 1;
+    ctx.drawImage(land, ox - 35.45 * S, oy - 17.8 * S, 70.9 * S, 35.6 * S);
+    ctx.globalAlpha = 1;
+  }
   const boxes = [];
   for (const [x, y, name, el] of labels) {
     const l = ox + x * S,

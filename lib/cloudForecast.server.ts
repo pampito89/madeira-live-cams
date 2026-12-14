@@ -1,7 +1,7 @@
 import { Redis } from '@upstash/redis';
 import { readCache, writeCache } from './events/cache';
 import pointsJson from './mapPoints.json';
-import { cloudBands, median, modelLevels, type Model, type CloudPoint, type Hourly, type RawWeather } from './cloudForecast';
+import { liquidRain, cloudBands, median, modelLevels, type Model, type CloudPoint, type Hourly, type RawWeather } from './cloudForecast';
 
 const points = pointsJson as CloudPoint[];
 const picoIndex = points.findIndex(p => p[0] === 'Pico do Arieiro');
@@ -30,7 +30,9 @@ async function query(locations: CloudPoint[], fields: string[], days: number, mo
 
 async function load(locations: CloudPoint[], days: number, sunrise = false): Promise<RawWeather[]> {
   const [surface, ...profiles] = await Promise.all([
-    query(locations, sunrise ? [...surfaceFields, ...sunriseFields] : surfaceFields, days, undefined, sunrise),
+    query(locations, [
+      ...surfaceFields, 'showers', 'precipitation', 'snowfall', ...(sunrise ? sunriseFields : []),
+    ], days, undefined, sunrise),
     ...models.map(model => {
       const fields = modelLevels[model].flatMap(p => [`cloud_cover_${p}hPa`, `geopotential_height_${p}hPa`]);
       return query(locations, ['cloud_cover', 'cloud_cover_high', ...fields], days, model).catch(error => {
@@ -42,6 +44,8 @@ async function load(locations: CloudPoint[], days: number, sunrise = false): Pro
   if (profiles.every(records => records.length === 0)) throw new Error('Cloud model forecasts unavailable');
   return surface.map((record, point) => {
     const hourly: Hourly = { ...record.hourly };
+    for (const field of ['showers', 'precipitation', 'snowfall']) delete hourly[field];
+    hourly.rain = hourly.time.map((_, i) => liquidRain(record.hourly, i));
     const inputs = profiles.flatMap((rows, m) => {
       const input = rows[point]?.hourly;
       return input ? [{ input, times: new Map(input.time.map((t, i) => [t, i])), levels: modelLevels[models[m]] }] : [];
@@ -77,7 +81,7 @@ function cached(key: string, loader: () => Promise<RawWeather[]>) {
     const day = new Date(now).toISOString().slice(0, 10);
     const cycle = Math.floor(now / REFRESH_MS);
     if (memory?.cycle === cycle) return memory.rows;
-    const cacheKey = 'weather-profile:v1:' + key;
+    const cacheKey = 'weather-profile:v2:' + key;
     if (now >= retryAfter) memory = await readCache<Snapshot>(cacheKey) || memory;
     if (memory?.cycle === cycle) return memory.rows;
     const fallback = memory?.day === day ? memory.rows : null;
