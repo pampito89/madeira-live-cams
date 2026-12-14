@@ -67,9 +67,9 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
       : ui.hero.waterCool;
 
   const { rainPast7dMm: past, rainNext7dMm: next } = data.mountains;
-  const localRange = data.islandRain?.range;
-  const rainText = (value: number | null) => value == null ? '—' :
-    new Intl.NumberFormat(siteLocale, { maximumFractionDigits: 2 }).format(value) + ' ' + ui.mm;
+  const rainNumber = new Intl.NumberFormat(siteLocale, { maximumFractionDigits: 1 });
+  const rainText = (mm: number | null) => mm == null ? '—' :
+    mm > 0 && mm < 0.1 ? '<' + rainNumber.format(0.1) : rainNumber.format(mm);
   const maxRain = Math.max(next ?? 0, data.coast.rainNext7dMm ?? 0);
   const packingItems = [
     ...(past == null ? [] : (past >= 25 || (next ?? 0) >= 20)
@@ -203,13 +203,26 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
 
             <div className="rounded-xl border border-hairline bg-surface1/90 p-3 sm:p-4 backdrop-blur-md">
               <div className="text-[11px] sm:text-xs text-inkSubtle">{ui.hero.rainWindow}</div>
-              <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">{rainText(data.islandRain?.next ?? null)}</div>
-              {localRange && (
-                <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted">
-                  {ui.hero.localRain} · <span className="whitespace-nowrap">{localRange[0] !== localRange[1] && localRange[0].toLocaleString(siteLocale) + '–'}{rainText(localRange[1])}</span>
-                </div>
-              )}
-              <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted">{ui.hero.pastRain} · {rainText(data.islandRain?.past ?? null)}</div>
+              <table className="mt-1 w-full text-[11px] leading-4 sm:text-xs tabular-nums [overflow-wrap:anywhere]">
+                <thead className="text-inkMuted">
+                  <tr>
+                    <th scope="col" className="text-left font-normal">{ui.hero.rainMax}, {ui.mm}</th>
+                    <th scope="col" className="text-right font-normal">{ui.hero.rainBefore}</th>
+                    <th aria-hidden="true" className="px-1 text-center font-normal">→</th>
+                    <th scope="col" className="text-right font-normal">{ui.hero.rainAfter}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Array.isArray(data.islandRain) && data.islandRain.length ? data.islandRain.map(row => (
+                    <tr key={row.place || row.region}>
+                      <th scope="row" className="text-left font-normal text-inkMuted">{row.place || ui.hero.rainRegions[row.region]}</th>
+                      <td className="text-right">{rainText(row.past)}</td>
+                      <td aria-hidden="true" />
+                      <td className="text-right font-semibold text-sky-300">{rainText(row.next)}</td>
+                    </tr>
+                  )) : <tr><td colSpan={4}>—</td></tr>}
+                </tbody>
+              </table>
             </div>
           </div>
         </section>

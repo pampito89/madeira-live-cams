@@ -101,16 +101,61 @@ function rainWeek(data: Record<string, unknown> | undefined, start: number): num
   return Math.round(total * 100) / 100;
 }
 
-type IslandRain = { range: [number, number] | null; past: number | null; next: number | null };
-const noRainData: IslandRain = { range: null, past: null, next: null };
+type Region = 'north' | 'east' | 'south' | 'mountains' | 'southwest' | 'northwest' | 'island';
+type RainRow = { region: Region; place?: string; past: number | null; next: number | null };
+type IslandRain = RainRow[];
+const noRainData: IslandRain = [];
 const land = points.filter(p => Number(p[3]) > 0);
-// Copernicus DEM, largest connected land mass above 1 m, 1/900° cells.
-// Assign each cell to its nearest land point in km (93.5 km/° lon, 111 km/° lat).
-// Regenerate these counts if the land coordinates in mapPoints change.
-const landCells = [
-  510, 1138, 2162, 215, 1537, 1183, 2006, 457, 1866, 3179, 2913, 6607, 1698, 2060, 4101, 4598, 1406, 1875, 531, 3772, 4013, 2693, 3978, 1011, 1252, 420, 1084,
-];
-const totalCells = landCells.reduce((sum, cells) => sum + cells, 0);
+
+// Match map locations by name, including the stations that share a town.
+const districts: Record<string, Region> = {
+  'Porto Moniz': 'northwest', 'Lombo da Terça': 'northwest',
+  'São Vicente': 'north', Santana: 'north', 'S. Jorge, Santana': 'north',
+  Machico: 'east', 'S. Lourenço': 'east', 'Santa Catarina (Aeródromo)': 'east', 'Santo da Serra': 'east',
+  'Pico do Arieiro': 'mountains', 'Pico do Areeiro': 'mountains', Areeiro: 'mountains',
+  'Bica da Cana': 'mountains', 'Pico Alto': 'mountains',
+  Funchal: 'south', 'Funchal, Lido': 'south', Monte: 'south', Cancela: 'south',
+  'Quinta Grande': 'south', 'Ponta do Sol/Lugar de Baixo': 'southwest',
+  'Prazeres (Calheta)': 'southwest', Calheta: 'southwest',
+};
+
+export function regionalRain(past: (number | null)[], next: (number | null)[]): IslandRain {
+  if (past.length !== land.length || next.length !== land.length) return [];
+  if (past.every(v => v === null) && next.every(v => v === null)) return [];
+  const all = land.map((_, i) => i);
+  const wet = all.filter(i => (past[i] ?? 0) > 0 || (next[i] ?? 0) > 0);
+  const everywhere = (week: (number | null)[]) => week.every(v => v !== null && v > 0);
+  const uniform = (week: (number | null)[]) => everywhere(week) || week.every(v => v === 0);
+  const peak = (values: (number | null)[], ids: number[]) =>
+    ids.some(i => values[i] === null) ? null : Math.max(...ids.map(i => values[i] as number));
+  if (uniform(past) && uniform(next)) {
+    return [{ region: 'island', past: peak(past, all), next: peak(next, all) }];
+  }
+  const groups = new Map<string, { region: Region; ids: number[] }>();
+  for (const i of all) {
+    const name = String(land[i][0]);
+    let region = name === 'Calheta' && Number(land[i][1]) > 32.8 ? 'northwest' : districts[name];
+    if (!region) return [];
+    if (wet.length > 4) {
+      if (region === 'northwest') region = 'north';
+      if (region === 'southwest') region = 'south';
+    }
+    const key = wet.length <= 2 && !past.includes(null) && !next.includes(null) ? name : region;
+    const group = groups.get(key) ?? { region, ids: [] as number[] };
+    group.ids.push(i);
+    groups.set(key, group);
+  }
+  const result: RainRow[] = [];
+  for (const { region, ids } of Array.from(groups.values())) {
+    const names = new Set(ids.filter(i => wet.includes(i)).map(i => String(land[i][0]).split('/')[0]));
+    const before = peak(past, ids), after = peak(next, ids);
+    if (before === 0 && after === 0) continue;
+    const place = names.size === 1 && before !== null && after !== null ? Array.from(names)[0] : null;
+    result.push({ region, ...(place ? { place } : {}), past: before, next: after });
+  }
+  return result.sort((a, b) => (b.next ?? -1) - (a.next ?? -1) || (b.past ?? -1) - (a.past ?? -1));
+}
+
 let islandCache: { hour: number; pending: Promise<IslandRain> } | undefined;
 
 function islandForecast(query: string): Promise<IslandRain> {
@@ -123,24 +168,10 @@ function islandForecast(query: string): Promise<IslandRain> {
   });
   const pending = fetchJsonWithTimeout('https://api.open-meteo.com/v1/forecast?' + params + query)
     .then(rows => {
-      if (!Array.isArray(rows) || rows.length !== land.length || land.length !== landCells.length) {
+      if (!Array.isArray(rows) || rows.length !== land.length) {
         throw new Error('Incomplete island forecast');
       }
-      const amounts: number[] = [];
-      const mean = (start: number) => {
-        let weighted = 0;
-        for (let i = 0; i < landCells.length; i++) {
-          const cells = landCells[i];
-          const mm = rainWeek(rows[i]?.hourly, start);
-          if (mm === null) return null;
-          if (start === 168) amounts.push(mm);
-          weighted += mm * cells;
-        }
-        return Math.round(weighted * 100 / totalCells) / 100;
-      };
-      const next = mean(168);
-      const range: IslandRain['range'] = next === null ? null : [Math.min(...amounts), Math.max(...amounts)];
-      return { past: mean(0), next, range };
+      return regionalRain(rows.map(r => rainWeek(r?.hourly, 0)), rows.map(r => rainWeek(r?.hourly, 168)));
     }).catch(() => {
       if (islandCache?.hour === hour) islandCache = undefined;
       return noRainData;

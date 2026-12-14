@@ -98,12 +98,29 @@ test('hero separates the last and next 168 hourly amounts and preserves light sh
     return Response.json({ hourly });
   });
   const result = await loadForecast().getMadeiraTodayData();
-  assert.deepEqual(result.islandRain, { past: 4, next: 1.14, range: [0.26, 100.26] }); // 0.26 + 100 × 510 / 58265
+  assert.deepEqual(result.islandRain, [{ region: 'island', past: 4, next: 100.26 }]);
   assert.equal(result.mountains.rainPast7dMm, 4);
   assert.equal(result.mountains.rainNext7dMm, 0.26);
   hourly.precipitation[200] = hourly.rain[200] = hourly.showers[200] = null;
   const incomplete = await loadForecast().getMadeiraTodayData();
-  assert.equal(incomplete.islandRain.next, null);
+  assert.ok(incomplete.islandRain.length && incomplete.islandRain.every(r => r.next === null));
   assert.equal(incomplete.mountains.rainNext7dMm, null);
   assert.equal(loadForecast().getFallbackMadeiraToday().mountains.rainNext7dMm, null);
+});
+
+test('rain summary names isolated towns, groups nearby locations and keeps weekly maxima separate', () => {
+  const { regionalRain } = loadForecast();
+  const rain = values => Object.assign(Array(27).fill(0), values);
+  assert.deepEqual(regionalRain(rain({}), rain({})), [{ region: 'island', past: 0, next: 0 }]);
+  assert.deepEqual(regionalRain(rain({}), rain({3: 3})), [
+    { region: 'north', place: 'Santana', past: 0, next: 3 },
+  ]);
+  assert.deepEqual(regionalRain(rain({0: 2}), rain({3: 0.4})), [
+    { region: 'north', place: 'Santana', past: 0, next: 0.4 },
+    { region: 'south', place: 'Funchal', past: 2, next: 0 },
+  ]);
+  assert.deepEqual(regionalRain(rain({2: 5}), rain({21: 3, 22: 4})), [
+    { region: 'southwest', past: 5, next: 4 },
+  ]);
+  assert.deepEqual(regionalRain(Array(27).fill(null), Array(27).fill(null)), []);
 });
