@@ -7,6 +7,7 @@ import Layout from '../components/Layout';
 import MadeiraGreeting from '../components/MadeiraGreeting';
 import AirportWindChart from '../components/AirportWindChart';
 import PopularTrailsLoadChart from '../components/PopularTrailsLoadChart';
+import PackingGuide from '../components/PackingGuide';
 import { useMessages } from '../lib/i18n/useMessages';
 import { useText } from '../lib/i18n/TranslationProvider';
 import { withStaticTranslations } from '../lib/i18n/pageTranslations';
@@ -60,56 +61,25 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
   }).format(nowDate);
   const seasonLabel = getSeasonLabel(nowDate.getUTCMonth(), ui.seasons);
 
-  const waterFeelsText = data.ocean.tempC >= 22
-    ? ui.hero.waterIdeal
-    : data.ocean.tempC >= 19
-      ? ui.hero.waterRefreshing
-      : ui.hero.waterCool;
+  const { tempC: oceanTemp } = data.ocean;
+  const waterFeelsText = oceanTemp == null ? '—' :
+    oceanTemp >= 22 ? ui.hero.waterIdeal :
+    oceanTemp >= 19 ? ui.hero.waterRefreshing : ui.hero.waterCool;
 
-  const { rainPast7dMm: past, rainNext7dMm: next } = data.mountains;
-  const rainNumber = new Intl.NumberFormat(siteLocale, { maximumFractionDigits: 1 });
+  const number = new Intl.NumberFormat(ui.intlLocale, { maximumFractionDigits: 1 });
+  const signedNumber = new Intl.NumberFormat(ui.intlLocale, { signDisplay: 'exceptZero', maximumFractionDigits: 1 });
+  const percent = new Intl.NumberFormat(ui.intlLocale, { style: 'percent' });
+  const temperature = (value: number | null) => value == null ? '—' : signedNumber.format(value) + '°C';
+  const wind = (value: number | null) => value == null ? '—' : number.format(value) + ' ' + ui.kmh;
   const rainText = (mm: number | null) => mm == null ? '—' :
-    mm > 0 && mm < 0.1 ? '<' + rainNumber.format(0.1) : rainNumber.format(mm);
-  const maxRain = Math.max(next ?? 0, data.coast.rainNext7dMm ?? 0);
-  const packingItems = [
-    ...(past == null ? [] : (past >= 25 || (next ?? 0) >= 20)
-      ? [{
-          icon: '🥾',
-          title: ui.packing.gaitersTitle,
-          why: ui.packing.gaitersWhy(past),
-        }]
-      : [{
-          icon: '👟',
-          title: ui.packing.shoesTitle,
-          why: ui.packing.shoesWhy(past),
-        }]),
-    ...(maxRain >= 15
-      ? [{
-          icon: '🌧️',
-          title: ui.packing.rainJacketTitle,
-          why: ui.packing.rainJacketWhy(maxRain),
-        }]
-      : [{
-          icon: '🧥',
-          title: ui.packing.windbreakerTitle,
-          why: ui.packing.windbreakerWhy(data.mountains.feelsLikeC, data.mountains.windKmh),
-        }]),
-    ...(data.coast.tempC >= 19
-      ? [{
-          icon: '🧴',
-          title: ui.packing.sunscreenTitle,
-          why: ui.packing.sunscreenWhy(data.coast.tempC),
-        }]
-      : []),
-    {
-      icon: '🩱',
-      title: data.ocean.tempC >= 21 ? ui.packing.swimwearMoreTitle : ui.packing.swimwearStdTitle,
-      why: ui.packing.swimwearWhy(data.ocean.tempC, data.ocean.waveHeightM),
-    },
-  ];
-
+    mm > 0 && mm < 0.1 ? '<' + number.format(0.1) : number.format(mm);
+  const coastTemp = temperature(data.coast.tempC);
+  const mountainTemp = temperature(data.mountains.tempC);
+  const waterTemp = temperature(oceanTemp);
+  const hasTemperatures = data.coast.tempC != null && data.mountains.tempC != null && oceanTemp != null;
+  const mix = data.packing?.summerPct;
   const pageTitle = ui.seo.title;
-  const pageDesc = ui.seo.description(dateLabel, data.coast.tempC, data.ocean.tempC, data.mountains.tempC);
+  const pageDesc = hasTemperatures ? ui.seo.description(dateLabel, coastTemp, waterTemp, mountainTemp) : ui.hero.subtitle;
 
   const geoSchema = {
     '@context': 'https://schema.org',
@@ -120,27 +90,30 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
         description: pageDesc,
         dateModified: data.updatedAt,
       },
-      {
+      ...(hasTemperatures || mix != null ? [{
         '@type': 'FAQPage',
         mainEntity: [
-          {
+          ...(hasTemperatures ? [{
             '@type': 'Question',
             name: ui.seo.faqWeatherQ,
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Coast (Funchal): +${data.coast.tempC}°C (feels like +${data.coast.feelsLikeC}°C). Mountains (Pico do Arieiro 1,818 m): +${data.mountains.tempC}°C (feels like +${data.mountains.feelsLikeC}°C). Ocean water: +${data.ocean.tempC}°C.`,
+              text: [ui.hero.heading(coastTemp, mountainTemp), ui.hero.oceanWater + ' ' + waterTemp].join(' · '),
             },
-          },
-          {
+          }] : []),
+          ...(mix != null ? [{
             '@type': 'Question',
             name: ui.seo.faqClothesQ,
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Recommended wardrobe balance: ${data.wardrobe.summerPct}% light/summer clothing for the coast and ${data.wardrobe.winterPct}% warm/windproof layers for mountains and levadas.`,
+              text: [
+                ui.wardrobe.summerLabel + ' ' + percent.format(mix / 100),
+                ui.wardrobe.warmLabel + ' ' + percent.format((100 - mix) / 100),
+              ].join(' · '),
             },
-          },
+          }] : []),
         ],
-      },
+      }] : []),
     ],
   };
 
@@ -170,7 +143,7 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
               </span>
             </div>
             <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">
-              {ui.hero.heading(data.coast.tempC, data.mountains.tempC)}
+              {ui.hero.heading(coastTemp, mountainTemp)}
             </h1>
             <p className="max-w-2xl text-xs text-inkMuted sm:text-sm">
               {ui.hero.subtitle}
@@ -181,20 +154,20 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
           <div className="relative z-10 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
             <div className="rounded-xl border border-hairline bg-surface1/90 p-3 sm:p-4 backdrop-blur-md">
               <div className="text-[11px] sm:text-xs text-inkSubtle truncate">{ui.hero.airFunchal}</div>
-              <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">+{data.coast.tempC}°C</div>
-              <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted truncate">58 {ui.m} · {data.coast.windKmh} {ui.kmh}</div>
+              <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">{coastTemp}</div>
+              <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted truncate">58 {ui.m} · {wind(data.coast.windKmh)}</div>
             </div>
 
             <div className="rounded-xl border border-hairline bg-surface1/90 p-3 sm:p-4 backdrop-blur-md">
               <div className="text-[11px] sm:text-xs text-inkSubtle truncate">{ui.hero.oceanWater}</div>
-              <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">+{data.ocean.tempC}°C</div>
+              <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">{waterTemp}</div>
               <div className="mt-0.5 text-[11px] sm:text-xs text-[#6ee787] truncate">{waterFeelsText}</div>
             </div>
 
             <div className="rounded-xl border border-hairline bg-surface1/90 p-3 sm:p-4 backdrop-blur-md">
               <div className="text-[11px] sm:text-xs text-inkSubtle truncate">{ui.hero.mountainsPico}</div>
-              <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">+{data.mountains.tempC}°C</div>
-              <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted truncate">1818 {ui.m} · {data.mountains.windKmh} {ui.kmh}</div>
+              <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">{mountainTemp}</div>
+              <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted truncate">1818 {ui.m} · {wind(data.mountains.windKmh)}</div>
             </div>
 
             <div className="rounded-xl border border-hairline bg-surface1/90 p-3 sm:p-4 backdrop-blur-md">
@@ -213,45 +186,7 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
 
         <HomeWeatherMap locale={siteLocale} />
 
-        {/* BLOCK 2 & 3: WARDROBE BALANCE & PACKING CHECKLIST (no outer card containers) */}
-        <section className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-7">
-            <div>
-              <div className="text-xs font-medium uppercase tracking-wider text-accent">{ui.wardrobe.eyebrow}</div>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">{ui.wardrobe.title}</h2>
-            </div>
-
-            <div className="space-y-2.5">
-              <div className="flex flex-wrap justify-between gap-2 text-xs font-medium">
-                <span className="text-amber-300">☀️ {ui.wardrobe.summerLabel}: {data.wardrobe.summerPct}%</span>
-                <span className="text-accentHover">🧥 {ui.wardrobe.warmLabel}: {data.wardrobe.winterPct}%</span>
-              </div>
-              <div className="flex h-3 w-full overflow-hidden rounded-full border border-hairline bg-surface3">
-                <div className="bg-amber-400 transition-all duration-300" style={{ width: `${data.wardrobe.summerPct}%` }} />
-                <div className="bg-accent transition-all duration-300" style={{ width: `${data.wardrobe.winterPct}%` }} />
-              </div>
-              <p className="pt-1 text-sm text-inkMuted">{ui.wardrobe.layeringNote}</p>
-            </div>
-          </div>
-
-          <div className="space-y-4 lg:col-span-5">
-            <div>
-              <div className="text-xs font-medium uppercase tracking-wider text-statusOk">{ui.packing.eyebrow}</div>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">{ui.packing.title}</h2>
-            </div>
-            <ul className="divide-y divide-hairline border-y border-hairline text-sm">
-              {packingItems.map(item => (
-                <li key={item.title} className="flex items-start gap-3 py-3">
-                  <span className="mt-0.5 shrink-0 text-lg leading-none" aria-hidden="true">{item.icon}</span>
-                  <div className="min-w-0">
-                    <div className="font-medium text-ink">{item.title}</div>
-                    <div className="mt-0.5 text-xs leading-relaxed text-inkSubtle">{item.why}</div>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <PackingGuide locale={siteLocale} packing={data.packing} />
 
         {/* BLOCK 4: 7-DAY HOURLY AIRPORT (FNC) WIND CHART */}
         <AirportWindChart

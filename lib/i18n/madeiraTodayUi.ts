@@ -15,7 +15,7 @@ export type MadeiraTodayUi = {
   };
   hero: {
     badgePrefix: string;
-    heading: (coast: number, mountains: number) => string;
+    heading: (coast: string, mountains: string) => string;
     subtitle: string;
     airFunchal: string;
     oceanWater: string;
@@ -33,24 +33,15 @@ export type MadeiraTodayUi = {
     title: string;
     summerLabel: string;
     warmLabel: string;
-    layeringNote: string;
   };
   packing: {
     eyebrow: string;
     title: string;
     gaitersTitle: string;
-    gaitersWhy: (rainPast: number) => string;
     shoesTitle: string;
-    shoesWhy: (rainPast: number) => string;
     rainJacketTitle: string;
-    rainJacketWhy: (rainMax: number) => string;
-    windbreakerTitle: string;
-    windbreakerWhy: (feelsLike: number, windKmh: number) => string;
     sunscreenTitle: string;
-    sunscreenWhy: (coastTemp: number) => string;
     swimwearMoreTitle: string;
-    swimwearStdTitle: string;
-    swimwearWhy: (oceanTemp: number, waveM: number) => string;
   };
   airport: {
     eyebrow: string;
@@ -114,7 +105,7 @@ export type MadeiraTodayUi = {
   };
   seo: {
     title: string;
-    description: (dateLabel: string, coast: number, ocean: number, mountains: number) => string;
+    description: (dateLabel: string, coast: string, ocean: string, mountains: string) => string;
     faqWeatherQ: string;
     faqClothesQ: string;
   };
@@ -135,7 +126,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
     },
     hero: {
       badgePrefix: 'Madeira Today',
-      heading: (c, m) => `Coast +${c}°C, Mountains +${m}°C`,
+      heading: (c, m) => `Coast ${c}, Mountains ${m}`,
       subtitle: 'Real temperatures by altitude, ocean conditions, packing tips, and FNC airport outlook.',
       airFunchal: 'Air · Funchal',
       oceanWater: 'Ocean Water',
@@ -153,24 +144,15 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       title: 'Recommended Clothing Mix',
       summerLabel: 'Summer',
       warmLabel: 'Warm / Mountain',
-      layeringNote: 'Layering is key in Madeira: warm by the ocean, but temperatures drop 10–12°C as soon as you climb to levadas or mountain peaks.',
     },
     packing: {
       eyebrow: 'Smart Checklist',
       title: 'What to Pack Right Now',
-      gaitersTitle: 'Shoe covers (gaiters) & grippy trail shoes',
-      gaitersWhy: r => `${r} mm of rain in the mountains over the last 7 days — levadas will be damp.`,
+      gaitersTitle: 'Hiking shoes and silicone shoe covers',
       shoesTitle: 'Trail or grippy walking shoes',
-      shoesWhy: r => `${r} mm mountain rain in the past 7 days — stone paths can still be slick.`,
       rainJacketTitle: 'Waterproof rain jacket',
-      rainJacketWhy: r => `Up to ${r} mm of rainfall expected over the next 7 days.`,
-      windbreakerTitle: 'Light windbreaker for peaks & evenings',
-      windbreakerWhy: (f, w) => `Pico do Arieiro currently feels like +${f}°C with ${w} km/h wind.`,
       sunscreenTitle: 'SPF 50+ sunscreen & sunglasses',
-      sunscreenWhy: c => `Coast is +${c}°C — strong Atlantic UV at sea level and above the clouds.`,
       swimwearMoreTitle: 'Extra swimwear',
-      swimwearStdTitle: '1–2 swimwear sets',
-      swimwearWhy: (o, w) => `Ocean is +${o}°C (${w} m swell) — great for Porto Moniz pools & south beaches.`,
     },
     airport: {
       eyebrow: 'Madeira Airport (FNC) · 7-Day Wind (km/h)',
@@ -245,7 +227,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
     },
     seo: {
       title: 'Madeira Today: Live Weather, Water, Packing & FNC Airport | Madeira Live Cams',
-      description: (d, c, o, m) => `Madeira today (${d}): Funchal +${c}°C, Atlantic water +${o}°C, mountains +${m}°C. What to pack, 7-day rainfall, and FNC airport wind forecast.`,
+      description: (d, c, o, m) => `Madeira today (${d}): Funchal ${c}, Atlantic water ${o}, mountains ${m}. What to pack, 7-day rainfall, and FNC airport wind forecast.`,
       faqWeatherQ: 'What is the weather and ocean temperature in Madeira today?',
       faqClothesQ: 'What clothes should I pack for Madeira right now?',
     },
@@ -264,7 +246,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
     },
     hero: {
       badgePrefix: 'Madeira Hoje',
-      heading: (c, m) => `Costa +${c}°C, Montanhas +${m}°C`,
+      heading: (c, m) => `Costa ${c}, Montanhas ${m}`,
       subtitle: 'Temperaturas reais por altitude, oceano, dicas de vestuário e vento no aeroporto FNC.',
       airFunchal: 'Ar · Funchal',
       oceanWater: 'Água do oceano',
@@ -279,27 +261,18 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
     },
     wardrobe: {
       eyebrow: 'Mala de viagem',
-      title: 'Equilíbrio de roupa para hoje',
+      title: 'Roupa para os próximos 7 dias',
       summerLabel: 'Verão',
       warmLabel: 'Quente / Montanha',
-      layeringNote: 'Vestir por camadas é essencial na Madeira: calor junto ao mar, mas nas levadas e picos a temperatura desce 10–12°C.',
     },
     packing: {
       eyebrow: 'Lista inteligente',
       title: 'O que levar agora',
-      gaitersTitle: 'Polainas e calçado de trilho com boa aderência',
-      gaitersWhy: r => `Choveu ${r} mm nas montanhas nos últimos 7 dias — as levadas estarão húmidas.`,
+      gaitersTitle: 'Calçado de caminhada e capas de silicone',
       shoesTitle: 'Ténis de trilho ou calçado aderente',
-      shoesWhy: r => `${r} mm de chuva nas montanhas nos últimos 7 dias — os caminhos de pedra podem escorregar.`,
       rainJacketTitle: 'Casaco impermeável',
-      rainJacketWhy: r => `Previstos até ${r} mm de chuva nos próximos 7 dias.`,
-      windbreakerTitle: 'Corta-vento leve para picos e noites',
-      windbreakerWhy: (f, w) => `No Pico do Arieiro a sensação é de +${f}°C com vento de ${w} km/h.`,
       sunscreenTitle: 'Protetor solar SPF 50+ e óculos de sol',
-      sunscreenWhy: c => `Na costa estão +${c}°C — radiação UV forte junto ao mar e acima das nuvens.`,
       swimwearMoreTitle: 'Mais fatos de banho',
-      swimwearStdTitle: '1–2 fatos de banho',
-      swimwearWhy: (o, w) => `Oceano a +${o}°C (ondulação ${w} m) — ótimo para piscinas de Porto Moniz e praias do sul.`,
     },
     airport: {
       eyebrow: 'Aeroporto da Madeira (FNC) · Vento 7 dias (km/h)',
@@ -374,7 +347,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
     },
     seo: {
       title: 'Madeira Hoje: Tempo, Água, Roupa e Aeroporto FNC | Madeira Live Cams',
-      description: (d, c, o, m) => `Madeira hoje (${d}): Funchal +${c}°C, água +${o}°C, montanhas +${m}°C. O que vestir, chuva nos últimos 7 dias e vento no aeroporto FNC.`,
+      description: (d, c, o, m) => `Madeira hoje (${d}): Funchal ${c}, água ${o}, montanhas ${m}. O que vestir, previsão de chuva para 7 dias e vento no aeroporto FNC.`,
       faqWeatherQ: 'Como está o tempo e a temperatura da água na Madeira hoje?',
       faqClothesQ: 'Que roupa levar para a Madeira agora?',
     },
@@ -393,7 +366,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
     },
     hero: {
       badgePrefix: 'Madeira Heute',
-      heading: (c, m) => `Küste +${c}°C, Berge +${m}°C`,
+      heading: (c, m) => `Küste ${c}, Berge ${m}`,
       subtitle: 'Aktuelle Temperaturen nach Höhenlage, Meerwasser, Packtipps und FNC-Flughafenwind.',
       airFunchal: 'Luft · Funchal',
       oceanWater: 'Meerwasser',
@@ -411,24 +384,15 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       title: 'Empfohlener Kleidermix',
       summerLabel: 'Sommerlich',
       warmLabel: 'Warm / Berge',
-      layeringNote: 'Auf Madeira gilt das Zwiebelprinzip: unten am Meer warm und sonnig, doch auf Levadas und Gipfeln fällt die Temperatur um 10–12°C.',
     },
     packing: {
       eyebrow: 'Smarte Checkliste',
       title: 'Was jetzt unbedingt mit muss',
-      gaitersTitle: 'Gamaschen & griffige Wanderschuhe',
-      gaitersWhy: r => `${r} mm Regen in den Bergen in den letzten 7 Tagen — Levadas sind feucht und rutschig.`,
+      gaitersTitle: 'Wanderschuhe und Silikonüberzieher',
       shoesTitle: 'Wanderschuhe mit gutem Profil',
-      shoesWhy: r => `${r} mm Bergregen in den letzten 7 Tagen — Steinpfade können stellenweise rutschig sein.`,
       rainJacketTitle: 'Wasserdichte Regenjacke',
-      rainJacketWhy: r => `Bis zu ${r} mm Niederschlag in den nächsten 7 Tagen erwartet.`,
-      windbreakerTitle: 'Leichte Windjacke für Gipfel & Abende',
-      windbreakerWhy: (f, w) => `Am Pico do Arieiro gefühlt +${f}°C bei ${w} km/h Wind.`,
       sunscreenTitle: 'Sonnencreme SPF 50+ & Sonnenbrille',
-      sunscreenWhy: c => `An der Küste +${c}°C — starke Atlantik-UV-Strahlung am Meer und über den Wolken.`,
       swimwearMoreTitle: 'Mehr Badebekleidung',
-      swimwearStdTitle: '1–2 Badesets',
-      swimwearWhy: (o, w) => `Ozean +${o}°C (${w} m Wellen) — ideal für Porto Moniz und die Südstrände.`,
     },
     airport: {
       eyebrow: 'Flughafen Madeira (FNC) · 7-Tage-Wind (km/h)',
@@ -503,7 +467,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
     },
     seo: {
       title: 'Madeira Heute: Wetter, Wasser, Packliste & Flughafen FNC | Madeira Live Cams',
-      description: (d, c, o, m) => `Madeira heute (${d}): Funchal +${c}°C, Atlantik +${o}°C, Berge +${m}°C. Kleidungstipps, 7-Tage-Regen und FNC-Windprognose.`,
+      description: (d, c, o, m) => `Madeira heute (${d}): Funchal ${c}, Atlantik ${o}, Berge ${m}. Kleidungstipps, 7-Tage-Regen und FNC-Windprognose.`,
       faqWeatherQ: 'Wie sind Wetter und Wassertemperatur auf Madeira heute?',
       faqClothesQ: 'Welche Kleidung sollte ich jetzt für Madeira einpacken?',
     },
@@ -522,7 +486,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
     },
     hero: {
       badgePrefix: 'Madère Aujourd’hui',
-      heading: (c, m) => `Côte +${c}°C, Montagnes +${m}°C`,
+      heading: (c, m) => `Côte ${c}, Montagnes ${m}`,
       subtitle: 'Températures réelles par altitude, océan, conseils vestimentaires et vent à l’aéroport FNC.',
       airFunchal: 'Air · Funchal',
       oceanWater: 'Eau de l’océan',
@@ -537,27 +501,18 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
     },
     wardrobe: {
       eyebrow: 'Équilibre valise',
-      title: 'Tenue recommandée aujourd’hui',
+      title: 'Vêtements pour les 7 prochains jours',
       summerLabel: 'Été',
       warmLabel: 'Chaud / Montagne',
-      layeringNote: 'Superposer les couches est essentiel à Madère : doux en bord de mer, mais −10 à −12°C dès que vous montez vers les levadas ou les sommets.',
     },
     packing: {
       eyebrow: 'Liste maline',
       title: 'Quoi emporter maintenant',
-      gaitersTitle: 'Guêtres et chaussures de trail antidérapantes',
-      gaitersWhy: r => `${r} mm de pluie en montagne sur les 7 derniers jours — les levadas seront humides.`,
+      gaitersTitle: 'Chaussures de randonnée et surchaussures en silicone',
       shoesTitle: 'Chaussures de randonnée adhérentes',
-      shoesWhy: r => `${r} mm de pluie en montagne ces 7 derniers jours — les pierres peuvent rester glissantes.`,
       rainJacketTitle: 'Veste imperméable',
-      rainJacketWhy: r => `Jusqu’à ${r} mm de pluie attendus au cours des 7 prochains jours.`,
-      windbreakerTitle: 'Coupe-vent léger pour sommets et soirées',
-      windbreakerWhy: (f, w) => `Ressenti +${f}°C au Pico do Arieiro avec ${w} km/h de vent.`,
       sunscreenTitle: 'Crème solaire SPF 50+ et lunettes',
-      sunscreenWhy: c => `+${c}°C sur la côte — fort indice UV atlantique au bord de l’eau et au-dessus des nuages.`,
       swimwearMoreTitle: 'Plusieurs maillots de bain',
-      swimwearStdTitle: '1–2 maillots de bain',
-      swimwearWhy: (o, w) => `Océan à +${o}°C (houle ${w} m) — parfait pour Porto Moniz et les plages du sud.`,
     },
     airport: {
       eyebrow: 'Aéroport de Madère (FNC) · Vent 7 jours (km/h)',
@@ -632,7 +587,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
     },
     seo: {
       title: 'Madère Aujourd’hui : Météo, Eau, Valise & Aéroport FNC | Madeira Live Cams',
-      description: (d, c, o, m) => `Madère aujourd’hui (${d}) : Funchal +${c}°C, océan +${o}°C, montagnes +${m}°C. Quoi emporter, pluie sur 7 jours et vent à FNC.`,
+      description: (d, c, o, m) => `Madère aujourd’hui (${d}) : Funchal ${c}, océan ${o}, montagnes ${m}. Quoi emporter, pluie sur 7 jours et vent à FNC.`,
       faqWeatherQ: 'Quel temps et quelle température d’eau fait-il à Madère aujourd’hui ?',
       faqClothesQ: 'Quels vêtements emporter à Madère en ce moment ?',
     },
@@ -651,7 +606,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
     },
     hero: {
       badgePrefix: 'Madeira Hoy',
-      heading: (c, m) => `Costa +${c}°C, Montañas +${m}°C`,
+      heading: (c, m) => `Costa ${c}, Montañas ${m}`,
       subtitle: 'Temperaturas reales por altitud, océano, qué ropa llevar y viento en el aeropuerto FNC.',
       airFunchal: 'Aire · Funchal',
       oceanWater: 'Agua del océano',
@@ -666,27 +621,18 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
     },
     wardrobe: {
       eyebrow: 'Equilibrio de maleta',
-      title: 'Ropa recomendada para hoy',
+      title: 'Ropa para los próximos 7 días',
       summerLabel: 'Verano',
       warmLabel: 'Abrigo / Montaña',
-      layeringNote: 'Vestirse por capas es clave en Madeira: calor junto al mar, pero al subir a levadas o cumbres la temperatura baja 10–12°C.',
     },
     packing: {
       eyebrow: 'Lista inteligente',
       title: 'Qué llevar ahora mismo',
-      gaitersTitle: 'Polainas y calzado de trail con buen agarre',
-      gaitersWhy: r => `${r} mm de lluvia en la montaña en los últimos 7 días — las levadas estarán húmedas.`,
+      gaitersTitle: 'Calzado de senderismo y cubrezapatos de silicona',
       shoesTitle: 'Zapatillas de senderismo con agarre',
-      shoesWhy: r => `${r} mm de lluvia en montaña los últimos 7 días — los tramos de piedra pueden resbalar.`,
       rainJacketTitle: 'Chaqueta impermeable',
-      rainJacketWhy: r => `Se esperan hasta ${r} mm de lluvia en los próximos 7 días.`,
-      windbreakerTitle: 'Cortavientos ligero para cumbres y tardes',
-      windbreakerWhy: (f, w) => `En Pico do Arieiro sensación de +${f}°C con viento de ${w} km/h.`,
       sunscreenTitle: 'Protector solar SPF 50+ y gafas de sol',
-      sunscreenWhy: c => `En la costa +${c}°C — fuerte radiación UV junto al mar y sobre las nubes.`,
       swimwearMoreTitle: 'Varios trajes de baño',
-      swimwearStdTitle: '1–2 trajes de baño',
-      swimwearWhy: (o, w) => `Océano a +${o}°C (oleaje ${w} m) — ideal para Porto Moniz y playas del sur.`,
     },
     airport: {
       eyebrow: 'Aeropuerto de Madeira (FNC) · Viento 7 días (km/h)',
@@ -761,7 +707,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
     },
     seo: {
       title: 'Madeira Hoy: Tiempo, Agua, Maleta y Aeropuerto FNC | Madeira Live Cams',
-      description: (d, c, o, m) => `Madeira hoy (${d}): Funchal +${c}°C, agua +${o}°C, montaña +${m}°C. Qué ropa llevar, lluvia en 7 días y viento en FNC.`,
+      description: (d, c, o, m) => `Madeira hoy (${d}): Funchal ${c}, agua ${o}, montaña ${m}. Qué ropa llevar, lluvia en 7 días y viento en FNC.`,
       faqWeatherQ: '¿Qué tiempo y temperatura del agua hace hoy en Madeira?',
       faqClothesQ: '¿Qué ropa llevar a Madeira ahora mismo?',
     },
@@ -780,7 +726,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
     },
     hero: {
       badgePrefix: 'Madera Dziś',
-      heading: (c, m) => `Wybrzeże +${c}°C, Góry +${m}°C`,
+      heading: (c, m) => `Wybrzeże ${c}, Góry ${m}`,
       subtitle: 'Aktualne temperatury według wysokości, ocean, porady ubraniowe i wiatr na lotnisku FNC.',
       airFunchal: 'Powietrze · Funchal',
       oceanWater: 'Woda w oceanie',
@@ -798,24 +744,15 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       title: 'Zalecany zestaw ubrań',
       summerLabel: 'Letnie',
       warmLabel: 'Ciepłe / Góry',
-      layeringNote: 'Na Maderze sprawdza się ubiór na cebulkę: nad oceanem ciepło i słonecznie, ale w górach i na lewadach temperatura spada o 10–12°C.',
     },
     packing: {
       eyebrow: 'Lista na dziś',
       title: 'Co warto spakować teraz',
-      gaitersTitle: 'Stuptuty i buty trekkingowe z dobrą przyczepnością',
-      gaitersWhy: r => `W górach spadło ${r} mm deszczu w ostatnich 7 dniach — lewady będą mokre i śliskie.`,
+      gaitersTitle: 'Buty trekkingowe i silikonowe ochraniacze',
       shoesTitle: 'Buty trekkingowe z bieżnikiem',
-      shoesWhy: r => `${r} mm deszczu w górach przez ostatnie 7 dni — kamienne odcinki mogą być śliskie.`,
       rainJacketTitle: 'Wodoodporna kurtka przeciwdeszczowa',
-      rainJacketWhy: r => `W najbliższych 7 dniach prognozowane jest do ${r} mm opadów.`,
-      windbreakerTitle: 'Lekka wiatrówka w góry i na wieczory',
-      windbreakerWhy: (f, w) => `Na Pico do Arieiro odczuwalna temperatura to +${f}°C przy wietrze ${w} km/h.`,
       sunscreenTitle: 'Krem SPF 50+ i okulary przeciwsłoneczne',
-      sunscreenWhy: c => `Na wybrzeżu +${c}°C — silne promieniowanie UV nad oceanem i ponad chmurami.`,
       swimwearMoreTitle: 'Więcej strojów kąpielowych',
-      swimwearStdTitle: '1–2 stroje kąpielowe',
-      swimwearWhy: (o, w) => `Ocean ma +${o}°C (fale ${w} m) — świetny na baseny w Porto Moniz i południowe plaże.`,
     },
     airport: {
       eyebrow: 'Lotnisko Madera (FNC) · Wiatr 7 dni (km/h)',
@@ -890,7 +827,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
     },
     seo: {
       title: 'Madera Dziś: Pogoda, Woda, Pakowanie i Lotnisko FNC | Madeira Live Cams',
-      description: (d, c, o, m) => `Madera dziś (${d}): Funchal +${c}°C, ocean +${o}°C, góry +${m}°C. Co spakować, opady 7-dniowe i wiatr na lotnisku FNC.`,
+      description: (d, c, o, m) => `Madera dziś (${d}): Funchal ${c}, ocean ${o}, góry ${m}. Co spakować, opady 7-dniowe i wiatr na lotnisku FNC.`,
       faqWeatherQ: 'Jaka jest dziś pogoda i temperatura wody na Maderze?',
       faqClothesQ: 'Jakie ubrania spakować teraz na Maderę?',
     },
@@ -909,7 +846,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
     },
     hero: {
       badgePrefix: 'Мадейра сьогодні',
-      heading: (c, m) => `Внизу +${c}°C, у горах +${m}°C`,
+      heading: (c, m) => `Внизу ${c}, у горах ${m}`,
       subtitle: 'Реальна температура по висотах, океан, поради щодо одягу та умови в аеропорту.',
       airFunchal: 'Повітря · Фуншал',
       oceanWater: 'Вода в океані',
@@ -924,27 +861,18 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
     },
     wardrobe: {
       eyebrow: 'Гардероб у валізу',
-      title: 'Баланс одягу на поточну погоду',
+      title: 'Одяг на найближчі 7 днів',
       summerLabel: 'Літнє',
       warmLabel: 'Тепле / гірське',
-      layeringNote: 'На Мадейрі працює правило шарів: внизу біля океану тепло й сонячно, але при підйомі на левади чи вершини температура падає на 10–12°C.',
     },
     packing: {
       eyebrow: 'Рекомендації зараз',
       title: 'Що точно взяти з собою',
-      gaitersTitle: 'Чохли на взуття (бахіли/гамаші) та трекінгові кросівки',
-      gaitersWhy: r => `У горах за останні 7 днів випало ${r} мм опадів — на левадах волого й слизько.`,
+      gaitersTitle: 'Трекінгове взуття й силіконові чохли',
       shoesTitle: 'Кросівки з хорошим протектором',
-      shoesWhy: r => `За останні 7 днів у горах ${r} мм опадів — місцями кам'янисті ділянки вологі.`,
-      rainJacketTitle: 'Повноцінний дощовик або мембранна куртка',
-      rainJacketWhy: r => `На наступні 7 днів прогнозується до ${r} мм опадів.`,
-      windbreakerTitle: 'Легка вітровка на гори та вечір',
-      windbreakerWhy: (f, w) => `На Піку-ду-Аріейру зараз відчувається як +${f}°C при вітрі ${w} км/год.`,
+      rainJacketTitle: 'Дощовик або мембранна куртка',
       sunscreenTitle: 'Сонцезахисний крем SPF 50+ та окуляри',
-      sunscreenWhy: c => `На узбережжі +${c}°C — активне сонце біля океану й вище хмар.`,
-      swimwearMoreTitle: 'Побільше купального одягу',
-      swimwearStdTitle: '1–2 комплекти для купання',
-      swimwearWhy: (o, w) => `Температура океану +${o}°C (хвиля ${w} м) — для басейнів Порту-Моніш та пляжів півдня.`,
+      swimwearMoreTitle: 'Запасний купальний комплект',
     },
     airport: {
       eyebrow: 'Аеропорт FNC · Вітер на 7 днів (км/год)',
@@ -1019,7 +947,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
     },
     seo: {
       title: 'Мадейра сьогодні: погода, вода, що взяти та аеропорт | Madeira Live Cams',
-      description: (d, c, o, m) => `Мадейра сьогодні (${d}): у Фуншалі +${c}°C, вода +${o}°C, у горах +${m}°C. Поради що вдягати, реальні опади за 7 днів та ризики для літаків в аеропорту FNC.`,
+      description: (d, c, o, m) => `Мадейра сьогодні (${d}): у Фуншалі ${c}, вода ${o}, у горах ${m}. Поради що вдягати, прогноз опадів на 7 днів та ризики для літаків в аеропорту FNC.`,
       faqWeatherQ: 'Яка сьогодні погода на Мадейрі та температура води?',
       faqClothesQ: 'Який одяг брати на Мадейру зараз?',
     },
