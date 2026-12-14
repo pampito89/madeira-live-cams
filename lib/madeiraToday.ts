@@ -1,3 +1,4 @@
+import { packingGuide, stationData, reading, type DailyRow, type Packing, type Observations } from './packing';
 import points from './mapPoints.json';
 import { liquidRain, type Hourly } from './cloudForecast';
 import type { WeatherAnimMode } from '../components/WeatherAtmosphereCanvas';
@@ -41,34 +42,31 @@ export type MadeiraTodayData = {
   sourcesUsed: string[];
   islandRain: IslandRain;
   coast: {
-    tempC: number;
-    feelsLikeC: number;
-    humidity: number;
-    windKmh: number;
+    tempC: number | null;
+    feelsLikeC: number | null;
+    humidity: number | null;
+    windKmh: number | null;
     rainPast7dMm: number | null;
     rainNext7dMm: number | null;
   };
   mountains: {
-    tempC: number;
-    feelsLikeC: number;
-    humidity: number;
-    windKmh: number;
+    tempC: number | null;
+    feelsLikeC: number | null;
+    humidity: number | null;
+    windKmh: number | null;
     rainPast7dMm: number | null;
     rainNext7dMm: number | null;
   };
   ocean: {
-    tempC: number;
-    waveHeightM: number;
+    tempC: number | null;
+    waveHeightM: number | null;
   };
   airport: {
     days: AirportDayForecast[];
     hourly: AirportHourForecast[];
     warnings: IpmaWarning[];
   };
-  wardrobe: {
-    summerPct: number;
-    winterPct: number;
-  };
+  packing: Packing;
   animMode: WeatherAnimMode;
 };
 
@@ -118,13 +116,17 @@ const districts: Record<string, Region> = {
   'Prazeres (Calheta)': 'south', Calheta: 'south',
 };
 
+function regionFor(name: string | number, lat: string | number): Region {
+  return name === 'Calheta' && Number(lat) > 32.8 ? 'north' : districts[String(name)];
+}
+
 // Largest point total in each region for the next local calendar day.
 export function regionalRain(amounts: (number | null)[]): IslandRain {
   if (amounts.length !== land.length) return noRainData;
   const result = { ...noRainData };
   const missing = new Set<Region>();
   land.forEach(([name, lat], i) => {
-    const region = name === 'Calheta' && Number(lat) > 32.8 ? 'north' : districts[String(name)];
+    const region = regionFor(name,lat);
     const mm = amounts[i];
     if (mm == null || !Number.isFinite(mm) || mm < 0) missing.add(region);
     else result[region] = Math.max(result[region] ?? 0, mm);
@@ -133,14 +135,15 @@ export function regionalRain(amounts: (number | null)[]): IslandRain {
   return result;
 }
 
-let islandCache: { hour: number; pending: Promise<IslandRain> } | undefined;
+let islandCache: { hour: number; pending: Promise<DailyRow[]> } | undefined;
 
-function islandForecast(): Promise<IslandRain> {
+function islandForecast(): Promise<DailyRow[]> {
   const hour = Math.floor(Date.now() / 3600000);
   if (islandCache?.hour === hour) return islandCache.pending;
   const params = new URLSearchParams({
-    daily: 'precipitation_sum',
-    forecast_days: '2',
+    current: 'temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day,cloud_cover',
+    daily: 'precipitation_sum,temperature_2m_max,apparent_temperature_min,wind_speed_10m_max,uv_index_max,sunshine_duration,relative_humidity_2m_max',
+    forecast_days: '7',
     timezone: 'Atlantic/Madeira',
     latitude: land.map(p => p[1]).join(','),
     longitude: land.map(p => p[2]).join(','),
@@ -151,10 +154,10 @@ function islandForecast(): Promise<IslandRain> {
       if (!Array.isArray(rows) || rows.length !== land.length) {
         throw new Error('Incomplete island forecast');
       }
-      return regionalRain(rows.map(r => r?.daily?.precipitation_sum?.[1] ?? null));
+      return rows as DailyRow[];
     }).catch(() => {
       if (islandCache?.hour === hour) islandCache = undefined;
-      return noRainData;
+      return [] as DailyRow[];
     });
   islandCache = { hour, pending };
   return pending;
@@ -217,14 +220,51 @@ export function getFallbackMadeiraToday(): MadeiraTodayData {
     updatedAt: today.toISOString(),
     source: 'fallback',
     islandRain: noRainData,
-    sourcesUsed: ['Open-Meteo', 'IPMA'],
-    coast: { tempC: 20, feelsLikeC: 19, humidity: 68, windKmh: 14, rainPast7dMm: null, rainNext7dMm: null },
-    mountains: { tempC: 8, feelsLikeC: 4, humidity: 78, windKmh: 18, rainPast7dMm: null, rainNext7dMm: null },
-    ocean: { tempC: 19, waveHeightM: 1.1 },
+    sourcesUsed: [],
+    coast: { tempC: null, feelsLikeC: null, humidity: null, windKmh: null, rainPast7dMm: null, rainNext7dMm: null },
+    mountains: { tempC: null, feelsLikeC: null, humidity: null, windKmh: null, rainPast7dMm: null, rainNext7dMm: null },
+    ocean: { tempC: null, waveHeightM: null },
     airport: { days: [], hourly: [], warnings: [] },
-    wardrobe: { summerPct: 50, winterPct: 50 },
+    packing: packingGuide(),
     animMode: isMadeiraNightFallback(today) ? 'night' : 'sun',
   };
+}
+
+// The public IPMA feed covers only 24 hours. Retain the last week of station
+// rows across refreshes and merge by UTC hour, never counting overlaps twice.
+let history: Observations = {};
+async function mergeStationHistory(raw: Observations): Promise<Observations> {
+  const cutoff = Date.now() - 171 * 3600000;
+  const ids = ['1210970','1210972','1210973','1210974','1200522'];
+  const incoming: Observations = {};
+  for (const [time,row] of Object.entries(raw)) {
+    if (!row || !/^\d{4}-\d\d-\d\dT\d\d:00$/.test(time) || Date.parse(time+'Z') < cutoff) continue;
+    incoming[time] = {};
+    for (const id of ids) {
+      if (!row[id]) continue;
+      const { precAcumulada, temperatura } = row[id];
+      incoming[time][id] = { precAcumulada, temperatura };
+    }
+  }
+  if (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) {
+    try {
+      const { Redis } = await import('@upstash/redis');
+      const redis = Redis.fromEnv();
+      const key = 'madeira:packing:stations:v1';
+      const stored = await redis.get<Observations>(key);
+      if (stored) history = { ...stored, ...history };
+      merge();
+      if (Object.keys(incoming).length) await redis.set(key, history, { ex: 8 * 86400 });
+      return history;
+    } catch { /* Continue with available local observations. */ }
+  }
+  merge();
+  return history;
+
+  function merge() {
+    for (const time of Object.keys(history)) if (Date.parse(time+'Z') < cutoff) delete history[time];
+    for (const [time,row] of Object.entries(incoming)) history[time] = { ...history[time], ...row };
+  }
 }
 
 export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
@@ -269,8 +309,14 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
     fetchJsonWithTimeout(ipmaObsUrl),
   ]);
 
-  const islandRain = islandRes.status === 'fulfilled' ? islandRes.value : noRainData;
-  sourcesUsed.push('Open-Meteo Point & Marine');
+  const rows = islandRes.status === 'fulfilled' ? islandRes.value : [];
+  const islandRain = regionalRain(rows.map(r => {
+    const daily = r?.daily?.precipitation_sum;
+    return Array.isArray(daily) ? reading(daily[1]) : null;
+  }));
+  if (rows.length || funchalRes.status === 'fulfilled' || mountainRes.status === 'fulfilled') sourcesUsed.push('Open-Meteo');
+  const wetAreas = new Map<string, [string, string]>();
+  const utc = (value: unknown) => Date.parse(String(value).replace(/(T\d\d:\d\d(:\d\d)?)$/, '$1Z'));
 
   // Parse IPMA Madeira Warnings (MCS = South Coast, MCN = North Coast, MRM = Mountains)
   const warnings: IpmaWarning[] = [];
@@ -281,6 +327,14 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
       const area = String(w.idAreaAviso ?? '');
       const level = String(w.awarenessLevelID ?? 'green');
       if (madeiraAreas.has(area) && level !== 'green') {
+        const start = utc(w.startTime), end = utc(w.endTime);
+        if (area !== 'MPS' && /precipita|chuva/i.test(String(w.awarenessTypeName)) &&
+            end > Date.now() && start < end && start < Date.now() + 7 * 86400000) {
+          const previous = wetAreas.get(area);
+          if (!previous || start < Date.parse(previous[0])) {
+            wetAreas.set(area, [new Date(start).toISOString(), new Date(end).toISOString()]);
+          }
+        }
         warnings.push({
           area,
           type: String(w.awarenessTypeName ?? 'Weather'),
@@ -292,54 +346,47 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
     }
   }
 
-  // Optional IPMA ground station override for Funchal (1210971) & Pico do Arieiro (1210975 / 1210978)
-  let ipmaFunchalTemp: number | null = null;
-  let ipmaArieiroTemp: number | null = null;
-  if (ipmaObsRes.status === 'fulfilled' && ipmaObsRes.value && typeof ipmaObsRes.value === 'object') {
-    const obsMap = ipmaObsRes.value as Record<string, Record<string, Record<string, unknown>>>;
-    const timestamps = Object.keys(obsMap).sort();
-    const latestKey = timestamps[timestamps.length - 1];
-    if (latestKey && obsMap[latestKey]) {
-      const latest = obsMap[latestKey];
-      const fStation = latest['1210971'];
-      const mStation = latest['1210975'] || latest['1210978'];
-      if (fStation && typeof fStation.temperatura === 'number' && fStation.temperatura > -40) {
-        ipmaFunchalTemp = Math.round(fStation.temperatura);
-        sourcesUsed.push('IPMA Stations');
-      }
-      if (mStation && typeof mStation.temperatura === 'number' && mStation.temperatura > -40) {
-        ipmaArieiroTemp = Math.round(mStation.temperatura);
-      }
-    }
-  }
+  const raw = ipmaObsRes.status === 'fulfilled' && ipmaObsRes.value && typeof ipmaObsRes.value === 'object'
+    ? ipmaObsRes.value as Observations : {};
+  const stations = stationData(await mergeStationHistory(raw));
+  if (stations.funchal != null || stations.pico != null || stations.observations.length) sourcesUsed.push('IPMA Stations');
 
   const fData = funchalRes.status === 'fulfilled' ? (funchalRes.value as Record<string, Record<string, unknown>>) : {};
   const mData = mountainRes.status === 'fulfilled' ? (mountainRes.value as Record<string, Record<string, unknown>>) : {};
   const aData = airportRes.status === 'fulfilled' ? (airportRes.value as Record<string, Record<string, unknown>>) : {};
   const marData = marineRes.status === 'fulfilled' ? (marineRes.value as Record<string, Record<string, unknown>>) : {};
 
-  const fCur = (fData.current ?? {}) as Record<string, unknown>;
-  const mCur = (mData.current ?? {}) as Record<string, unknown>;
+  const currentAt = (name: string) => rows[land.findIndex(point => point[0] === name)]?.current;
+  const fCur = (fData.current ?? currentAt('Funchal') ?? {}) as Record<string, unknown>;
+  const mCur = (mData.current ?? currentAt('Pico do Arieiro') ?? {}) as Record<string, unknown>;
   const aDaily = (aData.daily ?? {}) as Record<string, unknown>;
   const aHourly = (aData.hourly ?? {}) as Record<string, unknown>;
   const marCur = (marData.current ?? {}) as Record<string, unknown>;
 
-  const coastTemp = ipmaFunchalTemp ?? round1(fCur.temperature_2m, 20);
-  const coastFeels = round1(fCur.apparent_temperature, coastTemp - 1);
-  const coastHum = round1(fCur.relative_humidity_2m, 68);
-  const coastWind = round1(fCur.wind_speed_10m, 14);
+  const packing = packingGuide(rows.map((row,i) => ({
+    row, place: String(land[i][0]), region: regionFor(land[i][0], land[i][1]),
+  })), stations.observations, marCur, wetAreas.size > 0, wetAreas.has('MRM'));
+  if (wetAreas.size) packing.rainPeriod = Array.from(wetAreas.values()).sort((a,b) => a[0].localeCompare(b[0]))[0];
+  const mountainPeriod = wetAreas.get('MRM');
+  if (mountainPeriod) packing.mountainPeriod = mountainPeriod;
+  if (packing.water != null || packing.waves != null) sourcesUsed.push('Open-Meteo Marine');
+  const rounded = (n: number | null) => n == null ? null : Math.round(n) || 0;
+  const coastTemp = stations.funchal ?? rounded(reading(fCur.temperature_2m, -40, 60));
+  const coastFeels = rounded(reading(fCur.apparent_temperature, -80, 80));
+  const coastHum = rounded(reading(fCur.relative_humidity_2m, 0, 100));
+  const coastWind = rounded(reading(fCur.wind_speed_10m));
   const coastRainPast = rainWeek(fData.hourly, 0);
   const coastRainNext = rainWeek(fData.hourly, 168);
 
-  const mTemp = ipmaArieiroTemp ?? round1(mCur.temperature_2m, 8);
-  const mFeels = round1(mCur.apparent_temperature, mTemp - 3);
-  const mHum = round1(mCur.relative_humidity_2m, 78);
-  const mWind = round1(mCur.wind_speed_10m, 18);
+  const mTemp = stations.pico ?? rounded(reading(mCur.temperature_2m, -40, 60));
+  const mFeels = rounded(reading(mCur.apparent_temperature, -80, 80));
+  const mHum = rounded(reading(mCur.relative_humidity_2m, 0, 100));
+  const mWind = rounded(reading(mCur.wind_speed_10m));
   const mRainPast = rainWeek(mData.hourly, 0);
   const mRainNext = rainWeek(mData.hourly, 168);
 
-  const oceanTemp = round1(marCur.sea_surface_temperature, 19);
-  const waveHeight = Number.isFinite(Number(marCur.wave_height)) ? Math.round(Number(marCur.wave_height) * 10) / 10 : 1.1;
+  const oceanTemp = rounded(packing.water);
+  const waveHeight = packing.waves == null ? null : Math.round(packing.waves * 10) / 10;
 
   const hasRedWarning = warnings.some(w => w.level === 'red');
   const airportDates: unknown[] = Array.isArray(aDaily.time) ? aDaily.time : [];
@@ -435,18 +482,6 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
     }];
   });
   const airport = { days: airportDays, hourly: airportHourly, warnings };
-  if (funchalRes.status !== 'fulfilled' && mountainRes.status !== 'fulfilled') {
-    const fb = { ...getFallbackMadeiraToday(), airport, islandRain };
-    cache = { expiresAt: Date.now() + 60_000, data: fb };
-    return fb;
-  }
-  // Dynamic Wardrobe Ratio
-  let summerPct = 50;
-  if (mRainPast !== null && mRainNext !== null && coastTemp >= 24 && mRainPast < 15 && mRainNext < 15) summerPct = 80;
-  else if (mRainPast !== null && coastTemp >= 21 && mRainPast < 25) summerPct = 65;
-  else if ((mRainPast ?? 0) >= 40 || (mRainNext ?? 0) >= 30 || coastTemp <= 17) summerPct = 25;
-  const winterPct = 100 - summerPct;
-
   // Dynamic Weather Animation Mode (respects actual Madeira day/night & cloud cover)
   const fCode = round1(fCur.weather_code, 1);
   const mCode = round1(mCur.weather_code, 1);
@@ -457,9 +492,9 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
     animMode = 'storm';
   } else if (fCode >= 51 || mCode >= 51) {
     animMode = 'waterfalls';
-  } else if (mHum >= 88 || fCode === 45 || fCode === 48 || mCode === 45 || mCode === 48) {
+  } else if ((mHum ?? 0) >= 88 || fCode === 45 || fCode === 48 || mCode === 45 || mCode === 48) {
     animMode = 'fog';
-  } else if (mWind >= 30 || coastWind >= 28) {
+  } else if ((mWind ?? 0) >= 30 || (coastWind ?? 0) >= 28) {
     animMode = 'wind';
   } else if (!isDay) {
     animMode = 'night';
@@ -469,7 +504,7 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
 
   const data: MadeiraTodayData = {
     updatedAt: new Date().toISOString(),
-    source: 'live',
+    source: coastTemp != null || mTemp != null ? 'live' : 'fallback',
     islandRain,
     sourcesUsed: Array.from(new Set(sourcesUsed)),
     coast: {
@@ -490,10 +525,10 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
     },
     ocean: { tempC: oceanTemp, waveHeightM: waveHeight },
     airport,
-    wardrobe: { summerPct, winterPct },
+    packing,
     animMode,
   };
 
-  cache = { expiresAt: Date.now() + CACHE_TTL_MS, data };
+  cache = { expiresAt: Date.now() + (data.source === 'live' && rows.length ? CACHE_TTL_MS : 60_000), data };
   return data;
 }
