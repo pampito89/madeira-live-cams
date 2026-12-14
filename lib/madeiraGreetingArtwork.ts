@@ -80,7 +80,34 @@ function drawRow(text: string, topRow: boolean) {
   }).join('');
 }
 
-export function drawMadeiraGreeting(locale: Locale) {
+function drawInlineRow(greeting: string, island: string) {
+  const words = [greeting, island].map(word =>
+    Array.from(word.toUpperCase(), letter => glyphs[letter]),
+  );
+  const allLetters = words.flat();
+  const gap = 16;
+  const wordGap = 130;
+  const totalGlyphWidth = allLetters.reduce((sum, letter) => sum + letter.width, 0);
+  const totalGapWidth = gap * (allLetters.length - 2) + wordGap;
+  const rowWidth = Math.min(2400, totalGlyphWidth + totalGapWidth);
+  const hasAccents = allLetters.some(letter => letter.accent);
+  const top = hasAccents ? 84 : 0;
+  const height = 320 - top;
+  let x = (2400 - rowWidth) / 2;
+  const paths: string[] = [];
+  words.forEach((letters, wordIndex) => {
+    if (wordIndex > 0) x += wordGap - gap;
+    for (const letter of letters) {
+      const width = letter.width * (rowWidth - totalGapWidth) / totalGlyphWidth;
+      paths.push(positionOutline((letter.accent ?? '') + letter.outline, x, top, width, height));
+      x += width + gap;
+    }
+  });
+  return paths.join('');
+}
+
+export function drawMadeiraGreeting(locale: Locale, layout: 'stacked' | 'inline' = 'stacked') {
   const [greeting, island] = madeiraGreeting[locale].lines;
+  if (layout === 'inline') return drawInlineRow(greeting, island);
   return drawRow(greeting, true) + drawRow(island, false);
 }

@@ -6,7 +6,15 @@
 
 .art {
   position: relative;
+}
+
+.artMobile {
   aspect-ratio: 1280 / 616;
+}
+
+.artDesktop {
+  display: none;
+  aspect-ratio: 2480 / 376;
 }
 
 .outline {
@@ -19,16 +27,38 @@
 
 .footage {
   position: absolute;
+  background: url('/hello-madeira/poster.webp') center / cover no-repeat;
+}
+
+.artMobile .footage {
   /* The media tracks the 1200 × 560 artwork coordinates inside its viewBox. */
   inset: 3.246753% 3.125% 5.844156%;
-  background: url('/hello-madeira/poster.webp') center / 100% 100% no-repeat;
+}
+
+.artDesktop .footage {
+  /* The media tracks the 2400 × 320 artwork coordinates inside its viewBox. */
+  inset: 5.319149% 1.612903% 9.574468%;
 }
 
 .footage video {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: fill;
+  object-fit: cover;
+}
+
+@media (min-width: 640px) {
+  .banner {
+    width: min(100%, 60rem);
+  }
+
+  .artMobile {
+    display: none;
+  }
+
+  .artDesktop {
+    display: block;
+  }
 }
 
 .motionToggle {

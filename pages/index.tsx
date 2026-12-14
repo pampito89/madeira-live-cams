@@ -5,7 +5,6 @@ import Link from 'next/link';
 import type { GetStaticProps } from 'next';
 import Layout from '../components/Layout';
 import MadeiraGreeting from '../components/MadeiraGreeting';
-import WeatherAtmosphereCanvas from '../components/WeatherAtmosphereCanvas';
 import AirportWindChart from '../components/AirportWindChart';
 import PopularTrailsLoadChart from '../components/PopularTrailsLoadChart';
 import { useMessages } from '../lib/i18n/useMessages';
@@ -158,13 +157,8 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
 
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 pb-5 pt-1 sm:gap-10 sm:px-6 sm:pb-8 lg:px-8">
         {/* BLOCK 1: MADEIRA TODAY HERO (open on canvas, no outer card container) */}
-        <section className="relative space-y-5">
-          <div className="pointer-events-none absolute -inset-x-4 -top-1 bottom-0 overflow-hidden opacity-75 sm:-inset-x-6" aria-hidden="true">
-            <WeatherAtmosphereCanvas mode={data.animMode} />
-            <div className="absolute inset-0 bg-gradient-to-b from-canvas/30 via-canvas/70 to-canvas" />
-          </div>
-
-          <div className="relative z-10 !mt-0 space-y-2">
+        <section className="space-y-5">
+          <div className="space-y-2">
             <MadeiraGreeting locale={siteLocale} />
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-statusOk/40 bg-statusOk/15 px-2.5 py-0.5 text-[11px] font-medium text-[#6ee787] backdrop-blur-sm">

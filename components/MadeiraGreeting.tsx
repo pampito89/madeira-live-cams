@@ -4,18 +4,23 @@ import { madeiraGreeting } from '../lib/i18n/madeiraGreeting';
 import { drawMadeiraGreeting } from '../lib/madeiraGreetingArtwork';
 import styles from '../styles/madeiraGreeting.module.css';
 
-export default function MadeiraGreeting({ locale }: { locale: Locale }) {
-  const { lines, pause, play } = madeiraGreeting[locale];
-  const outline = drawMadeiraGreeting(locale);
-  const label = lines.join(' ');
-  const id = useId();
-  const shapeId = `${id}-shape`;
-  const clipId = `${id}-clip`;
-  const edgeId = `${id}-edge`;
-  const edge = `url(#${edgeId})`;
+const VARIANTS = [
+  {
+    layout: 'stacked' as const,
+    className: styles.artMobile,
+    viewBox: '-40 -20 1280 616',
+    clipTransform: 'scale(.00083333333333 .00178571428571)',
+  },
+  {
+    layout: 'inline' as const,
+    className: styles.artDesktop,
+    viewBox: '-40 -20 2480 376',
+    clipTransform: 'scale(.00041666666667 .003125)',
+  },
+];
+
+function GreetingVideo({ paused, onPlayed }: { paused: boolean; onPlayed: () => void }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [paused, setPaused] = useState(false);
-  const [hasPlayed, setHasPlayed] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -52,30 +57,62 @@ export default function MadeiraGreeting({ locale }: { locale: Locale }) {
   }, [paused]);
 
   return (
+    <video
+      ref={videoRef}
+      muted
+      playsInline
+      loop
+      preload="none"
+      poster="/hello-madeira/poster.webp"
+      onPlaying={onPlayed}
+    />
+  );
+}
+
+export default function MadeiraGreeting({ locale }: { locale: Locale }) {
+  const { lines, pause, play } = madeiraGreeting[locale];
+  const label = lines.join(' ');
+  const id = useId();
+  const [paused, setPaused] = useState(false);
+  const [hasPlayed, setHasPlayed] = useState(false);
+
+  return (
     <div className={styles.banner}>
-      <div className={styles.art} role="img" aria-label={label}>
-        <svg className={styles.outline} aria-hidden="true" viewBox="-40 -20 1280 616">
-          <defs>
-            <path id={shapeId} fillRule="evenodd" d={outline} />
-            <clipPath id={clipId} clipPathUnits="objectBoundingBox">
-              <path clipRule="evenodd" transform="scale(.00083333333333 .00178571428571)" d={outline} />
-            </clipPath>
-            <linearGradient id={edgeId} x2="0" y2="1">
-              <stop stopColor="#ffffff" />
-              <stop offset=".48" stopColor="#ffbf9b" />
-              <stop offset="1" stopColor="#ff806d" />
-            </linearGradient>
-          </defs>
-          <g strokeLinejoin="round" fill="#0a1c2a">
-            <use href={`#${shapeId}`} stroke="#0a1c2a" strokeWidth="31" y="13" />
-            <use href={`#${shapeId}`} stroke={edge} strokeWidth="17" y="12" />
-            <use href={`#${shapeId}`} stroke="#0a1c2a" strokeWidth="19" />
-            <use href={`#${shapeId}`} stroke="#ffffff" strokeWidth="7" />
-          </g>
-        </svg>
-        <div className={styles.footage} style={{ clipPath: `url("#${clipId}")` }} aria-hidden="true">
-          <video ref={videoRef} muted playsInline loop preload="none" poster="/hello-madeira/poster.webp" onPlaying={() => setHasPlayed(true)} />
-        </div>
+      <div role="img" aria-label={label}>
+        {VARIANTS.map(variant => {
+          const outline = drawMadeiraGreeting(locale, variant.layout);
+          const shapeId = `${id}-${variant.layout}-shape`;
+          const clipId = `${id}-${variant.layout}-clip`;
+          const edgeId = `${id}-${variant.layout}-edge`;
+          const edge = `url(#${edgeId})`;
+
+          return (
+            <div key={variant.layout} className={`${styles.art} ${variant.className}`} aria-hidden="true">
+              <svg className={styles.outline} viewBox={variant.viewBox}>
+                <defs>
+                  <path id={shapeId} fillRule="evenodd" d={outline} />
+                  <clipPath id={clipId} clipPathUnits="objectBoundingBox">
+                    <path clipRule="evenodd" transform={variant.clipTransform} d={outline} />
+                  </clipPath>
+                  <linearGradient id={edgeId} x2="0" y2="1">
+                    <stop stopColor="#ffffff" />
+                    <stop offset=".48" stopColor="#ffbf9b" />
+                    <stop offset="1" stopColor="#ff806d" />
+                  </linearGradient>
+                </defs>
+                <g strokeLinejoin="round" fill="#0a1c2a">
+                  <use href={`#${shapeId}`} stroke="#0a1c2a" strokeWidth="31" y="13" />
+                  <use href={`#${shapeId}`} stroke={edge} strokeWidth="17" y="12" />
+                  <use href={`#${shapeId}`} stroke="#0a1c2a" strokeWidth="19" />
+                  <use href={`#${shapeId}`} stroke="#ffffff" strokeWidth="7" />
+                </g>
+              </svg>
+              <div className={styles.footage} style={{ clipPath: `url("#${clipId}")` }}>
+                <GreetingVideo paused={paused} onPlayed={() => setHasPlayed(true)} />
+              </div>
+            </div>
+          );
+        })}
       </div>
       {hasPlayed && (
         <button
