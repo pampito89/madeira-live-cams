@@ -1,10 +1,12 @@
 import { useNavigationMemory } from '../lib/useNavigationMemory';
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
+import Script from 'next/script';
 import { useRouter } from 'next/router';
 import { defaultLocale, isSupportedLocale, localePath } from '../lib/i18n/config';
 import { defaultPageLocale, indexableLocales, isPrivateOrUtilityPath } from '../lib/i18n/coverage';
 import { TranslationProvider } from '../lib/i18n/TranslationProvider';
+import { PLAUSIBLE_DOMAIN, PLAUSIBLE_SCRIPT_URL, UMAMI_SCRIPT_URL, UMAMI_WEBSITE_ID } from '../lib/analytics';
 import '../styles/globals.css';
 const SITE_URL = 'https://madeiralivecams.com';
 const DEFAULT_OG_IMAGE = `${SITE_URL}/images/pico-radar-desktop.png`;
@@ -59,6 +61,22 @@ export default function App({ Component, pageProps }: AppProps) {
       <meta key="twitter:image" name="twitter:image" content={DEFAULT_OG_IMAGE}/>
       {trailBreadcrumbs && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(trailBreadcrumbs).replace(/</g, '\\u003c') }}/>}
     </Head>
+    {PLAUSIBLE_DOMAIN && (
+      <Script
+        defer
+        data-domain={PLAUSIBLE_DOMAIN}
+        src={PLAUSIBLE_SCRIPT_URL}
+        strategy="afterInteractive"
+      />
+    )}
+    {UMAMI_WEBSITE_ID && (
+      <Script
+        defer
+        data-website-id={UMAMI_WEBSITE_ID}
+        src={UMAMI_SCRIPT_URL}
+        strategy="afterInteractive"
+      />
+    )}
     <Component {...pageProps}/>
   </TranslationProvider>;
 }

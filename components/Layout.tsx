@@ -7,6 +7,7 @@ import { layoutText } from '../lib/i18n/layoutText';
 import LanguageSwitcher from './LanguageSwitcher';
 import HistoryNavigation from './HistoryNavigation';
 import GuidePromoBanner from './GuidePromoBanner';
+import SiteFooter from './SiteFooter';
 
 type BeforeInstallPromptEvent = Event & {
     prompt: () => Promise<void>;
@@ -155,10 +156,7 @@ const Layout: React.FC<{
         ? <div className="min-w-0 w-full flex-1 bg-canvas">{localize(children)}</div>
         : <main className="min-w-0 w-full flex-1 bg-canvas">{localize(children)}</main>}
     <GuidePromoBanner />
-    <footer className="border-t border-hairline bg-canvas"><div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-inkSubtle">
-      <p>{localize(text.webcamNotice)}</p><p>{localize(text.weatherNotice)}</p>
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1"><span>© {new Date().getFullYear()} Madeira Live Cams.</span><span aria-hidden="true">·</span><Link href="/privacy" locale={translationLanguage} className="font-medium text-inkMuted transition hover:text-ink hover:underline">{localize(text.privacy)}</Link></div>
-    </div></footer>
+    <SiteFooter />
   </div>;
 };
 export default Layout;
