@@ -17,12 +17,15 @@ function load(file, dependencies = {}) {
 const { supportedLocales } = load('i18n/config.ts');
 const { madeiraGreeting } = load('i18n/madeiraGreeting.ts');
 
-test('every locale has a non-empty unique trip planner slogan', () => {
-  const slogans = new Set();
+test('every locale has a concise SEO H1 and all five quick-jump utility labels', () => {
+  const headings = new Set();
   for (const locale of supportedLocales) {
-    const slogan = madeiraGreeting[locale]?.slogan?.trim();
-    assert.ok(slogan && slogan.length > 10, locale);
-    slogans.add(slogan);
+    const entry = madeiraGreeting[locale];
+    for (const key of ['h1', 'cams', 'map', 'packing', 'airport', 'trails']) {
+      assert.ok(entry?.[key]?.trim().length > 0, `${locale}:${key}`);
+    }
+    assert.ok(entry.h1.length <= 42, `${locale}:h1 too long`);
+    headings.add(entry.h1);
   }
-  assert.equal(slogans.size, supportedLocales.length);
+  assert.equal(headings.size, supportedLocales.length);
 });

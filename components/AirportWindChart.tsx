@@ -210,7 +210,7 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
   const yTicks = [0, 30, 45, 60].concat(yMax >= 80 ? [80] : []);
 
   return (
-    <section className="space-y-3.5">
+    <section id="airport-wind" className="scroll-mt-20 space-y-3.5">
       {/* Header + View Switcher */}
       <div className="flex flex-col justify-between gap-2.5 sm:flex-row sm:items-center">
         <div>

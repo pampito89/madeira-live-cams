@@ -1,11 +1,18 @@
 import type { Locale } from './config';
 
-export const madeiraGreeting: Record<Locale, { slogan: string }> = {
-  en: { slogan: 'Hi, I’m your Madeira trip planner' },
-  pt: { slogan: 'Olá, sou o teu planeador de viagem na Madeira' },
-  de: { slogan: 'Hallo, ich bin dein Madeira-Reiseplaner' },
-  fr: { slogan: 'Salut, je suis ton planificateur de voyage à Madère' },
-  es: { slogan: 'Hola, soy tu planificador de viaje en Madeira' },
-  pl: { slogan: 'Cześć, jestem Twoim planerem podróży po Maderze' },
-  uk: { slogan: 'Привіт, я твій планувальник подорожі на Мадейрі' },
+export const madeiraGreeting: Record<Locale, {
+  h1: string;
+  cams: string;
+  map: string;
+  packing: string;
+  airport: string;
+  trails: string;
+}> = {
+  en: { h1: 'Madeira Live: Webcams & Weather', cams: 'Live Webcams', map: '7-day Sun Map', packing: 'Packing', airport: 'FNC Wind', trails: 'Trails' },
+  pt: { h1: 'Madeira ao Vivo: Webcams e Tempo', cams: 'Webcams ao Vivo', map: 'Mapa de Sol 7d', packing: 'O que levar', airport: 'Vento FNC', trails: 'Trilhos' },
+  de: { h1: 'Madeira Live: Webcams & Wetter', cams: 'Live-Webcams', map: '7-Tage-Karte', packing: 'Packliste', airport: 'FNC-Wind', trails: 'Wanderwege' },
+  fr: { h1: 'Madère en Direct : Webcams & Météo', cams: 'Webcams en Direct', map: 'Carte Soleil 7j', packing: 'Valise', airport: 'Vent FNC', trails: 'Sentiers' },
+  es: { h1: 'Madeira en Vivo: Webcams y Tiempo', cams: 'Webcams en Vivo', map: 'Mapa de Sol 7d', packing: 'Maleta', airport: 'Viento FNC', trails: 'Senderos' },
+  pl: { h1: 'Madera na Żywo: Kamery i Pogoda', cams: 'Kamery na Żywo', map: 'Mapa Słońca 7d', packing: 'Pakowanie', airport: 'Wiatr FNC', trails: 'Szlaki' },
+  uk: { h1: 'Мадейра наживо: камери й погода', cams: 'Живі вебкамери', map: 'Карта сонця 7д', packing: 'Що взяти', airport: 'Вітер FNC', trails: 'Стежки' },
 };
