@@ -4,6 +4,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import type { GetStaticProps } from 'next';
 import Layout from '../components/Layout';
+import HeroBackgroundVideo from '../components/HeroBackgroundVideo';
 import AirportWindChart from '../components/AirportWindChart';
 import PopularTrailsLoadChart from '../components/PopularTrailsLoadChart';
 import PackingGuide from '../components/PackingGuide';
@@ -128,9 +129,10 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(geoSchema).replace(/</g, '\\u003c') }} />
       </Head>
 
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 pb-5 pt-4 sm:gap-10 sm:px-6 sm:pb-8 sm:pt-6 lg:px-8">
-        {/* BLOCK 1: MADEIRA TODAY HERO (open on canvas, no outer card container) */}
-        <section className="space-y-4 sm:space-y-5">
+      {/* BLOCK 1: MADEIRA TODAY HERO (full-bleed background video, open on canvas) */}
+      <section className="relative overflow-hidden">
+        <HeroBackgroundVideo />
+        <div className="relative z-10 mx-auto max-w-6xl space-y-4 px-4 pb-6 pt-5 sm:space-y-5 sm:px-6 sm:pb-8 sm:pt-8 lg:px-8">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-statusOk/40 bg-statusOk/15 px-2.5 py-0.5 text-[11px] font-medium text-[#6ee787] backdrop-blur-sm">
@@ -158,28 +160,28 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
               </Link>
               <a
                 href="#weather-map"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-hairlineStrong bg-surface2 px-3 py-2 text-xs font-medium text-inkMuted transition hover:border-accent/60 hover:text-ink sm:text-sm"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-hairlineStrong bg-surface2/85 px-3 py-2 text-xs font-medium text-inkMuted backdrop-blur-sm transition hover:border-accent/60 hover:text-ink sm:text-sm"
               >
                 <span aria-hidden="true">☀️</span>
                 <span>{madeiraGreeting[siteLocale].map}</span>
               </a>
               <a
                 href="#packing"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-hairlineStrong bg-surface2 px-3 py-2 text-xs font-medium text-inkMuted transition hover:border-accent/60 hover:text-ink sm:text-sm"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-hairlineStrong bg-surface2/85 px-3 py-2 text-xs font-medium text-inkMuted backdrop-blur-sm transition hover:border-accent/60 hover:text-ink sm:text-sm"
               >
                 <span aria-hidden="true">🎒</span>
                 <span>{madeiraGreeting[siteLocale].packing}</span>
               </a>
               <a
                 href="#airport-wind"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-hairlineStrong bg-surface2 px-3 py-2 text-xs font-medium text-inkMuted transition hover:border-accent/60 hover:text-ink sm:text-sm"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-hairlineStrong bg-surface2/85 px-3 py-2 text-xs font-medium text-inkMuted backdrop-blur-sm transition hover:border-accent/60 hover:text-ink sm:text-sm"
               >
                 <span aria-hidden="true">✈️</span>
                 <span>{madeiraGreeting[siteLocale].airport}</span>
               </a>
               <a
                 href="#trails-load"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-hairlineStrong bg-surface2 px-3 py-2 text-xs font-medium text-inkMuted transition hover:border-accent/60 hover:text-ink sm:text-sm"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-hairlineStrong bg-surface2/85 px-3 py-2 text-xs font-medium text-inkMuted backdrop-blur-sm transition hover:border-accent/60 hover:text-ink sm:text-sm"
               >
                 <span aria-hidden="true">🥾</span>
                 <span>{madeiraGreeting[siteLocale].trails}</span>
@@ -188,26 +190,26 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
           </div>
 
           {/* 4 Live Telemetry Cards (2 per row on mobile, 4 per row on desktop) */}
-          <div className="relative z-10 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
-            <div className="rounded-xl border border-hairline bg-surface1/90 p-3 sm:p-4 backdrop-blur-md">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+            <div className="rounded-xl border border-hairline bg-surface1/85 p-3 sm:p-4 backdrop-blur-md">
               <div className="text-[11px] sm:text-xs text-inkSubtle truncate">{ui.hero.airFunchal}</div>
               <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">{coastTemp}</div>
               <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted truncate">58 {ui.m} · {wind(data.coast.windKmh)}</div>
             </div>
 
-            <div className="rounded-xl border border-hairline bg-surface1/90 p-3 sm:p-4 backdrop-blur-md">
+            <div className="rounded-xl border border-hairline bg-surface1/85 p-3 sm:p-4 backdrop-blur-md">
               <div className="text-[11px] sm:text-xs text-inkSubtle truncate">{ui.hero.oceanWater}</div>
               <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">{waterTemp}</div>
               <div className="mt-0.5 text-[11px] sm:text-xs text-[#6ee787] truncate">{waterFeelsText}</div>
             </div>
 
-            <div className="rounded-xl border border-hairline bg-surface1/90 p-3 sm:p-4 backdrop-blur-md">
+            <div className="rounded-xl border border-hairline bg-surface1/85 p-3 sm:p-4 backdrop-blur-md">
               <div className="text-[11px] sm:text-xs text-inkSubtle truncate">{ui.hero.mountainsPico}</div>
               <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-ink">{mountainTemp}</div>
               <div className="mt-0.5 text-[11px] sm:text-xs text-inkMuted truncate">1818 {ui.m} · {wind(data.mountains.windKmh)}</div>
             </div>
 
-            <div className="rounded-xl border border-hairline bg-surface1/90 p-3 sm:p-4 backdrop-blur-md">
+            <div className="rounded-xl border border-hairline bg-surface1/85 p-3 sm:p-4 backdrop-blur-md">
               <div className="text-[11px] sm:text-xs text-inkSubtle">{ui.hero.rainWindow}, {ui.mm}</div>
               <dl className="mt-1.5 grid grid-cols-2 gap-x-2 gap-y-1 sm:gap-x-3">
                 {(['north', 'east', 'south', 'mountains'] as const).map(region => (
@@ -219,8 +221,10 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
               </dl>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 pb-5 pt-4 sm:gap-10 sm:px-6 sm:pb-8 sm:pt-6 lg:px-8">
         <HomeWeatherMap locale={siteLocale} />
 
         <PackingGuide locale={siteLocale} packing={data.packing} />
