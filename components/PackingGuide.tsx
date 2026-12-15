@@ -15,6 +15,17 @@ export default function PackingGuide({ locale, packing }: { locale: Locale; pack
   const uv = packing?.uv;
   const water = packing?.water;
   const waves = packing?.waves;
+  const regionStats = Object.values(packing?.regions ?? {}).filter((r): r is NonNullable<typeof r> => r != null);
+  const maxRainMm = regionStats.length ? Math.max(...regionStats.map(r => r.mm)) : 0;
+  const maxWetDays = regionStats.length ? Math.max(...regionStats.map(r => r.wetDays)) : 0;
+  const rainDetails = maxRainMm > 0
+    ? [
+        copy.rainForecast(`${number.format(maxRainMm)} ${ui.mm}`),
+        ...(maxWetDays > 0 ? [copy.rainDays(maxWetDays)] : []),
+      ]
+    : packing?.rainWarning
+      ? [copy.rainAlert]
+      : [];
   const items = [
     {
       key: 'footwear',
@@ -26,7 +37,7 @@ export default function PackingGuide({ locale, packing }: { locale: Locale; pack
       key: 'jacket',
       icon: '🌧️',
       title: ui.packing.rainJacketTitle,
-      details: [copy.rainTip],
+      details: rainDetails,
     }] : []),
     ...(packing?.warm ? [{
       key: 'warm',

@@ -105,9 +105,13 @@ test('all locales show layering and practical packing advice without repeated al
     const html = render(packingGuide(forecast(),[{place:'Pico do Areeiro',end:new Date(now).toISOString(),hours:24,mm:0.8}],{},true,true));
     assert.ok(html.includes(copy.layering) && html.includes(copy.shoesWhy), locale);
     assert.doesNotMatch(html, /<table|<dl|Pico do Areeiro|packing-forecast-title|Santana|24\/168/);
-    assert.ok(html.includes(copy.rainTip), locale);
+    assert.ok(html.includes(copy.rainAlert), locale);
     assert.doesNotMatch(html, /IPMA|Гамаші/);
-    assert.ok(!render(packingGuide(forecast())).includes(copy.rainTip), locale);
+    assert.ok(!render(packingGuide(forecast())).includes(copy.rainAlert), locale);
+    const rainyRows = forecast();
+    rainyRows[0].row.daily.precipitation_sum = [6, 4, 0, 0, 0, 0, 0];
+    const rainyHtml = render(packingGuide(rainyRows));
+    assert.ok(rainyHtml.includes(copy.rainDays(2)), locale);
     assert.doesNotMatch(html,/NaN|undefined|null°C/);
     const unavailable = render(packingGuide());
     assert.doesNotMatch(unavailable,/0 mm|0 мм|NaN|undefined|<table/);
