@@ -172,11 +172,11 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
 
             <div className="rounded-xl border border-hairline bg-surface1/90 p-3 sm:p-4 backdrop-blur-md">
               <div className="text-[11px] sm:text-xs text-inkSubtle">{ui.hero.rainWindow}, {ui.mm}</div>
-              <dl className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1">
+              <dl className="mt-1.5 grid grid-cols-2 gap-x-2 gap-y-1 sm:gap-x-3">
                 {(['north', 'east', 'south', 'mountains'] as const).map(region => (
-                  <div key={region} className="flex flex-wrap items-baseline justify-between gap-x-1">
-                    <dt className="text-[11px] leading-4 text-inkMuted sm:text-xs">{ui.hero.rainRegions[region]}</dt>
-                    <dd className="font-mono text-sm font-semibold tabular-nums text-ink">{rainText(data.islandRain?.[region] ?? null)}</dd>
+                  <div key={region} className="flex flex-nowrap items-baseline justify-between gap-x-1">
+                    <dt className="whitespace-nowrap text-[11px] leading-4 text-inkMuted sm:text-xs">{ui.hero.rainRegions[region]}</dt>
+                    <dd className="whitespace-nowrap font-mono text-sm font-semibold tabular-nums text-ink">{rainText(data.islandRain?.[region] ?? null)}</dd>
                   </div>
                 ))}
               </dl>

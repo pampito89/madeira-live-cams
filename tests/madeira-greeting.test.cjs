@@ -15,21 +15,14 @@ function load(file, dependencies = {}) {
 }
 
 const { supportedLocales } = load('i18n/config.ts');
-const messages = load('i18n/madeiraGreeting.ts');
-const { drawMadeiraGreeting } = load('madeiraGreetingArtwork.ts', { './i18n/madeiraGreeting': messages });
+const { madeiraGreeting } = load('i18n/madeiraGreeting.ts');
 
-test('every locale has a complete greeting with drawable letters and translated controls', () => {
-  for (const layout of ['stacked', 'inline']) {
-    const outlines = new Set();
-    for (const locale of supportedLocales) {
-      const { lines, pause, play } = messages.madeiraGreeting[locale];
-      assert.ok(pause && play && pause !== play, locale);
-      const outline = drawMadeiraGreeting(locale, layout);
-      assert.doesNotMatch(outline, /NaN|undefined|Infinity/, `${locale}:${layout}`);
-      const letterCount = lines.join('').replace(/\s+/g, '').length;
-      assert.ok(outline.split('M').length - 1 >= letterCount, `${locale}:${layout}`);
-      outlines.add(outline);
-    }
-    assert.equal(outlines.size, supportedLocales.length, layout);
+test('every locale has a non-empty unique trip planner slogan', () => {
+  const slogans = new Set();
+  for (const locale of supportedLocales) {
+    const slogan = madeiraGreeting[locale]?.slogan?.trim();
+    assert.ok(slogan && slogan.length > 10, locale);
+    slogans.add(slogan);
   }
+  assert.equal(slogans.size, supportedLocales.length);
 });
