@@ -131,7 +131,7 @@ export const cameras: Camera[] = [
     {
         id: 'machico-beach', name: { en: 'Machico Beach', uk: 'Пляж Машіку' },
         region: { en: 'East Coast', uk: 'Східне узбережжя' }, category: ['Beaches', 'East Coast'],
-        latitude: 32.7224, longitude: -16.7648, sourceUrl: 'https://www.youtube.com/watch?v=deKoS3UnrcA', youtubeId: 'deKoS3UnrcA',
+        latitude: 32.7224, longitude: -16.7648, sourceUrl: 'https://www.youtube.com/watch?v=deKoS3UnrcA', youtubeId: 'hJSiBhNURgE',
     },
     {
         id: 'santo-da-serra-golf', name: { en: 'Santo da Serra Golf Club', uk: 'Гольф-клуб Санту-да-Серра' },
