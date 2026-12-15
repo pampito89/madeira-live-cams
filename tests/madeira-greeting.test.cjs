@@ -15,21 +15,17 @@ function load(file, dependencies = {}) {
 }
 
 const { supportedLocales } = load('i18n/config.ts');
-const messages = load('i18n/madeiraGreeting.ts');
-const { drawMadeiraGreeting } = load('madeiraGreetingArtwork.ts', { './i18n/madeiraGreeting': messages });
+const { madeiraGreeting } = load('i18n/madeiraGreeting.ts');
 
-test('every locale has a complete greeting with drawable letters and translated controls', () => {
-  for (const layout of ['stacked', 'inline']) {
-    const outlines = new Set();
-    for (const locale of supportedLocales) {
-      const { lines, pause, play } = messages.madeiraGreeting[locale];
-      assert.ok(pause && play && pause !== play, locale);
-      const outline = drawMadeiraGreeting(locale, layout);
-      assert.doesNotMatch(outline, /NaN|undefined|Infinity/, `${locale}:${layout}`);
-      const letterCount = lines.join('').replace(/\s+/g, '').length;
-      assert.ok(outline.split('M').length - 1 >= letterCount, `${locale}:${layout}`);
-      outlines.add(outline);
+test('every locale has a concise SEO H1 and all five quick-jump utility labels', () => {
+  const headings = new Set();
+  for (const locale of supportedLocales) {
+    const entry = madeiraGreeting[locale];
+    for (const key of ['h1', 'cams', 'map', 'packing', 'airport', 'trails']) {
+      assert.ok(entry?.[key]?.trim().length > 0, `${locale}:${key}`);
     }
-    assert.equal(outlines.size, supportedLocales.length, layout);
+    assert.ok(entry.h1.length <= 42, `${locale}:h1 too long`);
+    headings.add(entry.h1);
   }
+  assert.equal(headings.size, supportedLocales.length);
 });

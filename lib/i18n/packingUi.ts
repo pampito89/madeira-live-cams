@@ -2,7 +2,9 @@ import type { Locale } from './config';
 
 type PackingUi = {
   layering: string;
-  rainTip: string;
+  rainForecast: (mm: string) => string;
+  rainDays: (days: number) => string;
+  rainAlert: string;
   feelsLow: (value: string) => string;
   windMax: (value: string) => string;
   warmTitle: string;
@@ -13,12 +15,12 @@ type PackingUi = {
   waves: (value: string) => string;
 };
 
-// IPMA Funchal 1991–2020, days with >= 1 mm. Dec–Feb 20.3, Jun–Aug 1.7.
-// https://www.ipma.pt/opencms/bin/file.data/climate-normal/cn_91-20_FUNCHAL.pdf
 export const packingUi: Record<Locale, PackingUi> = {
   en: {
     layering: 'Dress in layers on Madeira. Even when it’s warm and sunny by the ocean, higher levadas and peaks can be much cooler.',
-    rainTip: 'Funchal averages 20 rainy days in winter and just 2 in summer.',
+    rainForecast: mm => `Island (7 days) · up to ${mm}`,
+    rainDays: days => (days === 1 ? '1 rainy day' : `${days} rainy days`),
+    rainAlert: 'Active rain warning for Madeira',
     feelsLow: value => `Pico do Arieiro · feels as low as ${value}`,
     windMax: value => `Wind up to ${value}`,
     warmTitle: 'Warm layers for the mountains',
@@ -30,7 +32,9 @@ export const packingUi: Record<Locale, PackingUi> = {
   },
   pt: {
     layering: 'Na Madeira, vista-se por camadas. Mesmo com sol e calor junto ao mar, pode estar bem mais fresco nas levadas de altitude e nos picos.',
-    rainTip: 'No Funchal, há em média 20 dias de chuva no inverno e apenas 2 no verão.',
+    rainForecast: mm => `Ilha (7 dias) · até ${mm}`,
+    rainDays: days => (days === 1 ? '1 dia de chuva' : `${days} dias de chuva`),
+    rainAlert: 'Aviso de chuva ativo na Madeira',
     feelsLow: value => `Pico do Arieiro · sensação térmica até ${value}`,
     windMax: value => `Vento até ${value}`,
     warmTitle: 'Roupa quente para a montanha',
@@ -42,7 +46,9 @@ export const packingUi: Record<Locale, PackingUi> = {
   },
   de: {
     layering: 'Auf Madeira lohnt sich der Zwiebellook. Auch wenn es am Meer warm und sonnig ist, kann es an höher gelegenen Levadas und auf den Gipfeln deutlich kühler sein.',
-    rainTip: 'In Funchal gibt es im Schnitt 20 Regentage im Winter und nur 2 im Sommer.',
+    rainForecast: mm => `Insel (7 Tage) · bis ${mm}`,
+    rainDays: days => (days === 1 ? '1 Regentag' : `${days} Regentage`),
+    rainAlert: 'Aktive Regenwarnung für Madeira',
     feelsLow: value => `Pico do Arieiro · gefühlt bis zu ${value}`,
     windMax: value => `Wind bis ${value}`,
     warmTitle: 'Warme Kleidung für die Berge',
@@ -54,7 +60,9 @@ export const packingUi: Record<Locale, PackingUi> = {
   },
   fr: {
     layering: 'À Madère, superposez les couches. Même par beau temps en bord de mer, il peut faire bien plus frais sur les levadas en altitude et les sommets.',
-    rainTip: 'À Funchal, il pleut en moyenne 20 jours en hiver et seulement 2 en été.',
+    rainForecast: mm => `Île (7 jours) · jusqu’à ${mm}`,
+    rainDays: days => (days === 1 ? '1 jour de pluie' : `${days} jours de pluie`),
+    rainAlert: 'Alerte pluie active à Madère',
     feelsLow: value => `Pico do Arieiro · ressenti minimum ${value}`,
     windMax: value => `Vent jusqu’à ${value}`,
     warmTitle: 'Vêtements chauds pour la montagne',
@@ -66,7 +74,9 @@ export const packingUi: Record<Locale, PackingUi> = {
   },
   es: {
     layering: 'En Madeira, vístete por capas. Aunque haga sol y calor junto al mar, puede refrescar mucho en las levadas de altura y las cumbres.',
-    rainTip: 'En Funchal hay una media de 20 días de lluvia en invierno y solo 2 en verano.',
+    rainForecast: mm => `Isla (7 días) · hasta ${mm}`,
+    rainDays: days => (days === 1 ? '1 día de lluvia' : `${days} días de lluvia`),
+    rainAlert: 'Aviso de lluvia activo en Madeira',
     feelsLow: value => `Pico do Arieiro · sensación térmica mínima de ${value}`,
     windMax: value => `Viento de hasta ${value}`,
     warmTitle: 'Ropa de abrigo para la montaña',
@@ -78,7 +88,9 @@ export const packingUi: Record<Locale, PackingUi> = {
   },
   pl: {
     layering: 'Na Maderze ubieraj się warstwowo. Nawet gdy nad oceanem jest ciepło i słonecznie, przy wyżej położonych lewadach i na szczytach bywa znacznie chłodniej.',
-    rainTip: 'W Funchal zimą jest średnio 20 deszczowych dni, a latem tylko 2.',
+    rainForecast: mm => `Wyspa (7 dni) · do ${mm}`,
+    rainDays: days => (days === 1 ? '1 dzień z deszczem' : `${days} dni z deszczem`),
+    rainAlert: 'Aktywne ostrzeżenie przed opadami na Maderze',
     feelsLow: value => `Pico do Arieiro · odczuwalna do ${value}`,
     windMax: value => `Wiatr do ${value}`,
     warmTitle: 'Ciepła odzież w góry',
@@ -90,7 +102,9 @@ export const packingUi: Record<Locale, PackingUi> = {
   },
   uk: {
     layering: 'На Мадейрі працює правило шарів. Біля океану може бути тепло й сонячно, а на високогірних левадах і вершинах — значно прохолодніше.',
-    rainTip: 'У Фуншалі взимку в середньому 20 дощових днів, а влітку — лише 2.',
+    rainForecast: mm => `Острів (7 днів) · до ${mm}`,
+    rainDays: days => (days === 1 ? '1 дощовий день' : days >= 2 && days <= 4 ? `${days} дощові дні` : `${days} дощових днів`),
+    rainAlert: 'Діє попередження про опади на Мадейрі',
     feelsLow: value => `Піку-ду-Аріейру · за відчуттями до ${value}`,
     windMax: value => `Вітер до ${value}`,
     warmTitle: 'Теплий одяг для гір',

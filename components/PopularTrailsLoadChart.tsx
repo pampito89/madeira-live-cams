@@ -129,7 +129,7 @@ export default function PopularTrailsLoadChart({ siteLocale, linkLocale, initial
   }, []);
 
   return (
-    <section className="space-y-3.5" aria-labelledby="popular-trails-load-title">
+    <section id="trails-load" className="scroll-mt-20 space-y-3.5" aria-labelledby="popular-trails-load-title">
       {/* Header */}
       <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
         <div>

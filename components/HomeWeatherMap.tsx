@@ -6,7 +6,7 @@ import points from '../lib/mapPoints.json';
 export default function HomeWeatherMap({ locale }: { locale: Locale }) {
   const copy = weatherCopy[locale];
   return (
-    <section aria-labelledby="sunny-map-title" className="space-y-3">
+    <section id="weather-map" aria-labelledby="sunny-map-title" className="scroll-mt-20 space-y-3">
       <h2 id="sunny-map-title" className="text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">
         {copy.title}
       </h2>

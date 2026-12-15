@@ -1,15 +1,18 @@
 import type { Locale } from './config';
 
 export const madeiraGreeting: Record<Locale, {
-  lines: readonly [greeting: string, island: string];
-  pause: string;
-  play: string;
+  h1: string;
+  cams: string;
+  map: string;
+  packing: string;
+  airport: string;
+  trails: string;
 }> = {
-  en: { lines: ['Welcome to', 'Paradise'], pause: 'Pause greeting animation', play: 'Play greeting animation' },
-  pt: { lines: ['Bem-vindo ao', 'Paraíso'], pause: 'Pausar a animação de boas-vindas', play: 'Reproduzir a animação de boas-vindas' },
-  de: { lines: ['Willkommen im', 'Paradies'], pause: 'Begrüßungsanimation pausieren', play: 'Begrüßungsanimation abspielen' },
-  fr: { lines: ['Bienvenue au', 'Paradis'], pause: 'Mettre en pause l’animation d’accueil', play: 'Lire l’animation d’accueil' },
-  es: { lines: ['Bienvenido al', 'Paraíso'], pause: 'Pausar la animación de bienvenida', play: 'Reproducir la animación de bienvenida' },
-  pl: { lines: ['Witamy w', 'Raju'], pause: 'Wstrzymaj animację powitalną', play: 'Odtwórz animację powitalną' },
-  uk: { lines: ['Ласкаво просимо', 'до Раю'], pause: 'Призупинити вітальну анімацію', play: 'Відтворити вітальну анімацію' },
+  en: { h1: 'Madeira Live: Webcams & Weather', cams: 'Live Webcams', map: '7-day Sun Map', packing: 'Packing', airport: 'FNC Wind', trails: 'Trails' },
+  pt: { h1: 'Madeira ao Vivo: Webcams e Tempo', cams: 'Webcams ao Vivo', map: 'Mapa de Sol 7d', packing: 'O que levar', airport: 'Vento FNC', trails: 'Trilhos' },
+  de: { h1: 'Madeira Live: Webcams & Wetter', cams: 'Live-Webcams', map: '7-Tage-Karte', packing: 'Packliste', airport: 'FNC-Wind', trails: 'Wanderwege' },
+  fr: { h1: 'Madère en Direct : Webcams & Météo', cams: 'Webcams en Direct', map: 'Carte Soleil 7j', packing: 'Valise', airport: 'Vent FNC', trails: 'Sentiers' },
+  es: { h1: 'Madeira en Vivo: Webcams y Tiempo', cams: 'Webcams en Vivo', map: 'Mapa de Sol 7d', packing: 'Maleta', airport: 'Viento FNC', trails: 'Senderos' },
+  pl: { h1: 'Madera na Żywo: Kamery i Pogoda', cams: 'Kamery na Żywo', map: 'Mapa Słońca 7d', packing: 'Pakowanie', airport: 'Wiatr FNC', trails: 'Szlaki' },
+  uk: { h1: 'Мадейра наживо: камери й погода', cams: 'Живі вебкамери', map: 'Карта сонця 7д', packing: 'Що взяти', airport: 'Вітер FNC', trails: 'Стежки' },
 };

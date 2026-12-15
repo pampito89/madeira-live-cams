@@ -1,0 +1,165 @@
+import type { Locale } from './config';
+
+export type FooterUi = {
+  tagline: string;
+  toolsHeading: string;
+  exploreHeading: string;
+  infoHeading: string;
+  home: string;
+  liveCams: string;
+  weatherMap: string;
+  trails: string;
+  tripPlan: string;
+  pico: string;
+  airport: string;
+  funchal: string;
+  carRental: string;
+  parties: string;
+  about: string;
+  privacy: string;
+  sourcesLabel: string;
+  disclaimer: string;
+};
+
+export const footerUi: Record<Locale, FooterUi> = {
+  en: {
+    tagline: 'Live Madeira webcams, microclimate weather by altitude, FNC airport wind, and trail load.',
+    toolsHeading: 'Tools',
+    exploreHeading: 'Explore Madeira',
+    infoHeading: 'Info & Legal',
+    home: 'Madeira Today',
+    liveCams: 'Live Webcams',
+    weatherMap: '7-day Weather Map',
+    trails: 'Trail Availability',
+    tripPlan: 'Trip Planner',
+    pico: 'Pico do Arieiro',
+    airport: 'Airport FNC',
+    funchal: 'Funchal',
+    carRental: 'Car Rental',
+    parties: 'Parties & Events',
+    about: 'About',
+    privacy: 'Privacy Policy',
+    sourcesLabel: 'Data sources',
+    disclaimer: 'Informational only — not an official aviation or IPMA weather bulletin.',
+  },
+  uk: {
+    tagline: 'Живі вебкамери Мадейри, погода по висотах, вітер в аеропорту FNC та завантаженість стежок.',
+    toolsHeading: 'Інструменти',
+    exploreHeading: 'Локації та гід',
+    infoHeading: 'Інформація',
+    home: 'Мадейра сьогодні',
+    liveCams: 'Живі вебкамери',
+    weatherMap: 'Карта погоди 7д',
+    trails: 'Завантаженість стежок',
+    tripPlan: 'Планувальник поїздки',
+    pico: 'Піку-ду-Аріейру',
+    airport: 'Аеропорт FNC',
+    funchal: 'Фуншал',
+    carRental: 'Оренда авто',
+    parties: 'Події та вечірки',
+    about: 'Про проєкт',
+    privacy: 'Політика конфіденційності',
+    sourcesLabel: 'Джерела даних',
+    disclaimer: 'Інформаційний сервіс — не є офіційним авіаційним чи метеорологічним бюлетенем IPMA.',
+  },
+  pt: {
+    tagline: 'Webcams ao vivo da Madeira, meteorologia por altitude, vento no aeroporto FNC e lotação dos trilhos.',
+    toolsHeading: 'Ferramentas',
+    exploreHeading: 'Explorar a Madeira',
+    infoHeading: 'Informação',
+    home: 'Madeira Hoje',
+    liveCams: 'Webcams ao Vivo',
+    weatherMap: 'Mapa do Tempo 7d',
+    trails: 'Lotação dos Trilhos',
+    tripPlan: 'Planeador de Viagem',
+    pico: 'Pico do Arieiro',
+    airport: 'Aeroporto FNC',
+    funchal: 'Funchal',
+    carRental: 'Aluguer de Carros',
+    parties: 'Festas e Eventos',
+    about: 'Sobre',
+    privacy: 'Política de Privacidade',
+    sourcesLabel: 'Fontes de dados',
+    disclaimer: 'Apenas informativo — não substitui boletins oficiais de aviação ou do IPMA.',
+  },
+  de: {
+    tagline: 'Live-Webcams auf Madeira, Höhenwetter, Wind am Flughafen FNC und Auslastung der Wanderwege.',
+    toolsHeading: 'Tools',
+    exploreHeading: 'Madeira entdecken',
+    infoHeading: 'Info & Rechtliches',
+    home: 'Madeira Heute',
+    liveCams: 'Live-Webcams',
+    weatherMap: '7-Tage-Wetterkarte',
+    trails: 'Wanderweg-Auslastung',
+    tripPlan: 'Reiseplaner',
+    pico: 'Pico do Arieiro',
+    airport: 'Flughafen FNC',
+    funchal: 'Funchal',
+    carRental: 'Mietwagen',
+    parties: 'Events & Partys',
+    about: 'Über uns',
+    privacy: 'Datenschutz',
+    sourcesLabel: 'Datenquellen',
+    disclaimer: 'Nur zu Informationszwecken — kein offizieller Luftfahrt- oder IPMA-Wetterbericht.',
+  },
+  fr: {
+    tagline: 'Webcams en direct de Madère, météo par altitude, vent à l’aéroport FNC et affluence sur les sentiers.',
+    toolsHeading: 'Outils',
+    exploreHeading: 'Explorer Madère',
+    infoHeading: 'Infos & Mentions',
+    home: 'Madère Aujourd’hui',
+    liveCams: 'Webcams en Direct',
+    weatherMap: 'Carte Météo 7j',
+    trails: 'Affluence des Sentiers',
+    tripPlan: 'Planificateur',
+    pico: 'Pico do Arieiro',
+    airport: 'Aéroport FNC',
+    funchal: 'Funchal',
+    carRental: 'Location de Voiture',
+    parties: 'Soirées & Événements',
+    about: 'À propos',
+    privacy: 'Confidentialité',
+    sourcesLabel: 'Sources de données',
+    disclaimer: 'À titre informatif uniquement — ne remplace pas un bulletin officiel aérien ou IPMA.',
+  },
+  es: {
+    tagline: 'Webcams en vivo de Madeira, tiempo por altitud, viento en el aeropuerto FNC y afluencia en senderos.',
+    toolsHeading: 'Herramientas',
+    exploreHeading: 'Explorar Madeira',
+    infoHeading: 'Información',
+    home: 'Madeira Hoy',
+    liveCams: 'Webcams en Vivo',
+    weatherMap: 'Mapa del Tiempo 7d',
+    trails: 'Afluencia en Senderos',
+    tripPlan: 'Planificador',
+    pico: 'Pico do Arieiro',
+    airport: 'Aeropuerto FNC',
+    funchal: 'Funchal',
+    carRental: 'Alquiler de Coches',
+    parties: 'Fiestas y Eventos',
+    about: 'Acerca de',
+    privacy: 'Privacidad',
+    sourcesLabel: 'Fuentes de datos',
+    disclaimer: 'Solo informativo — no es un boletín oficial de aviación ni del IPMA.',
+  },
+  pl: {
+    tagline: 'Kamery na żywo z Madery, pogoda według wysokości, wiatr na lotnisku FNC i obłożenie szlaków.',
+    toolsHeading: 'Narzędzia',
+    exploreHeading: 'Odkryj Maderę',
+    infoHeading: 'Informacje',
+    home: 'Madera Dziś',
+    liveCams: 'Kamery na Żywo',
+    weatherMap: 'Mapa Pogody 7d',
+    trails: 'Obłożenie Szlaków',
+    tripPlan: 'Planer Podróży',
+    pico: 'Pico do Arieiro',
+    airport: 'Lotnisko FNC',
+    funchal: 'Funchal',
+    carRental: 'Wynajem Aut',
+    parties: 'Imprezy i Wydarzenia',
+    about: 'O projekcie',
+    privacy: 'Polityka Prywatności',
+    sourcesLabel: 'Źródła danych',
+    disclaimer: 'Wyłącznie informacyjnie — nie stanowi oficjalnego komunikatu lotniczego ani IPMA.',
+  },
+};
