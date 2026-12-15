@@ -19,11 +19,11 @@ type WeatherCopy = {
 export const weatherCopy: Record<Locale, WeatherCopy> = {
   en: {
     title: '7-day cloud, wind & rain map',
-    intro: "Scrub through the hourly forecast to find clear skies — or check the",
+    intro: "Hourly Madeira forecast — check",
     camerasLink: "Madeira webcams",
     or: "or",
-    guideLink: "book a trip with a private guide",
-    outro: " who can plan your route around the weather.",
+    guideLink: "book a weather-smart guide",
+    outro: ".",
     layers: ['Low clouds', 'Mid clouds', 'High clouds', 'Wind', 'Rain'],
     controls: ['Now', 'Show island', 'Zoom out', 'Zoom in', 'Play or pause forecast', 'Forecast hour'],
     forecast: 'Forecast',
@@ -35,11 +35,11 @@ export const weatherCopy: Record<Locale, WeatherCopy> = {
   },
   uk: {
     title: 'Карта хмар, вітру й дощу на 7 днів',
-    intro: "Гортайте прогноз по годинах, щоб знайти ясне небо — або уточніть картинку на",
-    camerasLink: "вебкамерах Мадейри",
+    intro: "Погодинний прогноз на Мадейрі — перевірте",
+    camerasLink: "вебкамери Мадейри",
     or: "або",
-    guideLink: "замовте поїздку з гідом",
-    outro: ", який підбере маршрут під погоду.",
+    guideLink: "оберіть гіда під погоду",
+    outro: ".",
     layers: ['Низькі хмари', 'Середні хмари', 'Високі хмари', 'Вітер', 'Дощ'],
     controls: [
       'Зараз',
@@ -58,11 +58,11 @@ export const weatherCopy: Record<Locale, WeatherCopy> = {
   },
   pt: {
     title: 'Mapa de nuvens, vento e chuva (7 dias)',
-    intro: "Percorra a previsão hora a hora para encontrar céu limpo — ou confirme nas",
+    intro: "Previsão horária na Madeira — veja as",
     camerasLink: "webcams da Madeira",
     or: "ou",
-    guideLink: "reserve um passeio com um guia",
-    outro: " que adapte o itinerário à meteorologia.",
+    guideLink: "escolha um guia conforme o tempo",
+    outro: ".",
     layers: ['Nuvens baixas', 'Nuvens médias', 'Nuvens altas', 'Vento', 'Chuva'],
     controls: [
       'Agora',
@@ -81,11 +81,11 @@ export const weatherCopy: Record<Locale, WeatherCopy> = {
   },
   de: {
     title: '7-Tage-Karte für Wolken, Wind & Regen',
-    intro: "Scrolle stündlich durch die Vorhersage für freien Himmel — oder prüfe die",
+    intro: "Stündliche Madeira-Vorhersage — prüfe die",
     camerasLink: "Webcams auf Madeira",
     or: "oder",
-    guideLink: "buche eine Tour mit einem Guide",
-    outro: ", der die Route dem Wetter anpasst.",
+    guideLink: "buche einen Guide fürs beste Wetter",
+    outro: ".",
     layers: ['Tiefe Wolken', 'Mittelhohe Wolken', 'Hohe Wolken', 'Wind', 'Regen'],
     controls: [
       'Jetzt',
@@ -104,11 +104,11 @@ export const weatherCopy: Record<Locale, WeatherCopy> = {
   },
   fr: {
     title: 'Carte nuages, vent et pluie sur 7 jours',
-    intro: "Parcourez les prévisions heure par heure pour trouver le ciel dégagé — ou consultez les",
+    intro: "Prévisions horaires à Madère — consultez les",
     camerasLink: "webcams de Madère",
     or: "ou",
-    guideLink: "réservez une excursion avec un guide",
-    outro: " qui adaptera l’itinéraire à la météo.",
+    guideLink: "choisissez un guide selon la météo",
+    outro: ".",
     layers: ['Nuages bas', 'Nuages moyens', 'Nuages hauts', 'Vent', 'Pluie'],
     controls: [
       'Maintenant',
@@ -127,11 +127,11 @@ export const weatherCopy: Record<Locale, WeatherCopy> = {
   },
   es: {
     title: 'Mapa de nubes, viento y lluvia a 7 días',
-    intro: "Recorre el pronóstico hora a hora para encontrar cielos despejados — o mira las",
+    intro: "Pronóstico por horas en Madeira — mira las",
     camerasLink: "webcams de Madeira",
     or: "o",
-    guideLink: "reserva una excursión con un guía",
-    outro: " que adapte la ruta al tiempo.",
+    guideLink: "elige un guía según el tiempo",
+    outro: ".",
     layers: ['Nubes bajas', 'Nubes medias', 'Nubes altas', 'Viento', 'Lluvia'],
     controls: [
       'Ahora',
@@ -150,11 +150,11 @@ export const weatherCopy: Record<Locale, WeatherCopy> = {
   },
   pl: {
     title: '7-dniowa mapa chmur, wiatru i deszczu',
-    intro: "Przewijaj prognozę godzina po godzinie, by znaleźć czyste niebo — lub sprawdź na",
-    camerasLink: "kamerach internetowych z Madery",
+    intro: "Godzinowa prognoza dla Madery — sprawdź",
+    camerasLink: "kamery na Maderze",
     or: "lub",
-    guideLink: "zarezerwuj wycieczkę z przewodnikiem",
-    outro: ", który dopasuje trasę do pogody.",
+    guideLink: "wybierz przewodnika pod pogodę",
+    outro: ".",
     layers: ['Chmury niskie', 'Chmury średnie', 'Chmury wysokie', 'Wiatr', 'Deszcz'],
     controls: [
       'Teraz',
