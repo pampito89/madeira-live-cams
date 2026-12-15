@@ -18,8 +18,8 @@ type WeatherCopy = {
 };
 export const weatherCopy: Record<Locale, WeatherCopy> = {
   en: {
-    title: 'Where is it sunny in Madeira today?',
-    intro: "To see where it’s sunny right now, check the",
+    title: '7-day cloud, wind & rain map',
+    intro: "Scrub through the hourly forecast to find clear skies — or check the",
     camerasLink: "Madeira webcams",
     or: "or",
     guideLink: "book a trip with a private guide",
@@ -34,8 +34,8 @@ export const weatherCopy: Record<Locale, WeatherCopy> = {
     direction: 'N NE E SE S SW W NW',
   },
   uk: {
-    title: 'Де сьогодні сонячно на Мадейрі?',
-    intro: "Перевірте, де зараз сонячно, на",
+    title: 'Карта хмар, вітру й дощу на 7 днів',
+    intro: "Гортайте прогноз по годинах, щоб знайти ясне небо — або уточніть картинку на",
     camerasLink: "вебкамерах Мадейри",
     or: "або",
     guideLink: "замовте поїздку з гідом",
@@ -57,8 +57,8 @@ export const weatherCopy: Record<Locale, WeatherCopy> = {
     direction: 'Пн ПнСх Сх ПдСх Пд ПдЗх Зх ПнЗх',
   },
   pt: {
-    title: 'Onde está sol hoje na Madeira?',
-    intro: "Veja onde está sol agora nas",
+    title: 'Mapa de nuvens, vento e chuva (7 dias)',
+    intro: "Percorra a previsão hora a hora para encontrar céu limpo — ou confirme nas",
     camerasLink: "webcams da Madeira",
     or: "ou",
     guideLink: "reserve um passeio com um guia",
@@ -80,8 +80,8 @@ export const weatherCopy: Record<Locale, WeatherCopy> = {
     direction: 'N NE E SE S SO O NO',
   },
   de: {
-    title: 'Wo ist es heute auf Madeira sonnig?',
-    intro: "Prüfe das aktuelle Wetter mit den",
+    title: '7-Tage-Karte für Wolken, Wind & Regen',
+    intro: "Scrolle stündlich durch die Vorhersage für freien Himmel — oder prüfe die",
     camerasLink: "Webcams auf Madeira",
     or: "oder",
     guideLink: "buche eine Tour mit einem Guide",
@@ -103,8 +103,8 @@ export const weatherCopy: Record<Locale, WeatherCopy> = {
     direction: 'N NO O SO S SW W NW',
   },
   fr: {
-    title: 'Où fait-il soleil à Madère aujourd’hui ?',
-    intro: "Pour voir où il fait soleil en ce moment, consultez les",
+    title: 'Carte nuages, vent et pluie sur 7 jours',
+    intro: "Parcourez les prévisions heure par heure pour trouver le ciel dégagé — ou consultez les",
     camerasLink: "webcams de Madère",
     or: "ou",
     guideLink: "réservez une excursion avec un guide",
@@ -126,8 +126,8 @@ export const weatherCopy: Record<Locale, WeatherCopy> = {
     direction: 'N NE E SE S SO O NO',
   },
   es: {
-    title: '¿Dónde hace sol hoy en Madeira?',
-    intro: "Comprueba dónde hace sol ahora en las",
+    title: 'Mapa de nubes, viento y lluvia a 7 días',
+    intro: "Recorre el pronóstico hora a hora para encontrar cielos despejados — o mira las",
     camerasLink: "webcams de Madeira",
     or: "o",
     guideLink: "reserva una excursión con un guía",
@@ -149,8 +149,8 @@ export const weatherCopy: Record<Locale, WeatherCopy> = {
     direction: 'N NE E SE S SO O NO',
   },
   pl: {
-    title: 'Gdzie dziś na Maderze jest słonecznie?',
-    intro: "Sprawdź, gdzie teraz świeci słońce, na",
+    title: '7-dniowa mapa chmur, wiatru i deszczu',
+    intro: "Przewijaj prognozę godzina po godzinie, by znaleźć czyste niebo — lub sprawdź na",
     camerasLink: "kamerach internetowych z Madery",
     or: "lub",
     guideLink: "zarezerwuj wycieczkę z przewodnikiem",
