@@ -24,7 +24,6 @@ export default function HomeWeatherMap({ locale }: { locale: Locale }) {
       <iframe
         key={locale}
         title={copy.title}
-        loading="lazy"
         src="/weather/map.html"
         data-config={JSON.stringify({ locale, copy, points })}
         className="block h-[600px] w-full rounded-xl border border-hairline bg-[#233e67] sm:h-[580px] lg:h-[640px]"

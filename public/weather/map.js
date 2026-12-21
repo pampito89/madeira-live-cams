@@ -264,6 +264,7 @@ function reading(x, y, full) {
   return (v > 0 && v < 0.1 ? '&lt;0.1' : v.toFixed(1)) + rainUnit;
 }
 function paint() {
+  if (!W || !H) return;
   const mobile = W < 740;
   const cx = W * (mobile ? 0.51 : 0.46);
   const cy = H * 0.49;
@@ -280,15 +281,15 @@ function paint() {
   dy = bound(dy, H, cy);
   ox = cx + dx;
   oy = cy + dy;
-  if (!data) return;
   ctx.fillStyle = '#21334b';
   ctx.fillRect(0, 0, W, H);
-  ctx.drawImage(raster, ox - 80.25 * S, oy - 80.25 * S, 160.5 * S, 160.5 * S);
+  if (data) ctx.drawImage(raster, ox - 80.25 * S, oy - 80.25 * S, 160.5 * S, 160.5 * S);
   if (land.naturalWidth) {
-    ctx.globalAlpha = mode === 4 ? 0.58 : 1;
+    ctx.globalAlpha = data && mode === 4 ? 0.58 : 1;
     ctx.drawImage(land, ox - 35.45 * S, oy - 17.8 * S, 70.9 * S, 35.6 * S);
     ctx.globalAlpha = 1;
   }
+  if (!data) return;
   const boxes = [];
   for (const [x, y, name, el] of labels) {
     const l = ox + x * S,
@@ -464,15 +465,48 @@ function detail(x, y) {
     '</small>'
   );
 }
-async function refresh() {
+let inFlight = false;
+let retryTimer = null;
+let retryCount = 0;
+const retryDelays = [2000, 4000, 8000, 15000];
+
+function scheduleRetry() {
+  if (data || retryTimer || retryCount >= retryDelays.length) return;
+  const delay = retryDelays[retryCount++];
+  retryTimer = setTimeout(() => {
+    retryTimer = null;
+    refresh();
+  }, delay);
+}
+
+async function refresh(manual = false) {
+  if (inFlight) return;
+  if (manual) {
+    clearTimeout(retryTimer);
+    retryTimer = null;
+    retryCount = 0;
+  }
+  inFlight = true;
+  if (!data) $('#status').textContent = '…';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
   try {
-    const d = await (await fetch('/api/weather-map', { signal: AbortSignal.timeout(35000) })).json();
-    if (d.length !== points.length) throw Error();
+    const response = await fetch('/api/weather-map', { signal: controller.signal });
+    if (!response.ok) throw Error('HTTP ' + response.status);
+    const d = await response.json();
+    if (!Array.isArray(d) || d.length !== points.length) throw Error('Invalid forecast');
     data = d;
     offline = false;
+    retryCount = 0;
+    clearTimeout(retryTimer);
+    retryTimer = null;
   } catch {
     offline = true;
     $('#status').textContent = copy.error;
+    scheduleRetry();
+  } finally {
+    clearTimeout(timeout);
+    inFlight = false;
   }
   draw();
 }
@@ -480,12 +514,23 @@ $('#now').onclick = () => {
   stop();
   slider.value = 0;
   draw();
-  refresh();
+  refresh(true);
 };
 land.onload = paint;
 land.src = './relief.webp';
 resize();
 addEventListener('resize', resize);
+if (typeof ResizeObserver !== 'undefined') {
+  new ResizeObserver(() => {
+    if (innerWidth !== W || innerHeight !== H) resize();
+  }).observe(document.documentElement);
+}
+addEventListener('online', () => {
+  if (!data || offline) refresh(true);
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && (!data || offline)) refresh(true);
+});
 requestAnimationFrame(animate);
 refresh();
-setInterval(refresh, 900000);
+setInterval(() => refresh(), 900000);

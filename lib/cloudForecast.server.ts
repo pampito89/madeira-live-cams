@@ -1,3 +1,4 @@
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { Redis } from '@upstash/redis';
 import { readCache, writeCache } from './events/cache';
 import pointsJson from './mapPoints.json';
@@ -7,11 +8,19 @@ const points = pointsJson as CloudPoint[];
 const picoIndex = points.findIndex(p => p[0] === 'Pico do Arieiro');
 const models = Object.keys(modelLevels) as Model[];
 const gridDays = 8; // Midnight UTC through 168 hours after the day's last hourly slot.
-const surfaceFields = ['wind_speed_10m', 'wind_direction_10m', 'rain', 'is_day', 'sunshine_duration'];
+const surfaceFields = ['wind_speed_10m', 'wind_direction_10m', 'rain'];
 const sunriseFields = ['relative_humidity_850hPa', 'relative_humidity_800hPa', 'pressure_msl', 'precipitation_probability'];
-const cloudFields = ['cloud_cover_low', 'cloud_cover_mid', 'cloud_cover_high', 'cloud_cover', 'cloud_2000m', 'cloud_at_summit'] as const;
+const mapCloudFields = ['cloud_cover_low', 'cloud_cover_mid', 'cloud_cover_high', 'cloud_cover', 'cloud_2000m'] as const;
+const cloudFields = [...mapCloudFields, 'cloud_at_summit'] as const;
 
-async function query(locations: CloudPoint[], fields: string[], days: number, model?: Model, sunrise = false): Promise<RawWeather[]> {
+async function query(
+  locations: CloudPoint[],
+  fields: string[],
+  days: number,
+  model?: Model,
+  sunrise = false,
+  timeoutMs = model ? 9000 : 10000,
+): Promise<RawWeather[]> {
   const params = new URLSearchParams({
     latitude: locations.map(p => p[1]).join(','),
     longitude: locations.map(p => p[2]).join(','),
@@ -20,7 +29,7 @@ async function query(locations: CloudPoint[], fields: string[], days: number, mo
   });
   if (model) params.set('models', model);
   else if (sunrise) params.set('daily', 'sunrise');
-  const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`, { signal: AbortSignal.timeout(14000) });
+  const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`, { signal: AbortSignal.timeout(timeoutMs) });
   if (!response.ok) throw new Error(`Open-Meteo ${model || 'surface'} (${locations.length} points): HTTP ${response.status}`);
   const json = await response.json();
   const records = Array.isArray(json) ? json : [json];
@@ -29,6 +38,7 @@ async function query(locations: CloudPoint[], fields: string[], days: number, mo
 }
 
 async function load(locations: CloudPoint[], days: number, sunrise = false): Promise<RawWeather[]> {
+  const activeCloudFields = sunrise ? cloudFields : mapCloudFields;
   const [surface, ...profiles] = await Promise.all([
     query(locations, [
       ...surfaceFields, 'showers', 'precipitation', 'snowfall', ...(sunrise ? sunriseFields : []),
@@ -50,13 +60,13 @@ async function load(locations: CloudPoint[], days: number, sunrise = false): Pro
       const input = rows[point]?.hourly;
       return input ? [{ input, times: new Map(input.time.map((t, i) => [t, i])), levels: modelLevels[models[m]] }] : [];
     });
-    for (const field of cloudFields) hourly[field] = [];
+    for (const field of activeCloudFields) hourly[field] = [];
     for (const time of hourly.time) {
       const samples = inputs.flatMap(({ input, times, levels }) => {
         const index = times.get(time);
         return index === undefined ? [] : [cloudBands(input, index, locations[point][3], levels)];
       });
-      for (const field of cloudFields) hourly[field].push(median(samples.map(s => s[field])));
+      for (const field of activeCloudFields) hourly[field].push(median(samples.map(s => s[field])));
     }
     return { hourly, ...(record.daily ? { daily: record.daily } : {}) };
   });
@@ -64,13 +74,36 @@ async function load(locations: CloudPoint[], days: number, sunrise = false): Pro
 
 // A common three-hour UTC boundary keeps both routes on the same refresh cadence.
 const REFRESH_MS = 3 * 3_600_000;
+const FALLBACK_CYCLES = 8; // Reuse a cached 8-day forecast for up to 24h while refreshing or if upstream blips.
 export function forecastCacheControl() {
   const remaining = Math.max(1, Math.floor((REFRESH_MS - Date.now() % REFRESH_MS) / 1000));
-  return `public, s-maxage=${remaining}, stale-if-error=1800`;
+  return `public, s-maxage=${remaining}, stale-while-revalidate=3600, stale-if-error=1800`;
 }
 
 const redis = process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN ? Redis.fromEnv() : null;
 type Snapshot = { cycle: number; day: string; rows: RawWeather[] };
+type StoredSnapshot = Snapshot | { gzip: string };
+
+function packSnapshot(snapshot: Snapshot): StoredSnapshot {
+  return { gzip: gzipSync(JSON.stringify(snapshot)).toString('base64') };
+}
+
+function unpackSnapshot(value: StoredSnapshot | null): Snapshot | null {
+  if (!value || typeof value !== 'object') return null;
+  if ('gzip' in value && typeof value.gzip === 'string') {
+    try {
+      const parsed = JSON.parse(gunzipSync(Buffer.from(value.gzip, 'base64')).toString('utf8')) as Snapshot;
+      return Array.isArray(parsed?.rows) ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+  return Array.isArray((value as Snapshot).rows) ? (value as Snapshot) : null;
+}
+
+function isUsableFallback(snapshot: Snapshot | null, currentCycle: number): snapshot is Snapshot {
+  return Boolean(snapshot && snapshot.rows.length > 0 && currentCycle - snapshot.cycle <= FALLBACK_CYCLES);
+}
 
 function cached(key: string, loader: () => Promise<RawWeather[]>) {
   let pending: Promise<RawWeather[]> | undefined;
@@ -81,35 +114,39 @@ function cached(key: string, loader: () => Promise<RawWeather[]>) {
     const day = new Date(now).toISOString().slice(0, 10);
     const cycle = Math.floor(now / REFRESH_MS);
     if (memory?.cycle === cycle) return memory.rows;
-    const cacheKey = 'weather-profile:v2:' + key;
-    if (now >= retryAfter) memory = await readCache<Snapshot>(cacheKey) || memory;
+    const cacheKey = 'weather-profile:v3:' + key;
+    const stored = unpackSnapshot(await readCache<StoredSnapshot>(cacheKey));
+    if (stored && (!memory || stored.cycle >= memory.cycle)) memory = stored;
     if (memory?.cycle === cycle) return memory.rows;
-    const fallback = memory?.day === day ? memory.rows : null;
+    const fallback = isUsableFallback(memory, cycle) ? memory.rows : null;
     if (now < retryAfter) {
       if (fallback) return fallback;
       throw new Error('Waiting for next weather refresh');
     }
     // A shared short lease prevents concurrent serverless instances from duplicating large model requests.
     const lease = cacheKey + ':refresh';
-    const acquired = !redis || await redis.set(lease, '1', { nx: true, ex: 90 }).catch(() => true);
+    const acquired = !redis || await redis.set(lease, '1', { nx: true, ex: 25 }).catch(() => true);
     if (!acquired) {
       if (fallback) return fallback;
-      for (let attempt = 0; attempt < 8; attempt++) {
-        await new Promise(resolve => setTimeout(resolve, 750));
-        const latest = await readCache<Snapshot>(cacheKey);
+      for (let attempt = 0; attempt < 10; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 600));
+        const latest = unpackSnapshot(await readCache<StoredSnapshot>(cacheKey));
         if (latest?.cycle === cycle) { memory = latest; return latest.rows; }
+        if (isUsableFallback(latest, cycle)) { memory = latest; return latest.rows; }
       }
       throw new Error('Forecast refresh in progress');
     }
     try {
       const rows = await loader();
       memory = { rows, day, cycle };
-      await writeCache(cacheKey, memory);
+      await writeCache(cacheKey, packSnapshot(memory));
       return rows;
     } catch (error) {
-      retryAfter = Date.now() + 90_000;
+      retryAfter = Date.now() + 15_000;
       if (fallback) return fallback;
       throw error;
+    } finally {
+      if (redis && acquired) await redis.del(lease).catch(() => {});
     }
   }
   return () => {
@@ -125,6 +162,7 @@ const getGrid = cached('grid-8d', () => load(points.filter((_, i) => i !== picoI
 export async function getWeatherMap(): Promise<RawWeather[]> {
   const [grid, pico] = await Promise.all([getGrid(), getPicoForecast()]);
   const hourly: Hourly = { time: pico.hourly.time.slice(0, gridDays * 24) };
-  for (const key of [...cloudFields, ...surfaceFields]) hourly[key] = pico.hourly[key].slice(0, gridDays * 24);
+  for (const key of [...mapCloudFields, ...surfaceFields]) hourly[key] = pico.hourly[key].slice(0, gridDays * 24);
   return [...grid.slice(0, picoIndex), { hourly }, ...grid.slice(picoIndex)];
 }
+
