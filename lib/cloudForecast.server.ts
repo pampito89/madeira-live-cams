@@ -17,7 +17,7 @@ async function query(
   locations: CloudPoint[],
   fields: string[],
   days: number,
-  model?: Model,
+  model?: string,
   sunrise = false,
   timeoutMs = model ? 9000 : 10000,
 ): Promise<RawWeather[]> {
@@ -39,10 +39,15 @@ async function query(
 
 async function load(locations: CloudPoint[], days: number, sunrise = false): Promise<RawWeather[]> {
   const activeCloudFields = sunrise ? cloudFields : mapCloudFields;
-  const [surface, ...profiles] = await Promise.all([
+  const [surface, ecmwfRain, ...profiles] = await Promise.all([
     query(locations, [
       ...surfaceFields, 'showers', 'precipitation', 'snowfall', ...(sunrise ? sunriseFields : []),
     ], days, undefined, sunrise),
+    // Match Windy's default ECMWF 9 km precipitation model, with fallback to surface best_match.
+    query(locations, ['rain', 'showers', 'precipitation', 'snowfall'], days, 'ecmwf_ifs').catch(error => {
+      console.warn('ECMWF IFS rain unavailable', error.message);
+      return [] as RawWeather[];
+    }),
     ...models.map(model => {
       const fields = modelLevels[model].flatMap(p => [`cloud_cover_${p}hPa`, `geopotential_height_${p}hPa`]);
       return query(locations, ['cloud_cover', 'cloud_cover_high', ...fields], days, model).catch(error => {
@@ -55,7 +60,13 @@ async function load(locations: CloudPoint[], days: number, sunrise = false): Pro
   return surface.map((record, point) => {
     const hourly: Hourly = { ...record.hourly };
     for (const field of ['showers', 'precipitation', 'snowfall']) delete hourly[field];
-    hourly.rain = hourly.time.map((_, i) => liquidRain(record.hourly, i));
+    const ecmwfHourly = ecmwfRain[point]?.hourly;
+    const ecmwfTimes = ecmwfHourly ? new Map(ecmwfHourly.time.map((t, i) => [t, i])) : null;
+    hourly.rain = hourly.time.map((time, i) => {
+      const ecmwfIndex = ecmwfTimes?.get(time);
+      const ecmwfValue = ecmwfIndex !== undefined && ecmwfHourly ? liquidRain(ecmwfHourly, ecmwfIndex) : null;
+      return ecmwfValue !== null ? ecmwfValue : liquidRain(record.hourly, i);
+    });
     const inputs = profiles.flatMap((rows, m) => {
       const input = rows[point]?.hourly;
       return input ? [{ input, times: new Map(input.time.map((t, i) => [t, i])), levels: modelLevels[models[m]] }] : [];
@@ -114,7 +125,7 @@ function cached(key: string, loader: () => Promise<RawWeather[]>) {
     const day = new Date(now).toISOString().slice(0, 10);
     const cycle = Math.floor(now / REFRESH_MS);
     if (memory?.cycle === cycle) return memory.rows;
-    const cacheKey = 'weather-profile:v3:' + key;
+    const cacheKey = 'weather-profile:v4:' + key;
     const stored = unpackSnapshot(await readCache<StoredSnapshot>(cacheKey));
     if (stored && (!memory || stored.cycle >= memory.cycle)) memory = stored;
     if (memory?.cycle === cycle) return memory.rows;

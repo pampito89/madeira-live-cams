@@ -127,6 +127,10 @@ for (let j = 0; j < dim; j++) {
   ids.push(-1);
   weights.push(0);
 }
+// Windy Rain (3h) exact legend gradient and tick labels (mm / 3h).
+const windyRainLegend =
+  'linear-gradient(90deg,#3b7ca2,#3b7ca2,#3b7ca2,#3b7ca2,#3b7ea2,#3b80a2,#3a85a2,#3a89a2,#3a9aa2,#32a66e,#4ba439,#81a23b,#a2a23b,#a23b3b,#ab366b,#a43a9a,#a43a9a)';
+const windyRainTicks = [0, 1.5, 2, 3, 7, 10, 20, 30];
 const ramps = [
   [
     [0, '27486a'],
@@ -146,26 +150,53 @@ const ramps = [
     [40, 'ed8048'],
     [60, 'bd3864'],
   ],
+  // Windy Rain (3h) RGBA palette: dry (<0.05 mm) is transparent, fading into steel-blue -> teal -> green -> yellow -> red -> magenta.
   [
-    [0, '243c59'],
-    [0.1, '2689d9'],
-    [0.5, '28aed2'],
-    [1, '33c494'],
-    [2, '9fce50'],
-    [5, 'efc746'],
-    [10, 'f06c46'],
-    [20, 'c43689'],
+    [0, '3b7ca2', 0],
+    [0.05, '3b7ca2', 0],
+    [0.2, '3b7ca2', 68],
+    [0.7, '3b7ca2', 128],
+    [1.5, '3b7ca2', 168],
+    [2, '3b7ea2', 182],
+    [3, '3a85a2', 194],
+    [5, '3a9aa2', 206],
+    [7, '32a66e', 214],
+    [10, '4ba439', 222],
+    [15, '81a23b', 228],
+    [20, 'a2a23b', 232],
+    [25, 'a23b3b', 236],
+    [30, 'ab366b', 240],
+    [40, 'a43a9a', 244],
   ],
 ];
+// Windy displays 3-hour accumulated precipitation ending at hour k.
+function rain3h(hourly, index) {
+  const rain = hourly.rain;
+  const start = index >= 2 ? index - 2 : 0;
+  const end = Math.min(rain.length - 1, start + 2);
+  let total = 0;
+  let count = 0;
+  for (let i = start; i <= end; i++) {
+    const v = rain[i];
+    if (Number.isFinite(v)) {
+      total += v;
+      count++;
+    }
+  }
+  return count ? total : NaN;
+}
 function color(r, v) {
   let j = 1;
   while (j < r.length - 1 && r[j][0] < v) j++;
-  const [a, c] = r[j - 1],
-    [b, d] = r[j],
-    f = Math.min(1, (v - a) / (b - a));
-  return [0, 2, 4].map(
-    (i) => parseInt(c.slice(i, i + 2), 16) * (1 - f) + parseInt(d.slice(i, i + 2), 16) * f,
-  );
+  const [a, c, a0 = 255] = r[j - 1],
+    [b, d, a1 = 255] = r[j],
+    f = Math.max(0, Math.min(1, (v - a) / (b - a)));
+  return [
+    parseInt(c.slice(0, 2), 16) * (1 - f) + parseInt(d.slice(0, 2), 16) * f,
+    parseInt(c.slice(2, 4), 16) * (1 - f) + parseInt(d.slice(2, 4), 16) * f,
+    parseInt(c.slice(4, 6), 16) * (1 - f) + parseInt(d.slice(4, 6), 16) * f,
+    a0 * (1 - f) + a1 * f,
+  ];
 }
 function sample(arr, x, y) {
   x = (x + 80) * 2;
@@ -198,8 +229,11 @@ function draw() {
     el.setAttribute('aria-pressed', mode === i);
   });
   const ramp = ramps[mode < 3 ? 0 : mode - 2];
-  $('#bar').style.background = 'linear-gradient(90deg,' + ramp.map((a) => '#' + a[1]).join(',') + ')';
-  $('#scale').innerHTML = ramp.map((a) => '<span>' + a[0] + '</span>').join('');
+  $('#bar').style.background =
+    mode === 4 ? windyRainLegend : 'linear-gradient(90deg,' + ramp.map((a) => '#' + a[1]).join(',') + ')';
+  $('#scale').innerHTML = (mode === 4 ? windyRainTicks : ramp.map((a) => a[0]))
+    .map((tick) => '<span>' + tick + '</span>')
+    .join('');
   $('#unit').textContent =
     (mode === 3 ? windLabel : layers[mode]) +
     ' · ' +
@@ -207,11 +241,11 @@ function draw() {
       ? ['0–2', '2–6', '≥6'][mode] + (locale === 'uk' ? ' км' : ' km') + ' · ' + copy.maximum + ' (%)'
       : mode === 3
         ? speedUnit.trim()
-        : rainUnit + (locale === 'uk' ? '/год' : '/h'));
+        : rainUnit.trim() + (locale === 'uk' ? ' / 3 год' : ' / 3h'));
   const rows = data.map(({ hourly: h }) => {
     const a = (h.wind_direction_10m[k] * Math.PI) / 180,
       s = h.wind_speed_10m[k];
-    return [-s * Math.sin(a), s * Math.cos(a), h[keys[mode]][k]];
+    return [-s * Math.sin(a), s * Math.cos(a), mode === 4 ? rain3h(h, k) : h[keys[mode]][k]];
   });
   const pic = rc.createImageData(nx, ny);
   let ptr = 0;
@@ -234,15 +268,23 @@ function draw() {
     U[j] = u;
     V[j] = v;
     Z[j] = mode === 3 ? Math.hypot(u, v) : sum ? z / sum : NaN;
-    pic.data.set(color(ramp, Z[j]), j * 4);
-    pic.data[j * 4 + 3] = Number.isFinite(Z[j]) ? 255 : 0;
+    if (Number.isFinite(Z[j])) {
+      pic.data.set(color(ramp, Z[j]), j * 4);
+    } else {
+      pic.data[j * 4 + 3] = 0;
+    }
   }
   rc.putImageData(pic, 0, 0);
   paint();
 }
 function reading(x, y, full) {
   const exact = xy.findIndex(([a, b]) => Math.hypot(x - a, y - b) < 0.001);
-  const v = exact >= 0 ? data[exact].hourly[keys[mode]][k] : sample(Z, x, y);
+  const v =
+    exact >= 0
+      ? mode === 4
+        ? rain3h(data[exact].hourly, k)
+        : data[exact].hourly[keys[mode]][k]
+      : sample(Z, x, y);
   if (!Number.isFinite(v)) return '—';
   if (mode === 3) {
     const a = ((Math.atan2(-sample(U, x, y), sample(V, x, y)) * 180) / Math.PI + 360) % 360;
@@ -261,7 +303,8 @@ function reading(x, y, full) {
         : Math.round(v) + speedUnit;
   }
   if (mode < 3) return Math.round(v) + '%';
-  return (v > 0 && v < 0.1 ? '&lt;0.1' : v.toFixed(1)) + rainUnit;
+  const amount = (v > 0 && v < 0.1 ? '&lt;0.1' : v.toFixed(1)) + rainUnit;
+  return full ? amount + '<small>' + (locale === 'uk' ? '3 год' : '3h') + '</small>' : amount;
 }
 function paint() {
   if (!W || !H) return;
@@ -281,13 +324,23 @@ function paint() {
   dy = bound(dy, H, cy);
   ox = cx + dx;
   oy = cy + dy;
-  ctx.fillStyle = '#21334b';
-  ctx.fillRect(0, 0, W, H);
-  if (data) ctx.drawImage(raster, ox - 80.25 * S, oy - 80.25 * S, 160.5 * S, 160.5 * S);
-  if (land.naturalWidth) {
-    ctx.globalAlpha = data && mode === 4 ? 0.58 : 1;
-    ctx.drawImage(land, ox - 35.45 * S, oy - 17.8 * S, 70.9 * S, 35.6 * S);
-    ctx.globalAlpha = 1;
+  if (mode === 4) {
+    // Windy Rain layer: neutral greyscale ocean + hillshade terrain underneath, semi-transparent rain overlay on top.
+    ctx.fillStyle = '#6c7175';
+    ctx.fillRect(0, 0, W, H);
+    if (land.naturalWidth) {
+      ctx.globalAlpha = 0.56;
+      ctx.drawImage(land, ox - 35.45 * S, oy - 17.8 * S, 70.9 * S, 35.6 * S);
+      ctx.globalAlpha = 1;
+    }
+    if (data) ctx.drawImage(raster, ox - 80.25 * S, oy - 80.25 * S, 160.5 * S, 160.5 * S);
+  } else {
+    ctx.fillStyle = '#21334b';
+    ctx.fillRect(0, 0, W, H);
+    if (data) ctx.drawImage(raster, ox - 80.25 * S, oy - 80.25 * S, 160.5 * S, 160.5 * S);
+    if (land.naturalWidth) {
+      ctx.drawImage(land, ox - 35.45 * S, oy - 17.8 * S, 70.9 * S, 35.6 * S);
+    }
   }
   if (!data) return;
   const boxes = [];
@@ -317,7 +370,7 @@ function paint() {
     tip.innerHTML = reading(...spot, true) + detail(...spot);
   }
   ink.clearRect(0, 0, W, H);
-  flow.hidden = mode !== 3;
+  flow.hidden = mode !== 3 && mode !== 4;
 }
 function resize() {
   W = innerWidth;
@@ -342,14 +395,14 @@ new IntersectionObserver(([entry]) => {
 let last = 0;
 function animate(ms) {
   requestAnimationFrame(animate);
-  if (mode !== 3 || !data || !visible || document.hidden || ms - last < 28) return;
+  if ((mode !== 3 && mode !== 4) || !data || !visible || document.hidden || ms - last < 28) return;
   const dt = Math.min(0.06, (ms - last) / 1000);
   last = ms;
   ink.globalCompositeOperation = 'destination-out';
   ink.fillStyle = 'rgba(0,0,0,' + (1 - Math.exp(-dt * 3.6)) + ')';
   ink.fillRect(0, 0, W, H);
   ink.globalCompositeOperation = 'source-over';
-  ink.strokeStyle = '#ffffffb0';
+  ink.strokeStyle = mode === 4 ? '#ffffff7a' : '#ffffffb0';
   ink.lineWidth = 1.35;
   ink.lineCap = 'round';
   ink.beginPath();
