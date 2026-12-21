@@ -66,22 +66,29 @@ function isMoreCritical(a: AirportHourForecast, b: AirportHourForecast): boolean
   return a.gustKmh > b.gustKmh;
 }
 
-function WindDirBadge({ deg }: { deg: number | null }) {
+/** Normalized runway load percentage (100 = official LPMA landing limit for that wind direction). */
+function riskPct(pt: Pick<AirportHourForecast, 'limitRatio' | 'level'>): number {
+  const raw = Math.round(Math.max(0, pt.limitRatio) * 100);
+  if (pt.level === 'danger') return Math.max(100, raw);
+  return raw;
+}
+
+function WindDirArrow({ deg }: { deg: number | null }) {
   if (deg === null) return null;
   const compass = formatCompass(deg);
   return (
-    <span className="inline-flex items-center gap-1 font-mono text-inkMuted">
+    <span className="inline-flex items-center gap-1 text-inkSubtle">
       <svg
-        width="11"
-        height="11"
+        width="10"
+        height="10"
         viewBox="0 0 12 12"
-        className="shrink-0 text-inkSubtle"
+        className="shrink-0"
         style={{ transform: `rotate(${(deg + 180) % 360}deg)` }}
         aria-hidden="true"
       >
         <path d="M6 1.5L9.2 9.8L6 8L2.8 9.8L6 1.5Z" fill="currentColor" />
       </svg>
-      <span>{compass} {String(deg).padStart(3, '0')}°</span>
+      <span>{compass}</span>
     </span>
   );
 }
@@ -127,82 +134,53 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
     return hourly;
   }, [hourly, selectedDay, viewMode]);
 
-  const hasDirectionData = useMemo(
-    () => visiblePoints.some(p => p.windDirDeg !== null),
-    [visiblePoints],
-  );
-
-  // SVG layout constants (compact viewBox on mobile keeps labels & numbers large and readable)
+  // SVG layout constants (compact viewBox on mobile keeps labels readable)
   const W = isMobile ? 390 : 720;
-  const H = isMobile ? 228 : 236;
-  const padL = isMobile ? 34 : 38;
+  const H = isMobile ? 204 : 212;
+  const padL = isMobile ? 36 : 42;
   const padR = isMobile ? 10 : 14;
-  const padT = isMobile ? 24 : 22;
-  const padB = isMobile ? 30 : 28;
+  const padT = isMobile ? 22 : 20;
+  const padB = isMobile ? 28 : 26;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
   const plotBottom = padT + plotH;
 
-  const maxValueInView = useMemo(() => {
+  const maxPctInView = useMemo(() => {
     let m = 0;
     for (const p of visiblePoints) {
-      if (p.gustKmh > m) m = p.gustKmh;
-      if (hasDirectionData && p.limitGustKmh > m) m = p.limitGustKmh;
+      const v = riskPct(p);
+      if (v > m) m = v;
     }
     return m;
-  }, [visiblePoints, hasDirectionData]);
+  }, [visiblePoints]);
 
-  const yMax = Math.max(70, Math.ceil((maxValueInView + 10) / 10) * 10);
+  // Always show above the 100% landing limit line so danger spikes are obvious
+  const yMax = Math.max(125, Math.ceil((maxPctInView + 15) / 25) * 25);
 
   const xForIndex = (idx: number) => {
     if (visiblePoints.length <= 1) return padL;
     return padL + (idx / (visiblePoints.length - 1)) * plotW;
   };
-  const yForKmh = (kmh: number) => plotBottom - (Math.min(Math.max(kmh, 0), yMax) / yMax) * plotH;
+  const yForPct = (pct: number) => plotBottom - (Math.min(Math.max(pct, 0), yMax) / yMax) * plotH;
 
-  const gustLinePath = useMemo(() => {
+  const riskLinePath = useMemo(() => {
     if (visiblePoints.length === 0) return '';
     return visiblePoints
-      .map((p, i) => `${i === 0 ? 'M' : 'L'}${xForIndex(i).toFixed(1)},${yForKmh(p.gustKmh).toFixed(1)}`)
+      .map((p, i) => `${i === 0 ? 'M' : 'L'}${xForIndex(i).toFixed(1)},${yForPct(riskPct(p)).toFixed(1)}`)
       .join(' ');
   }, [visiblePoints, yMax, W, H]);
 
-  const gustAreaPath = useMemo(() => {
+  const riskAreaPath = useMemo(() => {
     if (visiblePoints.length === 0) return '';
     const firstX = xForIndex(0).toFixed(1);
     const lastX = xForIndex(visiblePoints.length - 1).toFixed(1);
-    return `${gustLinePath} L${lastX},${plotBottom.toFixed(1)} L${firstX},${plotBottom.toFixed(1)} Z`;
-  }, [gustLinePath, visiblePoints.length, W, H]);
+    return `${riskLinePath} L${lastX},${plotBottom.toFixed(1)} L${firstX},${plotBottom.toFixed(1)} Z`;
+  }, [riskLinePath, visiblePoints.length, W, H]);
 
-  const sustainedLinePath = useMemo(() => {
-    if (visiblePoints.length === 0) return '';
-    return visiblePoints
-      .map((p, i) => `${i === 0 ? 'M' : 'L'}${xForIndex(i).toFixed(1)},${yForKmh(p.windKmh).toFixed(1)}`)
-      .join(' ');
-  }, [visiblePoints, yMax, W, H]);
-
-  const limitLinePath = useMemo(() => {
-    if (!hasDirectionData || visiblePoints.length === 0) return '';
-    return visiblePoints
-      .map((p, i) => `${i === 0 ? 'M' : 'L'}${xForIndex(i).toFixed(1)},${yForKmh(p.limitGustKmh).toFixed(1)}`)
-      .join(' ');
-  }, [visiblePoints, hasDirectionData, yMax, W, H]);
-
-  // Horizontal risk-based gradient stops so color matches actual runway risk (not raw Y speed)
-  const riskGradientStops = useMemo(() => {
-    if (visiblePoints.length === 0) return [];
-    const last = Math.max(1, visiblePoints.length - 1);
-    const stops: Array<{ offset: string; color: string }> = [];
-    for (let i = 0; i < visiblePoints.length; i++) {
-      const color = RISK_STYLES[visiblePoints[i].level].hex;
-      const prevColor = i > 0 ? RISK_STYLES[visiblePoints[i - 1].level].hex : null;
-      const nextColor = i < visiblePoints.length - 1 ? RISK_STYLES[visiblePoints[i + 1].level].hex : null;
-      if (i === 0 || i === visiblePoints.length - 1 || color !== prevColor || color !== nextColor) {
-        stops.push({ offset: `${((i / last) * 100).toFixed(2)}%`, color });
-      }
-    }
-    return stops;
-  }, [visiblePoints]);
+  // Vertical gradient anchored to the exact landing-limit thresholds (70% / 85% / 100%)
+  const stopMod = Math.min(1, 70 / yMax);
+  const stopHard = Math.min(1, 85 / yMax);
+  const stopDanger = Math.min(1, 100 / yMax);
 
   const daySpans = useMemo(() => {
     if (viewMode !== 'week') return [];
@@ -258,7 +236,7 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
   const selectedDayStyle = selectedDay ? RISK_STYLES[selectedDay.level] : RISK_STYLES.ok;
   const selectedDayCopy = selectedDay ? t.risks[selectedDay.level] : t.risks.ok;
 
-  const yTicks = [0, 20, 40, 60].concat(yMax >= 80 ? [80] : []);
+  const limitY = yForPct(100);
 
   return (
     <section id="airport-wind" className="scroll-mt-20 space-y-3.5">
@@ -299,30 +277,12 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
         </div>
       </div>
 
-      {/* Legend: Risk levels + Gusts / Sustained / AIP Runway Limit (desktop/tablet) */}
-      <div className="hidden flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-[11px] text-inkSubtle sm:flex">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-statusOk" />{t.legendNormal}</span>
-          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-amber-400" />{t.legendMod}</span>
-          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-orange-500" />{t.legendDelays}</span>
-          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-red-500" />{t.legendDiversion}</span>
-        </div>
-        <div className="flex flex-wrap items-center gap-3 text-[11px]">
-          <span className="inline-flex items-center gap-1.5 font-medium text-inkMuted">
-            <span className="h-0.5 w-4 rounded-full bg-gradient-to-r from-statusOk via-amber-400 to-red-500" />
-            {t.gustsKey}
-          </span>
-          <span className="inline-flex items-center gap-1.5 font-medium text-sky-300">
-            <span className="h-0.5 w-4 rounded-full bg-sky-400" />
-            {t.sustainedWind}
-          </span>
-          {hasDirectionData && (
-            <span className="inline-flex items-center gap-1.5 font-medium text-rose-300">
-              <span className="w-4 border-t border-dashed border-rose-400" />
-              {t.runwayLimitKey}
-            </span>
-          )}
-        </div>
+      {/* Simple 4-state legend (desktop/tablet) */}
+      <div className="hidden flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-inkSubtle sm:flex">
+        <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-statusOk" />{t.legendNormal}</span>
+        <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-amber-400" />{t.legendMod}</span>
+        <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-orange-500" />{t.legendDelays}</span>
+        <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-red-500" />{t.legendDiversion}</span>
       </div>
 
       {/* IPMA / Storm Banner */}
@@ -357,37 +317,31 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
         </p>
       )}
 
-      {/* Live Readout Strip */}
+      {/* Clear Verdict Readout Strip */}
       {(activePoint || selectedDay) && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-hairline bg-surface2 px-3 py-2 text-xs">
           {activePoint && activePointStyle && activePointCopy ? (
             <>
               <div className="flex flex-wrap items-center gap-2">
-                <span className={`h-2 w-2 shrink-0 rounded-full ${activePointStyle.bar}`} />
+                <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${activePointStyle.bar}`} />
                 <span className="font-semibold text-ink">
                   {formatShortDay(activePoint.date, ui.intlLocale).fullShort} · {pad2(activePoint.hour)}:00
                 </span>
-                <span className={`font-medium ${activePointStyle.text}`}>{activePointCopy.label}</span>
-                <WindDirBadge deg={activePoint.windDirMagDeg} />
+                <span className={`font-medium ${activePointStyle.text}`}>
+                  {activePointCopy.label} · {activePointCopy.note}
+                </span>
               </div>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono text-xs tabular-nums">
-                <span className="text-ink">
+              <div className="flex items-center gap-2.5 font-mono text-xs tabular-nums text-inkMuted">
+                <span>
                   {t.gustsLabel}: <strong className={activePointStyle.text}>{activePoint.gustKmh} {ui.kmh}</strong>
                 </span>
-                <span className="text-sky-300">
-                  {t.windLabel}: {activePoint.windKmh} {ui.kmh}
-                </span>
-                {activePoint.windDirDeg !== null && (
-                  <span className="text-rose-300">
-                    {t.limitLabel}: {activePoint.limitMeanKmh}/{activePoint.limitGustKmh} {ui.kmh}
-                  </span>
-                )}
+                <WindDirArrow deg={activePoint.windDirMagDeg} />
               </div>
             </>
           ) : selectedDay ? (
             <>
               <div className="flex min-w-0 flex-wrap items-center gap-2">
-                <span className={`h-2 w-2 shrink-0 rounded-full ${selectedDayStyle.bar}`} />
+                <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${selectedDayStyle.bar}`} />
                 <span className="font-semibold text-ink">
                   {formatShortDay(selectedDay.date, ui.intlLocale).fullShort}
                 </span>
@@ -400,14 +354,7 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
                   {t.peakLabel}: <strong className={selectedDayStyle.text}>{selectedDay.windKmh} {ui.kmh}</strong>{' '}
                   <span className="text-inkSubtle">({selectedDay.peakHour})</span>
                 </span>
-                {selectedDay.peakWindDirMagDeg !== null && (
-                  <span className="inline-flex items-center gap-1.5">
-                    <WindDirBadge deg={selectedDay.peakWindDirMagDeg} />
-                    <span className="text-rose-300/90">
-                      ({t.limitLabel} {selectedDay.peakLimitGustKmh})
-                    </span>
-                  </span>
-                )}
+                <WindDirArrow deg={selectedDay.peakWindDirMagDeg} />
                 <span className="text-inkSubtle">
                   {selectedDay.windyWindow ? `${t.windyPrefix} ${selectedDay.windyWindow}` : t.calmAllDay}
                 </span>
@@ -417,7 +364,7 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
         </div>
       )}
 
-      {/* Interactive SVG Hourly Wind Chart */}
+      {/* Simplified Single-Curve Landing Risk SVG Chart */}
       {visiblePoints.length > 0 && (
         <div className="relative -mx-4 overflow-hidden border-y border-hairline bg-[#0b0c0f] py-2 sm:mx-0 sm:rounded-xl sm:border sm:px-2">
           <svg
@@ -431,18 +378,35 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
             onPointerLeave={() => setHoveredIdx(null)}
           >
             <defs>
-              <linearGradient id="fnc-wind-stroke" gradientUnits="userSpaceOnUse" x1={padL} y1="0" x2={W - padR} y2="0">
-                {riskGradientStops.map((s, idx) => (
-                  <stop key={`st-${idx}`} offset={s.offset} stopColor={s.color} />
-                ))}
+              <linearGradient id="fnc-risk-stroke" gradientUnits="userSpaceOnUse" x1="0" y1={plotBottom} x2="0" y2={padT}>
+                <stop offset="0%" stopColor="#27a644" />
+                <stop offset={`${(stopMod * 100).toFixed(1)}%`} stopColor="#27a644" />
+                <stop offset={`${(stopMod * 100).toFixed(1)}%`} stopColor="#fbbf24" />
+                <stop offset={`${(stopHard * 100).toFixed(1)}%`} stopColor="#fbbf24" />
+                <stop offset={`${(stopHard * 100).toFixed(1)}%`} stopColor="#f97316" />
+                <stop offset={`${(stopDanger * 100).toFixed(1)}%`} stopColor="#f97316" />
+                <stop offset={`${(stopDanger * 100).toFixed(1)}%`} stopColor="#ef4444" />
+                <stop offset="100%" stopColor="#ef4444" />
               </linearGradient>
 
-              <linearGradient id="fnc-wind-fill" gradientUnits="userSpaceOnUse" x1={padL} y1="0" x2={W - padR} y2="0">
-                {riskGradientStops.map((s, idx) => (
-                  <stop key={`fl-${idx}`} offset={s.offset} stopColor={s.color} stopOpacity="0.16" />
-                ))}
+              <linearGradient id="fnc-risk-fill" gradientUnits="userSpaceOnUse" x1="0" y1={plotBottom} x2="0" y2={padT}>
+                <stop offset="0%" stopColor="#27a644" stopOpacity="0.04" />
+                <stop offset={`${(stopMod * 100).toFixed(1)}%`} stopColor="#27a644" stopOpacity="0.16" />
+                <stop offset={`${(stopHard * 100).toFixed(1)}%`} stopColor="#fbbf24" stopOpacity="0.22" />
+                <stop offset={`${(stopDanger * 100).toFixed(1)}%`} stopColor="#f97316" stopOpacity="0.28" />
+                <stop offset="100%" stopColor="#ef4444" stopOpacity="0.34" />
               </linearGradient>
             </defs>
+
+            {/* Danger Zone Tint Above the 100% Landing Limit */}
+            <rect
+              x={padL}
+              y={padT}
+              width={plotW}
+              height={Math.max(0, limitY - padT)}
+              fill="#ef4444"
+              fillOpacity="0.08"
+            />
 
             {/* Selected Day Highlight Band in Week Mode */}
             {viewMode === 'week' &&
@@ -458,35 +422,53 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
                 );
               })}
 
-            {/* Horizontal Y-Axis Gridlines */}
-            {yTicks.map(val => {
-              const y = yForKmh(val);
-              return (
-                <g key={`y-${val}`}>
-                  <line
-                    x1={padL}
-                    y1={y}
-                    x2={W - padR}
-                    y2={y}
-                    stroke="#23252a"
-                    strokeOpacity={val === 0 ? 0.95 : 0.7}
-                    strokeWidth={val === 0 ? 1 : 0.85}
-                    strokeDasharray={val === 0 ? undefined : '3 4'}
-                  />
-                  <text
-                    x={padL - 5}
-                    y={y + 4}
-                    textAnchor="end"
-                    fill="#8a8f98"
-                    fontSize={isMobile ? '12.5' : '11'}
-                    fontWeight="500"
-                    fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                  >
-                    {val}
-                  </text>
-                </g>
-              );
-            })}
+            {/* Minimal Horizontal Reference Lines: 0%, 50%, and 100% (Landing Limit) */}
+            <line x1={padL} y1={plotBottom} x2={W - padR} y2={plotBottom} stroke="#23252a" strokeWidth="1" />
+            <line x1={padL} y1={yForPct(50)} x2={W - padR} y2={yForPct(50)} stroke="#23252a" strokeWidth="0.8" strokeDasharray="3 4" />
+            <text
+              x={padL - 5}
+              y={yForPct(50) + 4}
+              textAnchor="end"
+              fill="#6b7280"
+              fontSize={isMobile ? '11' : '10.5'}
+              fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+            >
+              50%
+            </text>
+
+            {/* The Single Clear Landing Limit Line (100%) */}
+            <line
+              x1={padL}
+              y1={limitY}
+              x2={W - padR}
+              y2={limitY}
+              stroke="#ef4444"
+              strokeOpacity="0.7"
+              strokeWidth="1.25"
+              strokeDasharray="4 4"
+            />
+            <text
+              x={padL - 5}
+              y={limitY + 4}
+              textAnchor="end"
+              fill="#f87171"
+              fontSize={isMobile ? '11' : '10.5'}
+              fontWeight="600"
+              fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+            >
+              100%
+            </text>
+            <text
+              x={W - padR - 4}
+              y={limitY - 5}
+              textAnchor="end"
+              fill="#f87171"
+              fillOpacity="0.9"
+              fontSize={isMobile ? '11' : '10.5'}
+              fontWeight="600"
+            >
+              {t.runwayLimitKey}
+            </text>
 
             {/* Vertical Day Dividers & Labels (Week Mode) */}
             {viewMode === 'week' &&
@@ -540,10 +522,10 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
             {/* "Now" Vertical Indicator */}
             {nowIdx >= 0 && (
               <g>
-                <line x1={xForIndex(nowIdx)} y1={padT} x2={xForIndex(nowIdx)} y2={plotBottom} stroke="#828fff" strokeWidth="1.4" strokeDasharray="3 2" strokeOpacity="0.9" />
+                <line x1={xForIndex(nowIdx)} y1={padT} x2={xForIndex(nowIdx)} y2={plotBottom} stroke="#828fff" strokeWidth="1.4" strokeDasharray="3 2" strokeOpacity="0.85" />
                 <text
                   x={Math.min(W - padR - 22, Math.max(padL + 20, xForIndex(nowIdx)))}
-                  y={padT - 7}
+                  y={padT - 6}
                   textAnchor="middle"
                   fill="#9ca6ff"
                   fontSize={isMobile ? '11.5' : '10.5'}
@@ -554,94 +536,49 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
               </g>
             )}
 
-            {/* Area & Curves */}
-            {gustAreaPath && <path d={gustAreaPath} fill="url(#fnc-wind-fill)" />}
-            {limitLinePath && (
+            {/* Single Clean Risk Area & Curve */}
+            {riskAreaPath && <path d={riskAreaPath} fill="url(#fnc-risk-fill)" />}
+            {riskLinePath && (
               <path
-                d={limitLinePath}
+                d={riskLinePath}
                 fill="none"
-                stroke="#fb7185"
-                strokeWidth={isMobile ? '1.4' : '1.25'}
-                strokeDasharray="4 3"
-                strokeOpacity="0.72"
+                stroke="url(#fnc-risk-stroke)"
+                strokeWidth={isMobile ? '2.6' : '2.3'}
                 strokeLinejoin="round"
+                strokeLinecap="round"
               />
             )}
-            {sustainedLinePath && (
-              <path d={sustainedLinePath} fill="none" stroke="#38bdf8" strokeWidth={isMobile ? '2' : '1.75'} strokeOpacity="0.92" strokeLinejoin="round" strokeLinecap="round" />
-            )}
-            {gustLinePath && (
-              <path d={gustLinePath} fill="none" stroke="url(#fnc-wind-stroke)" strokeWidth={isMobile ? '2.5' : '2.2'} strokeLinejoin="round" strokeLinecap="round" />
-            )}
 
-            {/* Peak Markers (Week Mode) */}
-            {viewMode === 'week' && (() => {
-              const candidates = daySpans
-                .map(span => {
-                  const pt = visiblePoints[span.peakIdx];
-                  if (!pt) return null;
-                  const isGlobalMax = span.peakIdx === globalPeakIdx;
-                  if (!isGlobalMax && pt.level === 'ok') return null;
-                  return { span, pt, isGlobalMax, cx: xForIndex(span.peakIdx), cy: yForKmh(pt.gustKmh) };
-                })
-                .filter((x): x is NonNullable<typeof x> => x !== null)
-                .sort((a, b) => b.pt.limitRatio - a.pt.limitRatio || b.pt.gustKmh - a.pt.gustKmh || a.span.peakIdx - b.span.peakIdx);
-
-              const kept: typeof candidates = [];
-              const minDx = isMobile ? 28 : 26;
-              for (const c of candidates) {
-                if (kept.every(k => Math.abs(k.cx - c.cx) >= minDx)) kept.push(c);
-              }
-
-              return kept.map(({ span, pt, isGlobalMax, cx, cy }) => {
+            {/* Clean Peak Dots (only for elevated days in Week Mode, no cluttering numbers) */}
+            {viewMode === 'week' &&
+              daySpans.map(span => {
+                const pt = visiblePoints[span.peakIdx];
+                if (!pt || pt.level === 'ok') return null;
                 const st = RISK_STYLES[pt.level];
+                const cx = xForIndex(span.peakIdx);
+                const cy = yForPct(riskPct(pt));
+                const isDanger = pt.level === 'danger' || pt.level === 'hard';
                 return (
-                  <g key={`pk-${span.day.date}`}>
-                    <circle cx={cx} cy={cy} r={isGlobalMax ? 4.5 : 3.5} fill={st.hex} stroke="#0b0c0f" strokeWidth="1.5" />
-                    <text
-                      x={Math.min(W - padR - 14, Math.max(padL + 14, cx))}
-                      y={Math.max(padT + 12, cy - 8)}
-                      textAnchor="middle"
-                      fill={st.hex}
-                      fontSize={isMobile ? (isGlobalMax ? '13.5' : '12') : (isGlobalMax ? '11.5' : '10.5')}
-                      fontWeight="700"
-                      paintOrder="stroke"
-                      stroke="#0b0c0f"
-                      strokeWidth="3"
-                      fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                    >
-                      {pt.gustKmh}
-                    </text>
-                  </g>
+                  <circle
+                    key={`pk-${span.day.date}`}
+                    cx={cx}
+                    cy={cy}
+                    r={isDanger ? 4.2 : 3.2}
+                    fill={st.hex}
+                    stroke="#0b0c0f"
+                    strokeWidth="1.5"
+                  />
                 );
-              });
-            })()}
+              })}
 
-            {/* Peak Marker (24h Day Mode) */}
+            {/* Peak Dot (24h Day Mode) */}
             {viewMode === 'day' && globalPeakIdx >= 0 && visiblePoints[globalPeakIdx] && (() => {
               const pt = visiblePoints[globalPeakIdx];
               const cx = xForIndex(globalPeakIdx);
-              const cy = yForKmh(pt.gustKmh);
+              const cy = yForPct(riskPct(pt));
               const st = RISK_STYLES[pt.level];
-              const compass = formatCompass(pt.windDirMagDeg);
               return (
-                <g>
-                  <circle cx={cx} cy={cy} r="5" fill={st.hex} stroke="#0b0c0f" strokeWidth="1.5" />
-                  <text
-                    x={Math.min(W - padR - 36, Math.max(padL + 36, cx))}
-                    y={Math.max(padT + 12, cy - 9)}
-                    textAnchor="middle"
-                    fill={st.hex}
-                    fontSize={isMobile ? '13' : '11.5'}
-                    fontWeight="700"
-                    paintOrder="stroke"
-                    stroke="#0b0c0f"
-                    strokeWidth="3"
-                    fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                  >
-                    {pt.gustKmh} {ui.kmhShort}{compass ? ` · ${compass}` : ''}
-                  </text>
-                </g>
+                <circle cx={cx} cy={cy} r="4.5" fill={st.hex} stroke="#0b0c0f" strokeWidth="1.5" />
               );
             })()}
 
@@ -649,11 +586,7 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
             {hoveredIdx !== null && activePoint && activePointStyle && (
               <g>
                 <line x1={xForIndex(hoveredIdx)} y1={padT} x2={xForIndex(hoveredIdx)} y2={plotBottom} stroke="#d0d6e0" strokeWidth="1" strokeOpacity="0.6" />
-                {hasDirectionData && (
-                  <circle cx={xForIndex(hoveredIdx)} cy={yForKmh(activePoint.limitGustKmh)} r="3" fill="#fb7185" stroke="#0b0c0f" strokeWidth="1.2" />
-                )}
-                <circle cx={xForIndex(hoveredIdx)} cy={yForKmh(activePoint.windKmh)} r="3.5" fill="#38bdf8" stroke="#0b0c0f" strokeWidth="1.5" />
-                <circle cx={xForIndex(hoveredIdx)} cy={yForKmh(activePoint.gustKmh)} r="4.5" fill={activePointStyle.hex} stroke="#f7f8f8" strokeWidth="1.5" />
+                <circle cx={xForIndex(hoveredIdx)} cy={yForPct(riskPct(activePoint))} r="5" fill={activePointStyle.hex} stroke="#f7f8f8" strokeWidth="1.5" />
               </g>
             )}
           </svg>
@@ -664,8 +597,8 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
       <div className="grid grid-cols-7 gap-1 sm:gap-2 empty:hidden">
         {days.map((day, idx) => {
           const st = RISK_STYLES[day.level];
+          const dayCopy = t.risks[day.level];
           const { weekday, dayNum } = formatShortDay(day.date, ui.intlLocale);
-          const compass = formatCompass(day.peakWindDirMagDeg);
           const active = idx === safeDayIdx ? 'ring-1 ring-accent' : 'opacity-85 hover:opacity-100';
           return (
             <button
@@ -680,49 +613,25 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
               <span className="text-[10px] leading-none text-inkSubtle">{weekday}</span>
               <span className="text-xs font-semibold leading-none text-ink">{dayNum}</span>
               <span className={`my-0.5 h-1.5 w-5 rounded-full sm:w-8 ${st.bar}`} />
-              <span className={`font-mono text-[10px] font-semibold leading-none sm:text-xs ${st.text}`}>
-                {day.windKmh}
-                <span className="hidden sm:inline"> {ui.kmhShort}</span>
-              </span>
-              <span className="hidden font-mono text-[10px] leading-none text-inkSubtle sm:inline">
-                {compass ? `${compass} · ` : ''}{day.peakHour}
+              <span className={`truncate max-w-full text-[10px] font-semibold leading-none sm:text-[11px] ${st.text}`}>
+                <span className="sm:hidden">{day.windKmh}</span>
+                <span className="hidden sm:inline">{dayCopy.label}</span>
               </span>
             </button>
           );
         })}
       </div>
 
-      {/* Compact legend (mobile) + AIP Portugal LPMA AD 2.20 direction-based limit explanation */}
-      <div className="space-y-2 text-xs">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 sm:hidden">
-          <span className="inline-flex items-center gap-1.5 font-medium text-inkMuted">
-            <span className="h-0.5 w-4 rounded-full bg-gradient-to-r from-statusOk via-amber-400 to-red-500" />
-            {t.gustsKey}
-          </span>
-          <span className="inline-flex items-center gap-1.5 font-medium text-sky-300">
-            <span className="h-0.5 w-4 rounded-full bg-sky-400" />
-            {t.sustainedWind}
-          </span>
-          {hasDirectionData && (
-            <span className="inline-flex items-center gap-1.5 font-medium text-rose-300">
-              <span className="w-4 border-t border-dashed border-rose-400" />
-              {t.runwayLimitKey}
-            </span>
-          )}
+      {/* Simple mobile legend + 1-line human explanation */}
+      <div className="space-y-2 text-[11px] text-inkSubtle">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:hidden">
+          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-statusOk" />{t.legendNormal}</span>
+          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-amber-400" />{t.legendMod}</span>
+          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-orange-500" />{t.legendDelays}</span>
+          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-red-500" />{t.legendDiversion}</span>
         </div>
-        <div className="space-y-1 text-[11px] leading-5 text-inkSubtle sm:flex sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-1 sm:space-y-0">
-          <p className="flex items-baseline gap-1.5">
-            <span className="shrink-0 font-mono font-semibold text-rose-300">AIP LPMA · NW–N / S</span>
-            <span>— {t.diversionLineLabel}</span>
-          </p>
-          <p className="flex items-baseline gap-1.5">
-            <span className="shrink-0 font-mono font-semibold text-statusOk">NE–E (RWY 05)</span>
-            <span>— {t.delayLineLabel}</span>
-          </p>
-        </div>
+        <p className="leading-relaxed">{t.hint}</p>
       </div>
-
-      {visiblePoints.length > 0 && <p className="hidden text-[11px] text-inkSubtle sm:block">{t.hint}</p>}
     </section>
   );
 }
