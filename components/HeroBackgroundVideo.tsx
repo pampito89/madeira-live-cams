@@ -46,13 +46,13 @@ export default function HeroBackgroundVideo() {
         loop
         preload="none"
         poster="/hero/poster.webp"
-        className="h-full w-full object-cover object-center opacity-60 motion-reduce:hidden"
+        className="h-full w-full object-cover object-center opacity-80 motion-reduce:hidden"
       />
       <div
-        className="hidden h-full w-full bg-cover bg-center opacity-50 motion-reduce:block"
+        className="hidden h-full w-full bg-cover bg-center opacity-75 motion-reduce:block"
         style={{ backgroundImage: "url('/hero/poster.webp')" }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-canvas/75 via-canvas/55 to-canvas" />
+      <div className="absolute inset-0 bg-gradient-to-b from-canvas/55 via-canvas/35 to-canvas" />
     </div>
   );
 }

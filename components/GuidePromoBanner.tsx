@@ -136,13 +136,13 @@ export default function GuidePromoBanner() {
           loop
           preload="none"
           poster="/guide-banner/poster.webp"
-          className="h-full w-full object-cover object-center opacity-55 motion-reduce:hidden"
+          className="h-full w-full object-cover object-center opacity-80 motion-reduce:hidden"
         />
         <div
-          className="hidden h-full w-full bg-cover bg-center opacity-45 motion-reduce:block"
+          className="hidden h-full w-full bg-cover bg-center opacity-75 motion-reduce:block"
           style={{ backgroundImage: "url('/guide-banner/poster.webp')" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-canvas/90 via-canvas/75 to-canvas/85" />
+        <div className="absolute inset-0 bg-gradient-to-r from-canvas/65 via-canvas/45 to-canvas/50" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl">
