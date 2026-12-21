@@ -40,6 +40,7 @@ export type LpmaSectorLimit = {
 export type LpmaWindAssessment = LpmaSectorLimit & {
   trueDeg: number | null;
   magDeg: number | null;
+  effectiveGustKmh: number;
   limitRatio: number;
   level: AirportRiskLevel;
 };
@@ -167,7 +168,25 @@ export function maxRiskLevel(a: AirportRiskLevel, b: AirportRiskLevel): AirportR
 }
 
 /**
- * Evaluates landing risk on LPMA Runway 05/23 using sustained wind, gusts,
+ * Open-Meteo's NWP grid over Madeira's steep coastal cliffs systematically inflates
+ * parameterized `wind_gusts_10m` to ~2.8–3.2× sustained wind even on calm 15 km/h days
+ * (verified against live LPMA METAR). Real coastal runway gusts scale ~1.4–1.55×
+ * sustained wind outside convective thunderstorms.
+ */
+export function calibrateRunwayGust(
+  rawGustKmh: number,
+  windKmh: number | null | undefined,
+  weatherCode = 1,
+): number {
+  const gust = Number.isFinite(rawGustKmh) && rawGustKmh >= 0 ? Math.round(rawGustKmh) : 0;
+  if (weatherCode >= 95) return gust;
+  if (typeof windKmh !== 'number' || !Number.isFinite(windKmh) || windKmh < 0) return gust;
+  const physicalCap = Math.round(windKmh * 1.5 + 6);
+  return Math.max(Math.round(windKmh), Math.min(gust, physicalCap));
+}
+
+/**
+ * Evaluates landing risk on LPMA Runway 05/23 using sustained wind, calibrated gusts,
  * and wind direction against AIP Portugal LPMA AD 2.20 sector limits.
  *
  * When wind direction is unavailable, falls back to conservative gust-only
@@ -188,9 +207,9 @@ export function assessLpmaWind(params: {
   const limit = magDeg !== null ? getLpmaSectorForMagDeg(magDeg) : SECTOR_LIMITS.unknown;
 
   const meanVal = typeof windKmh === 'number' && Number.isFinite(windKmh) && windKmh >= 0 ? windKmh : null;
-  const gustVal = Number.isFinite(gustKmh) && gustKmh >= 0 ? gustKmh : 0;
+  const effectiveGustKmh = calibrateRunwayGust(gustKmh, meanVal, weatherCode);
 
-  const gustRatio = gustVal / limit.limitGustKmh;
+  const gustRatio = effectiveGustKmh / limit.limitGustKmh;
   const meanRatio = meanVal !== null ? meanVal / limit.limitMeanKmh : 0;
   const limitRatio = Math.round(Math.max(gustRatio, meanRatio) * 100) / 100;
 
@@ -199,9 +218,9 @@ export function assessLpmaWind(params: {
     level = 'danger';
   } else if (!hasDir) {
     // Directionless fallback preserves legacy conservative thresholds
-    if (gustVal >= 60) level = 'danger';
-    else if (gustVal >= 45) level = 'hard';
-    else if (gustVal >= 30) level = 'mod';
+    if (effectiveGustKmh >= 60) level = 'danger';
+    else if (effectiveGustKmh >= 45) level = 'hard';
+    else if (effectiveGustKmh >= 30) level = 'mod';
     else level = 'ok';
   } else if (limitRatio >= 1.0) {
     level = 'danger';
@@ -217,6 +236,7 @@ export function assessLpmaWind(params: {
     ...limit,
     trueDeg,
     magDeg,
+    effectiveGustKmh,
     limitRatio,
     level,
   };

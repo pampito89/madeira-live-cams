@@ -314,7 +314,7 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
     rainQuery;
 
   const airportUrl =
-    'https://api.open-meteo.com/v1/forecast?latitude=32.6933&longitude=-16.7745' +
+    'https://api.open-meteo.com/v1/forecast?latitude=32.6933&longitude=-16.7745&elevation=58' +
     '&daily=wind_gusts_10m_max,wind_speed_10m_max,wind_direction_10m_dominant,precipitation_sum,weather_code' +
     '&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code' +
     '&wind_speed_unit=kmh&forecast_days=7&timezone=Atlantic%2FMadeira';
@@ -466,7 +466,7 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
       date,
       hour,
       windKmh,
-      gustKmh,
+      gustKmh: assessment.effectiveGustKmh,
       windDirDeg: assessment.trueDeg,
       windDirMagDeg: assessment.magDeg,
       sector: assessment.sector,

@@ -150,35 +150,39 @@ test('only relevant unexpired Madeira rain warnings override a dry packing forec
 
 test('AIP Portugal LPMA direction limits distinguish safe ocean gusts from dangerous northerly mountain rotor', async t => {
   const { classifyAirportWind } = loadForecast();
-  // Same 48 km/h gust:
-  // - From 070° true (075° MAG, open ocean / RWY 05 aligned, limit 46/65 km/h): moderate, NOT hard/danger
-  assert.equal(classifyAirportWind(48, 1, false, 24, 70), 'mod');
-  // - 42 km/h gust from 070° true: within normal runway limits
-  assert.equal(classifyAirportWind(42, 1, false, 20, 70), 'ok');
-  // - From 340° true (345° MAG, north sector 300°–010°, limit 28/46 km/h): exceeds mandatory AIP limit -> danger
-  assert.equal(classifyAirportWind(48, 1, false, 24, 340), 'danger');
-  // - Sustained 29 km/h from 340° true exceeds 15 kt (28 km/h) mean limit even if gusts are 40 km/h -> danger
-  assert.equal(classifyAirportWind(40, 1, false, 29, 340), 'danger');
-  // - From 025° true (030° MAG, NE sector 020°–040°, limit 37/56 km/h): 48 km/h gust is near limit -> hard
-  assert.equal(classifyAirportWind(48, 1, false, 26, 25), 'hard');
-  // - From 170° true (175° MAG, S sector RWY 23, limit 28/46 km/h): 46 km/h gust hits limit -> danger
-  assert.equal(classifyAirportWind(46, 1, false, 22, 170), 'danger');
+  // Regression for Open-Meteo 3x orographic gust inflation on calm days (e.g. real METAR 15 km/h, model 16 km/h + 48 km/h raw gust):
+  // Physical coastal cap = 16*1.5 + 6 = 30 km/h -> 30/46 = 0.65 -> calm ('ok'), NOT false-alarm 'danger'!
+  assert.equal(classifyAirportWind(48, 1, false, 16, 351), 'ok');
 
-  // Hourly integration: a 52 km/h gust from ocean (080°) is less critical than a 47 km/h gust from north (340°).
+  // Genuine windy conditions (sustained 28 km/h, raw gust 52 km/h):
+  // - From 070° true (075° MAG, open ocean / RWY 05 aligned, limit 46/65 km/h): 48/65 = 0.74 -> 'mod'
+  assert.equal(classifyAirportWind(52, 1, false, 28, 70), 'mod');
+  // - Calm 20 km/h sustained, 42 km/h raw gust from 070° true -> 'ok'
+  assert.equal(classifyAirportWind(42, 1, false, 20, 70), 'ok');
+  // - From 340° true (345° MAG, north sector 300°–010°, limit 28/46 km/h): 28/28 = 1.0 -> 'danger'
+  assert.equal(classifyAirportWind(52, 1, false, 28, 340), 'danger');
+  // - Sustained 29 km/h from 340° true exceeds 15 kt (28 km/h) mean limit even if gusts are 40 km/h -> 'danger'
+  assert.equal(classifyAirportWind(40, 1, false, 29, 340), 'danger');
+  // - From 025° true (030° MAG, NE sector 020°–040°, limit 37/56 km/h): 32 km/h wind, 50 km/h gust -> 50/56 = 0.89 -> 'hard'
+  assert.equal(classifyAirportWind(50, 1, false, 32, 25), 'hard');
+  // - From 170° true (175° MAG, S sector RWY 23, limit 28/46 km/h): 30 km/h wind, 70 km/h gust -> 'danger'
+  assert.equal(classifyAirportWind(70, 1, false, 30, 170), 'danger');
+
+  // Hourly integration: a 52 km/h ocean gust (080°, wind 28) is moderate, while a 48 km/h north gust (340°, wind 28) is danger.
   mockWeather(t, {
     airport: {
       daily: {
         time: ['2026-12-15'],
         wind_gusts_10m_max: [52],
-        wind_speed_10m_max: [26],
+        wind_speed_10m_max: [28],
         wind_direction_10m_dominant: [80],
         precipitation_sum: [0],
         weather_code: [1],
       },
       hourly: {
         time: ['2026-12-15T09:00', '2026-12-15T15:00'],
-        wind_speed_10m: [25, 24],
-        wind_gusts_10m: [52, 47],
+        wind_speed_10m: [28, 28],
+        wind_gusts_10m: [52, 48],
         wind_direction_10m: [80, 340],
         weather_code: [1, 1],
       },
@@ -193,7 +197,7 @@ test('AIP Portugal LPMA direction limits distinguish safe ocean gusts from dange
   assert.equal(airport.hourly[1].limitGustKmh, 46);
   assert.equal(airport.hourly[1].level, 'danger');
 
-  // Day summary highlights the operationally critical north-wind hour (15:00), not the harmless ocean gust (09:00)
+  // Day summary highlights the operationally critical north-wind hour (15:00), not the ocean hour (09:00)
   assert.equal(airport.days[0].peakHour, '15:00');
   assert.equal(airport.days[0].peakSector, 'north');
   assert.equal(airport.days[0].level, 'danger');
