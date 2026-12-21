@@ -13,7 +13,7 @@ import { fitSeoDescription, fitSeoTitle } from '../../lib/seoMeta';
 import { getNearbyForCamera, type NearbyLinksData } from '../../lib/nearbyLinks';
 import Layout from '../../components/Layout';
 import NearbyLinks from '../../components/NearbyLinks';
-import AirportFlightBoard from '../../components/AirportFlightBoard';
+import AirportLandingHistory from '../../components/AirportLandingHistory';
 import AirportWeatherPanel from '../../components/AirportWeatherPanel';
 import AirportUpdatesPanel from '../../components/AirportUpdatesPanel';
 import { cameras, getLocalizedCamera, type Camera } from '../../components/cameraData';
@@ -115,7 +115,7 @@ export default function CameraPage({ camera, nearby }: CameraPageProps) {
                 <a href={displayCamera.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex w-full items-center justify-center rounded-lg border border-hairline bg-surface2 px-4 py-3 text-sm font-semibold text-ink transition hover:bg-surface2">{localize(messages.cameraCard.openOriginalSource)}</a>
               </aside>)}
           </section>
-          {isAirport ? <><AirportUpdatesPanel locale={siteLocale}/><AirportFlightBoard locale={siteLocale}/></> : (<section className="mt-8 border-t border-hairline pt-6">
+          {isAirport ? <><AirportUpdatesPanel locale={siteLocale}/><AirportLandingHistory locale={siteLocale}/></> : (<section className="mt-8 border-t border-hairline pt-6">
               <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">{localize(text.checkHeading)}</h2>
               <p className="mt-2 max-w-3xl leading-7 text-inkMuted">{localize(text.cameraCheck)}</p>
               <Link href="/explore/pico-do-arieiro" className="mt-3 inline-flex text-sm font-semibold text-accent hover:underline">{localize(text.weatherLink)} →</Link>
