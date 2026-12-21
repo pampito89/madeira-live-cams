@@ -1,0 +1,97 @@
+name: Vercel Hosting Ready Reminder
+
+on:
+  schedule:
+    # Daily at 10:00 UTC (10:00 Atlantic/Madeira in winter)
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  statuses: read
+
+jobs:
+  check-vercel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Vercel availability or target date (2026-12-25)
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issueTitle = '[Reminder] Перенесення madeiralivecams.com на Vercel';
+            const targetDate = '2026-12-25';
+            const today = new Date().toISOString().slice(0, 10);
+
+            // Avoid duplicate reminders if already created
+            const existing = await github.rest.issues.listForRepo({
+              owner,
+              repo,
+              state: 'all',
+              per_page: 50,
+            });
+            if (existing.data.some(i => i.title === issueTitle)) {
+              core.info('Reminder issue already exists. Nothing to do.');
+              return;
+            }
+
+            // Inspect latest Vercel commit status on main
+            let vercelState = 'unknown';
+            let vercelDesc = '';
+            try {
+              const { data: combined } = await github.rest.repos.getCombinedStatusForRef({
+                owner,
+                repo,
+                ref: 'main',
+              });
+              const vercel = (combined.statuses || []).find(s =>
+                String(s.context || '').toLowerCase().includes('vercel')
+              );
+              if (vercel) {
+                vercelState = vercel.state || 'unknown';
+                vercelDesc = vercel.description || '';
+              }
+            } catch (err) {
+              core.warning(`Could not read commit status: ${err.message}`);
+            }
+
+            const isBlocked = /account is blocked/i.test(vercelDesc);
+            const vercelUnblocked = vercelState === 'success' || (vercelState !== 'unknown' && !isBlocked);
+            const reachedTargetDate = today >= targetDate;
+
+            core.info(`Today: ${today}, target: ${targetDate}, Vercel: ${vercelState} (${vercelDesc})`);
+
+            if (!vercelUnblocked && !reachedTargetDate) {
+              core.info('Vercel is still blocked and target date not reached yet.');
+              return;
+            }
+
+            const reason = vercelUnblocked
+              ? `Статус Vercel на \`main\` змінився: **${vercelState}** (${vercelDesc || 'без блокування'}).`
+              : `Настала запланована дата (**${today}** — минуло 4 дні), час перевірити доступність акаунту Vercel.`;
+
+            const body = [
+              'Привіт! Пора переносити **madeiralivecams.com** на **Vercel**.',
+              '',
+              reason,
+              '',
+              '### Чекліст перенесення',
+              '- [ ] Перевірити, що деплой гілки `main` на Vercel пройшов успішно (уключно з фіксом калібрування вітру `a1498d3` та історією посадок `eaf1207`).',
+              '- [ ] Перевірити змінні середовища на Vercel:',
+              '  - `UPSTASH_REDIS_REST_URL`',
+              '  - `UPSTASH_REDIS_REST_TOKEN`',
+              '  - `AVIATIONSTACK_API_KEY`',
+              '  - `CRON_SECRET` (випадковий секрет для захисту `/api/cron/airport-landings`)',
+              '- [ ] Перевірити у Vercel Dashboard → **Cron Jobs**, що активний розклад із `vercel.json` (`15:00` та `23:45` UTC).',
+              '- [ ] Перемкнути DNS домену `madeiralivecams.com` на Vercel і перевірити графік вітру на головній та історію посадок на сторінці камери FNC.',
+              '- [ ] Після завершення видалити цей тимчасовий workflow `.github/workflows/vercel-reminder.yml`.',
+            ].join('\n');
+
+            await github.rest.issues.create({
+              owner,
+              repo,
+              title: issueTitle,
+              body,
+            });
+            core.info('Created Vercel migration reminder issue.');
