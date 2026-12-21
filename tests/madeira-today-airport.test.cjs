@@ -17,8 +17,17 @@ function loadForecast() {
   const clouds = {};
   const code = fs.readFileSync(require.resolve('../lib/cloudForecast.ts'), 'utf8');
   new Function('exports', ts.transpile(code, { module: ts.ModuleKind.CommonJS }))(clouds);
+  const lpma = {};
+  const lpmaCode = fs.readFileSync(require.resolve('../lib/lpmaWindLimits.ts'), 'utf8');
+  new Function('exports', ts.transpile(lpmaCode, { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 }))(lpma);
   new Function('module', 'exports', 'require', outputText)(result, result.exports, name =>
-    name === './packing' ? packing : name === './cloudForecast' ? clouds : { default: require('../lib/mapPoints.json') });
+    name === './packing'
+      ? packing
+      : name === './cloudForecast'
+        ? clouds
+        : name === './lpmaWindLimits'
+          ? lpma
+          : { default: require('../lib/mapPoints.json') });
   return result.exports;
 }
 
@@ -138,3 +147,55 @@ test('only relevant unexpired Madeira rain warnings override a dry packing forec
   assert.equal(next.packing.summerPct, null);
   assert.equal(next.ocean.tempC, null);
 });
+
+test('AIP Portugal LPMA direction limits distinguish safe ocean gusts from dangerous northerly mountain rotor', async t => {
+  const { classifyAirportWind } = loadForecast();
+  // Same 48 km/h gust:
+  // - From 070° true (075° MAG, open ocean / RWY 05 aligned, limit 46/65 km/h): moderate, NOT hard/danger
+  assert.equal(classifyAirportWind(48, 1, false, 24, 70), 'mod');
+  // - 42 km/h gust from 070° true: within normal runway limits
+  assert.equal(classifyAirportWind(42, 1, false, 20, 70), 'ok');
+  // - From 340° true (345° MAG, north sector 300°–010°, limit 28/46 km/h): exceeds mandatory AIP limit -> danger
+  assert.equal(classifyAirportWind(48, 1, false, 24, 340), 'danger');
+  // - Sustained 29 km/h from 340° true exceeds 15 kt (28 km/h) mean limit even if gusts are 40 km/h -> danger
+  assert.equal(classifyAirportWind(40, 1, false, 29, 340), 'danger');
+  // - From 025° true (030° MAG, NE sector 020°–040°, limit 37/56 km/h): 48 km/h gust is near limit -> hard
+  assert.equal(classifyAirportWind(48, 1, false, 26, 25), 'hard');
+  // - From 170° true (175° MAG, S sector RWY 23, limit 28/46 km/h): 46 km/h gust hits limit -> danger
+  assert.equal(classifyAirportWind(46, 1, false, 22, 170), 'danger');
+
+  // Hourly integration: a 52 km/h gust from ocean (080°) is less critical than a 47 km/h gust from north (340°).
+  mockWeather(t, {
+    airport: {
+      daily: {
+        time: ['2026-12-15'],
+        wind_gusts_10m_max: [52],
+        wind_speed_10m_max: [26],
+        wind_direction_10m_dominant: [80],
+        precipitation_sum: [0],
+        weather_code: [1],
+      },
+      hourly: {
+        time: ['2026-12-15T09:00', '2026-12-15T15:00'],
+        wind_speed_10m: [25, 24],
+        wind_gusts_10m: [52, 47],
+        wind_direction_10m: [80, 340],
+        weather_code: [1, 1],
+      },
+    },
+  });
+  const { airport } = await loadForecast().getMadeiraTodayData();
+  assert.equal(airport.hourly[0].sector, 'ocean');
+  assert.equal(airport.hourly[0].limitGustKmh, 65);
+  assert.equal(airport.hourly[0].level, 'mod');
+
+  assert.equal(airport.hourly[1].sector, 'north');
+  assert.equal(airport.hourly[1].limitGustKmh, 46);
+  assert.equal(airport.hourly[1].level, 'danger');
+
+  // Day summary highlights the operationally critical north-wind hour (15:00), not the harmless ocean gust (09:00)
+  assert.equal(airport.days[0].peakHour, '15:00');
+  assert.equal(airport.days[0].peakSector, 'north');
+  assert.equal(airport.days[0].level, 'danger');
+});
+

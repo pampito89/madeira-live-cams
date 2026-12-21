@@ -2,8 +2,14 @@ import { packingGuide, stationData, reading, type DailyRow, type Packing, type O
 import points from './mapPoints.json';
 import { liquidRain, type Hourly } from './cloudForecast';
 import type { WeatherAnimMode } from '../components/WeatherAtmosphereCanvas';
+import {
+  assessLpmaWind,
+  maxRiskLevel,
+  type AirportRiskLevel,
+  type AirportWindSector,
+} from './lpmaWindLimits';
 
-export type AirportRiskLevel = 'ok' | 'mod' | 'hard' | 'danger';
+export type { AirportRiskLevel, AirportWindSector };
 
 export type AirportHourForecast = {
   time: string;
@@ -11,6 +17,13 @@ export type AirportHourForecast = {
   hour: number;
   windKmh: number;
   gustKmh: number;
+  windDirDeg: number | null;
+  windDirMagDeg: number | null;
+  sector: AirportWindSector;
+  limitMeanKmh: number;
+  limitGustKmh: number;
+  limitRatio: number;
+  mandatoryAip: boolean;
   weatherCode: number;
   level: AirportRiskLevel;
 };
@@ -21,6 +34,12 @@ export type AirportDayForecast = {
   windKmh: number;
   sustainedMaxKmh: number;
   peakHour: string;
+  peakWindDirDeg: number | null;
+  peakWindDirMagDeg: number | null;
+  peakSector: AirportWindSector;
+  peakLimitMeanKmh: number;
+  peakLimitGustKmh: number;
+  peakLimitRatio: number;
   windyHours: number;
   windyWindow: string | null;
   rainMm: number;
@@ -172,12 +191,20 @@ function pad2(n: number): string {
   return String(n).padStart(2, '0');
 }
 
-export function classifyAirportWind(gustKmh: number, weatherCode: number, hasSevereWarning = false): AirportRiskLevel {
-  const isStormCode = weatherCode >= 95;
-  if (hasSevereWarning || isStormCode || gustKmh >= 60) return 'danger';
-  if (gustKmh >= 45) return 'hard';
-  if (gustKmh >= 30) return 'mod';
-  return 'ok';
+export function classifyAirportWind(
+  gustKmh: number,
+  weatherCode: number,
+  hasSevereWarning = false,
+  windKmh?: number | null,
+  windDirTrueDeg?: number | null,
+): AirportRiskLevel {
+  return assessLpmaWind({
+    windKmh,
+    gustKmh,
+    windDirTrueDeg,
+    weatherCode,
+    hasSevereWarning,
+  }).level;
 }
 
 function formatWindyWindow(hours: AirportHourForecast[]): string | null {
@@ -288,8 +315,8 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
 
   const airportUrl =
     'https://api.open-meteo.com/v1/forecast?latitude=32.6933&longitude=-16.7745' +
-    '&daily=wind_gusts_10m_max,wind_speed_10m_max,precipitation_sum,weather_code' +
-    '&hourly=wind_speed_10m,wind_gusts_10m,weather_code' +
+    '&daily=wind_gusts_10m_max,wind_speed_10m_max,wind_direction_10m_dominant,precipitation_sum,weather_code' +
+    '&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code' +
     '&wind_speed_unit=kmh&forecast_days=7&timezone=Atlantic%2FMadeira';
 
   const marineUrl =
@@ -392,12 +419,14 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
   const airportDates: unknown[] = Array.isArray(aDaily.time) ? aDaily.time : [];
   const airportGusts: unknown[] = Array.isArray(aDaily.wind_gusts_10m_max) ? aDaily.wind_gusts_10m_max : [];
   const airportSustained: unknown[] = Array.isArray(aDaily.wind_speed_10m_max) ? aDaily.wind_speed_10m_max : [];
+  const airportDirs: unknown[] = Array.isArray(aDaily.wind_direction_10m_dominant) ? aDaily.wind_direction_10m_dominant : [];
   const airportRain = Array.isArray(aDaily.precipitation_sum) ? aDaily.precipitation_sum : [];
   const airportCodes = Array.isArray(aDaily.weather_code) ? aDaily.weather_code : [];
 
   const hourlyTimes: unknown[] = Array.isArray(aHourly.time) ? aHourly.time : [];
   const hourlyWinds: unknown[] = Array.isArray(aHourly.wind_speed_10m) ? aHourly.wind_speed_10m : [];
   const hourlyGusts: unknown[] = Array.isArray(aHourly.wind_gusts_10m) ? aHourly.wind_gusts_10m : [];
+  const hourlyDirs: unknown[] = Array.isArray(aHourly.wind_direction_10m) ? aHourly.wind_direction_10m : [];
   const hourlyCodes: unknown[] = Array.isArray(aHourly.weather_code) ? aHourly.weather_code : [];
 
   const validDateSet = new Set(
@@ -422,15 +451,31 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
       typeof windRaw === 'number' && Number.isFinite(windRaw) && windRaw >= 0
         ? Math.min(gustKmh, Math.round(windRaw))
         : Math.round(gustKmh * 0.65);
+    const dirRaw = hourlyDirs[i];
+    const windDirTrueDeg = typeof dirRaw === 'number' && Number.isFinite(dirRaw) ? dirRaw : null;
     const weatherCode = round1(hourlyCodes[i], 1);
+    const assessment = assessLpmaWind({
+      windKmh,
+      gustKmh,
+      windDirTrueDeg,
+      weatherCode,
+      hasSevereWarning: false,
+    });
     airportHourly.push({
       time,
       date,
       hour,
       windKmh,
       gustKmh,
+      windDirDeg: assessment.trueDeg,
+      windDirMagDeg: assessment.magDeg,
+      sector: assessment.sector,
+      limitMeanKmh: assessment.limitMeanKmh,
+      limitGustKmh: assessment.limitGustKmh,
+      limitRatio: assessment.limitRatio,
+      mandatoryAip: assessment.mandatoryAip,
       weatherCode,
-      level: classifyAirportWind(gustKmh, weatherCode, false),
+      level: assessment.level,
     });
   }
 
@@ -455,30 +500,57 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
       return [];
     }
     const dayHours = hourlyByDate.get(date) ?? [];
-    const peakEntry = dayHours.reduce<AirportHourForecast | null>(
+    const criticalEntry = dayHours.reduce<AirportHourForecast | null>((best, cur) => {
+      if (!best) return cur;
+      if (cur.limitRatio !== best.limitRatio) return cur.limitRatio > best.limitRatio ? cur : best;
+      return cur.gustKmh > best.gustKmh ? cur : best;
+    }, null);
+    const maxGustEntry = dayHours.reduce<AirportHourForecast | null>(
       (best, cur) => (!best || cur.gustKmh > best.gustKmh ? cur : best),
       null,
     );
-    const kmh = Math.max(Math.round(gust), peakEntry?.gustKmh ?? 0);
+    const dailyGust = Math.round(gust);
+    const kmh = criticalEntry ? criticalEntry.gustKmh : Math.max(dailyGust, maxGustEntry?.gustKmh ?? 0);
     const sustainedFromHours = dayHours.reduce((m, cur) => Math.max(m, cur.windKmh), 0);
     const sustainedMaxKmh = Math.max(
       round1(airportSustained[idx], sustainedFromHours || Math.round(kmh * 0.65)),
       sustainedFromHours,
     );
-    const code = round1(airportCodes[idx], peakEntry?.weatherCode ?? 1);
+    const code = round1(airportCodes[idx], criticalEntry?.weatherCode ?? 1);
     const rain = round1(airportRain[idx], 0);
-    const peakHour = peakEntry ? `${pad2(peakEntry.hour)}:00` : '14:00';
+    const peakHour = criticalEntry ? `${pad2(criticalEntry.hour)}:00` : '14:00';
+    const dailyDirRaw = airportDirs[idx];
+    const dailyDirTrueDeg = typeof dailyDirRaw === 'number' && Number.isFinite(dailyDirRaw) ? dailyDirRaw : null;
+    const dailyAssessment = assessLpmaWind({
+      windKmh: typeof airportSustained[idx] === 'number' ? Number(airportSustained[idx]) : null,
+      gustKmh: dailyGust,
+      windDirTrueDeg: dailyDirTrueDeg,
+      weatherCode: code,
+      hasSevereWarning: idx === 0 && hasRedWarning,
+    });
+    const level = criticalEntry
+      ? maxRiskLevel(
+          criticalEntry.level,
+          idx === 0 && hasRedWarning || code >= 95 ? 'danger' : 'ok',
+        )
+      : dailyAssessment.level;
     return [{
       date,
       windKmh: kmh,
       windKnots: Math.round(kmh * 0.539957),
       sustainedMaxKmh,
       peakHour,
+      peakWindDirDeg: criticalEntry ? criticalEntry.windDirDeg : dailyAssessment.trueDeg,
+      peakWindDirMagDeg: criticalEntry ? criticalEntry.windDirMagDeg : dailyAssessment.magDeg,
+      peakSector: criticalEntry ? criticalEntry.sector : dailyAssessment.sector,
+      peakLimitMeanKmh: criticalEntry ? criticalEntry.limitMeanKmh : dailyAssessment.limitMeanKmh,
+      peakLimitGustKmh: criticalEntry ? criticalEntry.limitGustKmh : dailyAssessment.limitGustKmh,
+      peakLimitRatio: criticalEntry ? criticalEntry.limitRatio : dailyAssessment.limitRatio,
       windyHours: dayHours.filter(h => h.level !== 'ok').length,
       windyWindow: formatWindyWindow(dayHours),
       rainMm: rain,
       weatherCode: code,
-      level: classifyAirportWind(kmh, code, idx === 0 && hasRedWarning),
+      level,
     }];
   });
   const airport = { days: airportDays, hourly: airportHourly, warnings };
