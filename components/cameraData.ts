@@ -80,7 +80,7 @@ export const cameras: Camera[] = [
     {
         id: 'porto-moniz-panorama', name: { en: 'Porto Moniz Panorama', uk: 'Панорама Порту-Моніш' },
         region: { en: 'North Coast', uk: 'Північне узбережжя' }, category: ['Towns', 'North Coast'],
-        latitude: 32.867797, longitude: -17.165839, sourceUrl: 'https://www.madeira-web.com/pt/webcams/livecam-panorama-porto-moniz.html', youtubeId: 'owvg72MlX5I',
+        latitude: 32.867797, longitude: -17.165839, sourceUrl: 'https://www.madeira-web.com/pt/webcams/livecam-panorama-porto-moniz.html', youtubeId: '8M0xbcTO9a4',
     },
     {
         id: 'funchal-pontinha', name: { en: 'Funchal Pontinha', uk: 'Фуншал — Понтінья' },
