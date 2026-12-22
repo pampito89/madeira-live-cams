@@ -162,7 +162,7 @@ export const cameras: Camera[] = [
     {
         id: 'ribeira-brava', name: { en: 'Ribeira Brava', uk: 'Рібейра-Брава' },
         region: { en: 'South Coast', uk: 'Південне узбережжя' }, category: ['Towns', 'Beaches', 'South Coast'],
-        latitude: 32.6697, longitude: -17.0647, sourceUrl: 'https://www.netmadeira.com/webcams-madeira/ribeira-brava', youtubeId: 'vqM8WwHhjwg',
+        latitude: 32.6697, longitude: -17.0647, sourceUrl: 'https://www.netmadeira.com/webcams-madeira/ribeira-brava', youtubeId: 'kakRCkbGM1A',
     },
     {
         id: 'santana', name: { en: 'Santana — Cortado', uk: 'Сантана — Кортаду' },
