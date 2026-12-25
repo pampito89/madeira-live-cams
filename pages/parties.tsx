@@ -86,9 +86,47 @@ export default function PartiesPage({ initialFeed }: {
     <Head>
       <title>{seoTitle}</title>
       <meta name="description" content={seoDescription}/>
-      <meta property="og:title" content={text.title}/><meta property="og:description" content={seoDescription}/><meta property="og:type" content="website"/>
-      <meta name="twitter:card" content="summary"/><meta name="twitter:title" content={text.title}/><meta name="twitter:description" content={seoDescription}/>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: text.title, description: text.intro, url: `https://madeiralivecams.com${siteLocale === 'en' ? '' : `/${siteLocale}`}/parties`, mainEntity: { '@type': 'ItemList', itemListElement: visibleEvents.map((event, index) => ({ '@type': 'ListItem', position: index + 1, name: event.title, url: event.sourceUrl })) } }).replace(/</g, '\\u003c') }}/>
+      <meta property="og:title" content={seoTitle}/><meta property="og:description" content={seoDescription}/><meta property="og:type" content="website"/>
+      <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={seoTitle}/><meta name="twitter:description" content={seoDescription}/>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: text.title,
+        description: text.intro,
+        inLanguage: siteLocale,
+        url: `https://madeiralivecams.com${siteLocale === 'en' ? '' : `/${siteLocale}`}/parties`,
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: visibleEvents.length,
+          itemListElement: visibleEvents.slice(0, 40).map((event, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            item: {
+              '@type': 'Event',
+              name: event.title,
+              startDate: event.start,
+              endDate: event.end,
+              eventStatus: 'https://schema.org/EventScheduled',
+              eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+              url: event.sourceUrl,
+              image: event.image?.src
+                ? (event.image.src.startsWith('http') ? event.image.src : `https://madeiralivecams.com${event.image.src}`)
+                : `https://madeiralivecams.com/images/events/${artwork[event.category] || 'madeira-culture'}.jpg`,
+              location: {
+                '@type': 'Place',
+                name: event.venue || event.municipalities[0] || 'Madeira',
+                address: {
+                  '@type': 'PostalAddress',
+                  addressLocality: event.municipalities[0] || 'Funchal',
+                  addressRegion: 'Madeira',
+                  addressCountry: 'PT',
+                },
+              },
+              ...(event.ticketUrl ? { offers: { '@type': 'Offer', url: event.ticketUrl, availability: 'https://schema.org/InStock' } } : {}),
+            },
+          })),
+        },
+      }).replace(/</g, '\\u003c') }}/>
     </Head>
     <div className={`page-shell ${styles.page}`}>
       <header className={styles.hero}>

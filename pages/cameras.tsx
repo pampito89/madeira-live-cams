@@ -18,7 +18,18 @@ import Link from 'next/link';
 import Layout from '../components/Layout';
 import { getLocalizedLocation, locations, plannerLocationPath } from '../data/plannerLocations';
 import { useMessages } from '../lib/i18n/useMessages';
+import { localePath } from '../lib/i18n/config';
 import { fitSeoDescription, fitSeoTitle } from '../lib/seoMeta';
+
+const liveCamsCrossLink = {
+    en: 'Looking for live webcams? Open Madeira Live Webcams →',
+    pt: 'Procura webcams em direto? Abrir Webcams da Madeira →',
+    de: 'Suchen Sie Live-Webcams? Madeira Live-Webcams öffnen →',
+    fr: 'Vous cherchez des webcams en direct ? Ouvrir les Webcams →',
+    es: '¿Buscas webcams en directo? Abrir Webcams de Madeira →',
+    pl: 'Szukasz kamer na żywo? Otwórz Kamery na Maderze →',
+    uk: 'Шукаєте живі вебкамери? Відкрити вебкамери Мадейри →',
+} as const;
 type Props = {
     initialStatuses: Record<string, LocationStatus>;
     venueOperations: Record<string, VenueOperation>;
@@ -103,6 +114,24 @@ export default function CamerasPage({ initialStatuses, venueOperations }: Props)
             .map(entry => entry.location);
     }, [activeFilter, normalizedQuery, searchIndex]);
     const weatherByLocation = useTileWeather(filteredLocations.map(location => location.slug));
+    const catalogSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: seoTitle,
+        description: seoDescription,
+        inLanguage: translationLanguage,
+        url: `https://madeiralivecams.com${localePath(translationLanguage, '/cameras')}`,
+        mainEntity: {
+            '@type': 'ItemList',
+            numberOfItems: visibleLocations.length,
+            itemListElement: visibleLocations.slice(0, 60).map((location, index) => ({
+                '@type': 'ListItem',
+                position: index + 1,
+                name: localize(getLocalizedLocation(location, locale).name),
+                url: `https://madeiralivecams.com${localePath(translationLanguage, plannerLocationPath(location))}`,
+            })),
+        },
+    };
     return <Layout>
       <Head>
         <title>{seoTitle}</title>
@@ -113,12 +142,16 @@ export default function CamerasPage({ initialStatuses, venueOperations }: Props)
         <meta name="twitter:card" content="summary_large_image"/>
         <meta name="twitter:title" content={seoTitle}/>
         <meta name="twitter:description" content={seoDescription}/>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(catalogSchema).replace(/</g, '\\u003c') }}/>
       </Head>
       <main className="page-shell">
         <section className={heroStyles.hero}>
           <p className="text-sm font-medium text-accent">{localize(messages.exploreList.eyebrow)}</p>
           <h1 className="mt-1 text-2xl font-semibold text-ink sm:text-3xl">{localize(messages.exploreList.title)}</h1>
           <p className="mt-3 text-sm leading-6 text-inkMuted sm:text-base">{localize(messages.exploreList.intro)}</p>
+          <Link href="/live-cams" locale={translationLanguage} className="mt-3 inline-flex items-center text-sm font-semibold text-accent transition hover:underline">
+            {liveCamsCrossLink[translationLanguage]}
+          </Link>
         </section>
         <section className="mt-6" aria-label={localize(messages.exploreList.filterAriaLabel)}>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
