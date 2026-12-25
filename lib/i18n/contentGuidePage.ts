@@ -195,7 +195,7 @@ const GEAR_IMAGES = {
 
 export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
   uk: {
-    navLabel: 'Гід і дрон-зйомка',
+    navLabel: 'Гід і дрон',
     seoTitle: 'Приватний контент-гід і дрон-зйомка на Мадейрі — Алекс',
     seoDescription:
       'Індивідуальні маршрути Мадейрою під живі вебкамери та правильне світло з Алексом: 8 годин — €200, зі зйомкою з дрону — €300 (сирі кадри наступного дня). До 8 гостей.',
@@ -246,7 +246,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
         },
       ],
       mediaCaption: 'Алекс · автор Madeira Live Cams · Мадейра',
-      portraitAlt: 'Алекс — приватний контент-гід на Мадейрі на фоні бананової плантації',
+      portraitAlt: 'Алекс — приватний контент-гід і оператор дрону на Мадейрі',
       whatsappCta: 'Написати у WhatsApp →',
       telegramCta: 'Написати в Telegram →',
     },
@@ -604,7 +604,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
   },
 
   en: {
-    navLabel: 'Content Guide & Drone',
+    navLabel: 'Guide & Drone',
     seoTitle: 'Private Content Guide & Drone Filming in Madeira — Alex',
     seoDescription:
       'Private weather-timed Madeira routes with Alex, creator of Madeira Live Cams. 8h day €200, with 4K drone filming €300 (raw files next day). Up to 8 guests.',
@@ -655,7 +655,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
         },
       ],
       mediaCaption: 'Alex · Creator of Madeira Live Cams · Madeira',
-      portraitAlt: 'Alex, private Madeira content guide standing in front of a Madeira banana plantation',
+      portraitAlt: 'Alex, private Madeira content guide and 4K drone filmmaker',
       whatsappCta: 'Message on WhatsApp →',
       telegramCta: 'Message on Telegram →',
     },

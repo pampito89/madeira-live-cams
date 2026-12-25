@@ -133,22 +133,24 @@ const Layout: React.FC<{
     const hasInnerMain = hasMainElement(children);
     return <div className="flex min-h-screen w-full min-w-0 flex-col bg-canvas text-ink">
     <header className="sticky top-0 z-40 border-b border-hairline bg-canvas/90 backdrop-blur">
-      <div className="mx-auto max-w-6xl px-2 py-2 sm:px-6 sm:py-3 lg:px-8"><div className="flex items-center justify-between gap-2 sm:gap-4">
-        <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+      <div className="mx-auto max-w-6xl px-2 py-2 sm:px-6 sm:py-3 lg:px-8 xl:max-w-7xl"><div className="flex items-center justify-between gap-2 sm:gap-3">
+        <div className="flex min-w-0 items-center gap-2 sm:shrink-0 sm:gap-3">
           <button type="button" onClick={() => setIsMenuOpen(true)} aria-label={localize(text.openMenu)} aria-expanded={isMenuOpen} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface1 text-xl font-semibold text-ink transition hover:border-hairlineStrong hover:bg-surface2 focus:outline-none focus:ring-2 focus:ring-accent/60">☰</button>
-          <Link href="/" locale={translationLanguage} className="flex items-center gap-2 truncate text-sm font-semibold tracking-tight text-ink transition hover:text-inkMuted sm:text-base">
+          <Link href="/" locale={translationLanguage} className="flex min-w-0 items-center gap-2 truncate text-sm font-semibold tracking-tight text-ink transition hover:text-inkMuted sm:shrink-0 sm:text-base">
             <img src="/favicon.svg" alt="" className="h-6 w-6 shrink-0 rounded-md" />
-            <span className="truncate">Madeira Live Cams</span>
+            <span className="truncate sm:overflow-visible">Madeira Live Cams</span>
           </Link>
           <HistoryNavigation />
         </div>
-        <nav aria-label="Main navigation" className="hidden min-w-0 items-center gap-1 lg:flex">
+        <nav aria-label="Main navigation" className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden xl:flex">
           {desktopNavItems.map(item => {
             const active = isActivePage(item.href);
-            return <Link key={item.href} href={item.href} locale={translationLanguage} className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${active ? 'border border-hairlineStrong bg-surface2 text-ink' : 'text-inkMuted hover:bg-surface2 hover:text-ink'}`}>{localize(item.label)}</Link>;
+            return <Link key={item.href} href={item.href} locale={translationLanguage} className={`shrink-0 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium transition ${active ? 'border border-hairlineStrong bg-surface2 text-ink' : 'text-inkMuted hover:bg-surface2 hover:text-ink'}`}>{localize(item.label)}</Link>;
           })}
         </nav>
-        <LanguageSwitcher />
+        <div className="shrink-0">
+          <LanguageSwitcher />
+        </div>
       </div></div>
     </header>
     <div className={`fixed inset-0 z-50 transition ${isMenuOpen ? 'pointer-events-auto' : 'pointer-events-none'}`} aria-hidden={!isMenuOpen}>

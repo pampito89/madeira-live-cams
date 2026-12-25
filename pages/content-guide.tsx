@@ -106,6 +106,8 @@ export default function ContentGuidePage() {
   const [dates, setDates] = useState('');
   const [note, setNote] = useState('');
   const [showAllFaq, setShowAllFaq] = useState(false);
+  const [openAboutIdx, setOpenAboutIdx] = useState<number | null>(null);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(null);
 
   const seoTitle = fitSeoTitle(`${copy.seoTitle} | Madeira Live Cams`);
   const seoDescription = fitSeoDescription(copy.seoDescription, siteLocale, 'generic');
@@ -283,7 +285,7 @@ export default function ContentGuidePage() {
           <div className="mx-auto w-full max-w-6xl space-y-16 px-4 pt-14 sm:space-y-24 sm:px-6 sm:pt-20 lg:px-8">
             {/* 2. Meet Alex — 2-column split with expandable accordions + real drone vertical reel */}
             <section id="about" aria-labelledby="about-title" className="scroll-mt-24">
-              <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+              <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
                 <div className="min-w-0 space-y-6 lg:col-span-7">
                   <div className="space-y-3">
                     <p className="font-mono text-xs uppercase tracking-[0.2em] text-inkSubtle">{copy.about.eyebrow}</p>
@@ -300,25 +302,35 @@ export default function ContentGuidePage() {
                   </div>
 
                   <div className="divide-y divide-hairline border-y border-hairline">
-                    {copy.about.accordions.map((item, index) => (
-                      <details key={item.title} open={index === 0} className="group py-4">
-                        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-sm font-medium text-ink transition hover:text-inkMuted sm:text-base">
-                          <span>{item.title}</span>
-                          <span
-                            aria-hidden="true"
-                            className="shrink-0 font-mono text-lg leading-none text-inkSubtle transition-transform group-open:rotate-45"
+                    {copy.about.accordions.map((item, index) => {
+                      const isOpen = openAboutIdx === index;
+                      return (
+                        <div key={item.title} className="py-4">
+                          <button
+                            type="button"
+                            aria-expanded={isOpen}
+                            onClick={() => setOpenAboutIdx(isOpen ? null : index)}
+                            className="flex w-full items-center justify-between gap-4 text-left text-sm font-medium text-ink transition hover:text-inkMuted sm:text-base"
                           >
-                            +
-                          </span>
-                        </summary>
-                        <p className="mt-2.5 max-w-2xl text-sm leading-6 text-inkSubtle">{item.body}</p>
-                      </details>
-                    ))}
+                            <span>{item.title}</span>
+                            <span
+                              aria-hidden="true"
+                              className={`shrink-0 font-mono text-lg leading-none text-inkSubtle transition-transform duration-200 ${isOpen ? 'rotate-45 text-ink' : ''}`}
+                            >
+                              +
+                            </span>
+                          </button>
+                          {isOpen ? (
+                            <p className="mt-2.5 max-w-2xl text-sm leading-6 text-inkSubtle">{item.body}</p>
+                          ) : null}
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
 
-                <div className="min-w-0 space-y-4 lg:col-span-5">
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-hairline bg-surface1">
+                <div className="mx-auto w-full max-w-md min-w-0 space-y-4 lg:col-span-5 lg:max-w-none">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-hairline bg-[#0d0e11]">
                     <img
                       src={ALEX_PORTRAIT}
                       alt={copy.about.portraitAlt}
@@ -326,13 +338,13 @@ export default function ContentGuidePage() {
                       height={1125}
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover object-top"
+                      className="h-full w-full object-cover object-center"
                     />
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-canvas/90 via-canvas/40 to-transparent"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-canvas/95 via-canvas/45 to-transparent"
                     />
-                    <p className="absolute bottom-3.5 left-3.5 right-3.5 font-mono text-[11px] text-inkMuted">
+                    <p className="absolute bottom-3.5 left-4 right-4 text-center font-mono text-[11px] text-inkMuted">
                       {copy.about.mediaCaption}
                     </p>
                   </div>
@@ -688,20 +700,30 @@ export default function ContentGuidePage() {
               </div>
 
               <div className="max-w-3xl divide-y divide-hairline border-y border-hairline">
-                {visibleFaq.map((item, idx) => (
-                  <details key={item.q} open={idx === 0} className="group py-4">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-ink transition hover:text-inkMuted">
-                      <span>{item.q}</span>
-                      <span
-                        aria-hidden="true"
-                        className="shrink-0 font-mono text-lg text-inkSubtle transition-transform group-open:rotate-45"
+                {visibleFaq.map((item, idx) => {
+                  const isOpen = openFaqIdx === idx;
+                  return (
+                    <div key={item.q} className="py-4">
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                        className="flex w-full items-center justify-between gap-4 text-left text-base font-medium text-ink transition hover:text-inkMuted"
                       >
-                        +
-                      </span>
-                    </summary>
-                    <p className="mt-3 text-sm leading-7 text-inkSubtle sm:text-base">{item.a}</p>
-                  </details>
-                ))}
+                        <span>{item.q}</span>
+                        <span
+                          aria-hidden="true"
+                          className={`shrink-0 font-mono text-lg leading-none text-inkSubtle transition-transform duration-200 ${isOpen ? 'rotate-45 text-ink' : ''}`}
+                        >
+                          +
+                        </span>
+                      </button>
+                      {isOpen ? (
+                        <p className="mt-3 text-sm leading-7 text-inkSubtle sm:text-base">{item.a}</p>
+                      ) : null}
+                    </div>
+                  );
+                })}
               </div>
 
               {hasExtraFaq ? (
