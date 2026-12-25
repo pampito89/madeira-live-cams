@@ -10,6 +10,7 @@ import { cameraPageText } from '../../lib/i18n/cameraPage';
 import { cameraPreviewLabel, translateCameraLabel } from '../../lib/i18n/cameraUi';
 import { localePath, supportedLocales } from '../../lib/i18n/config';
 import { fitSeoDescription, fitSeoTitle } from '../../lib/seoMeta';
+import { getCameraSeoOverride, getCameraSocialImage } from '../../lib/seoOverrides';
 import { getNearbyForCamera, type NearbyLinksData } from '../../lib/nearbyLinks';
 import Layout from '../../components/Layout';
 import NearbyLinks from '../../components/NearbyLinks';
@@ -59,18 +60,38 @@ export default function CameraPage({ camera, nearby }: CameraPageProps) {
     const snapshotUrl = snapshotBucket === null
         ? `/api/camera-snapshot?id=${encodeURIComponent(camera.id)}`
         : `/api/camera-snapshot?id=${encodeURIComponent(camera.id)}&t=${snapshotBucket}`;
-    const rawPageTitle = isAirport ? text.airportTitle : text.title(localize(displayCamera.name));
-    const rawDescription = isAirport ? text.airportDescription : text.description(localize(displayCamera.name), region);
+    const seoOverride = getCameraSeoOverride(camera.id, siteLocale);
+    const rawPageTitle = seoOverride?.title ?? (isAirport ? text.airportTitle : text.title(localize(displayCamera.name)));
+    const rawDescription = seoOverride?.description ?? (isAirport ? text.airportDescription : text.description(localize(displayCamera.name), region));
     const pageTitle = fitSeoTitle(localize(rawPageTitle));
     const description = fitSeoDescription(localize(rawDescription), siteLocale, 'camera');
     const heading = isAirport ? text.airportHeading : text.heading(localize(displayCamera.name));
     const intro = isAirport ? text.airportIntro : text.intro(localize(displayCamera.name));
     const canonicalUrl = `${SITE_URL}${localePath(siteLocale, `/cameras/${camera.id}`)}`;
+    const socialImage = getCameraSocialImage(displayCamera);
     const schema = {
         '@context': 'https://schema.org', '@type': 'WebPage', name: pageTitle, description, url: canonicalUrl,
+        inLanguage: siteLocale,
+        primaryImageOfPage: { '@type': 'ImageObject', url: socialImage },
         isPartOf: { '@type': 'WebSite', name: 'Madeira Live Cams', url: SITE_URL },
         about: { '@type': 'Place', name: localize(displayCamera.name), geo: { '@type': 'GeoCoordinates', latitude: displayCamera.latitude, longitude: displayCamera.longitude } },
     };
+    const videoSchema = displayCamera.youtubeId ? {
+        '@context': 'https://schema.org',
+        '@type': 'VideoObject',
+        name: pageTitle,
+        description,
+        thumbnailUrl: [socialImage],
+        embedUrl: `https://www.youtube.com/embed/${displayCamera.youtubeId}`,
+        contentUrl: `https://www.youtube.com/watch?v=${displayCamera.youtubeId}`,
+        uploadDate: '2026-01-01T00:00:00Z',
+        isLiveBroadcast: true,
+        publication: {
+            '@type': 'BroadcastEvent',
+            isLiveBroadcast: true,
+            startDate: '2026-01-01T00:00:00Z',
+        },
+    } : null;
     return (<Layout>
       <Head>
         <title>{pageTitle}</title>
@@ -78,10 +99,14 @@ export default function CameraPage({ camera, nearby }: CameraPageProps) {
         <meta property="og:title" content={pageTitle}/>
         <meta property="og:description" content={description}/>
         <meta property="og:type" content="website"/>
-        <meta name="twitter:card" content="summary"/>
+        <meta key="og:image" property="og:image" content={socialImage}/>
+        <meta key="og:image:alt" property="og:image:alt" content={pageTitle}/>
+        <meta name="twitter:card" content="summary_large_image"/>
         <meta name="twitter:title" content={pageTitle}/>
         <meta name="twitter:description" content={description}/>
+        <meta key="twitter:image" name="twitter:image" content={socialImage}/>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localizeStructuredData(schema, localize)).replace(/</g, '\\u003c') }}/>
+        {videoSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema).replace(/</g, '\\u003c') }}/>}
       </Head>
       <main className="page-shell">
 
@@ -115,8 +140,16 @@ export default function CameraPage({ camera, nearby }: CameraPageProps) {
                 <a href={displayCamera.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex w-full items-center justify-center rounded-lg border border-hairline bg-surface2 px-4 py-3 text-sm font-semibold text-ink transition hover:bg-surface2">{localize(messages.cameraCard.openOriginalSource)}</a>
               </aside>)}
           </section>
-          {isAirport ? <><AirportUpdatesPanel locale={siteLocale}/><AirportLandingHistory locale={siteLocale}/></> : (<section className="mt-8 border-t border-hairline pt-6">
+          {isAirport ? <>
+            <AirportUpdatesPanel locale={siteLocale}/>
+            <AirportLandingHistory locale={siteLocale}/>
+            {seoOverride?.localContext && <section className="mt-8 border-t border-hairline pt-6">
               <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">{localize(text.checkHeading)}</h2>
+              <p className="mt-2 max-w-3xl leading-7 text-inkMuted">{seoOverride.localContext}</p>
+            </section>}
+          </> : (<section className="mt-8 border-t border-hairline pt-6">
+              <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">{localize(text.checkHeading)}</h2>
+              {seoOverride?.localContext && <p className="mt-2 max-w-3xl leading-7 text-ink">{seoOverride.localContext}</p>}
               <p className="mt-2 max-w-3xl leading-7 text-inkMuted">{localize(text.cameraCheck)}</p>
               <Link href="/explore/pico-do-arieiro" className="mt-3 inline-flex text-sm font-semibold text-accent hover:underline">{localize(text.weatherLink)} →</Link>
             </section>)}

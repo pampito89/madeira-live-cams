@@ -1,8 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /en$
-Disallow: /en/
 Disallow: /guide/
 Disallow: /admin/
 

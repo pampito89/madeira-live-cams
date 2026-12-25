@@ -4,13 +4,19 @@ import { useMessages } from '../lib/i18n/useMessages';
 import { useText } from '../lib/i18n/TranslationProvider';
 import { footerUi } from '../lib/i18n/footerUi';
 import { trackEvent } from '../lib/analytics';
+import { cameras, getLocalizedCamera } from './cameraData';
+
+const EXTRA_FOOTER_CAMERA_IDS = ['eira-do-serrado', 'achada-do-teixeira'] as const;
+const extraFooterCameras = EXTRA_FOOTER_CAMERA_IDS
+  .map(id => cameras.find(camera => camera.id === id))
+  .filter((camera): camera is NonNullable<typeof camera> => Boolean(camera));
 
 const TELEGRAM_URL = process.env.NEXT_PUBLIC_GUIDE_TELEGRAM_URL || 'https://t.me/MadeiraLiveCams';
 const WHATSAPP_URL = process.env.NEXT_PUBLIC_GUIDE_WHATSAPP_URL || 'https://wa.me/351932006352';
 
 export default function SiteFooter() {
-  const { siteLocale } = useMessages();
-  const { language: translationLanguage } = useText();
+  const { locale, siteLocale } = useMessages();
+  const { translate: localize, language: translationLanguage } = useText();
   const ui = footerUi[siteLocale];
   const linkClass = 'text-xs text-inkMuted transition hover:text-ink';
 
@@ -69,8 +75,12 @@ export default function SiteFooter() {
             <ul className="space-y-2">
               <li><Link href="/cameras/pico-do-arieiro" locale={translationLanguage} className={linkClass}>{ui.pico}</Link></li>
               <li><Link href="/cameras/madeira-airport" locale={translationLanguage} className={linkClass}>{ui.airport}</Link></li>
-              <li><Link href="/cameras/funchal" locale={translationLanguage} className={linkClass}>{ui.funchal}</Link></li>
-              <li><Link href="/car-rental" locale={translationLanguage} className={linkClass}>{ui.carRental}</Link></li>
+              <li><Link href="/cameras/funchal-pontinha" locale={translationLanguage} className={linkClass}>{ui.funchal}</Link></li>
+              {extraFooterCameras.map(camera => {
+                const display = getLocalizedCamera(camera, locale);
+                return <li key={camera.id}><Link href={`/cameras/${camera.id}`} locale={translationLanguage} className={linkClass}>{localize(display.name)}</Link></li>;
+              })}
+              {siteLocale === 'uk' && <li><Link href="/car-rental" locale={translationLanguage} className={linkClass}>{ui.carRental}</Link></li>}
               <li><Link href="/parties" locale={translationLanguage} className={linkClass}>{ui.parties}</Link></li>
             </ul>
           </div>

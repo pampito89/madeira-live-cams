@@ -95,9 +95,11 @@ const Layout: React.FC<{
             setIsInstallGuideOpen(true);
     };
     const liveCamLabels = { en: 'Live Webcams', pt: 'Webcams em direto', de: 'Live-Webcams', fr: 'Webcams en direct', es: 'Webcams en directo', pl: 'Kamery na żywo', uk: 'Живі вебкамери' };
+    const airportNavLabels = { en: 'Airport FNC', pt: 'Aeroporto FNC', de: 'Flughafen FNC', fr: 'Aéroport FNC', es: 'Aeropuerto FNC', pl: 'Lotnisko FNC', uk: 'Аеропорт FNC' };
     const navItems = [
         { href: '/', label: text.home, icon: '⌂' },
         { href: '/live-cams', label: liveCamLabels[siteLocale], icon: '📹' },
+        { href: '/cameras/madeira-airport', label: airportNavLabels[siteLocale], icon: '✈️' },
         { href: '/cameras', label: text.locations, icon: '⌖' },
         { href: '/trip-plan', label: text.tripPlan, icon: '🗺️' },
         { href: '/trail-availability', label: text.trails, icon: '📈' },
@@ -105,13 +107,24 @@ const Layout: React.FC<{
         ...(siteLocale === 'uk' ? [{ href: '/car-rental', label: 'Оренда авто', icon: '🚘' }] : []),
         { href: '/about', label: messages.nav.about, icon: 'ⓘ' },
     ];
+    const isAirportPage = router.pathname === '/cameras/[id]' && router.query.id === 'madeira-airport';
     const isActivePage = (href: string) => {
         if (href === '/')
             return router.pathname === '/';
+        if (href === '/cameras/madeira-airport')
+            return isAirportPage;
         if (href === '/cameras')
-            return router.pathname === '/cameras' || router.pathname.startsWith('/cameras/');
+            return router.pathname === '/cameras' || (router.pathname.startsWith('/cameras/') && !isAirportPage);
         return router.pathname === href || router.pathname.startsWith(`${href}/`);
     };
+    const desktopNavItems = [
+        { href: '/live-cams', label: liveCamLabels[siteLocale] },
+        { href: '/cameras/madeira-airport', label: airportNavLabels[siteLocale] },
+        { href: '/cameras', label: text.locations },
+        { href: '/trip-plan', label: text.tripPlan },
+        { href: '/trail-availability', label: text.trails },
+        { href: '/parties', label: eventLabels[siteLocale] },
+    ];
     const installButtonLabel = isIosDevice ? text.addIphone : text.installApp;
     const showInstallButton = !isPwaInstalled && (isIosDevice || isAndroidDevice || deferredInstallPrompt);
     const hasInnerMain = hasMainElement(children);
@@ -125,7 +138,14 @@ const Layout: React.FC<{
             <span className="truncate">Madeira Live Cams</span>
           </Link>
           <HistoryNavigation />
-        </div><LanguageSwitcher />
+        </div>
+        <nav aria-label="Main navigation" className="hidden min-w-0 items-center gap-1 lg:flex">
+          {desktopNavItems.map(item => {
+            const active = isActivePage(item.href);
+            return <Link key={item.href} href={item.href} locale={translationLanguage} className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${active ? 'border border-hairlineStrong bg-surface2 text-ink' : 'text-inkMuted hover:bg-surface2 hover:text-ink'}`}>{localize(item.label)}</Link>;
+          })}
+        </nav>
+        <LanguageSwitcher />
       </div></div>
     </header>
     <div className={`fixed inset-0 z-50 transition ${isMenuOpen ? 'pointer-events-auto' : 'pointer-events-none'}`} aria-hidden={!isMenuOpen}>

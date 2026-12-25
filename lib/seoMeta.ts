@@ -134,13 +134,17 @@ function trimAtWordBoundary(text: string, maxLength: number, addEllipsis = true)
   return /[.!?…]$/.test(trimmed) ? trimmed : `${trimmed}…`;
 }
 
-export function fitSeoTitle(rawTitle: string, maxLength = MAX_TITLE_LENGTH): string {
+export function fitSeoTitle(rawTitle: string, maxLength = MAX_TITLE_LENGTH, shortSuffix?: string): string {
   const clean = rawTitle.replace(/\s+/g, ' ').trim();
   if (clean.length <= maxLength) return clean;
 
   const pipeIndex = clean.indexOf(' | ');
   if (pipeIndex > 0) {
     const primary = clean.slice(0, pipeIndex).trim();
+    if (shortSuffix) {
+      const withShort = `${primary} | ${shortSuffix}`;
+      if (withShort.length <= maxLength) return withShort;
+    }
     if (!MADEIRA_PATTERN.test(primary)) {
       const withMadeira = `${primary} | Madeira`;
       if (withMadeira.length <= maxLength) return withMadeira;
@@ -150,6 +154,10 @@ export function fitSeoTitle(rawTitle: string, maxLength = MAX_TITLE_LENGTH): str
     const dashIndex = primary.indexOf(' — ');
     if (dashIndex >= 16) {
       const shorter = primary.slice(0, dashIndex).trim();
+      if (shortSuffix) {
+        const withShort = `${shorter} | ${shortSuffix}`;
+        if (withShort.length <= maxLength) return withShort;
+      }
       if (!MADEIRA_PATTERN.test(shorter)) {
         const withMadeira = `${shorter} | Madeira`;
         if (withMadeira.length <= maxLength) return withMadeira;

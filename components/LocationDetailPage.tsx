@@ -17,6 +17,7 @@ import { getLocalizedLocation, type Location, } from '../data/plannerLocations';
 import { useMessages } from '../lib/i18n/useMessages';
 import { bicaDaCanaSeoMeta } from '../lib/i18n/viewpointVisibility';
 import { fitSeoDescription, fitSeoTitle } from '../lib/seoMeta';
+import { getExploreSeoOverride, getFaqHeading, getLocationCameraBanner, getLocationFaqs, shortExploreTitleSuffix } from '../lib/seoOverrides';
 import { type NearbyLinksData } from '../lib/nearbyLinks';
 import { getViewpointVisibilityConfig, type ViewpointVisibilityForecast } from '../lib/visibilityForecast';
 export type LocationDetailProps = {
@@ -74,11 +75,26 @@ function StandardLocationPage({ location, nearby, initialForecast }: LocationDet
     const image = `https://madeiralivecams.com${display.image}`;
     const hasSocialImage = Boolean(display.image) && !display.image.endsWith('.svg');
     const visibilityConfig = getViewpointVisibilityConfig(display.slug);
-    const customSeo = display.slug === 'bica-da-cana' ? bicaDaCanaSeoMeta[translationLanguage] : null;
-    const seoTitle = fitSeoTitle(customSeo ? customSeo.title : [localize(display.name), localize(" | "), localize(messages.location.pageTitleSuffix)].join(""));
+    const customSeo = display.slug === 'bica-da-cana'
+        ? bicaDaCanaSeoMeta[translationLanguage]
+        : getExploreSeoOverride(display.slug, translationLanguage);
+    const seoTitle = customSeo
+        ? fitSeoTitle(customSeo.title)
+        : fitSeoTitle([localize(display.name), localize(" | "), localize(messages.location.pageTitleSuffix)].join(""), 60, shortExploreTitleSuffix(translationLanguage));
     const seoDescription = fitSeoDescription(customSeo ? customSeo.description : localize(display.summary), translationLanguage, 'explore');
     const ogTitle = customSeo ? seoTitle : localize(`${localize(display.name)} | ${messages.location.ogTitleSuffix}`);
     const twitterTitle = customSeo ? seoTitle : localize(localizeFormat("__VAR_0__ | Madeira Live Cams", localize(display.name)));
+    const cameraBanner = getLocationCameraBanner(display.slug, translationLanguage);
+    const faqs = getLocationFaqs(display.slug, translationLanguage);
+    const faqSchema = faqs.length > 0 ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map(item => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+    } : null;
     const destination = navigationDestinations[display.slug];
     const navigationQuery = destination
         ? `${destination.latitude},${destination.longitude}`
@@ -123,6 +139,7 @@ function StandardLocationPage({ location, nearby, initialForecast }: LocationDet
         <meta name="twitter:title" content={twitterTitle}/>
         <meta name="twitter:description" content={seoDescription}/>
         {hasSocialImage && <meta key="twitter:image" name="twitter:image" content={image}/>}
+        {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}/>}
       </Head>
       <main className="page-shell flex flex-col gap-8 sm:gap-10">
         <header className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center">
@@ -161,6 +178,19 @@ function StandardLocationPage({ location, nearby, initialForecast }: LocationDet
           </div>
         </header>
 
+        {cameraBanner && (<section className="flex flex-col gap-3 rounded-xl border border-hairlineStrong bg-surface1 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-wider text-accent">{cameraBanner.eyebrow}</p>
+            <h2 className="mt-1 text-base font-semibold text-ink sm:text-lg">{cameraBanner.title}</h2>
+            <p className="mt-1 text-sm leading-6 text-inkMuted">{cameraBanner.description}</p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            {cameraBanner.links.map(link => (<Link key={link.href} href={link.href} locale={translationLanguage} className="inline-flex h-10 items-center justify-center rounded-lg bg-accent px-4 text-sm font-semibold text-white transition hover:bg-accentHover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60">
+              {link.label}
+            </Link>))}
+          </div>
+        </section>)}
+
         {isPico && (<PicoSunriseForecastSection />)}
 
         {visibilityConfig && (<ViewpointVisibilityBlock config={visibilityConfig} locale={translationLanguage} initialForecast={initialForecast}/>)}
@@ -189,6 +219,16 @@ function StandardLocationPage({ location, nearby, initialForecast }: LocationDet
             <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className={`${actionClass} mt-5 w-full`}>{localize("\uD83D\uDCCD ")}{localize(uk ? 'Відкрити точку на карті' : 'View location on map')}</a>
           </aside>
         </div>
+
+        {faqs.length > 0 && (<section className="space-y-4 border-t border-hairline pt-6">
+          <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">{getFaqHeading(translationLanguage)}</h2>
+          <dl className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {faqs.map(item => (<div key={item.question} className="rounded-xl border border-hairline bg-surface1 p-4">
+              <dt className="font-semibold text-ink">{item.question}</dt>
+              <dd className="mt-2 text-sm leading-6 text-inkMuted">{item.answer}</dd>
+            </div>))}
+          </dl>
+        </section>)}
 
         <NearbyLinks nearby={nearby} variant="location" cameraHeadingId={isPico ? "nearby-webcams" : undefined}/>
       </main>

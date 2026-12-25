@@ -10,7 +10,8 @@
 
 ## Core Pages
 
-- [Madeira Live Webcams Directory](https://madeiralivecams.com/): Live webcams across Madeira mountains, beaches, towns, north coast, south coast, and east coast, plus live Madeira Airport (FNC) stream and flight tracker.
+- [Madeira Today Weather & Conditions](https://madeiralivecams.com/): Live coast, mountain, and ocean temperatures, 7-day weather map, FNC airport wind risk, and packing guide.
+- [Madeira Live Webcams Directory](https://madeiralivecams.com/live-cams): Live webcams across Madeira mountains, beaches, towns, north coast, south coast, and east coast, plus live Madeira Airport (FNC) stream.
 - [Madeira Locations & Travel Guide](https://madeiralivecams.com/cameras): Searchable catalog of viewpoints (miradouros), levada walks, mountain hikes, beaches, cable cars, outdoor activities, and live local weather conditions.
 - [Pico do Arieiro Sunrise Weather Radar](https://madeiralivecams.com/weather-guide): 7-day sunrise cloud cover (low, mid, high), cloud inversion outlook, rain probability, and wind forecast for Pico do Arieiro.
 - [Madeira PR Trail Availability](https://madeiralivecams.com/trail-availability): Check available booking time slots for official Madeira PR hiking trails using SIMplifica data.
@@ -28,10 +29,16 @@
 - [Calheta Beach Live Webcam](https://madeiralivecams.com/cameras/calheta-beach): Live weather and beach view on the sunny south-west coast.
 - [Ponta do Sol Live Webcam](https://madeiralivecams.com/cameras/ponta-do-sol): Live south-coast coastal view.
 - [Eira do Serrado Live Webcam](https://madeiralivecams.com/cameras/eira-do-serrado): Live view overlooking Curral das Freiras (Nuns Valley).
+- [Achada do Teixeira Live Webcam](https://madeiralivecams.com/cameras/achada-do-teixeira): Mountain visibility at 1,592 m before hiking PR1.2 to Pico Ruivo.
+- [Boaventura Live Webcam](https://madeiralivecams.com/cameras/boaventura): Live north-coast weather and valley cloud conditions.
 - [Rabaçal Live Webcam](https://madeiralivecams.com/cameras/rabacal): Live mountain conditions near PR6 Levada das 25 Fontes.
 
 ## Top Madeira Guides & Trails
 
+- [Miradouro da Bica da Cana Guide & Visibility](https://madeiralivecams.com/explore/bica-da-cana): Paul da Serra hourly cloud/visibility forecast, sunrise outlook, coordinates, and nearby mountain webcams.
+- [Madeira Airport Spotting Guide](https://madeiralivecams.com/explore/madeira-airport-spotting): Plane-spotting viewpoint above FNC runway with link to live webcam and wind status.
+- [Cascata dos Anjos (Anjos Waterfall) Guide](https://madeiralivecams.com/explore/anjos-waterfall): Official closure notice, safety guidance, and map coordinates near Ponta do Sol.
+- [PR13 Vereda do Fanal Guide](https://madeiralivecams.com/explore/pr13-vereda-do-fanal): Highland-to-laurel-forest hike guide with PR trail availability check.
 - [Pico do Arieiro Guide](https://madeiralivecams.com/explore/pico-do-arieiro): Practical visitor guide, coordinates, and navigation links.
 - [Pico Ruivo Guide](https://madeiralivecams.com/explore/pico-ruivo): Guide to Madeira's highest peak (1,862 m).
 - [Fanal Forest Guide](https://madeiralivecams.com/explore/fanal-forest): Ancient laurel forest (Laurissilva) highlights and tips.
