@@ -172,9 +172,9 @@ const REEL_MEDIA = {
     poster: '/videos/content-guide/seixal-sunrise-poster.webp',
     video: '/videos/content-guide/seixal-sunrise.mp4',
   },
-  waterfall: {
-    poster: '/videos/content-guide/waterfall-drone-poster.webp',
-    video: '/videos/content-guide/waterfall-drone.mp4',
+  droneRun: {
+    poster: '/videos/content-guide/drone-fanal-run-poster.webp',
+    video: '/videos/content-guide/drone-fanal-run.mp4',
   },
 } as const;
 
@@ -356,11 +356,11 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
         {
           id: 'pico',
           telemetry: '06:40 · 1771 М · НАД ХМАРАМИ',
-          title: 'Піку-ду-Аріейру на світанку',
-          description: 'Перевіряємо інверсію хмар по камерах до виїзду, щоб застати море хмар і чистий світанок.',
+          title: 'Світанок над морем хмар із людьми',
+          description: 'Перевіряємо інверсію хмар по камерах до виїзду, щоб зустріти чистий світанок на гірському хребті без натовпів.',
           poster: REEL_MEDIA.pico.poster,
           videoSrc: REEL_MEDIA.pico.video,
-          alt: 'Світанок над морем хмар на Піку-ду-Аріейру на Мадейрі',
+          alt: 'Люди зустрічають світанок над морем хмар на Піку-ду-Аріейру на Мадейрі',
         },
         {
           id: 'fanal',
@@ -381,13 +381,13 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
           alt: 'Золотий світанок на чорному пляжі Сейшал на Мадейрі',
         },
         {
-          id: 'waterfall',
-          telemetry: 'DJI DRONE · ВОДОСПАД · ВИ В КАДРІ',
-          title: 'Аерозйомка з дрону біля водоспаду',
-          description: 'Живий приклад кадру з дрону, де в центрі композиції — ви, без штативів і сторонніх туристів.',
-          poster: REEL_MEDIA.waterfall.poster,
-          videoSrc: REEL_MEDIA.waterfall.video,
-          alt: 'Зйомка з дрону біля водоспаду на Мадейрі',
+          id: 'drone-run',
+          telemetry: 'DJI MINI 4 PRO · ФАНАЛ · ВИ В РУСІ',
+          title: 'Живий проліт дрону над галявиною Фанал',
+          description: 'Плавний 4K-проліт із вами в центрі кадру: легкий природний рух без незручного позування та штативів.',
+          poster: REEL_MEDIA.droneRun.poster,
+          videoSrc: REEL_MEDIA.droneRun.video,
+          alt: 'Аерозйомка з дрону DJI Mini 4 Pro — дівчата біжать сонячною галявиною Фанал на Мадейрі',
         },
       ],
     },
@@ -759,17 +759,17 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleLead: 'Real Madeira clips — ',
       titleAccent: 'when timing is right',
       subtitle:
-        'The same viewpoint at 07:00 and 13:00 feels like two different planets. Real clips filmed across Madeira: sunrise above clouds, sunlit Fanal mist, Seixal golden surf, and a DJI waterfall pull-back.',
+        'The same viewpoint at 07:00 and 13:00 feels like two different planets. Real clips filmed across Madeira: sunrise above clouds, sunlit Fanal mist, Seixal golden surf, and smooth DJI Mini 4 Pro aerial tracking.',
       note: 'Every clip above was filmed in Madeira — zero stock footage.',
       spots: [
         {
           id: 'pico',
           telemetry: '06:40 · 1771 M · ABOVE THE CLOUDS',
-          title: 'Pico do Arieiro at sunrise',
-          description: 'We verify cloud inversion on live cams before heading up so you catch a true sea of clouds.',
+          title: 'Sunrise above the clouds on the ridge',
+          description: 'We verify cloud inversion on live cams before heading up so you watch a clear sunrise above the clouds without tour crowds.',
           poster: REEL_MEDIA.pico.poster,
           videoSrc: REEL_MEDIA.pico.video,
-          alt: 'Sunrise above a sea of clouds at Pico do Arieiro in Madeira',
+          alt: 'Travelers watching sunrise above a sea of clouds on a Madeira mountain ridge',
         },
         {
           id: 'fanal',
@@ -790,13 +790,13 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
           alt: 'Golden sunrise over Seixal black sand beach in Madeira',
         },
         {
-          id: 'waterfall',
-          telemetry: 'DJI DRONE · WATERFALL · YOU IN FRAME',
-          title: 'Drone filming at a waterfall',
-          description: 'Real aerial drone shot putting you in the center of the scene — no tripods or strangers needed.',
-          poster: REEL_MEDIA.waterfall.poster,
-          videoSrc: REEL_MEDIA.waterfall.video,
-          alt: 'Aerial drone shot at a lush waterfall in Madeira',
+          id: 'drone-run',
+          telemetry: 'DJI MINI 4 PRO · FANAL · YOU IN MOTION',
+          title: 'Smooth drone tracking across Fanal meadow',
+          description: 'Real 4K aerial tracking with you in natural motion — effortless cinema without stiff posing or tripods.',
+          poster: REEL_MEDIA.droneRun.poster,
+          videoSrc: REEL_MEDIA.droneRun.video,
+          alt: 'DJI Mini 4 Pro aerial shot of women running across the sunny Fanal laurel meadow in Madeira',
         },
       ],
     },
@@ -1041,10 +1041,10 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       subtitle: 'O mesmo local às 07:00 e às 13:00 parece outro planeta. Exemplos reais gravados na ilha.',
       note: 'Todos os vídeos acima foram gravados na Madeira — sem imagens de stock.',
       spots: [
-        { id: 'pico', telemetry: '06:40 · 1771 M · ACIMA DAS NUVENS', title: 'Pico do Arieiro ao nascer do sol', description: 'Confirmamos o mar de nuvens nas câmaras antes de subir.', poster: REEL_MEDIA.pico.poster, videoSrc: REEL_MEDIA.pico.video, alt: 'Nascer do sol no Pico do Arieiro' },
+        { id: 'pico', telemetry: '06:40 · 1771 M · ACIMA DAS NUVENS', title: 'Nascer do sol acima das nuvens', description: 'Confirmamos o mar de nuvens nas câmaras para assistir ao amanhecer na crista sem multidões.', poster: REEL_MEDIA.pico.poster, videoSrc: REEL_MEDIA.pico.video, alt: 'Viajantes a ver o nascer do sol acima das nuvens na Madeira' },
         { id: 'fanal', telemetry: '09:15 · 1145 M · RAIOS NA NÉVOA', title: 'Floresta do Fanal na névoa certa', description: 'Raios de sol entre árvores centenárias antes dos autocarros.', poster: REEL_MEDIA.fanal.poster, videoSrc: REEL_MEDIA.fanal.video, alt: 'Floresta do Fanal' },
         { id: 'seixal', telemetry: '07:30 · COSTA NORTE · ONDAS DOURADAS', title: 'Areia negra do Seixal ao amanhecer', description: 'Reflexos dourados na areia vulcânica molhada e ondas suaves.', poster: REEL_MEDIA.seixal.poster, videoSrc: REEL_MEDIA.seixal.video, alt: 'Praia do Seixal ao amanhecer' },
-        { id: 'waterfall', telemetry: 'DJI DRONE · CASCATA · CONSIGO EM PLANO', title: 'Filmagem com drone numa cascata', description: 'Plano aéreo real consigo no centro da cena, sem tripés.', poster: REEL_MEDIA.waterfall.poster, videoSrc: REEL_MEDIA.waterfall.video, alt: 'Drone numa cascata na Madeira' },
+        { id: 'drone-run', telemetry: 'DJI MINI 4 PRO · FANAL · EM MOVIMENTO', title: 'Plano aéreo suave no prado do Fanal', description: 'Seguimento 4K real consigo em movimento natural, sem poses forçadas.', poster: REEL_MEDIA.droneRun.poster, videoSrc: REEL_MEDIA.droneRun.video, alt: 'Drone DJI Mini 4 Pro a seguir movimento no prado do Fanal na Madeira' },
       ],
     },
     comfortSection: {
@@ -1211,10 +1211,10 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       subtitle: 'Derselbe Ort um 07:00 und 13:00 wirkt völlig anders. Echte Clips direkt von der Insel.',
       note: 'Alle Clips oben wurden auf Madeira gefilmt — kein Stockmaterial.',
       spots: [
-        { id: 'pico', telemetry: '06:40 · 1771 M · ÜBER DEN WOLKEN', title: 'Pico do Arieiro zum Sonnenaufgang', description: 'Live-Cam-Check vor Abfahrt für ein echtes Wolkenmeer.', poster: REEL_MEDIA.pico.poster, videoSrc: REEL_MEDIA.pico.video, alt: 'Pico do Arieiro Sonnenaufgang' },
+        { id: 'pico', telemetry: '06:40 · 1771 M · ÜBER DEN WOLKEN', title: 'Sonnenaufgang über dem Wolkenmeer', description: 'Live-Cam-Check vor Abfahrt für einen klaren Sonnenaufgang am Grat ohne Menschenmassen.', poster: REEL_MEDIA.pico.poster, videoSrc: REEL_MEDIA.pico.video, alt: 'Reisende beim Sonnenaufgang über den Wolken auf Madeira' },
         { id: 'fanal', telemetry: '09:15 · 1145 M · SONNENSTRAHLEN', title: 'Fanal-Lorbeerwald im Morgennebel', description: 'Lichtstrahlen zwischen alten Bäumen vor den Bussen.', poster: REEL_MEDIA.fanal.poster, videoSrc: REEL_MEDIA.fanal.video, alt: 'Fanal Wald Nebel' },
         { id: 'seixal', telemetry: '07:30 · NORDKÜSTE · GOLDENE WELLEN', title: 'Seixal-Strand im Morgenlicht', description: 'Goldene Spiegelungen auf schwarzem Vulkansand.', poster: REEL_MEDIA.seixal.poster, videoSrc: REEL_MEDIA.seixal.video, alt: 'Seixal Sonnenaufgang' },
-        { id: 'waterfall', telemetry: 'DJI DRONE · WASSERFALL · SIE IM BILD', title: 'Drohnenflug am Wasserfall', description: 'Echte Luftaufnahme mit Ihnen im Zentrum.', poster: REEL_MEDIA.waterfall.poster, videoSrc: REEL_MEDIA.waterfall.video, alt: 'Drohne am Wasserfall' },
+        { id: 'drone-run', telemetry: 'DJI MINI 4 PRO · FANAL · IN BEWEGUNG', title: 'Ruhiger Drohnenflug über Fanal', description: 'Echte 4K-Luftaufnahme mit Ihnen in natürlicher Bewegung – ganz ohne steifes Posieren.', poster: REEL_MEDIA.droneRun.poster, videoSrc: REEL_MEDIA.droneRun.video, alt: 'DJI Mini 4 Pro Drohnenaufnahme im sonnigen Fanal-Wald auf Madeira' },
       ],
     },
     comfortSection: {
@@ -1381,10 +1381,10 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       subtitle: 'Le même lieu à 07h00 et 13h00 change du tout au tout. Extraits réels tournés sur l’île.',
       note: 'Toutes les vidéos ci-dessus ont été filmées à Madère — aucun stock.',
       spots: [
-        { id: 'pico', telemetry: '06:40 · 1771 M · AU-DESSUS DES NUAGES', title: 'Pico do Arieiro au lever du soleil', description: 'Vérification des webcams pour capter la mer de nuages.', poster: REEL_MEDIA.pico.poster, videoSrc: REEL_MEDIA.pico.video, alt: 'Pico do Arieiro' },
+        { id: 'pico', telemetry: '06:40 · 1771 M · AU-DESSUS DES NUAGES', title: 'Lever de soleil au-dessus des nuages', description: 'Vérification des webcams pour admirer l’aube sur la crête sans foule.', poster: REEL_MEDIA.pico.poster, videoSrc: REEL_MEDIA.pico.video, alt: 'Voyageurs devant le lever du soleil au-dessus des nuages à Madère' },
         { id: 'fanal', telemetry: '09:15 · 1145 M · RAYONS DANS LA BRUME', title: 'Forêt de Fanal dans la brume dorée', description: 'Rayons de soleil entre arbres centenaires avant les cars.', poster: REEL_MEDIA.fanal.poster, videoSrc: REEL_MEDIA.fanal.video, alt: 'Forêt de Fanal' },
         { id: 'seixal', telemetry: '07:30 · CÔTE NORD · VAGUES DORÉES', title: 'Sable noir de Seixal à l’aube', description: 'Reflets dorés sur le sable volcanique humide.', poster: REEL_MEDIA.seixal.poster, videoSrc: REEL_MEDIA.seixal.video, alt: 'Plage de Seixal' },
-        { id: 'waterfall', telemetry: 'DJI DRONE · CASCADE · VOUS À L’IMAGE', title: 'Prise de vue drone sur cascade', description: 'Vrai plan aérien qui vous place au cœur du décor.', poster: REEL_MEDIA.waterfall.poster, videoSrc: REEL_MEDIA.waterfall.video, alt: 'Cascade drone Madère' },
+        { id: 'drone-run', telemetry: 'DJI MINI 4 PRO · FANAL · EN MOUVEMENT', title: 'Suivi drone fluide sur la prairie de Fanal', description: 'Plan aérien 4K réel avec vous en mouvement naturel, sans poses figées.', poster: REEL_MEDIA.droneRun.poster, videoSrc: REEL_MEDIA.droneRun.video, alt: 'Plan drone DJI Mini 4 Pro sur la prairie ensoleillée de Fanal à Madère' },
       ],
     },
     comfortSection: {
@@ -1551,10 +1551,10 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       subtitle: 'El mismo lugar a las 07:00 y a las 13:00 es otro mundo. Vídeos reales grabados en la isla.',
       note: 'Todos los vídeos de arriba están grabados en Madeira — cero stock.',
       spots: [
-        { id: 'pico', telemetry: '06:40 · 1771 M · SOBRE LAS NUBES', title: 'Pico do Arieiro al amanecer', description: 'Revisamos el mar de nubes en las webcams antes de subir.', poster: REEL_MEDIA.pico.poster, videoSrc: REEL_MEDIA.pico.video, alt: 'Pico do Arieiro' },
+        { id: 'pico', telemetry: '06:40 · 1771 M · SOBRE LAS NUBES', title: 'Amanecer sobre el mar de nubes', description: 'Revisamos el mar de nubes en las webcams para vivir el amanecer en la cresta sin multitudes.', poster: REEL_MEDIA.pico.poster, videoSrc: REEL_MEDIA.pico.video, alt: 'Viajeros viendo el amanecer sobre el mar de nubes en Madeira' },
         { id: 'fanal', telemetry: '09:15 · 1145 M · RAYOS EN LA NIEBLA', title: 'Bosque de Fanal en niebla soleada', description: 'Rayos de sol entre árboles centenarios antes de los autobuses.', poster: REEL_MEDIA.fanal.poster, videoSrc: REEL_MEDIA.fanal.video, alt: 'Bosque de Fanal' },
         { id: 'seixal', telemetry: '07:30 · COSTA NORTE · OLAS DORADAS', title: 'Arena negra de Seixal al alba', description: 'Reflejos dorados en la arena volcánica húmeda.', poster: REEL_MEDIA.seixal.poster, videoSrc: REEL_MEDIA.seixal.video, alt: 'Playa de Seixal' },
-        { id: 'waterfall', telemetry: 'DJI DRONE · CASCADA · TÚ EN PLANO', title: 'Grabación con dron en cascada', description: 'Toma aérea real contigo en el centro del paisaje.', poster: REEL_MEDIA.waterfall.poster, videoSrc: REEL_MEDIA.waterfall.video, alt: 'Cascada dron Madeira' },
+        { id: 'drone-run', telemetry: 'DJI MINI 4 PRO · FANAL · EN MOVIMIENTO', title: 'Vuelo suave con dron en Fanal', description: 'Toma aérea 4K real contigo en movimiento natural, sin poses forzadas.', poster: REEL_MEDIA.droneRun.poster, videoSrc: REEL_MEDIA.droneRun.video, alt: 'Grabación con dron DJI Mini 4 Pro en la pradera soleada de Fanal en Madeira' },
       ],
     },
     comfortSection: {
@@ -1721,10 +1721,10 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       subtitle: 'To samo miejsce o 07:00 i 13:00 to dwa różne światy. Realne klipy nagrane na wyspie.',
       note: 'Wszystkie powyższe ujęcia zostały nagrane na Maderze — bez stocków.',
       spots: [
-        { id: 'pico', telemetry: '06:40 · 1771 M · PONAD CHMURAMI', title: 'Pico do Arieiro o wschodzie słońca', description: 'Sprawdzamy morze chmur na kamerach przed wyjazdem.', poster: REEL_MEDIA.pico.poster, videoSrc: REEL_MEDIA.pico.video, alt: 'Pico do Arieiro' },
+        { id: 'pico', telemetry: '06:40 · 1771 M · PONAD CHMURAMI', title: 'Wschód słońca ponad morzem chmur', description: 'Sprawdzamy morze chmur na kamerach, by obejrzeć czysty wschód na grani bez tłumów.', poster: REEL_MEDIA.pico.poster, videoSrc: REEL_MEDIA.pico.video, alt: 'Podróżnicy oglądający wschód słońca ponad chmurami na Maderze' },
         { id: 'fanal', telemetry: '09:15 · 1145 M · PROMIENIE WE MGLE', title: 'Las Fanal w słonecznej mgle', description: 'Promienie słońca między starymi drzewami przed autokarami.', poster: REEL_MEDIA.fanal.poster, videoSrc: REEL_MEDIA.fanal.video, alt: 'Las Fanal' },
         { id: 'seixal', telemetry: '07:30 · PÓŁNOC · ZŁOTE FALE', title: 'Czarny piasek Seixal o świcie', description: 'Złote odbicia słońca na mokrym piasku wulkanicznym.', poster: REEL_MEDIA.seixal.poster, videoSrc: REEL_MEDIA.seixal.video, alt: 'Plaża Seixal' },
-        { id: 'waterfall', telemetry: 'DJI DRONE · WODOSPAD · WY W KADRZE', title: 'Ujęcie z drona przy wodospadzie', description: 'Prawdziwe ujęcie z powietrza z wami w centrum kadru.', poster: REEL_MEDIA.waterfall.poster, videoSrc: REEL_MEDIA.waterfall.video, alt: 'Wodospad dron Madera' },
+        { id: 'drone-run', telemetry: 'DJI MINI 4 PRO · FANAL · W RUCHU', title: 'Płynne ujęcie z drona na polanie Fanal', description: 'Prawdziwy przelot 4K z wami w naturalnym ruchu — bez sztywnego pozowania.', poster: REEL_MEDIA.droneRun.poster, videoSrc: REEL_MEDIA.droneRun.video, alt: 'Ujęcie z drona DJI Mini 4 Pro na słonecznej polanie Fanal na Maderze' },
       ],
     },
     comfortSection: {
