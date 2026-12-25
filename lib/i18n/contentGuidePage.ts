@@ -161,16 +161,16 @@ export type ContentGuideCopy = {
 
 const REEL_MEDIA = {
   pico: {
-    poster: '/videos/content-guide/pico-sunrise-poster.webp',
-    video: '/videos/content-guide/pico-sunrise.mp4',
+    poster: '/videos/content-guide/pico-sunrise-poster.webp?v=2',
+    video: '/videos/content-guide/pico-sunrise.mp4?v=2',
   },
   fanal: {
-    poster: '/videos/content-guide/fanal-mist-poster.webp',
-    video: '/videos/content-guide/fanal-mist.mp4',
+    poster: '/videos/content-guide/fanal-mist-poster.webp?v=2',
+    video: '/videos/content-guide/fanal-mist.mp4?v=2',
   },
   seixal: {
-    poster: '/videos/content-guide/seixal-sunrise-poster.webp',
-    video: '/videos/content-guide/seixal-sunrise.mp4',
+    poster: '/videos/content-guide/seixal-sunrise-poster.webp?v=2',
+    video: '/videos/content-guide/seixal-sunrise.mp4?v=2',
   },
   droneRun: {
     poster: '/videos/content-guide/drone-fanal-run-poster.webp',

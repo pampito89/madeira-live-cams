@@ -11,9 +11,9 @@ import { fitSeoDescription, fitSeoTitle } from '../lib/seoMeta';
 import { trackEvent } from '../lib/analytics';
 
 const ORIGIN = 'https://madeiralivecams.com';
-const HERO_IMAGE = '/videos/content-guide/hero-madeira-poster.webp';
-const HERO_VIDEO_SRC = '/videos/content-guide/hero-madeira.mp4';
-const ALEX_PORTRAIT = '/images/content-guide/alex-guide.webp';
+const HERO_IMAGE = '/videos/content-guide/hero-madeira-poster.webp?v=2';
+const HERO_VIDEO_SRC = '/videos/content-guide/hero-madeira.mp4?v=2';
+const ALEX_PORTRAIT = '/images/content-guide/alex-guide-cutout.webp';
 const WHATSAPP_BASE = process.env.NEXT_PUBLIC_GUIDE_WHATSAPP_URL || 'https://wa.me/351932006352';
 const TELEGRAM_BASE = process.env.NEXT_PUBLIC_GUIDE_TELEGRAM_URL || 'https://t.me/MadeiraLiveCams';
 
