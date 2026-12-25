@@ -13,8 +13,7 @@ import { trackEvent } from '../lib/analytics';
 const ORIGIN = 'https://madeiralivecams.com';
 const HERO_IMAGE = '/videos/content-guide/hero-madeira-poster.webp';
 const HERO_VIDEO_SRC = '/videos/content-guide/hero-madeira.mp4';
-const ABOUT_VIDEO_SRC = '/videos/content-guide/waterfall-drone.mp4';
-const ABOUT_POSTER = '/videos/content-guide/waterfall-drone-poster.webp';
+const ALEX_PORTRAIT = '/images/content-guide/alex-guide.webp';
 const WHATSAPP_BASE = process.env.NEXT_PUBLIC_GUIDE_WHATSAPP_URL || 'https://wa.me/351932006352';
 const TELEGRAM_BASE = process.env.NEXT_PUBLIC_GUIDE_TELEGRAM_URL || 'https://t.me/MadeiraLiveCams';
 
@@ -320,14 +319,18 @@ export default function ContentGuidePage() {
 
                 <div className="min-w-0 space-y-4 lg:col-span-5">
                   <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-hairline bg-surface1">
-                    <LazyAutoplayVideo
-                      src={ABOUT_VIDEO_SRC}
-                      poster={ABOUT_POSTER}
-                      className="h-full w-full object-cover"
+                    <img
+                      src={ALEX_PORTRAIT}
+                      alt={copy.about.portraitAlt}
+                      width={900}
+                      height={1125}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-top"
                     />
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-canvas/90 via-canvas/35 to-transparent"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-canvas/90 via-canvas/40 to-transparent"
                     />
                     <p className="absolute bottom-3.5 left-3.5 right-3.5 font-mono text-[11px] text-inkMuted">
                       {copy.about.mediaCaption}
@@ -498,7 +501,7 @@ export default function ContentGuidePage() {
               <p className="text-xs text-inkTertiary">{copy.reelsSection.note}</p>
             </section>
 
-            {/* 5. Comfort, Transport & Logistics — 3x2 grid (modeled after #comfort) */}
+            {/* 5. Comfort, Transport & Gear — 3-card Fleet/Drone Showcase + 3x2 Logistics */}
             <section id="comfort" aria-labelledby="comfort-title" className="scroll-mt-24 space-y-8 border-t border-hairline pt-14 sm:pt-20">
               <div className="max-w-3xl space-y-3">
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-inkSubtle">{copy.comfortSection.eyebrow}</p>
@@ -507,6 +510,35 @@ export default function ContentGuidePage() {
                   <span className="font-normal italic text-inkMuted">{copy.comfortSection.titleAccent}</span>
                 </h2>
                 <p className="text-sm leading-relaxed text-inkSubtle sm:text-base">{copy.comfortSection.subtitle}</p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                {copy.comfortSection.showcase.map(item => (
+                  <article key={item.id} className="min-w-0 overflow-hidden rounded-xl border border-hairline bg-surface1">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-surface2">
+                      <img
+                        src={item.image}
+                        alt={item.alt}
+                        width={960}
+                        height={720}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-canvas/85 to-transparent"
+                      />
+                      <span className="absolute bottom-3 left-3 right-3 truncate font-mono text-[10px] font-medium uppercase tracking-wider text-inkMuted">
+                        {item.tag}
+                      </span>
+                    </div>
+                    <div className="space-y-1.5 p-4 sm:p-5">
+                      <h3 className="text-base font-semibold text-ink sm:text-lg">{item.title}</h3>
+                      <p className="text-sm leading-6 text-inkSubtle">{item.description}</p>
+                    </div>
+                  </article>
+                ))}
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

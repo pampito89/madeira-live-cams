@@ -40,6 +40,15 @@ export type ShowcaseSpotCopy = {
   alt: string;
 };
 
+export type EquipmentCardCopy = {
+  id: 'nissan' | 'mercedes' | 'drone';
+  tag: string;
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+};
+
 export type ContentGuideCopy = {
   navLabel: string;
   seoTitle: string;
@@ -65,6 +74,7 @@ export type ContentGuideCopy = {
     paragraphs: string[];
     accordions: Array<{ title: string; body: string }>;
     mediaCaption: string;
+    portraitAlt: string;
     whatsappCta: string;
     telegramCta: string;
   };
@@ -94,6 +104,7 @@ export type ContentGuideCopy = {
     titleLead: string;
     titleAccent: string;
     subtitle: string;
+    showcase: EquipmentCardCopy[];
     items: Array<{ num: string; title: string; text: string }>;
   };
   liveToolsSection: {
@@ -176,6 +187,12 @@ const ROUTE_IMAGES = {
   content: '/images/optimized/explore/fanal-forest-15d2c180fa-960.webp',
 } as const;
 
+const GEAR_IMAGES = {
+  nissan: '/images/content-guide/nissan-qashqai.webp',
+  mercedes: '/images/content-guide/mercedes-minivan.webp',
+  drone: '/images/content-guide/dji-mini-4-pro.webp',
+} as const;
+
 export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
   uk: {
     navLabel: 'Гід і дрон-зйомка',
@@ -228,7 +245,8 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
           body: 'Забираю та повертаю до вашого готелю чи апартаментів. До 4 гостей їдемо на моєму 5-місному авто; для компанії 5–8 людей організую оренду 9-місного мінівена.',
         },
       ],
-      mediaCaption: 'DJI Drone · Водоспад на Мадейрі · живий кадр без стоків',
+      mediaCaption: 'Алекс · автор Madeira Live Cams · Мадейра',
+      portraitAlt: 'Алекс — приватний контент-гід на Мадейрі на фоні бананової плантації',
       whatsappCta: 'Написати у WhatsApp →',
       telegramCta: 'Написати в Telegram →',
     },
@@ -379,6 +397,32 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleAccent: 'просто насолоджувались днем',
       subtitle:
         'Гірські серпантини, пошук парковок, мінливі хмари й налаштування дрону я беру на себе — вам лишається прожити день і забрати круті кадри.',
+      showcase: [
+        {
+          id: 'nissan',
+          tag: '1–4 ГОСТЯ · ВЛАСНЕ АВТО',
+          title: 'Nissan Qashqai e-Power',
+          description: 'Тихий сучасний кросовер із панорамним дахом — м’який хід на гірських серпантинах і достатньо простору для вашої компанії.',
+          image: GEAR_IMAGES.nissan,
+          alt: 'Білий Nissan Qashqai e-Power для приватних поїздок Мадейрою',
+        },
+        {
+          id: 'mercedes',
+          tag: '5–8 ГОСТЕЙ · 9 МІСЦЬ',
+          title: 'Mercedes-Benz Minivan',
+          description: 'Для великої компанії або двох сімей організую просторий 9-місний Mercedes-Benz в оренду на день маршруту.',
+          image: GEAR_IMAGES.mercedes,
+          alt: 'Білий 9-місний мінівен Mercedes-Benz на Мадейрі',
+        },
+        {
+          id: 'drone',
+          tag: '4K 60FPS · ВЕРТИКАЛЬ І ГОРИЗОНТАЛЬ',
+          title: 'DJI Mini 4 Pro',
+          description: 'Компактний і тихий дрон із нативною вертикальною зйомкою для Reels та чітким 4K-відео над скелями й хмарами.',
+          image: GEAR_IMAGES.drone,
+          alt: 'Дрон DJI Mini 4 Pro у польоті над скелями Мадейри',
+        },
+      ],
       items: [
         { num: '01', title: 'Зустріч і повернення біля житла', text: 'Забираю біля вашого готелю чи апартаментів і привожу назад після завершення дня.' },
         { num: '02', title: 'Авто для 1–4 або мінівен для 5–8 гостей', text: 'Для невеликих компаній їдемо на моєму 5-місному авто; для 5–8 людей організую оренду 9-місного мінівена.' },
@@ -610,7 +654,8 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
           body: 'Hotel or apartment pickup and drop-off included when needed. Up to 4 guests travel in my 5-seat car; for 5–8 guests I arrange a 9-seat minivan rental.',
         },
       ],
-      mediaCaption: 'DJI Drone · Madeira waterfall · real footage, zero stock',
+      mediaCaption: 'Alex · Creator of Madeira Live Cams · Madeira',
+      portraitAlt: 'Alex, private Madeira content guide standing in front of a Madeira banana plantation',
       whatsappCta: 'Message on WhatsApp →',
       telegramCta: 'Message on Telegram →',
     },
@@ -761,6 +806,32 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleAccent: 'just enjoy the day',
       subtitle:
         'Steep mountain roads, parking, shifting clouds, and drone setup are on me — you stay present in the moment and take home epic footage.',
+      showcase: [
+        {
+          id: 'nissan',
+          tag: '1–4 GUESTS · OWN CAR',
+          title: 'Nissan Qashqai e-Power',
+          description: 'Quiet modern hybrid SUV with panoramic roof — smooth and comfortable across Madeira’s steep mountain roads.',
+          image: GEAR_IMAGES.nissan,
+          alt: 'White Nissan Qashqai e-Power SUV for private Madeira tours',
+        },
+        {
+          id: 'mercedes',
+          tag: '5–8 GUESTS · 9 SEATS',
+          title: 'Mercedes-Benz Minivan',
+          description: 'For larger groups or families, I arrange a spacious 9-seat Mercedes-Benz minivan rental for your tour day.',
+          image: GEAR_IMAGES.mercedes,
+          alt: 'White 9-seat Mercedes-Benz minivan in Madeira',
+        },
+        {
+          id: 'drone',
+          tag: '4K 60FPS · VERTICAL & HORIZONTAL',
+          title: 'DJI Mini 4 Pro',
+          description: 'Compact, quiet pro-grade drone with true vertical shooting for Reels and crisp 4K aerial footage over cliffs and clouds.',
+          image: GEAR_IMAGES.drone,
+          alt: 'DJI Mini 4 Pro drone hovering above Madeira coastal cliffs',
+        },
+      ],
       items: [
         { num: '01', title: 'Hotel & apartment pickup', text: 'Pick-up and drop-off right at your accommodation when needed.' },
         { num: '02', title: '5-seat car or 9-seat minivan', text: 'Up to 4 guests ride in my own 5-seat car; for 5–8 guests I arrange a 9-seat minivan rental.' },
@@ -938,7 +1009,8 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
         { title: 'O seu dia ao seu ritmo', body: '100% privado para o seu grupo, com tempo para café, miradouros e mais um plano de drone.' },
         { title: 'Transfer cómodo para 1–8 pessoas', body: 'Recolha no alojamento incluída. Até 4 pessoas no meu carro de 5 lugares; para 5–8 pessoas organizo carrinha de 9 lugares.' },
       ],
-      mediaCaption: 'DJI Drone · Cascata na Madeira · vídeo real, sem stock',
+      mediaCaption: 'Alex · Criador do Madeira Live Cams · Madeira',
+      portraitAlt: 'Alex, guia privado na Madeira junto a bananeiras',
       whatsappCta: 'Escrever no WhatsApp →',
       telegramCta: 'Escrever no Telegram →',
     },
@@ -980,6 +1052,11 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleLead: 'Tudo tratado para ',
       titleAccent: 'aproveitar sem stress',
       subtitle: 'Estradas de montanha, estacionamento, clima e drone ficam comigo.',
+      showcase: [
+        { id: 'nissan', tag: '1–4 PESSOAS · CARRO PRÓPRIO', title: 'Nissan Qashqai e-Power', description: 'SUV híbrido moderno e silencioso com teto panorâmico para estradas de montanha.', image: GEAR_IMAGES.nissan, alt: 'Nissan Qashqai e-Power branco' },
+        { id: 'mercedes', tag: '5–8 PESSOAS · 9 LUGARES', title: 'Mercedes-Benz Minivan', description: 'Para grupos maiores, trato do aluguer de uma carrinha Mercedes-Benz de 9 lugares.', image: GEAR_IMAGES.mercedes, alt: 'Carrinha Mercedes-Benz de 9 lugares na Madeira' },
+        { id: 'drone', tag: '4K 60FPS · VERTICAL E HORIZONTAL', title: 'DJI Mini 4 Pro', description: 'Drone compacto e silencioso com vídeo vertical nativo para Reels e 4K nítido.', image: GEAR_IMAGES.drone, alt: 'Drone DJI Mini 4 Pro sobre falésias da Madeira' },
+      ],
       items: [
         { num: '01', title: 'Recolha no alojamento', text: 'Recolha e regresso à porta do hotel ou apartamento.' },
         { num: '02', title: 'Carro 5 lugares ou carrinha 9 lugares', text: 'Até 4 pessoas no meu carro; para 5–8 trato de carrinha de 9 lugares.' },
@@ -1102,7 +1179,8 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
         { title: 'Ihr Tag in Ihrem Tempo', body: '100 % privat nur für Ihre Gruppe — genug Zeit für Aussicht, Kaffee und extra Drohnen-Takes.' },
         { title: 'Bequeme Abholung für 1–8 Gäste', body: 'Abholung direkt an der Unterkunft. Bis 4 Gäste im 5-Sitzer; für 5–8 Gäste organisiere ich einen 9-Sitzer-Minivan.' },
       ],
-      mediaCaption: 'DJI Drone · Wasserfall auf Madeira · echte Aufnahme, kein Stock',
+      mediaCaption: 'Alex · Gründer von Madeira Live Cams · Madeira',
+      portraitAlt: 'Alex, privater Content-Guide auf Madeira vor Bananenpflanzen',
       whatsappCta: 'Auf WhatsApp schreiben →',
       telegramCta: 'Auf Telegram schreiben →',
     },
@@ -1144,6 +1222,11 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleLead: 'Alles geregelt, damit Sie ',
       titleAccent: 'den Tag einfach genießen',
       subtitle: 'Bergstraßen, Parken, Wetterwechsel und Drohne übernehme ich.',
+      showcase: [
+        { id: 'nissan', tag: '1–4 GÄSTE · EIGENES AUTO', title: 'Nissan Qashqai e-Power', description: 'Leiser moderner Hybrid-SUV mit Panoramadach für entspannte Bergfahrten.', image: GEAR_IMAGES.nissan, alt: 'Weißer Nissan Qashqai e-Power' },
+        { id: 'mercedes', tag: '5–8 GÄSTE · 9 SITZE', title: 'Mercedes-Benz Minivan', description: 'Für größere Gruppen organisiere ich einen geräumigen 9-Sitzer Mercedes-Benz Minivan.', image: GEAR_IMAGES.mercedes, alt: 'Weißer 9-Sitzer Mercedes-Benz Minivan auf Madeira' },
+        { id: 'drone', tag: '4K 60FPS · VERTIKAL & HORIZONTAL', title: 'DJI Mini 4 Pro', description: 'Kompakte, leise Drohne mit echtem Hochformat für Reels und gestochen scharfem 4K.', image: GEAR_IMAGES.drone, alt: 'DJI Mini 4 Pro Drohne über Klippen auf Madeira' },
+      ],
       items: [
         { num: '01', title: 'Hotelabholung & Rückfahrt', text: 'Abholung direkt an Ihrer Unterkunft.' },
         { num: '02', title: '5-Sitzer oder 9-Sitzer-Minivan', text: 'Bis 4 Gäste im eigenen Auto; für 5–8 Gäste organisiere ich einen 9-Sitzer.' },
@@ -1266,7 +1349,8 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
         { title: 'Votre journée à votre rythme', body: '100 % privé pour votre groupe, sans stress ni foule.' },
         { title: 'Transfert pour 1 à 8 personnes', body: 'Prise en charge au logement. Jusqu’à 4 pers. en voiture 5 places ; minivan 9 places pour 5–8 pers.' },
       ],
-      mediaCaption: 'DJI Drone · Cascade à Madère · images réelles, aucun stock',
+      mediaCaption: 'Alex · Créateur de Madeira Live Cams · Madère',
+      portraitAlt: 'Alex, guide privé à Madère devant une bananeraie',
       whatsappCta: 'Écrire sur WhatsApp →',
       telegramCta: 'Écrire sur Telegram →',
     },
@@ -1308,6 +1392,11 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleLead: 'Tout est pensé pour ',
       titleAccent: 'profiter sereinement',
       subtitle: 'Routes de montagne, stationnement, météo et drone sont gérés pour vous.',
+      showcase: [
+        { id: 'nissan', tag: '1–4 PERS. · VOITURE PROPRE', title: 'Nissan Qashqai e-Power', description: 'SUV hybride moderne et silencieux avec toit panoramique pour les routes de montagne.', image: GEAR_IMAGES.nissan, alt: 'Nissan Qashqai e-Power blanc' },
+        { id: 'mercedes', tag: '5–8 PERS. · 9 PLACES', title: 'Mercedes-Benz Minivan', description: 'Pour les grands groupes, je loue un spacieux minivan Mercedes-Benz 9 places.', image: GEAR_IMAGES.mercedes, alt: 'Minivan Mercedes-Benz 9 places blanc à Madère' },
+        { id: 'drone', tag: '4K 60FPS · VERTICAL & HORIZONTAL', title: 'DJI Mini 4 Pro', description: 'Drone compact et discret avec cadrage vertical natif pour Reels et vidéo 4K nette.', image: GEAR_IMAGES.drone, alt: 'Drone DJI Mini 4 Pro au-dessus des falaises de Madère' },
+      ],
       items: [
         { num: '01', title: 'Prise en charge au logement', text: 'Aller et retour devant votre hôtel ou appartement.' },
         { num: '02', title: 'Voiture 5 places ou minivan 9 places', text: 'Jusqu’à 4 pers. en voiture ; minivan 9 places pour 5–8 pers.' },
@@ -1430,7 +1519,8 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
         { title: 'Tu día a tu ritmo', body: '100 % privado para tu grupo, sin prisas ni desconocidos.' },
         { title: 'Traslado cómodo para 1–8 personas', body: 'Recogida en alojamiento. Hasta 4 personas en mi coche; para 5–8 organizo minivan de 9 plazas.' },
       ],
-      mediaCaption: 'DJI Drone · Cascada en Madeira · vídeo real, cero stock',
+      mediaCaption: 'Alex · Creador de Madeira Live Cams · Madeira',
+      portraitAlt: 'Alex, guía privado en Madeira junto a una plantación de plátanos',
       whatsappCta: 'Escribir por WhatsApp →',
       telegramCta: 'Escribir por Telegram →',
     },
@@ -1472,6 +1562,11 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleLead: 'Todo resuelto para que ',
       titleAccent: 'solo disfrutes el día',
       subtitle: 'Carreteras de montaña, aparcamiento, clima y dron van por mi cuenta.',
+      showcase: [
+        { id: 'nissan', tag: '1–4 PERS. · COCHE PROPIO', title: 'Nissan Qashqai e-Power', description: 'SUV híbrido moderno y silencioso con techo panorámico para carreteras de montaña.', image: GEAR_IMAGES.nissan, alt: 'Nissan Qashqai e-Power blanco' },
+        { id: 'mercedes', tag: '5–8 PERS. · 9 PLAZAS', title: 'Mercedes-Benz Minivan', description: 'Para grupos grandes organizo una espaciosa minivan Mercedes-Benz de 9 plazas.', image: GEAR_IMAGES.mercedes, alt: 'Minivan Mercedes-Benz de 9 plazas en Madeira' },
+        { id: 'drone', tag: '4K 60FPS · VERTICAL Y HORIZONTAL', title: 'DJI Mini 4 Pro', description: 'Dron compacto y silencioso con vídeo vertical nativo para Reels y 4K nítido.', image: GEAR_IMAGES.drone, alt: 'Dron DJI Mini 4 Pro sobre acantilados de Madeira' },
+      ],
       items: [
         { num: '01', title: 'Recogida en tu alojamiento', text: 'Recogida y regreso en la puerta de tu hotel o apartamento.' },
         { num: '02', title: 'Coche 5 plazas o minivan 9 plazas', text: 'Hasta 4 personas en mi coche; minivan de 9 plazas para 5–8.' },
@@ -1594,7 +1689,8 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
         { title: 'Wasz dzień w waszym tempie', body: '100% prywatnie tylko dla waszej ekipy.' },
         { title: 'Wygodny transport dla 1–8 osób', body: 'Odbiór spod hotelu. Do 4 osób moim autem; dla 5–8 osób organizuję wynajem minivana 9-osobowego.' },
       ],
-      mediaCaption: 'DJI Drone · Wodospad na Maderze · prawdziwe wideo, bez stocków',
+      mediaCaption: 'Alex · Twórca Madeira Live Cams · Madera',
+      portraitAlt: 'Alex, prywatny przewodnik na Maderze na tle bananowców',
       whatsappCta: 'Napisz na WhatsApp →',
       telegramCta: 'Napisz na Telegram →',
     },
@@ -1636,6 +1732,11 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleLead: 'Wszystko ogarnięte, żebyście ',
       titleAccent: 'po prostu cieszyli się dniem',
       subtitle: 'Górskie serpentyny, parkowanie, pogodę i drona biorę na siebie.',
+      showcase: [
+        { id: 'nissan', tag: '1–4 OSÓB · WŁASNE AUTO', title: 'Nissan Qashqai e-Power', description: 'Cichy nowoczesny SUV hybrydowy z panoramicznym dachem na górskie serpentyny.', image: GEAR_IMAGES.nissan, alt: 'Biały Nissan Qashqai e-Power' },
+        { id: 'mercedes', tag: '5–8 OSÓB · 9 MIEJSC', title: 'Mercedes-Benz Minivan', description: 'Dla większych ekip organizuję przestronnego 9-osobowego minivana Mercedes-Benz.', image: GEAR_IMAGES.mercedes, alt: 'Biały 9-osobowy minivan Mercedes-Benz na Maderze' },
+        { id: 'drone', tag: '4K 60FPS · PION I POZIOM', title: 'DJI Mini 4 Pro', description: 'Kompaktowy, cichy dron z natywnym nagrywaniem pionowym do Reels i ostrym 4K.', image: GEAR_IMAGES.drone, alt: 'Dron DJI Mini 4 Pro nad klifami Madery' },
+      ],
       items: [
         { num: '01', title: 'Odbiór spod noclegu', text: 'Odbiór i powrót pod hotel lub apartament.' },
         { num: '02', title: 'Auto 5-osobowe lub minivan 9-osobowy', text: 'Do 4 osób moim autem; dla 5–8 organizuję minivana 9-os.' },

@@ -16,6 +16,11 @@
   [headers.values]
     Cache-Control = "public, max-age=604800, stale-while-revalidate=2592000"
 
+[[headers]]
+  for = "/images/content-guide/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=2592000"
+
 # Canonical host and default-locale (/en) 301 redirects at CDN edge.
 
 [[redirects]]
