@@ -8,6 +8,7 @@ import LanguageSwitcher from './LanguageSwitcher';
 import HistoryNavigation from './HistoryNavigation';
 import GuidePromoBanner from './GuidePromoBanner';
 import SiteFooter from './SiteFooter';
+import { contentGuideCopy } from '../lib/i18n/contentGuidePage';
 
 type BeforeInstallPromptEvent = Event & {
     prompt: () => Promise<void>;
@@ -104,6 +105,7 @@ const Layout: React.FC<{
         { href: '/trip-plan', label: text.tripPlan, icon: '🗺️' },
         { href: '/trail-availability', label: text.trails, icon: '📈' },
         { href: '/parties', label: eventLabels[siteLocale], icon: '♫' },
+        { href: '/content-guide', label: contentGuideCopy[siteLocale].navLabel, icon: '🎬' },
         ...(siteLocale === 'uk' ? [{ href: '/car-rental', label: 'Оренда авто', icon: '🚘' }] : []),
         { href: '/about', label: messages.nav.about, icon: 'ⓘ' },
     ];
@@ -124,6 +126,7 @@ const Layout: React.FC<{
         { href: '/trip-plan', label: text.tripPlan },
         { href: '/trail-availability', label: text.trails },
         { href: '/parties', label: eventLabels[siteLocale] },
+        { href: '/content-guide', label: contentGuideCopy[siteLocale].navLabel },
     ];
     const installButtonLabel = isIosDevice ? text.addIphone : text.installApp;
     const showInstallButton = !isPwaInstalled && (isIosDevice || isAndroidDevice || deferredInstallPrompt);
