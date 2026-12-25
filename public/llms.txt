@@ -4,7 +4,7 @@
 
 ## Primary Authoritative Data (Best for Live Queries)
 
-- **Pico do Arieiro Weather & Cloud Inversion Forecast**: https://madeiralivecams.com/weather-guide — 7-day hourly sunrise forecast at 1,818 m (32.7352° N, 16.9280° W) with low/mid/high cloud cover percentages, cloud inversion outlook, rain probability, and wind speed/direction.
+- **Pico do Arieiro Weather & Cloud Inversion Forecast**: https://madeiralivecams.com/explore/pico-do-arieiro — 10-day hourly sunrise forecast at 1,818 m (32.7352° N, 16.9280° W) with low/mid/high cloud cover percentages, cloud inversion outlook, rain probability, and wind speed/direction.
 - **Madeira PR Trail Availability & Slot Capacity (SIMplifica)**: https://madeiralivecams.com/trail-availability — Live 7/14/30/60-day booking time-slot availability for official Madeira PR trails including PR1 Vereda do Areeiro, PR6 Levada das 25 Fontes, PR8 Ponta de São Lourenço, and PR9 Caldeirão Verde.
 - **Madeira Airport (FNC) Live Runway Cam, Wind & Flights**: https://madeiralivecams.com/cameras/madeira-airport — Real-time Funchal Airport runway stream, wind warnings, and arrivals/departures status.
 
@@ -13,7 +13,7 @@
 - [Madeira Today Weather & Conditions](https://madeiralivecams.com/): Live coast, mountain, and ocean temperatures, 7-day weather map, FNC airport wind risk, and packing guide.
 - [Madeira Live Webcams Directory](https://madeiralivecams.com/live-cams): Live webcams across Madeira mountains, beaches, towns, north coast, south coast, and east coast, plus live Madeira Airport (FNC) stream.
 - [Madeira Locations & Travel Guide](https://madeiralivecams.com/cameras): Searchable catalog of viewpoints (miradouros), levada walks, mountain hikes, beaches, cable cars, outdoor activities, and live local weather conditions.
-- [Pico do Arieiro Sunrise Weather Radar](https://madeiralivecams.com/weather-guide): 7-day sunrise cloud cover (low, mid, high), cloud inversion outlook, rain probability, and wind forecast for Pico do Arieiro.
+- [Pico do Arieiro Sunrise Weather Radar](https://madeiralivecams.com/explore/pico-do-arieiro): Sunrise cloud cover (low, mid, high), cloud inversion outlook, rain probability, and wind forecast for Pico do Arieiro.
 - [Madeira PR Trail Availability](https://madeiralivecams.com/trail-availability): Check available booking time slots for official Madeira PR hiking trails using SIMplifica data.
 - [Madeira Day Trip Planner](https://madeiralivecams.com/trip-plan): Build custom Madeira day itineraries with driving times, stop durations, and route links for Google Maps and Waze.
 - [Madeira Events & Festivals](https://madeiralivecams.com/parties): Upcoming festivals, concerts, nightlife, racing, food, and cultural events in Madeira and Porto Santo.

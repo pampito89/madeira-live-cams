@@ -11,8 +11,10 @@ import { cameraPreviewLabel, translateCameraLabel } from '../../lib/i18n/cameraU
 import { localePath, supportedLocales } from '../../lib/i18n/config';
 import { fitSeoDescription, fitSeoTitle } from '../../lib/seoMeta';
 import { getCameraSeoOverride, getCameraSocialImage } from '../../lib/seoOverrides';
+import { breadcrumbNavLabels } from '../../lib/seoHubs';
 import { getNearbyForCamera, type NearbyLinksData } from '../../lib/nearbyLinks';
 import Layout from '../../components/Layout';
+import Breadcrumbs from '../../components/Breadcrumbs';
 import NearbyLinks from '../../components/NearbyLinks';
 import AirportLandingHistory from '../../components/AirportLandingHistory';
 import AirportWeatherPanel from '../../components/AirportWeatherPanel';
@@ -109,7 +111,15 @@ export default function CameraPage({ camera, nearby }: CameraPageProps) {
         {videoSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema).replace(/</g, '\\u003c') }}/>}
       </Head>
       <main className="page-shell">
-
+        <Breadcrumbs
+          locale={siteLocale}
+          currentPath={`/cameras/${camera.id}`}
+          items={[
+            { label: breadcrumbNavLabels[siteLocale].home, href: '/' },
+            { label: breadcrumbNavLabels[siteLocale].liveCams, href: '/live-cams' },
+            { label: localize(displayCamera.name) },
+          ]}
+        />
         <article className="">
           <header className="max-w-3xl">
             <h1 className="text-2xl font-semibold tracking-tight text-ink md:text-3xl">{localize(heading)}</h1>

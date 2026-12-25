@@ -11,6 +11,8 @@ import CameraCard from '../components/CameraCard';
 import { useMessages } from '../lib/i18n/useMessages';
 import { homePageText } from '../lib/i18n/homePage';
 import { layoutText } from '../lib/i18n/layoutText';
+import { localePath } from '../lib/i18n/config';
+import { liveCamsGuideCopy } from '../lib/seoHubs';
 import { buildHomeStructuredData } from '../lib/organizationSchema';
 
 const cameraFilters: CameraCategory[] = ['Mountains', 'Beaches', 'Towns', 'North Coast', 'South Coast', 'East Coast'];
@@ -22,7 +24,29 @@ export default function LiveCamsPage() {
     const [activeFilter, setActiveFilter] = useNavigationState<CameraCategory | 'All'>("index:cameraFilter:v2", 'All');
     const text = homePageText[siteLocale];
     const navText = layoutText[siteLocale];
+    const guide = liveCamsGuideCopy[siteLocale];
     const homeSchema = buildHomeStructuredData(siteLocale, localize(text.description));
+    const camsItemListSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: localize(text.heading),
+        numberOfItems: directoryCameras.length,
+        itemListElement: directoryCameras.map((camera, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: siteLocale === 'uk' ? camera.name.uk : localize(camera.name.en),
+            url: `https://madeiralivecams.com${localePath(siteLocale, `/cameras/${camera.id}`)}`,
+        })),
+    };
+    const camsFaqSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: guide.faqs.map(item => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+    };
     const filtered = useMemo(() => activeFilter === 'All' ? directoryCameras : directoryCameras.filter(camera => camera.category.includes(activeFilter)), [activeFilter]);
     return <Layout>
       <Head>
@@ -31,10 +55,12 @@ export default function LiveCamsPage() {
         <meta property="og:title" content={localize(text.title)}/>
         <meta property="og:description" content={localize(text.description)}/>
         <meta property="og:type" content="website"/>
-        <meta name="twitter:card" content="summary"/>
+        <meta name="twitter:card" content="summary_large_image"/>
         <meta name="twitter:title" content={localize(text.title)}/>
         <meta name="twitter:description" content={localize(text.description)}/>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema).replace(/</g, '\\u003c') }}/>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(camsItemListSchema).replace(/</g, '\\u003c') }}/>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(camsFaqSchema).replace(/</g, '\\u003c') }}/>
       </Head>
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
         <header className="relative isolate overflow-hidden rounded-xl border border-hairline bg-surface1 px-5 py-6 text-ink sm:px-7 sm:py-7">
@@ -79,6 +105,31 @@ export default function LiveCamsPage() {
           <div className="grid gap-4 md:grid-cols-3">
             {filtered.map(camera => <CameraCard key={camera.id} camera={camera}/>)}
           </div>
+        </section>
+        <section className="space-y-4 border-t border-hairline pt-6">
+          <div>
+            <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">{guide.heading}</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-6 text-inkMuted">{guide.intro}</p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {guide.regions.map(region => (
+              <div key={region.title} className="rounded-xl border border-hairline bg-surface1 p-4">
+                <h3 className="text-sm font-semibold text-ink">{region.title}</h3>
+                <p className="mt-2 text-xs leading-5 text-inkMuted sm:text-sm sm:leading-6">{region.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className="space-y-4 border-t border-hairline pt-6">
+          <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">{guide.faqHeading}</h2>
+          <dl className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {guide.faqs.map(item => (
+              <div key={item.question} className="rounded-xl border border-hairline bg-surface1 p-4">
+                <dt className="font-semibold text-ink">{item.question}</dt>
+                <dd className="mt-2 text-sm leading-6 text-inkMuted">{item.answer}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
       </div>
     </Layout>;

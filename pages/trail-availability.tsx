@@ -3,6 +3,7 @@ import { useText } from '../lib/i18n/TranslationProvider';
 import { TrailWeatherProvider, TrailSlotWeather } from '../components/TrailSlotWeather';
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
+import Link from 'next/link';
 import type { GetServerSideProps } from 'next';
 import Layout from '../components/Layout';
 import GroupTourCalendar, { TourRange } from '../components/GroupTourCalendar';
@@ -11,6 +12,7 @@ import { addDays, AvailabilityResult, BOOKING_URL, BookingCategory, madeiraDate,
 import { planningDates, weekStarts } from '../lib/trailPlanning';
 import { availableSlots, timeSlotLabel } from '../lib/trailBooking';
 import { fitSeoDescription, fitSeoTitle } from '../lib/seoMeta';
+import { POPULAR_PR_GUIDES, trailAvailabilitySeo } from '../lib/seoHubs';
 import styles from '../styles/trailAvailability.module.css';
 import lab from '../styles/trailLabTravel.module.css';
 
@@ -76,9 +78,9 @@ export default function TrailAvailabilityPage({ trails, initialDate, catalogUnav
     const controller = useRef<AbortController | null>(null);
     const version = useRef(0);
     const title = t('Trail availability', 'Завантаженість маршрутів');
-    const description = t('View available Madeira PR trail time slots for the next 7, 14, 30 or 60 days using SIMplifica data.', 'Переглядайте доступні тайм-слоти маршрутів PR на Мадейрі на найближчі 7, 14, 30 або 60 днів за даними SIMplifica.');
-    const seoTitle = fitSeoTitle(`${localize(title)} | Madeira Live Cams`);
-    const seoDescription = fitSeoDescription(localize(description), translationLanguage, 'generic');
+    const seoCopy = trailAvailabilitySeo[translationLanguage];
+    const seoTitle = fitSeoTitle(seoCopy.title);
+    const seoDescription = fitSeoDescription(seoCopy.description, translationLanguage, 'generic');
 
     useEffect(() => {
         setNow(Date.now());
@@ -196,8 +198,8 @@ export default function TrailAvailabilityPage({ trails, initialDate, catalogUnav
 
     return <Layout><Head>
         <title>{seoTitle}</title><meta name="description" content={seoDescription} />
-        <meta property="og:title" content={localize(title)} /><meta property="og:description" content={seoDescription} /><meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary" /><meta name="twitter:title" content={localize(title)} /><meta name="twitter:description" content={seoDescription} />
+        <meta property="og:title" content={seoTitle} /><meta property="og:description" content={seoDescription} /><meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={seoTitle} /><meta name="twitter:description" content={seoDescription} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(trailGeoSchema).replace(/</g, '\\u003c') }} />
     </Head><div className={`page-shell ${styles.page}`}>
         <section className={styles.hero}><div className={styles.eyebrow}>{t('MADEIRA · GROUP PLANNING', 'МАДЕЙРА · ПЛАНУВАННЯ ДЛЯ ГРУП')}</div><h1>{localize(title)}</h1><p>{t('Your group. Your dates. Find the right time slot.', 'Ваша група. Ваші дати. Знайдіть зручний тайм-слот.')}</p></section>
@@ -241,5 +243,19 @@ export default function TrailAvailabilityPage({ trails, initialDate, catalogUnav
             </>}
         </section>
         <p className={styles.source}>{t('Source:', 'Джерело:')} <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">SIMplifica / IFCN</a> · {t('Madeira local time', 'Місцевий час Мадейри')}</p>
+        <section className="mt-8 space-y-3 border-t border-hairline pt-6">
+            <h2 className="text-lg font-semibold text-ink sm:text-xl">{seoCopy.guidesHeading}</h2>
+            <p className="max-w-3xl text-sm text-inkMuted">{seoCopy.guidesIntro}</p>
+            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                {POPULAR_PR_GUIDES.map(guide => (
+                    <li key={guide.slug}>
+                        <Link href={`/explore/${guide.slug}`} locale={translationLanguage} className="flex min-h-11 items-center justify-between rounded-xl border border-hairline bg-surface1 px-3.5 py-2.5 text-sm font-medium text-ink transition hover:border-accent hover:bg-surface2">
+                            <span className="truncate">{guide.label}</span>
+                            <span aria-hidden="true" className="ml-2 text-accent">→</span>
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+        </section>
     </div></Layout>;
 }

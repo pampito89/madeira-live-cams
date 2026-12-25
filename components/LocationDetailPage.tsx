@@ -1,29 +1,37 @@
 import PlaceStructuredData from './PlaceStructuredData';
+import Breadcrumbs from './Breadcrumbs';
 import { useText } from '../lib/i18n/TranslationProvider';
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import Head from 'next/head';
 import Image from 'next/image';
 import Link from 'next/link';
 import Layout from './Layout';
 import NearbyLinks from './NearbyLinks';
-import LevadaNovaRoute from './LevadaNovaRoute';
-import RestaurantPage from './RestaurantPage';
-import ActivityPage from './ActivityPage';
-import ViewpointVisibilityBlock from './ViewpointVisibilityBlock';
-import PicoSunriseForecastSection from './PicoSunriseForecastSection';
-import { getRestaurant, type Restaurant } from '../data/restaurants';
-import { getActivity } from '../data/activities';
-import { getLocalizedLocation, type Location, } from '../data/plannerLocations';
+import type { Restaurant } from '../data/restaurants';
+import type { Activity } from '../data/activities';
+import { getLocalizedLocation, type Location } from '../lib/locationFormat';
 import { useMessages } from '../lib/i18n/useMessages';
 import { bicaDaCanaSeoMeta } from '../lib/i18n/viewpointVisibility';
 import { fitSeoDescription, fitSeoTitle } from '../lib/seoMeta';
 import { getExploreSeoOverride, getFaqHeading, getLocationCameraBanner, getLocationFaqs, shortExploreTitleSuffix } from '../lib/seoOverrides';
+import { breadcrumbNavLabels } from '../lib/seoHubs';
+import type { LocationCoordinates } from '../lib/locationWeather';
 import { type NearbyLinksData } from '../lib/nearbyLinks';
 import { getViewpointVisibilityConfig, type ViewpointVisibilityForecast } from '../lib/visibilityForecast';
+
+const LevadaNovaRoute = dynamic(() => import('./LevadaNovaRoute'));
+const RestaurantPage = dynamic(() => import('./RestaurantPage'));
+const ActivityPage = dynamic(() => import('./ActivityPage'));
+const ViewpointVisibilityBlock = dynamic(() => import('./ViewpointVisibilityBlock'));
+const PicoSunriseForecastSection = dynamic(() => import('./PicoSunriseForecastSection'));
+
 export type LocationDetailProps = {
     location: Location;
     restaurant?: Restaurant | null;
+    activity?: Activity | null;
     hasPhoto?: boolean;
+    coordinates?: LocationCoordinates | null;
     nearby?: NearbyLinksData;
     initialForecast?: ViewpointVisibilityForecast | null;
 };
@@ -57,7 +65,7 @@ const picoSectionLabels = {
     uk: ['На цій сторінці', 'Прогноз світанку', 'Вебкамери', 'Практичні поради'],
 } as const;
 
-function StandardLocationPage({ location, nearby, initialForecast }: LocationDetailProps) {
+function StandardLocationPage({ location, coordinates, nearby, initialForecast }: LocationDetailProps) {
     const { translate: localize, language: translationLanguage, format: localizeFormat } = useText();
     const { locale, messages } = useMessages();
     const display = getLocalizedLocation(location, locale);
@@ -126,7 +134,13 @@ function StandardLocationPage({ location, nearby, initialForecast }: LocationDet
             window.prompt(localize(uk ? 'Скопіюйте це посилання:' : 'Copy this link:'), url);
         }
     };
-    return (<Layout><PlaceStructuredData name={display.name} description={display.summary} url={url} mapUrl={mapsUrl} image={hasSocialImage ? image : undefined}/>
+    const placeType = location.tags.includes('Airport')
+        ? 'Airport'
+        : location.tags.includes('Beaches')
+            ? 'Beach'
+            : 'TouristAttraction';
+    const crumbLabels = breadcrumbNavLabels[translationLanguage];
+    return (<Layout><PlaceStructuredData name={display.name} description={display.summary} url={url} mapUrl={mapsUrl} image={hasSocialImage ? image : undefined} latitude={coordinates?.latitude} longitude={coordinates?.longitude} area={display.area} placeType={placeType}/>
       <Head>
         <title>{seoTitle}</title>
         <meta name="description" content={seoDescription}/>
@@ -142,6 +156,16 @@ function StandardLocationPage({ location, nearby, initialForecast }: LocationDet
         {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}/>}
       </Head>
       <main className="page-shell flex flex-col gap-8 sm:gap-10">
+        <div>
+          <Breadcrumbs
+            locale={translationLanguage}
+            currentPath={`/explore/${display.slug}`}
+            items={[
+              { label: crumbLabels.home, href: '/' },
+              { label: crumbLabels.locations, href: '/cameras' },
+              { label: localize(display.name) },
+            ]}
+          />
         <header className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center">
           <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-hairline bg-surface2 lg:col-span-6 lg:aspect-auto lg:min-h-[320px]">
             <Image src={display.image} alt={localize(display.imageAlt)} fill priority className="object-cover" sizes="(max-width: 1024px) 100vw, 576px"/>
@@ -177,6 +201,7 @@ function StandardLocationPage({ location, nearby, initialForecast }: LocationDet
             </div>
           </div>
         </header>
+        </div>
 
         {cameraBanner && (<section className="flex flex-col gap-3 rounded-xl border border-hairlineStrong bg-surface1 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
           <div className="min-w-0">
@@ -235,9 +260,8 @@ function StandardLocationPage({ location, nearby, initialForecast }: LocationDet
     </Layout>);
 }
 export default function LocationPage(props: LocationDetailProps) {
-    const activity = getActivity(props.location.slug);
-    if (activity)
-        return <ActivityPage restaurant={activity} hasPhoto={Boolean(props.hasPhoto)} nearby={props.nearby}/>;
+    if (props.activity)
+        return <ActivityPage restaurant={props.activity} hasPhoto={Boolean(props.hasPhoto)} nearby={props.nearby}/>;
     return props.restaurant
         ? <RestaurantPage restaurant={props.restaurant} hasPhoto={Boolean(props.hasPhoto)} nearby={props.nearby}/>
         : <StandardLocationPage {...props}/>;

@@ -11,9 +11,9 @@ export const getServerSideProps = withServerTranslations<LocationDetailProps>(as
     const config = getViewpointVisibilityConfig(slug);
     if (!config) return { notFound: true };
 
-    // Do not let a cached HTML response present an elapsed sunrise as upcoming.
-    // The upstream forecast has its own cache and the page has a short wait budget.
-    res.setHeader('Cache-Control', 'private, no-store');
+    // Short 5-minute edge cache keeps sunrise/visibility fresh while dramatically improving TTFB for crawlers & users.
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=600');
+    res.setHeader('CDN-Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
     const [props, initialForecast] = await Promise.all([
         getLocationDetailProps(slug),
         getViewpointVisibilityPreview(config),
