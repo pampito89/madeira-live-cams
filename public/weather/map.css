@@ -131,6 +131,15 @@ aside button {
   color: white;
   font-weight: 400;
 }
+.wdir {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  vertical-align: -1.5px;
+  margin-left: 3px;
+  fill: currentColor;
+  filter: drop-shadow(0 1px 2px #001729);
+}
 footer {
   bottom: 0;
   left: 0;

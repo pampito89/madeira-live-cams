@@ -36,6 +36,63 @@ export function median(values: Numeric[]) {
   return Math.round((valid[mid] + valid[Math.floor((valid.length - 1) / 2)]) / 2);
 }
 
+export const weatherMapDirectFields = [
+  'cloud_cover_low',
+  'cloud_cover_mid',
+  'cloud_cover_high',
+  'cloud_cover',
+  'wind_speed_10m',
+  'wind_direction_10m',
+] as const;
+
+export const weatherMapQueryFields = [
+  ...weatherMapDirectFields,
+  'rain',
+  'showers',
+  'precipitation',
+  'snowfall',
+] as const;
+
+export function hasMissingWeatherMapValues(records: RawWeather[]): boolean {
+  for (const record of records) {
+    const h = record.hourly;
+    for (let i = 0; i < h.time.length; i++) {
+      for (const field of weatherMapDirectFields) {
+        if (readNumber(h, field, i) === null) return true;
+      }
+      if (liquidRain(h, i) === null) return true;
+    }
+  }
+  return false;
+}
+
+// Build normalized weather-map hourly data from primary ECMWF IFS 9 km with optional fallback gap-filling.
+export function buildWeatherMapHourly(primary?: Hourly, fallback?: Hourly): Hourly {
+  const base = primary ?? fallback;
+  if (!base) throw new Error('Missing weather map hourly data');
+  const times = base.time;
+  const primaryIndex = primary ? new Map(primary.time.map((t, i) => [t, i])) : null;
+  const fallbackIndex = fallback ? new Map(fallback.time.map((t, i) => [t, i])) : null;
+  const hourly: Hourly = { time: times };
+  for (const field of weatherMapDirectFields) {
+    hourly[field] = times.map(time => {
+      const pi = primaryIndex?.get(time);
+      const pv = pi !== undefined && primary ? readNumber(primary, field, pi) : null;
+      if (pv !== null) return pv;
+      const fi = fallbackIndex?.get(time);
+      return fi !== undefined && fallback ? readNumber(fallback, field, fi) : null;
+    });
+  }
+  hourly.rain = times.map(time => {
+    const pi = primaryIndex?.get(time);
+    const pv = pi !== undefined && primary ? liquidRain(primary, pi) : null;
+    if (pv !== null) return pv;
+    const fi = fallbackIndex?.get(time);
+    return fi !== undefined && fallback ? liquidRain(fallback, fi) : null;
+  });
+  return hourly;
+}
+
 // Heights are geopotential metres above mean sea level for this point and hour.
 export function cloudBands(hourly: Hourly, index: number, ground: number, levels: number[]) {
   const profile: Profile = [];

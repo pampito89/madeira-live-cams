@@ -69,6 +69,7 @@ let mode = 3,
   particles = [];
 const dirs = copy.direction.split(' ');
 const xy = points.map((p) => [(p[2] + 16.921) * 93.5, (32.75 - p[1]) * 111]);
+const labelOffset = { 5: 10, 8: -12 };
 const labels = [
   0,
   1,
@@ -77,6 +78,8 @@ const labels = [
   4,
   5,
   6,
+  7,
+  8,
   [-17.104, 32.68, 'Ponta do Sol'],
   [-16.97, 32.65, 'Câmara de Lobos'],
   [-16.78, 32.688, 'Santa Cruz'],
@@ -89,8 +92,8 @@ const labels = [
   const el = document.createElement('span');
   $('#names').append(el);
   return Number.isInteger(i)
-    ? [...xy[i], points[i][0], el]
-    : [(i[0] + 16.921) * 93.5, (32.75 - i[1]) * 111, i[2], el];
+    ? [...xy[i], points[i][0], el, labelOffset[i] || 0]
+    : [(i[0] + 16.921) * 93.5, (32.75 - i[1]) * 111, i[2], el, 0];
 });
 layers.forEach((name, i) => {
   const b = document.createElement('button');
@@ -127,30 +130,80 @@ for (let j = 0; j < dim; j++) {
   ids.push(-1);
   weights.push(0);
 }
-// Windy Rain (3h) exact legend gradient and tick labels (mm / 3h).
-const windyRainLegend =
-  'linear-gradient(90deg,#3b7ca2,#3b7ca2,#3b7ca2,#3b7ca2,#3b7ea2,#3b80a2,#3a85a2,#3a89a2,#3a9aa2,#32a66e,#4ba439,#81a23b,#a2a23b,#a23b3b,#ab366b,#a43a9a,#a43a9a)';
-const windyRainTicks = [0, 1.5, 2, 3, 7, 10, 20, 30];
+// Exact Windy (ECMWF 9 km) legend gradients and tick labels for all five layers.
+const layerLegends = [
+  // Low clouds (lclouds): olive-tan clear -> slate/steel blue -> light grey overcast
+  'linear-gradient(90deg,#9d8f57,#8e835d,#858277,#838588,#848c93,#86919c,#8796a5,#899db2,#bcbcbc)',
+  // Mid clouds (mclouds): olive-tan clear -> sage/mint green -> light grey overcast
+  'linear-gradient(90deg,#9d8f57,#928b5e,#98b487,#9cbe9c,#9aba9a,#98b698,#96b396,#93ad93,#bcbcbc)',
+  // High clouds (hclouds): olive-tan clear -> teal/cyan-grey -> light grey overcast
+  'linear-gradient(90deg,#9d8f57,#8f875a,#759e89,#809f9f,#83a2a2,#86a4a4,#88a6a6,#8ca9a9,#bcbcbc)',
+  // Wind (wind): indigo -> steel blue -> teal -> green -> olive-gold -> crimson -> purple -> slate-cyan
+  'linear-gradient(90deg,#6271b8,#3d6ea3,#4a94aa,#4a9294,#4d8e7c,#4ca44c,#67a436,#a28740,#a26d5c,#8d3f5c,#974b91,#5f64a0,#5b88a1)',
+  // Rain (3h): steel-blue -> teal -> green -> yellow -> red -> magenta
+  'linear-gradient(90deg,#3b7ca2,#3b7ca2,#3b7ca2,#3b7ca2,#3b7ea2,#3b80a2,#3a85a2,#3a89a2,#3a9aa2,#32a66e,#4ba439,#81a23b,#a2a23b,#a23b3b,#ab366b,#a43a9a,#a43a9a)',
+];
+const layerTicks = [
+  [0, 25, 50, 70, 100],
+  [0, 25, 50, 70, 100],
+  [0, 25, 50, 70, 100],
+  [0, 10, 20, 35, 55, 70, 100],
+  [0, 1.5, 2, 3, 7, 10, 20, 30],
+];
 const ramps = [
+  // Mode 0: Windy Low clouds (0–100%)
   [
-    [0, '27486a'],
-    [20, '466d8a'],
-    [40, '7897ab'],
-    [60, 'a3b8c5'],
-    [80, 'c8d6dd'],
-    [100, 'f9faf7'],
+    [0, '9d8f57'],
+    [12, '8e835d'],
+    [25, '858277'],
+    [38, '838588'],
+    [50, '848c93'],
+    [60, '86919c'],
+    [70, '8796a5'],
+    [85, '899db2'],
+    [100, 'bcbcbc'],
   ],
+  // Mode 1: Windy Medium clouds (0–100%)
   [
-    [0, '413076'],
-    [5, '395990'],
-    [10, '228fb1'],
-    [15, '22ad96'],
-    [20, '6bb96c'],
-    [30, 'ebce50'],
-    [40, 'ed8048'],
-    [60, 'bd3864'],
+    [0, '9d8f57'],
+    [12, '928b5e'],
+    [25, '98b487'],
+    [38, '9cbe9c'],
+    [50, '9aba9a'],
+    [60, '98b698'],
+    [70, '96b396'],
+    [85, '93ad93'],
+    [100, 'bcbcbc'],
   ],
-  // Windy Rain (3h) RGBA palette: dry (<0.05 mm) is transparent, fading into steel-blue -> teal -> green -> yellow -> red -> magenta.
+  // Mode 2: Windy High clouds (0–100%)
+  [
+    [0, '9d8f57'],
+    [12, '8f875a'],
+    [25, '759e89'],
+    [38, '809f9f'],
+    [50, '83a2a2'],
+    [60, '86a4a4'],
+    [70, '88a6a6'],
+    [85, '8ca9a9'],
+    [100, 'bcbcbc'],
+  ],
+  // Mode 3: Windy Wind speed (km/h)
+  [
+    [0, '6271b8'],
+    [10, '3d6ea3'],
+    [15, '4a94aa'],
+    [20, '4a9294'],
+    [27, '4d8e7c'],
+    [35, '4ca44c'],
+    [45, '67a436'],
+    [55, 'a28740'],
+    [63, 'a26d5c'],
+    [70, '8d3f5c'],
+    [80, '974b91'],
+    [90, '5f64a0'],
+    [100, '5b88a1'],
+  ],
+  // Mode 4: Windy Rain (3h) RGBA palette: dry (<0.05 mm) is transparent, fading into steel-blue -> teal -> green -> yellow -> red -> magenta.
   [
     [0, '3b7ca2', 0],
     [0.05, '3b7ca2', 0],
@@ -223,22 +276,19 @@ function draw() {
     const index = base + Math.round(i * hours / (intervals || 1));
     return '<span>' + dayLabel.format(new Date(times[index] + 'Z')) + '</span>';
   }).join('');
-  $('#status').textContent = offline ? copy.error : copy.forecast + ' · Open-Meteo';
+  $('#status').textContent = offline ? copy.error : copy.forecast + ' · ECMWF 9 km · Open-Meteo';
   document.querySelectorAll('nav button').forEach((el, i) => {
     el.classList.toggle('active', mode === i);
     el.setAttribute('aria-pressed', mode === i);
   });
-  const ramp = ramps[mode < 3 ? 0 : mode - 2];
-  $('#bar').style.background =
-    mode === 4 ? windyRainLegend : 'linear-gradient(90deg,' + ramp.map((a) => '#' + a[1]).join(',') + ')';
-  $('#scale').innerHTML = (mode === 4 ? windyRainTicks : ramp.map((a) => a[0]))
-    .map((tick) => '<span>' + tick + '</span>')
-    .join('');
+  const ramp = ramps[mode];
+  $('#bar').style.background = layerLegends[mode];
+  $('#scale').innerHTML = layerTicks[mode].map((tick) => '<span>' + tick + '</span>').join('');
   $('#unit').textContent =
     (mode === 3 ? windLabel : layers[mode]) +
     ' · ' +
     (mode < 3
-      ? ['0–2', '2–6', '≥6'][mode] + (locale === 'uk' ? ' км' : ' km') + ' · ' + copy.maximum + ' (%)'
+      ? ['0–2', '2–6', '≥6'][mode] + (locale === 'uk' ? ' км' : ' km') + ' · %'
       : mode === 3
         ? speedUnit.trim()
         : rainUnit.trim() + (locale === 'uk' ? ' / 3 год' : ' / 3h'));
@@ -277,22 +327,39 @@ function draw() {
   rc.putImageData(pic, 0, 0);
   paint();
 }
+function windAt(x, y) {
+  const exact = xy.findIndex(([a, b]) => Math.hypot(x - a, y - b) < 0.001);
+  if (exact >= 0) {
+    const h = data[exact].hourly;
+    const speed = h.wind_speed_10m[k],
+      angle = h.wind_direction_10m[k];
+    if (Number.isFinite(speed) && Number.isFinite(angle)) return { speed, angle };
+  }
+  const u = sample(U, x, y),
+    v = sample(V, x, y);
+  if (!Number.isFinite(u) || !Number.isFinite(v)) return { speed: NaN, angle: NaN };
+  return { speed: Math.hypot(u, v), angle: ((Math.atan2(-u, v) * 180) / Math.PI + 360) % 360 };
+}
+function windArrow(fromDeg) {
+  const toDeg = Math.round((fromDeg + 180) % 360);
+  return (
+    '<svg class="wdir" aria-hidden="true" viewBox="0 0 14 14" style="transform:rotate(' +
+    toDeg +
+    'deg)"><path d="M7 1.5L11.5 11.5L7 9.2L2.5 11.5Z"/></svg>'
+  );
+}
 function reading(x, y, full) {
   const exact = xy.findIndex(([a, b]) => Math.hypot(x - a, y - b) < 0.001);
-  const v =
-    exact >= 0
-      ? mode === 4
-        ? rain3h(data[exact].hourly, k)
-        : data[exact].hourly[keys[mode]][k]
-      : sample(Z, x, y);
-  if (!Number.isFinite(v)) return '—';
   if (mode === 3) {
-    const a = ((Math.atan2(-sample(U, x, y), sample(V, x, y)) * 180) / Math.PI + 360) % 360;
+    const { speed: v, angle: a } = windAt(x, y);
+    if (!Number.isFinite(v)) return '—';
     return v < 0.5
       ? copy.calm
       : full
         ? v.toFixed(1) +
           speedUnit +
+          ' ' +
+          windArrow(a) +
           '<small>' +
           dirs[Math.round(a / 45) % 8] +
           ' ' +
@@ -300,8 +367,15 @@ function reading(x, y, full) {
           '° → ' +
           dirs[(Math.round(a / 45) + 4) % 8] +
           '</small>'
-        : Math.round(v) + speedUnit;
+        : Math.round(v) + speedUnit + ' ' + windArrow(a);
   }
+  const v =
+    exact >= 0
+      ? mode === 4
+        ? rain3h(data[exact].hourly, k)
+        : data[exact].hourly[keys[mode]][k]
+      : sample(Z, x, y);
+  if (!Number.isFinite(v)) return '—';
   if (mode < 3) return Math.round(v) + '%';
   const amount = (v > 0 && v < 0.1 ? '&lt;0.1' : v.toFixed(1)) + rainUnit;
   return full ? amount + '<small>' + (locale === 'uk' ? '3 год' : '3h') + '</small>' : amount;
@@ -339,14 +413,20 @@ function paint() {
     ctx.fillRect(0, 0, W, H);
     if (data) ctx.drawImage(raster, ox - 80.25 * S, oy - 80.25 * S, 160.5 * S, 160.5 * S);
     if (land.naturalWidth) {
+      if (data) {
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.globalAlpha = mode < 3 ? 0.88 : 0.78;
+      }
       ctx.drawImage(land, ox - 35.45 * S, oy - 17.8 * S, 70.9 * S, 35.6 * S);
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
     }
   }
   if (!data) return;
   const boxes = [];
-  for (const [x, y, name, el] of labels) {
+  for (const [x, y, name, el, shiftY] of labels) {
     const l = ox + x * S,
-      t = oy + y * S;
+      t = oy + y * S + (zoom < 2 ? shiftY : 0);
     el.innerHTML = name + '<small>' + reading(x, y, false) + '</small>';
     el.style.left = l + 'px';
     el.style.top = t + 'px';
@@ -370,7 +450,7 @@ function paint() {
     tip.innerHTML = reading(...spot, true) + detail(...spot);
   }
   ink.clearRect(0, 0, W, H);
-  flow.hidden = mode !== 3 && mode !== 4;
+  flow.hidden = false;
 }
 function resize() {
   W = innerWidth;
@@ -395,14 +475,14 @@ new IntersectionObserver(([entry]) => {
 let last = 0;
 function animate(ms) {
   requestAnimationFrame(animate);
-  if ((mode !== 3 && mode !== 4) || !data || !visible || document.hidden || ms - last < 28) return;
+  if (!data || !visible || document.hidden || ms - last < 28) return;
   const dt = Math.min(0.06, (ms - last) / 1000);
   last = ms;
   ink.globalCompositeOperation = 'destination-out';
   ink.fillStyle = 'rgba(0,0,0,' + (1 - Math.exp(-dt * 3.6)) + ')';
   ink.fillRect(0, 0, W, H);
   ink.globalCompositeOperation = 'source-over';
-  ink.strokeStyle = mode === 4 ? '#ffffff7a' : '#ffffffb0';
+  ink.strokeStyle = mode === 3 ? '#ffffffb0' : mode === 4 ? '#ffffff7a' : '#ffffff6e';
   ink.lineWidth = 1.35;
   ink.lineCap = 'round';
   ink.beginPath();
@@ -478,8 +558,17 @@ map.onpointerup = (e) => {
   pointers.delete(e.pointerId);
   if (!moved) {
     spot = [(e.clientX - ox) / S, (e.clientY - oy) / S];
-    const nearest = xy.slice(0, 7).find(([a, b]) => Math.hypot(a - spot[0], b - spot[1]) * S < 24);
-    if (nearest) spot = nearest;
+    let best = null,
+      bestDist = 26;
+    for (let i = 0; i < 9; i++) {
+      const [a, b] = xy[i];
+      const d = Math.hypot(ox + a * S - e.clientX, oy + b * S + (zoom < 2 ? labelOffset[i] || 0 : 0) - e.clientY);
+      if (d < bestDist) {
+        bestDist = d;
+        best = xy[i];
+      }
+    }
+    if (best) spot = best;
     paint();
   }
 };
@@ -501,22 +590,34 @@ slider.oninput = () => {
   draw();
 };
 function detail(x, y) {
-  if (mode > 2) return '';
   const i = xy.findIndex(([a, b]) => a === x && b === y);
-  if (i < 0) return '';
-  const h = data[i].hourly;
-  const pct = (value) => (Number.isFinite(value) ? value + '%' : '—');
-  return (
-    '<small>' +
-    points[i][0] +
-    (locale === 'uk' ? ' · 2 000 м · ' : ' · 2 000 m · ') +
-    pct(h.cloud_2000m[k]) +
-    '</small><small>' +
-    copy.total +
-    ' ' +
-    pct(h.cloud_cover[k]) +
-    '</small>'
-  );
+  let out = '';
+  if (i >= 0 && points[i][0]) out += '<small>' + points[i][0] + '</small>';
+  if (mode < 3 && i >= 0) {
+    const pct = (value) => (Number.isFinite(value) ? Math.round(value) + '%' : '—');
+    out += '<small>' + copy.total + ' ' + pct(data[i].hourly.cloud_cover?.[k]) + '</small>';
+  }
+  if (mode !== 3) {
+    const { speed, angle } = windAt(x, y);
+    if (Number.isFinite(speed)) {
+      out +=
+        '<small>' +
+        copy.layers[3] +
+        ': ' +
+        (speed < 0.5
+          ? copy.calm
+          : Math.round(speed) +
+            speedUnit +
+            ' ' +
+            windArrow(angle) +
+            ' ' +
+            dirs[Math.round(angle / 45) % 8] +
+            ' → ' +
+            dirs[(Math.round(angle / 45) + 4) % 8]) +
+        '</small>';
+    }
+  }
+  return out;
 }
 let inFlight = false;
 let retryTimer = null;

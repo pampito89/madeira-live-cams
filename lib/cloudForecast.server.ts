@@ -2,7 +2,19 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { Redis } from '@upstash/redis';
 import { readCache, writeCache } from './events/cache';
 import pointsJson from './mapPoints.json';
-import { liquidRain, cloudBands, median, modelLevels, type Model, type CloudPoint, type Hourly, type RawWeather } from './cloudForecast';
+import {
+  buildWeatherMapHourly,
+  cloudBands,
+  hasMissingWeatherMapValues,
+  liquidRain,
+  median,
+  modelLevels,
+  weatherMapQueryFields,
+  type CloudPoint,
+  type Hourly,
+  type Model,
+  type RawWeather,
+} from './cloudForecast';
 
 const points = pointsJson as CloudPoint[];
 const picoIndex = points.findIndex(p => p[0] === 'Pico do Arieiro');
@@ -10,12 +22,11 @@ const models = Object.keys(modelLevels) as Model[];
 const gridDays = 8; // Midnight UTC through 168 hours after the day's last hourly slot.
 const surfaceFields = ['wind_speed_10m', 'wind_direction_10m', 'rain'];
 const sunriseFields = ['relative_humidity_850hPa', 'relative_humidity_800hPa', 'pressure_msl', 'precipitation_probability'];
-const mapCloudFields = ['cloud_cover_low', 'cloud_cover_mid', 'cloud_cover_high', 'cloud_cover', 'cloud_2000m'] as const;
-const cloudFields = [...mapCloudFields, 'cloud_at_summit'] as const;
+const picoCloudFields = ['cloud_cover_low', 'cloud_cover_mid', 'cloud_cover_high', 'cloud_cover', 'cloud_2000m', 'cloud_at_summit'] as const;
 
 async function query(
   locations: CloudPoint[],
-  fields: string[],
+  fields: readonly string[],
   days: number,
   model?: string,
   sunrise = false,
@@ -37,13 +48,31 @@ async function query(
   return records;
 }
 
-async function load(locations: CloudPoint[], days: number, sunrise = false): Promise<RawWeather[]> {
-  const activeCloudFields = sunrise ? cloudFields : mapCloudFields;
+// Match Windy's default ECMWF IFS 9 km model across all weather-map layers (low/mid/high clouds, wind, rain),
+// falling back to Open-Meteo best_match only if ECMWF IFS fails or has missing values.
+async function loadWeatherMap(locations: CloudPoint[], days: number): Promise<RawWeather[]> {
+  const ecmwf = await query(locations, weatherMapQueryFields, days, 'ecmwf_ifs', false, 10000).catch(error => {
+    console.warn('ECMWF IFS weather map unavailable', error.message);
+    return null;
+  });
+  const needsFallback = !ecmwf || hasMissingWeatherMapValues(ecmwf);
+  const fallback = needsFallback
+    ? await query(locations, weatherMapQueryFields, days, undefined, false, 10000).catch(error => {
+        if (!ecmwf) throw error;
+        console.warn('Fallback surface weather map unavailable', error.message);
+        return null;
+      })
+    : null;
+  return locations.map((_, point) => ({
+    hourly: buildWeatherMapHourly(ecmwf?.[point]?.hourly, fallback?.[point]?.hourly),
+  }));
+}
+
+async function loadPico(locations: CloudPoint[], days: number): Promise<RawWeather[]> {
   const [surface, ecmwfRain, ...profiles] = await Promise.all([
     query(locations, [
-      ...surfaceFields, 'showers', 'precipitation', 'snowfall', ...(sunrise ? sunriseFields : []),
-    ], days, undefined, sunrise),
-    // Match Windy's default ECMWF 9 km precipitation model, with fallback to surface best_match.
+      ...surfaceFields, 'showers', 'precipitation', 'snowfall', ...sunriseFields,
+    ], days, undefined, true),
     query(locations, ['rain', 'showers', 'precipitation', 'snowfall'], days, 'ecmwf_ifs').catch(error => {
       console.warn('ECMWF IFS rain unavailable', error.message);
       return [] as RawWeather[];
@@ -71,13 +100,13 @@ async function load(locations: CloudPoint[], days: number, sunrise = false): Pro
       const input = rows[point]?.hourly;
       return input ? [{ input, times: new Map(input.time.map((t, i) => [t, i])), levels: modelLevels[models[m]] }] : [];
     });
-    for (const field of activeCloudFields) hourly[field] = [];
+    for (const field of picoCloudFields) hourly[field] = [];
     for (const time of hourly.time) {
       const samples = inputs.flatMap(({ input, times, levels }) => {
         const index = times.get(time);
         return index === undefined ? [] : [cloudBands(input, index, locations[point][3], levels)];
       });
-      for (const field of activeCloudFields) hourly[field].push(median(samples.map(s => s[field])));
+      for (const field of picoCloudFields) hourly[field].push(median(samples.map(s => s[field])));
     }
     return { hourly, ...(record.daily ? { daily: record.daily } : {}) };
   });
@@ -125,7 +154,7 @@ function cached(key: string, loader: () => Promise<RawWeather[]>) {
     const day = new Date(now).toISOString().slice(0, 10);
     const cycle = Math.floor(now / REFRESH_MS);
     if (memory?.cycle === cycle) return memory.rows;
-    const cacheKey = 'weather-profile:v4:' + key;
+    const cacheKey = 'weather-profile:v6:' + key;
     const stored = unpackSnapshot(await readCache<StoredSnapshot>(cacheKey));
     if (stored && (!memory || stored.cycle >= memory.cycle)) memory = stored;
     if (memory?.cycle === cycle) return memory.rows;
@@ -166,14 +195,8 @@ function cached(key: string, loader: () => Promise<RawWeather[]>) {
   };
 }
 
-const getPicoRows = cached('pico', () => load([points[picoIndex]], 11, true));
+const getPicoRows = cached('pico', () => loadPico([points[picoIndex]], 11));
 export async function getPicoForecast() { return (await getPicoRows())[0]; }
-const getGrid = cached('grid-8d', () => load(points.filter((_, i) => i !== picoIndex), gridDays));
-
-export async function getWeatherMap(): Promise<RawWeather[]> {
-  const [grid, pico] = await Promise.all([getGrid(), getPicoForecast()]);
-  const hourly: Hourly = { time: pico.hourly.time.slice(0, gridDays * 24) };
-  for (const key of [...mapCloudFields, ...surfaceFields]) hourly[key] = pico.hourly[key].slice(0, gridDays * 24);
-  return [...grid.slice(0, picoIndex), { hourly }, ...grid.slice(picoIndex)];
-}
+const getMapRows = cached('map-8d', () => loadWeatherMap(points, gridDays));
+export async function getWeatherMap(): Promise<RawWeather[]> { return getMapRows(); }
 
