@@ -7,6 +7,7 @@ import { layoutText } from '../lib/i18n/layoutText';
 import LanguageSwitcher from './LanguageSwitcher';
 import HistoryNavigation from './HistoryNavigation';
 import GuidePromoBanner from './GuidePromoBanner';
+import { contentGuideCopy } from '../lib/i18n/contentGuidePage';
 
 type BeforeInstallPromptEvent = Event & {
     prompt: () => Promise<void>;
@@ -101,6 +102,7 @@ const Layout: React.FC<{
         { href: '/trip-plan', label: text.tripPlan, icon: '🗺️' },
         { href: '/trail-availability', label: text.trails, icon: '📈' },
         { href: '/parties', label: eventLabels[siteLocale], icon: '♫' },
+        { href: '/content-guide', label: contentGuideCopy[siteLocale].navLabel, icon: '🎬' },
         ...(siteLocale === 'uk' ? [{ href: '/car-rental', label: 'Оренда авто', icon: '🚘' }] : []),
         { href: '/about', label: messages.nav.about, icon: 'ⓘ' },
     ];
