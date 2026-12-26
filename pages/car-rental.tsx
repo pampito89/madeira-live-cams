@@ -33,8 +33,8 @@ const baseCars = [
     name: 'MINI Countryman S ALL4',
     price: 80,
     depositPrice: 70,
-    image: '/images/car-rental/mini-1080.webp?v=2',
-    smallImage: '/images/car-rental/mini-640.webp?v=2',
+    image: '/images/car-rental/mini-1080.webp?v=3',
+    smallImage: '/images/car-rental/mini-640.webp?v=3',
     photoModel: 'MINI Countryman S ALL4',
   },
 ];
