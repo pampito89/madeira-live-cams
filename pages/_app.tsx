@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useNavigationMemory } from '../lib/useNavigationMemory';
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
@@ -7,6 +8,8 @@ import { defaultLocale, isSupportedLocale, localePath } from '../lib/i18n/config
 import { defaultPageLocale, indexableLocales, isPrivateOrUtilityPath } from '../lib/i18n/coverage';
 import { TranslationProvider } from '../lib/i18n/TranslationProvider';
 import { PLAUSIBLE_DOMAIN, PLAUSIBLE_SCRIPT_URL, UMAMI_SCRIPT_URL, UMAMI_WEBSITE_ID } from '../lib/analytics';
+import { getCookieConsent, onCookieConsentChange, type CookieConsentChoice } from '../lib/cookieConsent';
+import CookieConsentBanner from '../components/CookieConsentBanner';
 import '../styles/globals.css';
 const SITE_URL = 'https://madeiralivecams.com';
 const DEFAULT_OG_IMAGE = `${SITE_URL}/images/pico-radar-desktop.png`;
@@ -31,6 +34,12 @@ const breadcrumbLabels = {
 };
 export default function App({ Component, pageProps }: AppProps) {
     useNavigationMemory();
+    const [cookieConsent, setCookieConsentState] = useState<CookieConsentChoice | null>(null);
+    useEffect(() => {
+        setCookieConsentState(getCookieConsent());
+        return onCookieConsentChange(setCookieConsentState);
+    }, []);
+    const analyticsAllowed = cookieConsent === 'all';
     const router = useRouter();
     const locale = isSupportedLocale(router.locale) ? router.locale : defaultLocale;
     const rawPath = router.asPath.split(/[?#]/)[0] || '/';
@@ -61,7 +70,7 @@ export default function App({ Component, pageProps }: AppProps) {
       <meta key="twitter:image" name="twitter:image" content={DEFAULT_OG_IMAGE}/>
       {trailBreadcrumbs && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(trailBreadcrumbs).replace(/</g, '\\u003c') }}/>}
     </Head>
-    {PLAUSIBLE_DOMAIN && (
+    {analyticsAllowed && PLAUSIBLE_DOMAIN && (
       <Script
         defer
         data-domain={PLAUSIBLE_DOMAIN}
@@ -69,7 +78,7 @@ export default function App({ Component, pageProps }: AppProps) {
         strategy="afterInteractive"
       />
     )}
-    {UMAMI_WEBSITE_ID && (
+    {analyticsAllowed && UMAMI_WEBSITE_ID && (
       <Script
         defer
         data-website-id={UMAMI_WEBSITE_ID}
@@ -78,5 +87,6 @@ export default function App({ Component, pageProps }: AppProps) {
       />
     )}
     <Component {...pageProps}/>
+    <CookieConsentBanner locale={locale}/>
   </TranslationProvider>;
 }

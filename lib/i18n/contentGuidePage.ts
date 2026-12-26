@@ -124,6 +124,14 @@ export type ContentGuideCopy = {
     transportNote: string;
     items: GuidePackageCopy[];
   };
+  reviewsSection: {
+    eyebrow: string;
+    titleLead: string;
+    titleAccent: string;
+    subtitle: string;
+    note: string;
+    imageAltPrefix: string;
+  };
   faqSection: {
     eyebrow: string;
     titleLead: string;
@@ -187,8 +195,8 @@ const ROUTE_IMAGES = {
 } as const;
 
 const GEAR_IMAGES = {
-  nissan: '/images/content-guide/nissan-qashqai.webp',
-  mercedes: '/images/content-guide/mercedes-minivan.webp',
+  nissan: '/images/content-guide/nissan-qashqai.webp?v=2',
+  mercedes: '/images/content-guide/mercedes-minivan.webp?v=2',
   drone: '/images/content-guide/dji-mini-4-pro.webp',
 } as const;
 
@@ -197,7 +205,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
     navLabel: 'Гід і дрон',
     seoTitle: 'Приватний контент-гід і 4K дрон-зйомка на Мадейрі — Алекс',
     seoDescription:
-      'Індивідуальні маршрути інстаграмними локаціями Мадейри з Алексом: 8 годин від €250, зі зйомкою на 4K-дрон — €350 (сирі кадри наступного дня). Зустріч у готелі, аеропорту чи порту · до 8 гостей.',
+      'Індивідуальні маршрути інстаграмними локаціями Мадейри з Алексом: 8 годин від €350, зі зйомкою на 4K-дрон — €450 (сирі кадри наступного дня). Зустріч у готелі, аеропорту чи порту · до 8 гостей.',
     breadcrumbHome: 'Головна',
     breadcrumbPage: 'Гід і дрон',
     hero: {
@@ -212,7 +220,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       playLabel: 'Відтворити фонове відео',
       imageAlt: 'Сонячні промені над Атлантичним океаном на Мадейрі',
       trustItems: [
-        { value: 'від €250 / €350', label: 'За весь день (8 год) для вашої компанії, а не з людини', href: '#pricing' },
+        { value: 'від €350 / €450', label: 'За весь день (8 год) для вашої компанії, а не з людини', href: '#pricing' },
         { value: 'Інстаграмні місця', label: 'Топові фототочки, дикі скелі й ракурси без автобусів', href: '#routes' },
         { value: 'Зйомка 4K дроном', label: 'Плавна аерозйомка вас у локаціях + сирі кадри завтра', href: '#reels' },
         { value: '1–8 гостей', label: 'Зустріч у готелі, аеропорту чи порту · авто або мінівен', href: '#comfort' },
@@ -223,9 +231,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleLead: 'Радий знайомству! Я — ',
       titleAccent: 'Алекс',
       paragraphs: [
-        'Я живу на Мадейрі й щодня бачу, як за 15 хвилин їзди погода тут змінюється з густого туману на яскраве сонце. Саме тому ніколи не катаю людей за жорстким шаблоном — підбираю порядок локацій під реальну погоду й світло, щоб ви отримали максимум від дня.',
-        'Я не проводжу екскурсій у стилі «5 хвилин на зупинку й біжимо далі». Моя мета — показати вам справжню Мадейру у вашому темпі: привезти в найкращі інстаграмні точки без натовпів, завести в перевірені традиційні ресторани, куди ходять місцеві, та дати спокійно прожити кожну мить.',
-        'Окрім маршруту, я знімаю на 4K-дрон DJI Mini 4 Pro — поки ви просто гуляєте й насолоджуєтесь краєвидами, ви отримуєте плавні кінематографічні кадри рівня кіно.',
+        'Я живу на Мадейрі й підбираю порядок локацій під реальну погоду та світло, а не за шаблоном. Показую острів у вашому темпі — найкрасивіші точки без натовпів, перевірені місцеві ресторани й за бажанням кінематографічну 4K-зйомку на дрон DJI Mini 4 Pro.',
       ],
       mediaCaption: 'Алекс · приватний контент-гід і 4K-пілот · Мадейра',
       portraitAlt: 'Алекс — приватний контент-гід і оператор дрону на Мадейрі',
@@ -247,7 +253,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
           title: 'Велика подорож Західною Мадейрою',
           summary: 'Оглядові над океаном, містичний лавровий ліс Фанал у правильній димці, чорний пляж Сейшал і лавові басейни Порту-Моніш.',
           stops: ['Фанал', 'Сейшал', 'Порту-Моніш'],
-          priceLabel: '€250 · €350 з дроном',
+          priceLabel: '€350 · €450 з дроном',
           priceSub: 'за весь день · приватно',
           cta: 'Обрати маршрут →',
           image: ROUTE_IMAGES.west,
@@ -261,7 +267,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
           title: 'Схід Мадейри: вершини та вулканічний мис',
           summary: 'Піку-ду-Аріейру над хмарами, драматичні скелі Понта-де-Сан-Лоренсу, оглядові північного сходу та Порту-да-Круш.',
           stops: ['Піку-ду-Аріейру', 'Сан-Лоренсу', 'Порту-да-Круш'],
-          priceLabel: '€250 · €350 з дроном',
+          priceLabel: '€350 · €450 з дроном',
           priceSub: 'за весь день · приватно',
           cta: 'Обрати маршрут →',
           image: ROUTE_IMAGES.east,
@@ -274,7 +280,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
           title: 'Світанок над хмарами та гірські хребти',
           summary: 'Ранній виїзд на Піку-ду-Аріейру під чисту інверсію хмар, оглядові високогір’я та спокійна прогулянка до Балкоеш.',
           stops: ['Піку-ду-Аріейру', 'Балкоеш', 'Гірські перевали'],
-          priceLabel: '€250 · €350 з дроном',
+          priceLabel: '€350 · €450 з дроном',
           priceSub: 'за весь день · приватно',
           cta: 'Обрати маршрут →',
           image: ROUTE_IMAGES.mountains,
@@ -287,7 +293,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
           title: 'Дикий північ: скелі, океан і водоспади',
           summary: 'Зелені урвища Сейшала та Сан-Вісенте, прибережні водоспади й панорамні майданчики без перевантажених зупинок.',
           stops: ['Сейшал', 'Сан-Вісенте', 'Водоспади півночі'],
-          priceLabel: '€250 · €350 з дроном',
+          priceLabel: '€350 · €450 з дроном',
           priceSub: 'за весь день · приватно',
           cta: 'Обрати маршрут →',
           image: ROUTE_IMAGES.north,
@@ -300,7 +306,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
           title: 'Сонячний південний захід та захід сонця',
           summary: 'Понта-ду-Сол, водоспад Анжуш, спокійне узбережжя й тепле вечірнє світло на західних скелях острова.',
           stops: ['Понта-ду-Сол', 'Водоспад Анжуш', 'Західні скелі'],
-          priceLabel: '€250 · €350 з дроном',
+          priceLabel: '€350 · €450 з дроном',
           priceSub: 'за весь день · приватно',
           cta: 'Обрати маршрут →',
           image: ROUTE_IMAGES.southwest,
@@ -455,7 +461,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleLead: 'Прозорі ціни — ',
       titleAccent: 'за всю компанію',
       mathExplainer:
-        'Вартість вказана за весь 8-годинний день і всю вашу компанію (до 4 гостей у моєму авто), а не з людини. Приклад для 4 гостей: €250 ÷ 4 = €62.50 з людини; з дрон-зйомкою: €350 ÷ 4 = €87.50 з людини. Обід та платні входи/збори троп оплачуються окремо.',
+        'Вартість вказана за весь 8-годинний день і всю вашу компанію (до 4 гостей у моєму авто), а не з людини. Приклад для 4 гостей: €350 ÷ 4 = €87.50 з людини; з дрон-зйомкою: €450 ÷ 4 = €112.50 з людини. Обід та платні входи/збори троп оплачуються окремо.',
       transportNote:
         'Для компанії від 5 до 8 гостей організую оренду 9-місного мінівена Mercedes-Benz на день поїздки — повну суму узгоджуємо прозоро ще до бронювання.',
       items: [
@@ -463,7 +469,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
           id: 'day-tour',
           name: 'Маршрут у правильний час',
           durationTag: '8 годин · приватно',
-          price: 'від €250',
+          price: 'від €350',
           priceNote: 'за всю компанію · 1–4 гостя у моєму авто',
           audience: 'Повний день найкрасивішими інстаграмними локаціями острова у вашому темпі.',
           features: [
@@ -473,14 +479,14 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
             'Обід у перевіреному традиційному ресторані Мадейри',
           ],
           cta: 'Обрати дату →',
-          inquiryLabel: 'Маршрут у правильний час (8 год, від €250)',
+          inquiryLabel: 'Маршрут у правильний час (8 год, від €350)',
         },
         {
           id: 'drone-tour',
           badge: 'Рекомендую',
           name: 'Маршрут + 4K зйомка з дрону',
           durationTag: '8 годин · сирі файли завтра',
-          price: '€350',
+          price: '€450',
           priceNote: 'за всю компанію · 1–4 гостя у моєму авто',
           audience: 'Повний день островом + плавна 4K-аерозйомка вас із дрону в топових локаціях.',
           features: [
@@ -491,7 +497,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
             'Монтаж готових Reels / 4K-ролика — за домовленістю',
           ],
           cta: 'Обрати тур із дроном →',
-          inquiryLabel: 'Маршрут + 4K зйомка з дрону (8 год, €350)',
+          inquiryLabel: 'Маршрут + 4K зйомка з дрону (8 год, €450)',
         },
         {
           id: 'custom',
@@ -511,14 +517,22 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
         },
       ],
     },
+    reviewsSection: {
+      eyebrow: 'Відгуки гостей',
+      titleLead: 'Живі повідомлення ',
+      titleAccent: 'після поїздок',
+      subtitle: 'Скриншоти реальних повідомлень із чатів після маршрутів Мадейрою — імена гостей приховано для приватності.',
+      note: 'Реальні відгуки гостей із Telegram · імена приховано.',
+      imageAltPrefix: 'Відгук гостя після поїздки Мадейрою з гідом Алексом',
+    },
     faqSection: {
       eyebrow: 'Запитання та відповіді',
       titleLead: 'Що найчастіше запитують ',
       titleAccent: 'перед поїздкою',
       items: [
         {
-          q: '€250 або €350 — це ціна з людини чи за всю компанію? Чи підсадять інших туристів?',
-          a: 'Це ціна за весь 8-годинний день і всю вашу компанію (до 4 гостей у моєму авто). Поїздка на 100% приватна — навіть якщо ви їдете самі чи вдвох, жодних сторонніх людей у машині не буде. Для 4 гостей це €62.50 з людини без дрону або €87.50 з 4K-дроном.',
+          q: '€350 або €450 — це ціна з людини чи за всю компанію? Чи підсадять інших туристів?',
+          a: 'Це ціна за весь 8-годинний день і всю вашу компанію (до 4 гостей у моєму авто). Поїздка на 100% приватна — навіть якщо ви їдете самі чи вдвох, жодних сторонніх людей у машині не буде. Для 4 гостей це €87.50 з людини без дрону або €112.50 з 4K-дроном.',
         },
         {
           q: 'Чи можете зустріти в аеропорту або круїзному порту з валізами?',
@@ -526,7 +540,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
         },
         {
           q: 'Що робимо, якщо в день поїздки сильний вітер або дощ і дрон не може летіти?',
-          a: 'На Мадейрі мікроклімати змінюються кожні 20 хвилин їзди — ми просто коригуємо маршрут у бік спокійного сонячного узбережжя. Якщо сильний вітер зробить польоти небезпечними по всьому острову, можемо перенести дату або перейти на формат €250 без дрону.',
+          a: 'На Мадейрі мікроклімати змінюються кожні 20 хвилин їзди — ми просто коригуємо маршрут у бік спокійного сонячного узбережжя. Якщо сильний вітер зробить польоти небезпечними по всьому острову, можемо перенести дату або перейти на формат €350 без дрону.',
         },
         {
           q: 'Чи легально літати дроном на Мадейрі?',
@@ -564,7 +578,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       whatsappCta: 'Написати у WhatsApp →',
       telegramCta: 'Написати в Telegram →',
       directHint: 'Українською або англійською · відповідаю особисто',
-      stickyCta: 'Перевірити дати · від €250',
+      stickyCta: 'Перевірити дати · від €350',
       messageIntro: 'Привіт, Алексе! Цікавить приватна поїздка Мадейрою.',
       messageRoutePrefix: 'Маршрут:',
       messageFormatPrefix: 'Формат:',
@@ -579,7 +593,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
     navLabel: 'Guide & Drone',
     seoTitle: 'Private Content Guide & 4K Drone Filming in Madeira — Alex',
     seoDescription:
-      'Private Madeira routes to the island’s most photogenic spots with Alex: 8h day from €250, with 4K drone filming €350 (raw files next day). Hotel, airport, or cruise port pickup · up to 8 guests.',
+      'Private Madeira routes to the island’s most photogenic spots with Alex: 8h day from €350, with 4K drone filming €450 (raw files next day). Hotel, airport, or cruise port pickup · up to 8 guests.',
     breadcrumbHome: 'Home',
     breadcrumbPage: 'Guide & Drone',
     hero: {
@@ -594,7 +608,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       playLabel: 'Play background video',
       imageAlt: 'Golden sunbeams shining above the Atlantic Ocean in Madeira',
       trustItems: [
-        { value: 'from €250 / €350', label: 'Flat rate per 8-hour private day — not per person', href: '#pricing' },
+        { value: 'from €350 / €450', label: 'Flat rate per 8-hour private day — not per person', href: '#pricing' },
         { value: 'Instagram spots', label: 'Most photogenic viewpoints, cliffs & angles without crowds', href: '#routes' },
         { value: '4K Drone filming', label: 'Smooth aerial filming of you + raw files the next day', href: '#reels' },
         { value: '1–8 guests', label: 'Hotel, airport, or cruise port pickup · car or minivan', href: '#comfort' },
@@ -605,9 +619,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleLead: 'Nice to meet you! I’m ',
       titleAccent: 'Alex',
       paragraphs: [
-        'I live in Madeira and see every day how weather 15 minutes apart can shift from dense fog to bright sunshine. That is why I never follow a rigid tourist script — I adjust stop order around real local conditions and golden light so you get the best out of your day.',
-        'I do not run rushed 5-minute checklist stops. My goal is to show you the real Madeira at your pace: the most photogenic viewpoints away from tour buses, authentic traditional restaurants where locals actually eat, and unhurried time to enjoy every place.',
-        'On top of guiding, I fly a 4K DJI Mini 4 Pro — while you simply live in the moment, I capture smooth, cinematic aerial footage starring you.',
+        'I live in Madeira and adapt every route to real local weather and golden light instead of rigid scripts. Expect the island’s best viewpoints without crowds, authentic local restaurants, and optional cinematic 4K filming with a DJI Mini 4 Pro — all at your pace.',
       ],
       mediaCaption: 'Alex · Private Content Guide & 4K Drone Pilot · Madeira',
       portraitAlt: 'Alex, private Madeira content guide and 4K drone filmmaker',
@@ -629,7 +641,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
           title: 'Grand Western Madeira Journey',
           summary: 'Ocean viewpoints, mystical Fanal laurel forest in soft mist, Seixal black sand beach, and Porto Moniz lava pools.',
           stops: ['Fanal Forest', 'Seixal', 'Porto Moniz'],
-          priceLabel: '€250 · €350 with drone',
+          priceLabel: '€350 · €450 with drone',
           priceSub: 'full private day',
           cta: 'Select route →',
           image: ROUTE_IMAGES.west,
@@ -643,7 +655,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
           title: 'Eastern Madeira: Peaks & Volcanic Cape',
           summary: 'Pico do Arieiro above the clouds, dramatic Ponta de São Lourenço cliffs, north-east overlooks, and Porto da Cruz.',
           stops: ['Pico do Arieiro', 'São Lourenço', 'Porto da Cruz'],
-          priceLabel: '€250 · €350 with drone',
+          priceLabel: '€350 · €450 with drone',
           priceSub: 'full private day',
           cta: 'Select route →',
           image: ROUTE_IMAGES.east,
@@ -656,7 +668,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
           title: 'Sunrise Above the Clouds & High Ridges',
           summary: 'Early start at Pico do Arieiro timed for a clean cloud sea, high-mountain passes, and an unhurried walk to Balcões.',
           stops: ['Pico do Arieiro', 'Balcões', 'Mountain passes'],
-          priceLabel: '€250 · €350 with drone',
+          priceLabel: '€350 · €450 with drone',
           priceSub: 'full private day',
           cta: 'Select route →',
           image: ROUTE_IMAGES.mountains,
@@ -669,7 +681,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
           title: 'Wild North Coast: Cliffs & Waterfalls',
           summary: 'Vertical green cliffs of Seixal and São Vicente, coastal waterfalls, and quiet viewpoints away from tour-bus rush.',
           stops: ['Seixal', 'São Vicente', 'North waterfalls'],
-          priceLabel: '€250 · €350 with drone',
+          priceLabel: '€350 · €450 with drone',
           priceSub: 'full private day',
           cta: 'Select route →',
           image: ROUTE_IMAGES.north,
@@ -682,7 +694,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
           title: 'Sunny Southwest & Golden Sunset',
           summary: 'Ponta do Sol, Anjos Waterfall, relaxed coastal stops, and warm golden light along Madeira’s western cliffs.',
           stops: ['Ponta do Sol', 'Anjos Waterfall', 'West cliffs'],
-          priceLabel: '€250 · €350 with drone',
+          priceLabel: '€350 · €450 with drone',
           priceSub: 'full private day',
           cta: 'Select route →',
           image: ROUTE_IMAGES.southwest,
@@ -837,7 +849,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleLead: 'Transparent day rates — ',
       titleAccent: 'for your whole group',
       mathExplainer:
-        'Prices are flat per 8-hour private day for your entire group (up to 4 guests in my car) — never per person. Example for 4 guests: €250 ÷ 4 = €62.50/person; with 4K drone filming: €350 ÷ 4 = €87.50/person. Lunch and paid trail/entry tickets are separate.',
+        'Prices are flat per 8-hour private day for your entire group (up to 4 guests in my car) — never per person. Example for 4 guests: €350 ÷ 4 = €87.50/person; with 4K drone filming: €450 ÷ 4 = €112.50/person. Lunch and paid trail/entry tickets are separate.',
       transportNote:
         'For 5–8 guests, I arrange a 9-seat Mercedes-Benz minivan rental for the day and confirm the full total transparently before booking.',
       items: [
@@ -845,7 +857,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
           id: 'day-tour',
           name: 'Right-Time Island Tour',
           durationTag: '8 hours · private',
-          price: 'from €250',
+          price: 'from €350',
           priceNote: 'entire group · 1–4 guests in my car',
           audience: 'A full private day across Madeira’s most photogenic spots at your own pace.',
           features: [
@@ -855,14 +867,14 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
             'Lunch stop at a top traditional Madeiran restaurant',
           ],
           cta: 'Choose a date →',
-          inquiryLabel: 'Right-Time Island Tour (8h, from €250)',
+          inquiryLabel: 'Right-Time Island Tour (8h, from €350)',
         },
         {
           id: 'drone-tour',
           badge: 'Recommended',
           name: 'Tour + 4K Drone Filming',
           durationTag: '8 hours · raw files next day',
-          price: '€350',
+          price: '€450',
           priceNote: 'entire group · 1–4 guests in my car',
           audience: 'A full private island day plus smooth 4K aerial drone footage starring you.',
           features: [
@@ -873,7 +885,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
             'Edited vertical Reels / 4K clip available on request',
           ],
           cta: 'Choose tour + drone →',
-          inquiryLabel: 'Tour + 4K Drone Filming (8h, €350)',
+          inquiryLabel: 'Tour + 4K Drone Filming (8h, €450)',
         },
         {
           id: 'custom',
@@ -893,14 +905,22 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
         },
       ],
     },
+    reviewsSection: {
+      eyebrow: 'Guest reviews',
+      titleLead: 'Real messages ',
+      titleAccent: 'after our trips',
+      subtitle: 'Unedited screenshots from guest chats after Madeira tours — names are hidden for privacy.',
+      note: 'Real guest messages from Telegram · names hidden.',
+      imageAltPrefix: 'Guest review after a private Madeira tour with Alex',
+    },
     faqSection: {
       eyebrow: 'FAQ',
       titleLead: 'Common questions ',
       titleAccent: 'before your trip',
       items: [
         {
-          q: 'Is €250 or €350 per person or for the whole group? Will strangers join?',
-          a: 'It is for the entire 8-hour private day and your whole group (up to 4 guests in my car). It is 100% private even for solo travelers or couples. For 4 guests that works out to €62.50/person without drone or €87.50/person with 4K drone filming.',
+          q: 'Is €350 or €450 per person or for the whole group? Will strangers join?',
+          a: 'It is for the entire 8-hour private day and your whole group (up to 4 guests in my car). It is 100% private even for solo travelers or couples. For 4 guests that works out to €87.50/person without drone or €112.50/person with 4K drone filming.',
         },
         {
           q: 'Can you pick us up at Madeira Airport (FNC) or Funchal Cruise Port with luggage?',
@@ -908,7 +928,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
         },
         {
           q: 'What if strong wind or rain prevents flying the drone?',
-          a: 'Madeira microclimates change every 20 minutes of driving, so we simply route toward calmer, sunnier areas. If island-wide wind makes flying unsafe, we can reschedule or switch to the €250 tour-only format.',
+          a: 'Madeira microclimates change every 20 minutes of driving, so we simply route toward calmer, sunnier areas. If island-wide wind makes flying unsafe, we can reschedule or switch to the €350 tour-only format.',
         },
         {
           q: 'Is flying a drone legal in Madeira?',
@@ -946,7 +966,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       whatsappCta: 'Message on WhatsApp →',
       telegramCta: 'Message on Telegram →',
       directHint: 'English or Ukrainian · personal reply from Alex',
-      stickyCta: 'Check dates · from €250',
+      stickyCta: 'Check dates · from €350',
       messageIntro: 'Hi Alex! I’m interested in a private Madeira tour.',
       messageRoutePrefix: 'Route:',
       messageFormatPrefix: 'Format:',
@@ -961,7 +981,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
     navLabel: 'Guia & Drone',
     seoTitle: 'Guia Privado e Filmagem Drone 4K na Madeira — Alex',
     seoDescription:
-      'Rotas privadas pelos locais mais fotogénicos da Madeira com o Alex: 8h desde €250, com drone 4K €350 (ficheiros em bruto no dia seguinte). Recolha em hotel, aeroporto ou porto · até 8 pessoas.',
+      'Rotas privadas pelos locais mais fotogénicos da Madeira com o Alex: 8h desde €350, com drone 4K €450 (ficheiros em bruto no dia seguinte). Recolha em hotel, aeroporto ou porto · até 8 pessoas.',
     breadcrumbHome: 'Início',
     breadcrumbPage: 'Guia & Drone',
     hero: {
@@ -976,7 +996,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       playLabel: 'Reproduzir vídeo de fundo',
       imageAlt: 'Raios de sol dourados sobre o oceano Atlântico na Madeira',
       trustItems: [
-        { value: 'desde €250 / €350', label: 'Por dia inteiro (8h) para o grupo — não por pessoa', href: '#pricing' },
+        { value: 'desde €350 / €450', label: 'Por dia inteiro (8h) para o grupo — não por pessoa', href: '#pricing' },
         { value: 'Locais fotogénicos', label: 'Os melhores miradouros e ângulos sem autocarros', href: '#routes' },
         { value: 'Filmagem Drone 4K', label: 'Planos aéreos suaves consigo + ficheiros amanhã', href: '#reels' },
         { value: '1–8 pessoas', label: 'Recolha em hotel, aeroporto ou porto · carro ou minivan', href: '#comfort' },
@@ -987,9 +1007,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleLead: 'Prazer em conhecer-vos! Sou o ',
       titleAccent: 'Alex',
       paragraphs: [
-        'Vivo na Madeira e vejo todos os dias como o tempo muda em 15 minutos entre nevoeiro e sol aberto. Por isso nunca sigo um guião rígido — adapto a ordem dos locais à luz e ao microclima do dia.',
-        'Não faço paragens apressadas de 5 minutos. Mostro-vos a ilha ao vosso ritmo, levo-vos aos melhores pontos fotogénicos longe das multidões e paramos para almoçar nos melhores restaurantes tradicionais frequentados por locais.',
-        'Além do percurso, voo com o DJI Mini 4 Pro em 4K para captar planos cinematográficos naturais enquanto aproveitam cada paisagem.',
+        'Vivo na Madeira e adapto cada rota ao clima real e à melhor luz em vez de seguir roteiros rígidos. Mostro-lhe os melhores miradouros sem multidões, restaurantes locais autênticos e filmagem cinematográfica em 4K com drone DJI Mini 4 Pro, tudo ao seu ritmo.',
       ],
       mediaCaption: 'Alex · Guia Privado e Piloto 4K · Madeira',
       portraitAlt: 'Alex, guia privado e operador de drone na Madeira',
@@ -1002,11 +1020,11 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleAccent: 'ao vosso ritmo',
       subtitle: 'Cada direção é uma base de 8 horas ajustada à luz e ao tempo real do dia.',
       items: [
-        { id: 'west', region: 'Oeste', duration: '8h', recommended: 'Recomendado', title: 'Grande Volta à Madeira Ocidental', summary: 'Miradouros oceânicos, floresta do Fanal, praia negra do Seixal e piscinas de Porto Moniz.', stops: ['Fanal', 'Seixal', 'Porto Moniz'], priceLabel: '€250 · €350 com drone', priceSub: 'dia inteiro · privado', cta: 'Escolher rota →', image: ROUTE_IMAGES.west, alt: 'Piscinas naturais de Porto Moniz' },
-        { id: 'east', region: 'Este', duration: '8h', recommended: 'Recomendado', title: 'Madeira Oriental: Picos e Ponta de São Lourenço', summary: 'Pico do Arieiro acima das nuvens, falésias de São Lourenço e Porto da Cruz.', stops: ['Pico do Arieiro', 'São Lourenço', 'Porto da Cruz'], priceLabel: '€250 · €350 com drone', priceSub: 'dia inteiro · privado', cta: 'Escolher rota →', image: ROUTE_IMAGES.east, alt: 'Ponta de São Lourenço na Madeira' },
-        { id: 'mountains', region: 'Montanhas · Nascer do sol', duration: '8h', title: 'Nascer do Sol Acima das Nuvens', summary: 'Subida matinal ao Pico do Arieiro, miradouros de altitude e passeio tranquilo nos Balcões.', stops: ['Pico do Arieiro', 'Balcões', 'Passos de montanha'], priceLabel: '€250 · €350 com drone', priceSub: 'dia inteiro · privado', cta: 'Escolher rota →', image: ROUTE_IMAGES.mountains, alt: 'Pico do Arieiro acima das nuvens' },
-        { id: 'north', region: 'Norte', duration: '8h', title: 'Costa Norte Selvagem: Falésias e Cascatas', summary: 'Falésias verdes do Seixal e São Vicente, cascatas costeiras e miradouros tranquilos.', stops: ['Seixal', 'São Vicente', 'Cascatas'], priceLabel: '€250 · €350 com drone', priceSub: 'dia inteiro · privado', cta: 'Escolher rota →', image: ROUTE_IMAGES.north, alt: 'Praia do Seixal na costa norte' },
-        { id: 'southwest', region: 'Sudoeste', duration: '8h', title: 'Sudoeste Ensolarado e Pôr do Sol', summary: 'Ponta do Sol, Cascata dos Anjos, costa calma e luz dourada ao fim do dia.', stops: ['Ponta do Sol', 'Cascata dos Anjos', 'Falésias'], priceLabel: '€250 · €350 com drone', priceSub: 'dia inteiro · privado', cta: 'Escolher rota →', image: ROUTE_IMAGES.southwest, alt: 'Cascata dos Anjos na Madeira' },
+        { id: 'west', region: 'Oeste', duration: '8h', recommended: 'Recomendado', title: 'Grande Volta à Madeira Ocidental', summary: 'Miradouros oceânicos, floresta do Fanal, praia negra do Seixal e piscinas de Porto Moniz.', stops: ['Fanal', 'Seixal', 'Porto Moniz'], priceLabel: '€350 · €450 com drone', priceSub: 'dia inteiro · privado', cta: 'Escolher rota →', image: ROUTE_IMAGES.west, alt: 'Piscinas naturais de Porto Moniz' },
+        { id: 'east', region: 'Este', duration: '8h', recommended: 'Recomendado', title: 'Madeira Oriental: Picos e Ponta de São Lourenço', summary: 'Pico do Arieiro acima das nuvens, falésias de São Lourenço e Porto da Cruz.', stops: ['Pico do Arieiro', 'São Lourenço', 'Porto da Cruz'], priceLabel: '€350 · €450 com drone', priceSub: 'dia inteiro · privado', cta: 'Escolher rota →', image: ROUTE_IMAGES.east, alt: 'Ponta de São Lourenço na Madeira' },
+        { id: 'mountains', region: 'Montanhas · Nascer do sol', duration: '8h', title: 'Nascer do Sol Acima das Nuvens', summary: 'Subida matinal ao Pico do Arieiro, miradouros de altitude e passeio tranquilo nos Balcões.', stops: ['Pico do Arieiro', 'Balcões', 'Passos de montanha'], priceLabel: '€350 · €450 com drone', priceSub: 'dia inteiro · privado', cta: 'Escolher rota →', image: ROUTE_IMAGES.mountains, alt: 'Pico do Arieiro acima das nuvens' },
+        { id: 'north', region: 'Norte', duration: '8h', title: 'Costa Norte Selvagem: Falésias e Cascatas', summary: 'Falésias verdes do Seixal e São Vicente, cascatas costeiras e miradouros tranquilos.', stops: ['Seixal', 'São Vicente', 'Cascatas'], priceLabel: '€350 · €450 com drone', priceSub: 'dia inteiro · privado', cta: 'Escolher rota →', image: ROUTE_IMAGES.north, alt: 'Praia do Seixal na costa norte' },
+        { id: 'southwest', region: 'Sudoeste', duration: '8h', title: 'Sudoeste Ensolarado e Pôr do Sol', summary: 'Ponta do Sol, Cascata dos Anjos, costa calma e luz dourada ao fim do dia.', stops: ['Ponta do Sol', 'Cascata dos Anjos', 'Falésias'], priceLabel: '€350 · €450 com drone', priceSub: 'dia inteiro · privado', cta: 'Escolher rota →', image: ROUTE_IMAGES.southwest, alt: 'Cascata dos Anjos na Madeira' },
         { id: 'content-day', region: 'Conteúdo · Drone', duration: 'Flexível', title: 'Dia Personalizado (Casais, Criadores, Marcas)', summary: 'Planeado em torno da melhor luz: pedidos de casamento, love story ou edição Reels/4K.', stops: ['Plano de luz', 'Drone 4K', 'Bruto + Edição'], priceLabel: 'Sob consulta', priceSub: '1–8 pessoas · carro ou minivan', cta: 'Falar sobre a ideia →', image: ROUTE_IMAGES.content, alt: 'Floresta do Fanal na Madeira' },
       ],
       customBanner: {
@@ -1053,22 +1071,30 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleLead: 'Tarifas transparentes — ',
       titleAccent: 'para todo o grupo',
       mathExplainer:
-        'Valores por dia inteiro privado de 8 horas para o grupo (até 4 pessoas no meu carro) — nunca por pessoa. Exemplo para 4 pessoas: €250 ÷ 4 = €62,50/pessoa; com drone 4K: €350 ÷ 4 = €87,50/pessoa. Almoço e taxas oficiais de trilhos pagos à parte.',
+        'Valores por dia inteiro privado de 8 horas para o grupo (até 4 pessoas no meu carro) — nunca por pessoa. Exemplo para 4 pessoas: €350 ÷ 4 = €87,50/pessoa; com drone 4K: €450 ÷ 4 = €112,50/pessoa. Almoço e taxas oficiais de trilhos pagos à parte.',
       transportNote: 'Para 5–8 pessoas trato do aluguer de minivan Mercedes de 9 lugares e confirmo o total antes de reservar.',
       items: [
-        { id: 'day-tour', name: 'Tour na Hora Certa', durationTag: '8 horas · privado', price: 'desde €250', priceNote: 'todo o grupo · 1–4 pessoas', audience: 'Um dia completo nos melhores pontos da ilha ao vosso ritmo.', features: ['8 horas de tour 100% privado', 'Sequência adaptada à luz e ao tempo', 'Recolha em hotel, aeroporto ou porto', 'Almoço em restaurante tradicional autêntico'], cta: 'Escolher data →', inquiryLabel: 'Tour na Hora Certa (8h, desde €250)' },
-        { id: 'drone-tour', badge: 'Recomendado', name: 'Tour + Drone 4K', durationTag: '8 horas · brutos amanhã', price: '€350', priceNote: 'todo o grupo · 1–4 pessoas', audience: 'Dia completo + planos aéreos 4K suaves consigo no centro da paisagem.', features: ['Tudo do formato de 8 horas', 'Filmagem 4K com DJI Mini 4 Pro em locais permitidos', 'Direção leve sem poses rígidas', 'Ficheiros em bruto enviados no dia seguinte', 'Edição de Reels / 4K opcional'], cta: 'Escolher tour + drone →', inquiryLabel: 'Tour + Drone 4K (8h, €350)' },
+        { id: 'day-tour', name: 'Tour na Hora Certa', durationTag: '8 horas · privado', price: 'desde €350', priceNote: 'todo o grupo · 1–4 pessoas', audience: 'Um dia completo nos melhores pontos da ilha ao vosso ritmo.', features: ['8 horas de tour 100% privado', 'Sequência adaptada à luz e ao tempo', 'Recolha em hotel, aeroporto ou porto', 'Almoço em restaurante tradicional autêntico'], cta: 'Escolher data →', inquiryLabel: 'Tour na Hora Certa (8h, desde €350)' },
+        { id: 'drone-tour', badge: 'Recomendado', name: 'Tour + Drone 4K', durationTag: '8 horas · brutos amanhã', price: '€450', priceNote: 'todo o grupo · 1–4 pessoas', audience: 'Dia completo + planos aéreos 4K suaves consigo no centro da paisagem.', features: ['Tudo do formato de 8 horas', 'Filmagem 4K com DJI Mini 4 Pro em locais permitidos', 'Direção leve sem poses rígidas', 'Ficheiros em bruto enviados no dia seguinte', 'Edição de Reels / 4K opcional'], cta: 'Escolher tour + drone →', inquiryLabel: 'Tour + Drone 4K (8h, €450)' },
         { id: 'custom', name: 'Pedido Personalizado', durationTag: 'Formato flexível', price: 'Sob consulta', priceNote: '5–8 pessoas · minivan · edição', audience: 'Grupos de 5–8, pedidos de casamento, criadores ou edição chave-na-mão.', features: ['Minivan Mercedes de 9 lugares para 5–8 pessoas', 'Sessões dedicadas ao nascer/pôr do sol', 'Plano para casais, vlog ou marca', 'Correção de cor e edição Reels/4K'], cta: 'Falar sobre o pedido →', inquiryLabel: 'Pedido Personalizado' },
       ],
+    },
+    reviewsSection: {
+      eyebrow: 'Opiniões de viajantes',
+      titleLead: 'Mensagens reais ',
+      titleAccent: 'após os passeios',
+      subtitle: 'Capturas de ecrã reais de mensagens após os tours na Madeira — nomes ocultados por privacidade.',
+      note: 'Mensagens reais de hóspedes no Telegram · nomes ocultados.',
+      imageAltPrefix: 'Avaliação de viajante após um tour privado na Madeira com o Alex',
     },
     faqSection: {
       eyebrow: 'Perguntas frequentes',
       titleLead: 'Dúvidas comuns ',
       titleAccent: 'antes do passeio',
       items: [
-        { q: '€250 ou €350 é por pessoa ou para todo o grupo?', a: 'É para todo o grupo durante 8 horas (até 4 pessoas no meu carro), 100% privado mesmo para 1–2 pessoas. Para 4 pessoas dá €62,50/pessoa ou €87,50/pessoa com drone.' },
+        { q: '€350 ou €450 é por pessoa ou para todo o grupo?', a: 'É para todo o grupo durante 8 horas (até 4 pessoas no meu carro), 100% privado mesmo para 1–2 pessoas. Para 4 pessoas dá €87,50/pessoa ou €112,50/pessoa com drone.' },
         { q: 'Fazem recolha no aeroporto (FNC) ou porto de cruzeiros com malas?', a: 'Sim, recolho em hotéis, aeroporto FNC e porto de cruzeiros do Funchal, ajustando os horários ao seu voo ou navio.' },
-        { q: 'E se houver vento forte ou chuva para o drone?', a: 'Os microclimas mudam a cada 20 minutos — seguimos para zonas mais calmas. Se o vento impedir voos em toda a ilha, reagendamos ou passamos para o formato de €250.' },
+        { q: 'E se houver vento forte ou chuva para o drone?', a: 'Os microclimas mudam a cada 20 minutos — seguimos para zonas mais calmas. Se o vento impedir voos em toda a ilha, reagendamos ou passamos para o formato de €350.' },
         { q: 'É legal voar drone na Madeira?', a: 'Sim, seguindo as regras portuguesas ANAC/AAN em zonas autorizadas.' },
         { q: 'Nunca posámos para a câmara — vai ficar natural?', a: 'Sim! Em drone o melhor é movimento simples: caminhar, correr no prado ou olhar o oceano.' },
         { q: 'Como funciona para 5–8 pessoas e o que fica à parte?', a: 'Alugo uma minivan Mercedes de 9 lugares com valor confirmado antes. Almoços em restaurantes tradicionais e taxas de trilhos ficam à parte.' },
@@ -1095,7 +1121,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       whatsappCta: 'Mensagem no WhatsApp →',
       telegramCta: 'Mensagem no Telegram →',
       directHint: 'Inglês ou ucraniano · resposta pessoal do Alex',
-      stickyCta: 'Ver datas · desde €250',
+      stickyCta: 'Ver datas · desde €350',
       messageIntro: 'Olá Alex! Tenho interesse num tour privado na Madeira.',
       messageRoutePrefix: 'Rota:',
       messageFormatPrefix: 'Formato:',
@@ -1110,7 +1136,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
     navLabel: 'Guide & Drohne',
     seoTitle: 'Privater Content-Guide & 4K-Drohnenfilm auf Madeira — Alex',
     seoDescription:
-      'Private Madeira-Touren zu den schönsten Fotospots mit Alex: 8 Std. ab €250, mit 4K-Drohne €350 (Rohdaten am nächsten Tag). Abholung am Hotel, Flughafen oder Kreuzfahrthafen · bis 8 Gäste.',
+      'Private Madeira-Touren zu den schönsten Fotospots mit Alex: 8 Std. ab €350, mit 4K-Drohne €450 (Rohdaten am nächsten Tag). Abholung am Hotel, Flughafen oder Kreuzfahrthafen · bis 8 Gäste.',
     breadcrumbHome: 'Start',
     breadcrumbPage: 'Guide & Drohne',
     hero: {
@@ -1125,7 +1151,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       playLabel: 'Hintergrundvideo abspielen',
       imageAlt: 'Goldene Sonnenstrahlen über dem Atlantik auf Madeira',
       trustItems: [
-        { value: 'ab €250 / €350', label: 'Pauschal pro 8-Std.-Tag für Ihre Gruppe — nicht pro Person', href: '#pricing' },
+        { value: 'ab €350 / €450', label: 'Pauschal pro 8-Std.-Tag für Ihre Gruppe — nicht pro Person', href: '#pricing' },
         { value: 'Instagram-Spots', label: 'Die fotogensten Aussichtspunkte & Winkel ohne Gedränge', href: '#routes' },
         { value: '4K-Drohnenfilm', label: 'Ruhige Luftaufnahmen von Ihnen + Rohdaten morgen', href: '#reels' },
         { value: '1–8 Gäste', label: 'Hotel, Flughafen oder Hafen · Auto oder Minivan', href: '#comfort' },
@@ -1136,9 +1162,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleLead: 'Schön, Sie kennenzulernen! Ich bin ',
       titleAccent: 'Alex',
       paragraphs: [
-        'Ich lebe auf Madeira und erlebe jeden Tag, wie das Wetter 15 Fahrminuten entfernt von dichtem Nebel zu purem Sonnenschein wechselt. Deshalb fahre ich nie nach starrem Schema, sondern richte den Tag nach Licht und Mikroklima aus.',
-        'Keine gehetzten 5-Minuten-Stopps: Ich bringe Sie entspannt zu den schönsten Spots abseits der Tourbusse und wir essen gemeinsam in authentischen traditionellen Restaurants, die Einheimische lieben.',
-        'Zusätzlich filme ich mit meiner 4K DJI Mini 4 Pro — während Sie einfach den Moment genießen, entstehen flüssige Luftaufnahmen wie im Kino.',
+        'Ich lebe auf Madeira und passe jede Route an das aktuelle Wetter und beste Licht an statt an starre Pläne. Dich erwarten die schönsten Spots ohne Menschenmassen, authentische lokale Restaurants und auf Wunsch filmreife 4K-Aufnahmen mit der DJI Mini 4 Pro — ganz in deinem Tempo.',
       ],
       mediaCaption: 'Alex · Privater Content-Guide & 4K-Pilot · Madeira',
       portraitAlt: 'Alex, privater Content-Guide und Drohnenpilot auf Madeira',
@@ -1151,11 +1175,11 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleAccent: 'in Ihrem Tempo',
       subtitle: 'Jede Richtung ist eine 8-Stunden-Basis, angepasst an Licht und Wetter.',
       items: [
-        { id: 'west', region: 'Westen', duration: '8 Std.', recommended: 'Empfohlen', title: 'Große West-Madeira-Tour', summary: 'Steilküsten, mystischer Fanal-Lorbeerwald, schwarzer Strand Seixal und Lavabecken Porto Moniz.', stops: ['Fanal', 'Seixal', 'Porto Moniz'], priceLabel: '€250 · €350 mit Drohne', priceSub: 'ganzer Tag · privat', cta: 'Route wählen →', image: ROUTE_IMAGES.west, alt: 'Lavabecken Porto Moniz' },
-        { id: 'east', region: 'Osten', duration: '8 Std.', recommended: 'Empfohlen', title: 'Ost-Madeira: Gipfel & Vulkankap', summary: 'Pico do Arieiro über den Wolken, Ponta de São Lourenço und Porto da Cruz.', stops: ['Pico do Arieiro', 'São Lourenço', 'Porto da Cruz'], priceLabel: '€250 · €350 mit Drohne', priceSub: 'ganzer Tag · privat', cta: 'Route wählen →', image: ROUTE_IMAGES.east, alt: 'Ponta de São Lourenço' },
-        { id: 'mountains', region: 'Berge · Sonnenaufgang', duration: '8 Std.', title: 'Sonnenaufgang über den Wolken', summary: 'Früher Start am Pico do Arieiro, Bergpässe und entspannter Spaziergang nach Balcões.', stops: ['Pico do Arieiro', 'Balcões', 'Bergpässe'], priceLabel: '€250 · €350 mit Drohne', priceSub: 'ganzer Tag · privat', cta: 'Route wählen →', image: ROUTE_IMAGES.mountains, alt: 'Pico do Arieiro über Wolken' },
-        { id: 'north', region: 'Norden', duration: '8 Std.', title: 'Wilde Nordküste: Klippen & Wasserfälle', summary: 'Grüne Steilwände von Seixal und São Vicente, Wasserfälle und ruhige Aussichtspunkte.', stops: ['Seixal', 'São Vicente', 'Wasserfälle'], priceLabel: '€250 · €350 mit Drohne', priceSub: 'ganzer Tag · privat', cta: 'Route wählen →', image: ROUTE_IMAGES.north, alt: 'Strand Seixal Nordküste' },
-        { id: 'southwest', region: 'Südwesten', duration: '8 Std.', title: 'Sonniger Südwesten & Sonnenuntergang', summary: 'Ponta do Sol, Anjos-Wasserfall und warmes Abendlicht an den Westklippen.', stops: ['Ponta do Sol', 'Anjos-Wasserfall', 'Westklippen'], priceLabel: '€250 · €350 mit Drohne', priceSub: 'ganzer Tag · privat', cta: 'Route wählen →', image: ROUTE_IMAGES.southwest, alt: 'Anjos-Wasserfall Madeira' },
+        { id: 'west', region: 'Westen', duration: '8 Std.', recommended: 'Empfohlen', title: 'Große West-Madeira-Tour', summary: 'Steilküsten, mystischer Fanal-Lorbeerwald, schwarzer Strand Seixal und Lavabecken Porto Moniz.', stops: ['Fanal', 'Seixal', 'Porto Moniz'], priceLabel: '€350 · €450 mit Drohne', priceSub: 'ganzer Tag · privat', cta: 'Route wählen →', image: ROUTE_IMAGES.west, alt: 'Lavabecken Porto Moniz' },
+        { id: 'east', region: 'Osten', duration: '8 Std.', recommended: 'Empfohlen', title: 'Ost-Madeira: Gipfel & Vulkankap', summary: 'Pico do Arieiro über den Wolken, Ponta de São Lourenço und Porto da Cruz.', stops: ['Pico do Arieiro', 'São Lourenço', 'Porto da Cruz'], priceLabel: '€350 · €450 mit Drohne', priceSub: 'ganzer Tag · privat', cta: 'Route wählen →', image: ROUTE_IMAGES.east, alt: 'Ponta de São Lourenço' },
+        { id: 'mountains', region: 'Berge · Sonnenaufgang', duration: '8 Std.', title: 'Sonnenaufgang über den Wolken', summary: 'Früher Start am Pico do Arieiro, Bergpässe und entspannter Spaziergang nach Balcões.', stops: ['Pico do Arieiro', 'Balcões', 'Bergpässe'], priceLabel: '€350 · €450 mit Drohne', priceSub: 'ganzer Tag · privat', cta: 'Route wählen →', image: ROUTE_IMAGES.mountains, alt: 'Pico do Arieiro über Wolken' },
+        { id: 'north', region: 'Norden', duration: '8 Std.', title: 'Wilde Nordküste: Klippen & Wasserfälle', summary: 'Grüne Steilwände von Seixal und São Vicente, Wasserfälle und ruhige Aussichtspunkte.', stops: ['Seixal', 'São Vicente', 'Wasserfälle'], priceLabel: '€350 · €450 mit Drohne', priceSub: 'ganzer Tag · privat', cta: 'Route wählen →', image: ROUTE_IMAGES.north, alt: 'Strand Seixal Nordküste' },
+        { id: 'southwest', region: 'Südwesten', duration: '8 Std.', title: 'Sonniger Südwesten & Sonnenuntergang', summary: 'Ponta do Sol, Anjos-Wasserfall und warmes Abendlicht an den Westklippen.', stops: ['Ponta do Sol', 'Anjos-Wasserfall', 'Westklippen'], priceLabel: '€350 · €450 mit Drohne', priceSub: 'ganzer Tag · privat', cta: 'Route wählen →', image: ROUTE_IMAGES.southwest, alt: 'Anjos-Wasserfall Madeira' },
         { id: 'content-day', region: 'Content · Drohne', duration: 'Flexibel', title: 'Individueller Content-Tag (Paare, Creator, Marken)', summary: 'Komplett auf das beste Licht abgestimmt: Heiratsantrag, Love Story oder Reels/4K-Schnitt.', stops: ['Lichtplan', '4K-Drohne', 'Roh + Schnitt'], priceLabel: 'Auf Anfrage', priceSub: '1–8 Gäste · Auto oder Minivan', cta: 'Idee besprechen →', image: ROUTE_IMAGES.content, alt: 'Fanal-Lorbeerwald' },
       ],
       customBanner: {
@@ -1202,22 +1226,30 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleLead: 'Transparente Tagespreise — ',
       titleAccent: 'für Ihre ganze Gruppe',
       mathExplainer:
-        'Pauschalpreise pro 8-Stunden-Tag für Ihre gesamte Gruppe (bis 4 Gäste in meinem Auto) — nicht pro Person. Beispiel bei 4 Gästen: €250 ÷ 4 = €62,50/Person; mit 4K-Drohne: €350 ÷ 4 = €87,50/Person. Mittagessen und offizielle Trail-Gebühren extra.',
+        'Pauschalpreise pro 8-Stunden-Tag für Ihre gesamte Gruppe (bis 4 Gäste in meinem Auto) — nicht pro Person. Beispiel bei 4 Gästen: €350 ÷ 4 = €87,50/Person; mit 4K-Drohne: €450 ÷ 4 = €112,50/Person. Mittagessen und offizielle Trail-Gebühren extra.',
       transportNote: 'Für 5–8 Gäste miete ich einen 9-Sitzer Mercedes-Minivan und nenne den Gesamtpreis vorab.',
       items: [
-        { id: 'day-tour', name: 'Tour zur richtigen Zeit', durationTag: '8 Stunden · privat', price: 'ab €250', priceNote: 'ganze Gruppe · 1–4 Gäste', audience: 'Ein ganzer privater Tag an den schönsten Fotospots in Ihrem Tempo.', features: ['8 Stunden 100% private Tour', 'Flexible Reihenfolge nach Wetter & Licht', 'Abholung an Hotel, Flughafen oder Hafen', 'Stopp in einem traditionellen Restaurant'], cta: 'Termin anfragen →', inquiryLabel: 'Tour zur richtigen Zeit (8 Std., ab €250)' },
-        { id: 'drone-tour', badge: 'Empfohlen', name: 'Tour + 4K-Drohnenfilm', durationTag: '8 Stunden · Rohdaten morgen', price: '€350', priceNote: 'ganze Gruppe · 1–4 Gäste', audience: 'Ganzer Tag + flüssige 4K-Drohnenaufnahmen von Ihnen an Top-Spots.', features: ['Alles aus der 8-Stunden-Tour', '4K-Luftaufnahmen mit DJI Mini 4 Pro', 'Entspannte Bewegungsführung', 'Alle Rohdaten am nächsten Tag', 'Fertiger Reels-/4K-Schnitt optional'], cta: 'Tour + Drohne wählen →', inquiryLabel: 'Tour + 4K-Drohnenfilm (8 Std., €350)' },
+        { id: 'day-tour', name: 'Tour zur richtigen Zeit', durationTag: '8 Stunden · privat', price: 'ab €350', priceNote: 'ganze Gruppe · 1–4 Gäste', audience: 'Ein ganzer privater Tag an den schönsten Fotospots in Ihrem Tempo.', features: ['8 Stunden 100% private Tour', 'Flexible Reihenfolge nach Wetter & Licht', 'Abholung an Hotel, Flughafen oder Hafen', 'Stopp in einem traditionellen Restaurant'], cta: 'Termin anfragen →', inquiryLabel: 'Tour zur richtigen Zeit (8 Std., ab €350)' },
+        { id: 'drone-tour', badge: 'Empfohlen', name: 'Tour + 4K-Drohnenfilm', durationTag: '8 Stunden · Rohdaten morgen', price: '€450', priceNote: 'ganze Gruppe · 1–4 Gäste', audience: 'Ganzer Tag + flüssige 4K-Drohnenaufnahmen von Ihnen an Top-Spots.', features: ['Alles aus der 8-Stunden-Tour', '4K-Luftaufnahmen mit DJI Mini 4 Pro', 'Entspannte Bewegungsführung', 'Alle Rohdaten am nächsten Tag', 'Fertiger Reels-/4K-Schnitt optional'], cta: 'Tour + Drohne wählen →', inquiryLabel: 'Tour + 4K-Drohnenfilm (8 Std., €450)' },
         { id: 'custom', name: 'Individuelle Anfrage', durationTag: 'Flexibles Format', price: 'Auf Anfrage', priceNote: '5–8 Gäste · Minivan · Schnitt', audience: 'Gruppen 5–8, Anträge, Creator-Drehs oder fertiger Videoschnitt.', features: ['9-Sitzer Mercedes-Minivan für 5–8 Gäste', 'Eigene Sonnenaufgangs-/Mehrtagestour', 'Konzept für Paare oder Brands', 'Color-Grading & Reels/4K-Schnitt'], cta: 'Anfrage besprechen →', inquiryLabel: 'Individuelle Anfrage' },
       ],
+    },
+    reviewsSection: {
+      eyebrow: 'Gästestimmen',
+      titleLead: 'Echte Nachrichten ',
+      titleAccent: 'nach den Touren',
+      subtitle: 'Unbearbeitete Screenshots aus Gäste-Chats nach Madeira-Touren — Namen aus Datenschutzgründen ausgeblendet.',
+      note: 'Echte Gästenachrichten aus Telegram · Namen ausgeblendet.',
+      imageAltPrefix: 'Gästebewertung nach einer privaten Madeira-Tour mit Alex',
     },
     faqSection: {
       eyebrow: 'FAQ',
       titleLead: 'Häufige Fragen ',
       titleAccent: 'vor der Tour',
       items: [
-        { q: 'Gilt €250 oder €350 pro Person oder für die ganze Gruppe?', a: 'Für die gesamte Gruppe (bis 4 Gäste) für volle 8 Stunden — 100% privat, auch zu zweit. Bei 4 Gästen sind das €62,50/Person oder €87,50/Person mit Drohne.' },
+        { q: 'Gilt €350 oder €450 pro Person oder für die ganze Gruppe?', a: 'Für die gesamte Gruppe (bis 4 Gäste) für volle 8 Stunden — 100% privat, auch zu zweit. Bei 4 Gästen sind das €87,50/Person oder €112,50/Person mit Drohne.' },
         { q: 'Holen Sie auch am Flughafen (FNC) oder Kreuzfahrthafen mit Gepäck ab?', a: 'Ja, Abholung an Hotels, Flughafen FNC und Kreuzfahrthafen Funchal ist problemlos möglich — zeitlich exakt auf Ihren Flug oder Ihr Schiff abgestimmt.' },
-        { q: 'Was passiert bei starkem Wind oder Regen für die Drohne?', a: 'Madeiras Mikroklima ändert sich alle 20 Minuten — wir fahren in ruhigere Regionen. Ist kein Flug möglich, verschieben wir oder wechseln auf €250 ohne Drohne.' },
+        { q: 'Was passiert bei starkem Wind oder Regen für die Drohne?', a: 'Madeiras Mikroklima ändert sich alle 20 Minuten — wir fahren in ruhigere Regionen. Ist kein Flug möglich, verschieben wir oder wechseln auf €350 ohne Drohne.' },
         { q: 'Ist Drohnenfliegen auf Madeira legal?', a: 'Ja, im Rahmen der portugiesischen ANAC/AAN-Regeln in erlaubten Zonen.' },
         { q: 'Wir haben noch nie posiert — wirkt das natürlich?', a: 'Auf jeden Fall: Gehen, laufen, den Ausblick genießen reicht völlig aus.' },
         { q: 'Wie läuft es bei 5–8 Gästen und was kostet extra?', a: 'Für 5–8 Gäste organisiere ich einen 9-Sitzer Mercedes-Minivan mit klarem Gesamtpreis vorab. Nur Mahlzeiten in Restaurants und offizielle Trail-Gebühren fallen separat an.' },
@@ -1244,7 +1276,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       whatsappCta: 'Per WhatsApp schreiben →',
       telegramCta: 'Per Telegram schreiben →',
       directHint: 'Englisch oder Ukrainisch · persönliche Antwort von Alex',
-      stickyCta: 'Termine prüfen · ab €250',
+      stickyCta: 'Termine prüfen · ab €350',
       messageIntro: 'Hi Alex! Ich interessiere mich für eine private Madeira-Tour.',
       messageRoutePrefix: 'Route:',
       messageFormatPrefix: 'Format:',
@@ -1259,7 +1291,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
     navLabel: 'Guide & Drone',
     seoTitle: 'Guide Privé et Film Drone 4K à Madère — Alex',
     seoDescription:
-      'Journées privées sur les plus beaux spots de Madère avec Alex : 8 h dès €250, avec drone 4K €350 (rushs le lendemain). Prise en charge hôtel, aéroport ou port · jusqu’à 8 personnes.',
+      'Journées privées sur les plus beaux spots de Madère avec Alex : 8 h dès €350, avec drone 4K €450 (rushs le lendemain). Prise en charge hôtel, aéroport ou port · jusqu’à 8 personnes.',
     breadcrumbHome: 'Accueil',
     breadcrumbPage: 'Guide & Drone',
     hero: {
@@ -1274,7 +1306,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       playLabel: 'Lire la vidéo',
       imageAlt: 'Rayons de soleil dorés au-dessus de l’Atlantique à Madère',
       trustItems: [
-        { value: 'dès €250 / €350', label: 'Forfait journée (8 h) pour tout le groupe, pas par personne', href: '#pricing' },
+        { value: 'dès €350 / €450', label: 'Forfait journée (8 h) pour tout le groupe, pas par personne', href: '#pricing' },
         { value: 'Spots Instagram', label: 'Les plus beaux belvédères et angles loin des cars', href: '#routes' },
         { value: 'Film Drone 4K', label: 'Plans aériens fluides de vous + rushs le lendemain', href: '#reels' },
         { value: '1–8 personnes', label: 'Hôtel, aéroport ou port · voiture ou minivan', href: '#comfort' },
@@ -1285,9 +1317,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleLead: 'Ravi de vous rencontrer ! Je suis ',
       titleAccent: 'Alex',
       paragraphs: [
-        'Je vis à Madère et je vois chaque jour la météo passer du brouillard au grand soleil en 15 minutes de route. Je ne suis jamais un circuit figé : j’adapte l’ordre des arrêts à la lumière réelle du jour.',
-        'Pas d’arrêts chronométrés de 5 minutes. Je vous fais découvrir Madère à votre rythme, sur des spots photogéniques tranquilles, avec un vrai déjeuner dans les meilleurs restaurants traditionnels locaux.',
-        'En plus du guidage, je filme au DJI Mini 4 Pro en 4K pour capturer des plans aériens naturels pendant que vous profitez pleinement du paysage.',
+        'Je vis à Madère et j’adapte chaque itinéraire à la météo réelle et à la meilleure lumière plutôt qu’à un programme figé. Au rendez-vous : les plus beaux points de vue sans foule, des restaurants locaux authentiques et des prises de vue 4K au drone DJI Mini 4 Pro, à votre rythme.',
       ],
       mediaCaption: 'Alex · Guide Privé & Pilote 4K · Madère',
       portraitAlt: 'Alex, guide privé et pilote de drone à Madère',
@@ -1300,11 +1330,11 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleAccent: 'à votre rythme',
       subtitle: 'Chaque direction est une base de 8 heures ajustée selon la lumière et la météo.',
       items: [
-        { id: 'west', region: 'Ouest', duration: '8 h', recommended: 'Recommandé', title: 'Grand Tour de Madère Ouest', summary: 'Belvédères océaniques, forêt de Fanal, sable noir de Seixal et piscines de Porto Moniz.', stops: ['Fanal', 'Seixal', 'Porto Moniz'], priceLabel: '€250 · €350 avec drone', priceSub: 'journée privée', cta: 'Choisir →', image: ROUTE_IMAGES.west, alt: 'Piscines naturelles de Porto Moniz' },
-        { id: 'east', region: 'Est', duration: '8 h', recommended: 'Recommandé', title: 'Madère Est : Sommets et Cap Volcanique', summary: 'Pico do Arieiro au-dessus des nuages, Ponta de São Lourenço et Porto da Cruz.', stops: ['Pico do Arieiro', 'São Lourenço', 'Porto da Cruz'], priceLabel: '€250 · €350 avec drone', priceSub: 'journée privée', cta: 'Choisir →', image: ROUTE_IMAGES.east, alt: 'Ponta de São Lourenço' },
-        { id: 'mountains', region: 'Montagnes · Aube', duration: '8 h', title: 'Lever de Soleil au-dessus des Nuages', summary: 'Départ matinal au Pico do Arieiro, cols d’altitude et balade douce à Balcões.', stops: ['Pico do Arieiro', 'Balcões', 'Cols'], priceLabel: '€250 · €350 avec drone', priceSub: 'journée privée', cta: 'Choisir →', image: ROUTE_IMAGES.mountains, alt: 'Pico do Arieiro' },
-        { id: 'north', region: 'Nord', duration: '8 h', title: 'Côte Nord Sauvage : Falaises et Cascades', summary: 'Falaises vertes de Seixal et São Vicente, cascades côtières et panoramas calmes.', stops: ['Seixal', 'São Vicente', 'Cascades'], priceLabel: '€250 · €350 avec drone', priceSub: 'journée privée', cta: 'Choisir →', image: ROUTE_IMAGES.north, alt: 'Plage de Seixal' },
-        { id: 'southwest', region: 'Sud-Ouest', duration: '8 h', title: 'Sud-Ouest Ensoleillé et Coucher de Soleil', summary: 'Ponta do Sol, cascade dos Anjos et lumière chaude sur les falaises ouest.', stops: ['Ponta do Sol', 'Cascade dos Anjos', 'Falaises'], priceLabel: '€250 · €350 avec drone', priceSub: 'journée privée', cta: 'Choisir →', image: ROUTE_IMAGES.southwest, alt: 'Cascade dos Anjos' },
+        { id: 'west', region: 'Ouest', duration: '8 h', recommended: 'Recommandé', title: 'Grand Tour de Madère Ouest', summary: 'Belvédères océaniques, forêt de Fanal, sable noir de Seixal et piscines de Porto Moniz.', stops: ['Fanal', 'Seixal', 'Porto Moniz'], priceLabel: '€350 · €450 avec drone', priceSub: 'journée privée', cta: 'Choisir →', image: ROUTE_IMAGES.west, alt: 'Piscines naturelles de Porto Moniz' },
+        { id: 'east', region: 'Est', duration: '8 h', recommended: 'Recommandé', title: 'Madère Est : Sommets et Cap Volcanique', summary: 'Pico do Arieiro au-dessus des nuages, Ponta de São Lourenço et Porto da Cruz.', stops: ['Pico do Arieiro', 'São Lourenço', 'Porto da Cruz'], priceLabel: '€350 · €450 avec drone', priceSub: 'journée privée', cta: 'Choisir →', image: ROUTE_IMAGES.east, alt: 'Ponta de São Lourenço' },
+        { id: 'mountains', region: 'Montagnes · Aube', duration: '8 h', title: 'Lever de Soleil au-dessus des Nuages', summary: 'Départ matinal au Pico do Arieiro, cols d’altitude et balade douce à Balcões.', stops: ['Pico do Arieiro', 'Balcões', 'Cols'], priceLabel: '€350 · €450 avec drone', priceSub: 'journée privée', cta: 'Choisir →', image: ROUTE_IMAGES.mountains, alt: 'Pico do Arieiro' },
+        { id: 'north', region: 'Nord', duration: '8 h', title: 'Côte Nord Sauvage : Falaises et Cascades', summary: 'Falaises vertes de Seixal et São Vicente, cascades côtières et panoramas calmes.', stops: ['Seixal', 'São Vicente', 'Cascades'], priceLabel: '€350 · €450 avec drone', priceSub: 'journée privée', cta: 'Choisir →', image: ROUTE_IMAGES.north, alt: 'Plage de Seixal' },
+        { id: 'southwest', region: 'Sud-Ouest', duration: '8 h', title: 'Sud-Ouest Ensoleillé et Coucher de Soleil', summary: 'Ponta do Sol, cascade dos Anjos et lumière chaude sur les falaises ouest.', stops: ['Ponta do Sol', 'Cascade dos Anjos', 'Falaises'], priceLabel: '€350 · €450 avec drone', priceSub: 'journée privée', cta: 'Choisir →', image: ROUTE_IMAGES.southwest, alt: 'Cascade dos Anjos' },
         { id: 'content-day', region: 'Contenu · Drone', duration: 'Flexible', title: 'Journée Contenu Sur Mesure (Couples, Créateurs)', summary: 'Pensée autour de la lumière idéale : demande en mariage, love story ou montage Reels/4K.', stops: ['Plan lumière', 'Drone 4K', 'Rushs + Montage'], priceLabel: 'Sur devis', priceSub: '1–8 pers. · voiture ou minivan', cta: 'Discuter du projet →', image: ROUTE_IMAGES.content, alt: 'Forêt de Fanal' },
       ],
       customBanner: {
@@ -1351,22 +1381,30 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleLead: 'Tarifs transparents — ',
       titleAccent: 'pour tout le groupe',
       mathExplainer:
-        'Tarif fixe pour 8 heures privées et tout le groupe (jusqu’à 4 pers. dans ma voiture), pas par personne. Exemple à 4 : €250 ÷ 4 = €62,50/pers. ; avec drone 4K : €350 ÷ 4 = €87,50/pers. Repas et droits de sentiers à part.',
+        'Tarif fixe pour 8 heures privées et tout le groupe (jusqu’à 4 pers. dans ma voiture), pas par personne. Exemple à 4 : €350 ÷ 4 = €87,50/pers. ; avec drone 4K : €450 ÷ 4 = €112,50/pers. Repas et droits de sentiers à part.',
       transportNote: 'Pour 5–8 personnes, je loue un minivan Mercedes 9 places avec tarif total confirmé à l’avance.',
       items: [
-        { id: 'day-tour', name: 'Journée au Bon Moment', durationTag: '8 heures · privé', price: 'dès €250', priceNote: 'tout le groupe · 1–4 pers.', audience: 'Journée privée sur les plus beaux spots de l’île à votre rythme.', features: ['8 h de visite 100 % privée', 'Ordre adapté au soleil et à la météo', 'Prise en charge hôtel, aéroport ou port', 'Déjeuner dans un restaurant traditionnel local'], cta: 'Choisir une date →', inquiryLabel: 'Journée au Bon Moment (8h, dès €250)' },
-        { id: 'drone-tour', badge: 'Recommandé', name: 'Journée + Drone 4K', durationTag: '8 heures · rushs demain', price: '€350', priceNote: 'tout le groupe · 1–4 pers.', audience: 'Journée complète + plans aériens 4K fluides avec vous à l’image.', features: ['Tout le format 8 heures inclus', 'Film 4K au DJI Mini 4 Pro en zones autorisées', 'Conseils naturels sans poses figées', 'Tous les rushs livrés le lendemain', 'Montage Reels / 4K sur demande'], cta: 'Choisir avec drone →', inquiryLabel: 'Journée + Drone 4K (8h, €350)' },
+        { id: 'day-tour', name: 'Journée au Bon Moment', durationTag: '8 heures · privé', price: 'dès €350', priceNote: 'tout le groupe · 1–4 pers.', audience: 'Journée privée sur les plus beaux spots de l’île à votre rythme.', features: ['8 h de visite 100 % privée', 'Ordre adapté au soleil et à la météo', 'Prise en charge hôtel, aéroport ou port', 'Déjeuner dans un restaurant traditionnel local'], cta: 'Choisir une date →', inquiryLabel: 'Journée au Bon Moment (8h, dès €350)' },
+        { id: 'drone-tour', badge: 'Recommandé', name: 'Journée + Drone 4K', durationTag: '8 heures · rushs demain', price: '€450', priceNote: 'tout le groupe · 1–4 pers.', audience: 'Journée complète + plans aériens 4K fluides avec vous à l’image.', features: ['Tout le format 8 heures inclus', 'Film 4K au DJI Mini 4 Pro en zones autorisées', 'Conseils naturels sans poses figées', 'Tous les rushs livrés le lendemain', 'Montage Reels / 4K sur demande'], cta: 'Choisir avec drone →', inquiryLabel: 'Journée + Drone 4K (8h, €450)' },
         { id: 'custom', name: 'Demande Sur Mesure', durationTag: 'Format flexible', price: 'Sur devis', priceNote: '5–8 pers. · minivan · montage', audience: 'Groupes 5–8, demandes en mariage, créateurs ou montage clé en main.', features: ['Minivan Mercedes 9 places pour 5–8 pers.', 'Sessions lever/coucher du soleil dédiées', 'Scénario couple, vlog ou marque', 'Étalonnage & montage Reels/4K'], cta: 'Discuter du projet →', inquiryLabel: 'Demande Sur Mesure' },
       ],
+    },
+    reviewsSection: {
+      eyebrow: 'Avis des voyageurs',
+      titleLead: 'Messages réels ',
+      titleAccent: 'après les sorties',
+      subtitle: 'Captures d’écran authentiques de discussions après nos journées à Madère — noms masqués par confidentialité.',
+      note: 'Vrais messages de voyageurs sur Telegram · noms masqués.',
+      imageAltPrefix: 'Avis d’un voyageur après une journée privée à Madère avec Alex',
     },
     faqSection: {
       eyebrow: 'FAQ',
       titleLead: 'Questions fréquentes ',
       titleAccent: 'avant votre sortie',
       items: [
-        { q: '€250 ou €350, c’est par personne ou pour tout le groupe ?', a: 'C’est pour tout le groupe (1 à 4 pers.) pour 8 heures, 100 % privé même à deux. À 4, cela revient à €62,50/pers. ou €87,50/pers. avec drone.' },
+        { q: '€350 ou €450, c’est par personne ou pour tout le groupe ?', a: 'C’est pour tout le groupe (1 à 4 pers.) pour 8 heures, 100 % privé même à deux. À 4, cela revient à €87,50/pers. ou €112,50/pers. avec drone.' },
         { q: 'Pouvez-vous nous récupérer à l’aéroport (FNC) ou au port de croisière avec valises ?', a: 'Oui, prise en charge à l’hôtel, à l’aéroport FNC ou au port de Funchal, calée sur votre vol ou votre escale.' },
-        { q: 'Et si le vent ou la pluie empêchent le vol du drone ?', a: 'Les microclimats changent tous les 20 min : on privilégie les zones calmes. Si le vol est impossible partout, on reporte ou on passe à €250 sans drone.' },
+        { q: 'Et si le vent ou la pluie empêchent le vol du drone ?', a: 'Les microclimats changent tous les 20 min : on privilégie les zones calmes. Si le vol est impossible partout, on reporte ou on passe à €350 sans drone.' },
         { q: 'Le drone est-il légal à Madère ?', a: 'Oui, dans le respect des règles portugaises ANAC/AAN en zones autorisées.' },
         { q: 'Nous ne savons pas poser — le rendu sera-t-il naturel ?', a: 'Oui, les meilleurs plans drone sont les gestes simples : marcher, courir dans la prairie ou admirer l’océan.' },
         { q: 'Comment ça se passe pour 5–8 personnes et qu’est-ce qui est en sus ?', a: 'Je réserve un minivan Mercedes 9 places avec devis transparent à l’avance. Seuls les repas au restaurant et les frais officiels de sentiers sont à part.' },
@@ -1393,7 +1431,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       whatsappCta: 'Écrire sur WhatsApp →',
       telegramCta: 'Écrire sur Telegram →',
       directHint: 'Anglais ou ukrainien · réponse personnelle d’Alex',
-      stickyCta: 'Vérifier les dates · dès €250',
+      stickyCta: 'Vérifier les dates · dès €350',
       messageIntro: 'Bonjour Alex ! Je suis intéressé(e) par une journée privée à Madère.',
       messageRoutePrefix: 'Itinéraire :',
       messageFormatPrefix: 'Formule :',
@@ -1408,7 +1446,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
     navLabel: 'Guía y Dron',
     seoTitle: 'Guía Privado y Grabación Dron 4K en Madeira — Alex',
     seoDescription:
-      'Rutas privadas por los rincones más fotogénicos de Madeira con Alex: 8 h desde €250, con dron 4K €350 (archivos al día siguiente). Recogida en hotel, aeropuerto o puerto · hasta 8 personas.',
+      'Rutas privadas por los rincones más fotogénicos de Madeira con Alex: 8 h desde €350, con dron 4K €450 (archivos al día siguiente). Recogida en hotel, aeropuerto o puerto · hasta 8 personas.',
     breadcrumbHome: 'Inicio',
     breadcrumbPage: 'Guía y Dron',
     hero: {
@@ -1423,7 +1461,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       playLabel: 'Reproducir vídeo de fondo',
       imageAlt: 'Rayos de sol dorados sobre el océano Atlántico en Madeira',
       trustItems: [
-        { value: 'desde €250 / €350', label: 'Por día completo (8 h) para todo el grupo — no por persona', href: '#pricing' },
+        { value: 'desde €350 / €450', label: 'Por día completo (8 h) para todo el grupo — no por persona', href: '#pricing' },
         { value: 'Sitios de Instagram', label: 'Los miradores y ángulos más fotogénicos sin autobuses', href: '#routes' },
         { value: 'Grabación Dron 4K', label: 'Tomas aéreas suaves contigo + archivos mañana', href: '#reels' },
         { value: '1–8 personas', label: 'Hotel, aeropuerto o puerto · coche o minivan', href: '#comfort' },
@@ -1434,9 +1472,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleLead: '¡Encantado! Soy ',
       titleAccent: 'Alex',
       paragraphs: [
-        'Vivo en Madeira y veo a diario cómo el tiempo cambia de niebla cerrada a sol radiante en 15 minutos de coche. Nunca sigo un guion rígido: adapto el orden de paradas a la luz y al microclima real del día.',
-        'Nada de paradas de 5 minutos con prisas. Te llevo a tu ritmo por los rincones más fotogénicos lejos de los autocares y comemos en los mejores restaurantes tradicionales a los que van los locales.',
-        'Además vuelo un DJI Mini 4 Pro en 4K para grabar planos aéreos fluidos mientras simplemente disfrutas del paisaje.',
+        'Vivo en Madeira y adapto cada ruta al clima real y a la mejor luz en lugar de seguir guiones rígidos. Te esperan los mejores miradores sin multitudes, restaurantes locales auténticos y grabación cinematográfica en 4K con dron DJI Mini 4 Pro, siempre a tu ritmo.',
       ],
       mediaCaption: 'Alex · Guía Privado y Piloto 4K · Madeira',
       portraitAlt: 'Alex, guía privado y operador de dron en Madeira',
@@ -1449,11 +1485,11 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleAccent: 'a tu ritmo',
       subtitle: 'Cada dirección es una base de 8 horas ajustada a la luz y el tiempo del día.',
       items: [
-        { id: 'west', region: 'Oeste', duration: '8 h', recommended: 'Recomendado', title: 'Gran Ruta por el Oeste de Madeira', summary: 'Miradores oceánicos, bosque de Fanal, arena negra de Seixal y piscinas de Porto Moniz.', stops: ['Fanal', 'Seixal', 'Porto Moniz'], priceLabel: '€250 · €350 con dron', priceSub: 'día completo · privado', cta: 'Elegir ruta →', image: ROUTE_IMAGES.west, alt: 'Piscinas de Porto Moniz' },
-        { id: 'east', region: 'Este', duration: '8 h', recommended: 'Recomendado', title: 'Este de Madeira: Picos y Cabo Volcánico', summary: 'Pico do Arieiro sobre las nubes, Ponta de São Lourenço y Porto da Cruz.', stops: ['Pico do Arieiro', 'São Lourenço', 'Porto da Cruz'], priceLabel: '€250 · €350 con dron', priceSub: 'día completo · privado', cta: 'Elegir ruta →', image: ROUTE_IMAGES.east, alt: 'Ponta de São Lourenço' },
-        { id: 'mountains', region: 'Montañas · Amanecer', duration: '8 h', title: 'Amanecer Sobre las Nubes y Cumbres', summary: 'Salida temprana a Pico do Arieiro, puertos de montaña y paseo tranquilo a Balcões.', stops: ['Pico do Arieiro', 'Balcões', 'Cumbres'], priceLabel: '€250 · €350 con dron', priceSub: 'día completo · privado', cta: 'Elegir ruta →', image: ROUTE_IMAGES.mountains, alt: 'Pico do Arieiro' },
-        { id: 'north', region: 'Norte', duration: '8 h', title: 'Costa Norte Salvaje: Acantilados y Cascadas', summary: 'Acantilados verdes de Seixal y São Vicente, cascadas costeras y miradores tranquilos.', stops: ['Seixal', 'São Vicente', 'Cascadas'], priceLabel: '€250 · €350 con dron', priceSub: 'día completo · privado', cta: 'Elegir ruta →', image: ROUTE_IMAGES.north, alt: 'Playa de Seixal' },
-        { id: 'southwest', region: 'Suroeste', duration: '8 h', title: 'Suroeste Soleado y Atardecer', summary: 'Ponta do Sol, Cascada dos Anjos y luz cálida en los acantilados del oeste.', stops: ['Ponta do Sol', 'Cascada dos Anjos', 'Acantilados'], priceLabel: '€250 · €350 con dron', priceSub: 'día completo · privado', cta: 'Elegir ruta →', image: ROUTE_IMAGES.southwest, alt: 'Cascada dos Anjos' },
+        { id: 'west', region: 'Oeste', duration: '8 h', recommended: 'Recomendado', title: 'Gran Ruta por el Oeste de Madeira', summary: 'Miradores oceánicos, bosque de Fanal, arena negra de Seixal y piscinas de Porto Moniz.', stops: ['Fanal', 'Seixal', 'Porto Moniz'], priceLabel: '€350 · €450 con dron', priceSub: 'día completo · privado', cta: 'Elegir ruta →', image: ROUTE_IMAGES.west, alt: 'Piscinas de Porto Moniz' },
+        { id: 'east', region: 'Este', duration: '8 h', recommended: 'Recomendado', title: 'Este de Madeira: Picos y Cabo Volcánico', summary: 'Pico do Arieiro sobre las nubes, Ponta de São Lourenço y Porto da Cruz.', stops: ['Pico do Arieiro', 'São Lourenço', 'Porto da Cruz'], priceLabel: '€350 · €450 con dron', priceSub: 'día completo · privado', cta: 'Elegir ruta →', image: ROUTE_IMAGES.east, alt: 'Ponta de São Lourenço' },
+        { id: 'mountains', region: 'Montañas · Amanecer', duration: '8 h', title: 'Amanecer Sobre las Nubes y Cumbres', summary: 'Salida temprana a Pico do Arieiro, puertos de montaña y paseo tranquilo a Balcões.', stops: ['Pico do Arieiro', 'Balcões', 'Cumbres'], priceLabel: '€350 · €450 con dron', priceSub: 'día completo · privado', cta: 'Elegir ruta →', image: ROUTE_IMAGES.mountains, alt: 'Pico do Arieiro' },
+        { id: 'north', region: 'Norte', duration: '8 h', title: 'Costa Norte Salvaje: Acantilados y Cascadas', summary: 'Acantilados verdes de Seixal y São Vicente, cascadas costeras y miradores tranquilos.', stops: ['Seixal', 'São Vicente', 'Cascadas'], priceLabel: '€350 · €450 con dron', priceSub: 'día completo · privado', cta: 'Elegir ruta →', image: ROUTE_IMAGES.north, alt: 'Playa de Seixal' },
+        { id: 'southwest', region: 'Suroeste', duration: '8 h', title: 'Suroeste Soleado y Atardecer', summary: 'Ponta do Sol, Cascada dos Anjos y luz cálida en los acantilados del oeste.', stops: ['Ponta do Sol', 'Cascada dos Anjos', 'Acantilados'], priceLabel: '€350 · €450 con dron', priceSub: 'día completo · privado', cta: 'Elegir ruta →', image: ROUTE_IMAGES.southwest, alt: 'Cascada dos Anjos' },
         { id: 'content-day', region: 'Contenido · Dron', duration: 'Flexible', title: 'Día de Contenido a Medida (Parejas, Creadores)', summary: 'Diseñado alrededor de la mejor luz: pedidas, love story o edición Reels/4K.', stops: ['Plan de luz', 'Dron 4K', 'Bruto + Edición'], priceLabel: 'A medida', priceSub: '1–8 personas · coche o minivan', cta: 'Hablar de la idea →', image: ROUTE_IMAGES.content, alt: 'Bosque de Fanal' },
       ],
       customBanner: {
@@ -1500,22 +1536,30 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleLead: 'Tarifas claras — ',
       titleAccent: 'para todo tu grupo',
       mathExplainer:
-        'Precios fijos por día privado de 8 horas para todo el grupo (hasta 4 personas en mi coche), nunca por persona. Ejemplo para 4: €250 ÷ 4 = €62,50/persona; con dron 4K: €350 ÷ 4 = €87,50/persona. Almuerzo y tasas de senderos aparte.',
+        'Precios fijos por día privado de 8 horas para todo el grupo (hasta 4 personas en mi coche), nunca por persona. Ejemplo para 4: €350 ÷ 4 = €87,50/persona; con dron 4K: €450 ÷ 4 = €112,50/persona. Almuerzo y tasas de senderos aparte.',
       transportNote: 'Para 5–8 personas alquilo una minivan Mercedes de 9 plazas y confirmo el total antes de reservar.',
       items: [
-        { id: 'day-tour', name: 'Ruta en el Momento Exacto', durationTag: '8 horas · privado', price: 'desde €250', priceNote: 'todo el grupo · 1–4 personas', audience: 'Día completo por los mejores puntos fotogénicos a tu ritmo.', features: ['8 horas de tour 100% privado', 'Orden adaptado al sol y al clima', 'Recogida en hotel, aeropuerto o puerto', 'Almuerzo en restaurante tradicional local'], cta: 'Elegir fecha →', inquiryLabel: 'Ruta en el Momento Exacto (8h, desde €250)' },
-        { id: 'drone-tour', badge: 'Recomendado', name: 'Ruta + Dron 4K', durationTag: '8 horas · brutos mañana', price: '€350', priceNote: 'todo el grupo · 1–4 personas', audience: 'Día completo + tomas aéreas 4K fluidas contigo en el centro.', features: ['Todo lo del formato de 8 horas', 'Grabación 4K con DJI Mini 4 Pro en zonas permitidas', 'Dirección natural sin poses incómodas', 'Todos los archivos enviados al día siguiente', 'Edición de Reels / 4K opcional'], cta: 'Elegir ruta + dron →', inquiryLabel: 'Ruta + Dron 4K (8h, €350)' },
+        { id: 'day-tour', name: 'Ruta en el Momento Exacto', durationTag: '8 horas · privado', price: 'desde €350', priceNote: 'todo el grupo · 1–4 personas', audience: 'Día completo por los mejores puntos fotogénicos a tu ritmo.', features: ['8 horas de tour 100% privado', 'Orden adaptado al sol y al clima', 'Recogida en hotel, aeropuerto o puerto', 'Almuerzo en restaurante tradicional local'], cta: 'Elegir fecha →', inquiryLabel: 'Ruta en el Momento Exacto (8h, desde €350)' },
+        { id: 'drone-tour', badge: 'Recomendado', name: 'Ruta + Dron 4K', durationTag: '8 horas · brutos mañana', price: '€450', priceNote: 'todo el grupo · 1–4 personas', audience: 'Día completo + tomas aéreas 4K fluidas contigo en el centro.', features: ['Todo lo del formato de 8 horas', 'Grabación 4K con DJI Mini 4 Pro en zonas permitidas', 'Dirección natural sin poses incómodas', 'Todos los archivos enviados al día siguiente', 'Edición de Reels / 4K opcional'], cta: 'Elegir ruta + dron →', inquiryLabel: 'Ruta + Dron 4K (8h, €450)' },
         { id: 'custom', name: 'Solicitud a Medida', durationTag: 'Formato flexible', price: 'A medida', priceNote: '5–8 pers. · minivan · edición', audience: 'Grupos 5–8, pedidas, creadores o edición llave en mano.', features: ['Minivan Mercedes de 9 plazas para 5–8 personas', 'Sesiones de amanecer o varios días', 'Plan para parejas, vlog o marca', 'Color y montaje de Reels/4K'], cta: 'Hablar de la idea →', inquiryLabel: 'Solicitud a Medida' },
       ],
+    },
+    reviewsSection: {
+      eyebrow: 'Reseñas de viajeros',
+      titleLead: 'Mensajes reales ',
+      titleAccent: 'después de las rutas',
+      subtitle: 'Capturas reales de chats tras las excursiones por Madeira — nombres ocultados por privacidad.',
+      note: 'Mensajes reales de viajeros en Telegram · nombres ocultados.',
+      imageAltPrefix: 'Reseña de viajero tras una ruta privada por Madeira con Alex',
     },
     faqSection: {
       eyebrow: 'Preguntas frecuentes',
       titleLead: 'Dudas habituales ',
       titleAccent: 'antes del tour',
       items: [
-        { q: '¿€250 o €350 es por persona o por todo el grupo?', a: 'Es por todo el grupo (hasta 4 personas) durante 8 horas, 100% privado incluso para 1–2 personas. Para 4 sale a €62,50/pers. o €87,50/pers. con dron.' },
+        { q: '¿€350 o €450 es por persona o por todo el grupo?', a: 'Es por todo el grupo (hasta 4 personas) durante 8 horas, 100% privado incluso para 1–2 personas. Para 4 sale a €87,50/pers. o €112,50/pers. con dron.' },
         { q: '¿Recoges en el aeropuerto (FNC) o puerto de cruceros con maletas?', a: 'Sí, recogida en hoteles, aeropuerto FNC y puerto de cruceros de Funchal, ajustada a tu vuelo o barco.' },
-        { q: '¿Qué pasa si hay viento fuerte o lluvia para el dron?', a: 'Los microclimas cambian cada 20 minutos: vamos hacia zonas tranquilas. Si no es seguro volar en toda la isla, reprogramamos o pasamos a €250 sin dron.' },
+        { q: '¿Qué pasa si hay viento fuerte o lluvia para el dron?', a: 'Los microclimas cambian cada 20 minutos: vamos hacia zonas tranquilas. Si no es seguro volar en toda la isla, reprogramamos o pasamos a €350 sin dron.' },
         { q: '¿Es legal volar dron en Madeira?', a: 'Sí, cumpliendo las normas portuguesas ANAC/AAN en zonas permitidas.' },
         { q: 'Nunca hemos posado — ¿se verá natural?', a: 'Sí: caminar, correr por el prado o mirar el mar queda espectacular desde el aire.' },
         { q: '¿Cómo funciona para 5–8 personas y qué se paga aparte?', a: 'Organizo el alquiler de una minivan Mercedes de 9 plazas con precio cerrado de antemano. Solo comidas en restaurantes y tasas oficiales de senderos van aparte.' },
@@ -1542,7 +1586,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       whatsappCta: 'Escribir por WhatsApp →',
       telegramCta: 'Escribir por Telegram →',
       directHint: 'Inglés o ucraniano · respuesta personal de Alex',
-      stickyCta: 'Ver fechas · desde €250',
+      stickyCta: 'Ver fechas · desde €350',
       messageIntro: '¡Hola Alex! Me interesa una ruta privada por Madeira.',
       messageRoutePrefix: 'Ruta:',
       messageFormatPrefix: 'Formato:',
@@ -1557,7 +1601,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
     navLabel: 'Przewodnik i dron',
     seoTitle: 'Prywatny Przewodnik i Dron 4K na Maderze — Alex',
     seoDescription:
-      'Prywatne trasy po najpiękniejszych miejscach Madery z Alexem: 8 godz. od €250, z dronem 4K €350 (surowe pliki następnego dnia). Odbiór z hotelu, lotniska lub portu · do 8 osób.',
+      'Prywatne trasy po najpiękniejszych miejscach Madery z Alexem: 8 godz. od €350, z dronem 4K €450 (surowe pliki następnego dnia). Odbiór z hotelu, lotniska lub portu · do 8 osób.',
     breadcrumbHome: 'Start',
     breadcrumbPage: 'Przewodnik i dron',
     hero: {
@@ -1572,7 +1616,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       playLabel: 'Odtwórz wideo w tle',
       imageAlt: 'Złote promienie słońca nad Oceanem Atlantyckim na Maderze',
       trustItems: [
-        { value: 'od €250 / €350', label: 'Za cały dzień (8 godz.) dla grupy — nie od osoby', href: '#pricing' },
+        { value: 'od €350 / €450', label: 'Za cały dzień (8 godz.) dla grupy — nie od osoby', href: '#pricing' },
         { value: 'Instagramowe miejsca', label: 'Najpiękniejsze punkty i kadry bez autokarów', href: '#routes' },
         { value: 'Filmowanie 4K dronem', label: 'Płynne ujęcia z powietrza + surowe pliki jutro', href: '#reels' },
         { value: '1–8 osób', label: 'Odbiór z hotelu, lotniska lub portu · auto lub minivan', href: '#comfort' },
@@ -1583,9 +1627,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleLead: 'Miło mi Was poznać! Jestem ',
       titleAccent: 'Alex',
       paragraphs: [
-        'Mieszkam na Maderze i codziennie widzę, jak pogoda w 15 minut jazdy potrafi zmienić się z gęstej mgły w pełne słońce. Dlatego nigdy nie jeżdżę według sztywnego schematu — układam dzień pod realne światło i mikroklimat.',
-        'Bez pośpiechu i 5-minutowych postojów. Pokazuję wyspę w Waszym tempie: zabieram do najpiękniejszych miejsc z dala od autokarów i na obiad do sprawdzonych tradycyjnych restauracji, gdzie jadają miejscowi.',
-        'Dodatkowo latam dronem DJI Mini 4 Pro w 4K — Wy po prostu cieszycie się chwilą, a do domu wracacie z płynnymi, filmowymi ujęciami.',
+        'Mieszkam na Maderze i dopasowuję każdą trasę do realnej pogody oraz najlepszego światła zamiast sztywnych schematów. Czekają najlepsze punkty widokowe bez tłumów, autentyczne lokalne restauracje i opcjonalne filmowanie 4K dronem DJI Mini 4 Pro — w Twoim tempie.',
       ],
       mediaCaption: 'Alex · Prywatny Przewodnik i Pilot 4K · Madera',
       portraitAlt: 'Alex, prywatny przewodnik i operator drona na Maderze',
@@ -1598,11 +1640,11 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleAccent: 'w Waszym tempie',
       subtitle: 'Każdy kierunek to 8-godzinna baza dopasowywana do pogody i światła.',
       items: [
-        { id: 'west', region: 'Zachód', duration: '8 godz.', recommended: 'Polecam', title: 'Wielka Podróż po Zachodniej Maderze', summary: 'Klify nad oceanem, las Fanal w mgle, czarny piasek Seixal i baseny Porto Moniz.', stops: ['Fanal', 'Seixal', 'Porto Moniz'], priceLabel: '€250 · €350 z dronem', priceSub: 'cały dzień · prywatnie', cta: 'Wybierz trasę →', image: ROUTE_IMAGES.west, alt: 'Baseny Porto Moniz' },
-        { id: 'east', region: 'Wschód', duration: '8 godz.', recommended: 'Polecam', title: 'Wschód Madery: Szczyty i Półwysep', summary: 'Pico do Arieiro ponad chmurami, Ponta de São Lourenço i Porto da Cruz.', stops: ['Pico do Arieiro', 'São Lourenço', 'Porto da Cruz'], priceLabel: '€250 · €350 z dronem', priceSub: 'cały dzień · prywatnie', cta: 'Wybierz trasę →', image: ROUTE_IMAGES.east, alt: 'Ponta de São Lourenço' },
-        { id: 'mountains', region: 'Góry · Wschód słońca', duration: '8 godz.', title: 'Wschód Słońca Ponad Chmurami', summary: 'Poranny wyjazd na Pico do Arieiro, górskie przełęcze i spacer na Balcões.', stops: ['Pico do Arieiro', 'Balcões', 'Przełęcze'], priceLabel: '€250 · €350 z dronem', priceSub: 'cały dzień · prywatnie', cta: 'Wybierz trasę →', image: ROUTE_IMAGES.mountains, alt: 'Pico do Arieiro' },
-        { id: 'north', region: 'Północ', duration: '8 godz.', title: 'Dzika Północ: Klify i Wodospady', summary: 'Zielone klify Seixal i São Vicente, wodospady i spokojne punkty widokowe.', stops: ['Seixal', 'São Vicente', 'Wodospady'], priceLabel: '€250 · €350 z dronem', priceSub: 'cały dzień · prywatnie', cta: 'Wybierz trasę →', image: ROUTE_IMAGES.north, alt: 'Plaża Seixal' },
-        { id: 'southwest', region: 'Południowy zachód', duration: '8 godz.', title: 'Słoneczny Południowy Zachód i Zachód Słońca', summary: 'Ponta do Sol, wodospad Anjos i ciepłe światło nad zachodnimi klifami.', stops: ['Ponta do Sol', 'Wodospad Anjos', 'Klify'], priceLabel: '€250 · €350 z dronem', priceSub: 'cały dzień · prywatnie', cta: 'Wybierz trasę →', image: ROUTE_IMAGES.southwest, alt: 'Wodospad Anjos' },
+        { id: 'west', region: 'Zachód', duration: '8 godz.', recommended: 'Polecam', title: 'Wielka Podróż po Zachodniej Maderze', summary: 'Klify nad oceanem, las Fanal w mgle, czarny piasek Seixal i baseny Porto Moniz.', stops: ['Fanal', 'Seixal', 'Porto Moniz'], priceLabel: '€350 · €450 z dronem', priceSub: 'cały dzień · prywatnie', cta: 'Wybierz trasę →', image: ROUTE_IMAGES.west, alt: 'Baseny Porto Moniz' },
+        { id: 'east', region: 'Wschód', duration: '8 godz.', recommended: 'Polecam', title: 'Wschód Madery: Szczyty i Półwysep', summary: 'Pico do Arieiro ponad chmurami, Ponta de São Lourenço i Porto da Cruz.', stops: ['Pico do Arieiro', 'São Lourenço', 'Porto da Cruz'], priceLabel: '€350 · €450 z dronem', priceSub: 'cały dzień · prywatnie', cta: 'Wybierz trasę →', image: ROUTE_IMAGES.east, alt: 'Ponta de São Lourenço' },
+        { id: 'mountains', region: 'Góry · Wschód słońca', duration: '8 godz.', title: 'Wschód Słońca Ponad Chmurami', summary: 'Poranny wyjazd na Pico do Arieiro, górskie przełęcze i spacer na Balcões.', stops: ['Pico do Arieiro', 'Balcões', 'Przełęcze'], priceLabel: '€350 · €450 z dronem', priceSub: 'cały dzień · prywatnie', cta: 'Wybierz trasę →', image: ROUTE_IMAGES.mountains, alt: 'Pico do Arieiro' },
+        { id: 'north', region: 'Północ', duration: '8 godz.', title: 'Dzika Północ: Klify i Wodospady', summary: 'Zielone klify Seixal i São Vicente, wodospady i spokojne punkty widokowe.', stops: ['Seixal', 'São Vicente', 'Wodospady'], priceLabel: '€350 · €450 z dronem', priceSub: 'cały dzień · prywatnie', cta: 'Wybierz trasę →', image: ROUTE_IMAGES.north, alt: 'Plaża Seixal' },
+        { id: 'southwest', region: 'Południowy zachód', duration: '8 godz.', title: 'Słoneczny Południowy Zachód i Zachód Słońca', summary: 'Ponta do Sol, wodospad Anjos i ciepłe światło nad zachodnimi klifami.', stops: ['Ponta do Sol', 'Wodospad Anjos', 'Klify'], priceLabel: '€350 · €450 z dronem', priceSub: 'cały dzień · prywatnie', cta: 'Wybierz trasę →', image: ROUTE_IMAGES.southwest, alt: 'Wodospad Anjos' },
         { id: 'content-day', region: 'Content · Dron', duration: 'Elastycznie', title: 'Indywidualny Dzień Contentowy (Pary, Twórcy)', summary: 'Plan pod najlepsze światło: zaręczyny, love story lub montaż Reels/4K.', stops: ['Plan światła', 'Dron 4K', 'Surowe + Montaż'], priceLabel: 'Wycena indywidualna', priceSub: '1–8 osób · auto lub minivan', cta: 'Omów pomysł →', image: ROUTE_IMAGES.content, alt: 'Las Fanal' },
       ],
       customBanner: {
@@ -1649,22 +1691,30 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       titleLead: 'Przejrzyste ceny — ',
       titleAccent: 'za całą grupę',
       mathExplainer:
-        'Ceny dotyczą całego 8-godzinnego dnia dla całej grupy (do 4 osób w moim aucie) — nie od osoby. Przykład dla 4 osób: €250 ÷ 4 = €62,50/os.; z dronem 4K: €350 ÷ 4 = €87,50/os. Obiad i opłaty za szlaki osobno.',
+        'Ceny dotyczą całego 8-godzinnego dnia dla całej grupy (do 4 osób w moim aucie) — nie od osoby. Przykład dla 4 osób: €350 ÷ 4 = €87,50/os.; z dronem 4K: €450 ÷ 4 = €112,50/os. Obiad i opłaty za szlaki osobno.',
       transportNote: 'Dla 5–8 osób organizuję wynajem 9-osobowego minivana Mercedesa i podaję pełną kwotę przed rezerwacją.',
       items: [
-        { id: 'day-tour', name: 'Trasa w Najlepszym Czasie', durationTag: '8 godzin · prywatnie', price: 'od €250', priceNote: 'cała grupa · 1–4 osoby', audience: 'Cały prywatny dzień w najpiękniejszych punktach w Waszym tempie.', features: ['8 godzin 100% prywatnej trasy', 'Kolejność dopasowana do słońca i pogody', 'Odbiór z hotelu, lotniska lub portu', 'Obiad w tradycyjnej maderskiej restauracji'], cta: 'Wybierz termin →', inquiryLabel: 'Trasa w Najlepszym Czasie (8h, od €250)' },
-        { id: 'drone-tour', badge: 'Polecam', name: 'Trasa + Dron 4K', durationTag: '8 godzin · surowe pliki jutro', price: '€350', priceNote: 'cała grupa · 1–4 osoby', audience: 'Cały dzień + płynne ujęcia 4K z drona z Wami w kadrze.', features: ['Wszystko z pakietu 8 godzin', 'Filmowanie 4K DJI Mini 4 Pro w dozwolonych miejscach', 'Naturalny ruch bez sztywnego pozowania', 'Wszystkie surowe pliki następnego dnia', 'Montaż Reels / 4K na życzenie'], cta: 'Wybierz trasę + drona →', inquiryLabel: 'Trasa + Dron 4K (8h, €350)' },
+        { id: 'day-tour', name: 'Trasa w Najlepszym Czasie', durationTag: '8 godzin · prywatnie', price: 'od €350', priceNote: 'cała grupa · 1–4 osoby', audience: 'Cały prywatny dzień w najpiękniejszych punktach w Waszym tempie.', features: ['8 godzin 100% prywatnej trasy', 'Kolejność dopasowana do słońca i pogody', 'Odbiór z hotelu, lotniska lub portu', 'Obiad w tradycyjnej maderskiej restauracji'], cta: 'Wybierz termin →', inquiryLabel: 'Trasa w Najlepszym Czasie (8h, od €350)' },
+        { id: 'drone-tour', badge: 'Polecam', name: 'Trasa + Dron 4K', durationTag: '8 godzin · surowe pliki jutro', price: '€450', priceNote: 'cała grupa · 1–4 osoby', audience: 'Cały dzień + płynne ujęcia 4K z drona z Wami w kadrze.', features: ['Wszystko z pakietu 8 godzin', 'Filmowanie 4K DJI Mini 4 Pro w dozwolonych miejscach', 'Naturalny ruch bez sztywnego pozowania', 'Wszystkie surowe pliki następnego dnia', 'Montaż Reels / 4K na życzenie'], cta: 'Wybierz trasę + drona →', inquiryLabel: 'Trasa + Dron 4K (8h, €450)' },
         { id: 'custom', name: 'Zapytanie Indywidualne', durationTag: 'Elastyczny format', price: 'Wycena', priceNote: '5–8 osób · minivan · montaż', audience: 'Grupy 5–8 osób, zaręczyny, twórcy lub gotowy montaż.', features: ['Minivan Mercedes 9-osobowy dla 5–8 osób', 'Sesje wschodu/zachodu lub kilka dni', 'Plan dla par, vloga lub marki', 'Kolor i montaż Reels/4K'], cta: 'Omów zapytanie →', inquiryLabel: 'Zapytanie Indywidualne' },
       ],
+    },
+    reviewsSection: {
+      eyebrow: 'Opinie gości',
+      titleLead: 'Prawdziwe wiadomości ',
+      titleAccent: 'po wycieczkach',
+      subtitle: 'Autentyczne zrzuty ekranu z czatów po wyjazdach po Maderze — imiona ukryto dla prywatności.',
+      note: 'Prawdziwe wiadomości gości z Telegrama · imiona ukryte.',
+      imageAltPrefix: 'Opinia gościa po prywatnej wycieczce po Maderze z Alexem',
     },
     faqSection: {
       eyebrow: 'FAQ',
       titleLead: 'Najczęstsze pytania ',
       titleAccent: 'przed wyjazdem',
       items: [
-        { q: '€250 lub €350 to cena od osoby czy za całą grupę?', a: 'Za całą grupę (do 4 osób) za 8 godzin, w 100% prywatnie nawet dla 1–2 osób. Przy 4 osobach to €62,50/os. lub €87,50/os. z dronem.' },
+        { q: '€350 lub €450 to cena od osoby czy za całą grupę?', a: 'Za całą grupę (do 4 osób) za 8 godzin, w 100% prywatnie nawet dla 1–2 osób. Przy 4 osobach to €87,50/os. lub €112,50/os. z dronem.' },
         { q: 'Czy odbieracie z lotniska (FNC) lub portu wycieczkowego z bagażem?', a: 'Tak, odbieram z hoteli, lotniska FNC i portu w Funchal, dopasowując godziny do lotu lub statku.' },
-        { q: 'Co jeśli silny wiatr lub deszcz uniemożliwi lot dronem?', a: 'Mikroklimat zmienia się co 20 minut — jedziemy w spokojniejszą część wyspy. Gdy wiatr uniemożliwi lot wszędzie, przekładamy lub zmieniamy na €250 bez drona.' },
+        { q: 'Co jeśli silny wiatr lub deszcz uniemożliwi lot dronem?', a: 'Mikroklimat zmienia się co 20 minut — jedziemy w spokojniejszą część wyspy. Gdy wiatr uniemożliwi lot wszędzie, przekładamy lub zmieniamy na €350 bez drona.' },
         { q: 'Czy latanie dronem na Maderze jest legalne?', a: 'Tak, zgodnie z portugalskimi zasadami ANAC/AAN w dozwolonych strefach.' },
         { q: 'Nigdy nie pozowaliśmy — czy wyjdzie naturalnie?', a: 'Tak! Z drona najlepiej wygląda prosty ruch: spacer, bieg po polanie lub podziwianie oceanu.' },
         { q: 'Jak wygląda wyjazd dla 5–8 osób i co jest płatne osobno?', a: 'Wynajmuję 9-osobowego minivana Mercedesa z pełną wyceną z góry. Osobno płatne są tylko posiłki w restauracjach i oficjalne opłaty za szlaki.' },
@@ -1691,7 +1741,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
       whatsappCta: 'Napisz na WhatsApp →',
       telegramCta: 'Napisz na Telegram →',
       directHint: 'Angielski lub ukraiński · osobista odpowiedź Alexa',
-      stickyCta: 'Sprawdź terminy · od €250',
+      stickyCta: 'Sprawdź terminy · od €350',
       messageIntro: 'Cześć Alex! Interesuje mnie prywatna wycieczka po Maderze.',
       messageRoutePrefix: 'Trasa:',
       messageFormatPrefix: 'Format:',

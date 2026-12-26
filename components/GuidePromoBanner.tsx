@@ -17,7 +17,7 @@ const GUIDE_COPY: Record<Locale, {
   en: {
     badge: 'Private Guide & 4K Drone · Madeira',
     title: 'Want Madeira at the right light — plus 4K drone footage of you?',
-    description: 'Private 8-hour routes across the island’s best spots with Alex (from €250) or with 4K drone filming (€350, raw files next day). Pickup from hotel, airport, or port · up to 8 guests.',
+    description: 'Private 8-hour routes across the island’s best spots with Alex (from €350) or with 4K drone filming (€450, raw files next day). Pickup from hotel, airport, or port · up to 8 guests.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
     landingCta: 'Routes & pricing',
@@ -26,7 +26,7 @@ const GUIDE_COPY: Record<Locale, {
   uk: {
     badge: 'Приватний гід і 4K-дрон · Мадейра',
     title: 'Хочете Мадейру у правильний час — ще й із 4K-відео з дрону?',
-    description: 'Приватні поїздки на 8 годин топовими локаціями з Алексом (від €250) або зі зйомкою на 4K-дрон (€350, сирі кадри наступного дня). Зустріч у готелі, аеропорту чи порту · до 8 гостей.',
+    description: 'Приватні поїздки на 8 годин топовими локаціями з Алексом (від €350) або зі зйомкою на 4K-дрон (€450, сирі кадри наступного дня). Зустріч у готелі, аеропорту чи порту · до 8 гостей.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
     landingCta: 'Маршрути й ціни',
@@ -35,7 +35,7 @@ const GUIDE_COPY: Record<Locale, {
   pt: {
     badge: 'Guia Privado & Drone 4K · Madeira',
     title: 'Quer a Madeira na luz certa — e imagens de drone 4K consigo?',
-    description: 'Tours privados de 8 horas pelos melhores locais da ilha com o Alex (desde €250) ou com filmagem de drone 4K (€350, ficheiros em bruto no dia seguinte). Até 8 pessoas.',
+    description: 'Tours privados de 8 horas pelos melhores locais da ilha com o Alex (desde €350) ou com filmagem de drone 4K (€450, ficheiros em bruto no dia seguinte). Até 8 pessoas.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
     landingCta: 'Rotas e preços',
@@ -44,7 +44,7 @@ const GUIDE_COPY: Record<Locale, {
   de: {
     badge: 'Privatguide & 4K-Drohne · Madeira',
     title: 'Madeira im besten Licht — plus 4K-Drohnenaufnahmen von Ihnen?',
-    description: 'Private 8-Stunden-Touren zu den schönsten Spots mit Alex (ab €250) oder mit 4K-Drohnenaufnahmen (€350, Rohdaten am nächsten Tag). Bis 8 Personen.',
+    description: 'Private 8-Stunden-Touren zu den schönsten Spots mit Alex (ab €350) oder mit 4K-Drohnenaufnahmen (€450, Rohdaten am nächsten Tag). Bis 8 Personen.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
     landingCta: 'Routen & Preise',
@@ -53,7 +53,7 @@ const GUIDE_COPY: Record<Locale, {
   fr: {
     badge: 'Guide Privé & Drone 4K · Madère',
     title: 'Madère sous la bonne lumière — avec des images drone 4K de vous ?',
-    description: 'Journées privées de 8 h sur les plus beaux spots avec Alex (dès €250) ou avec film drone 4K (€350, rushs le lendemain). Jusqu’à 8 personnes.',
+    description: 'Journées privées de 8 h sur les plus beaux spots avec Alex (dès €350) ou avec film drone 4K (€450, rushs le lendemain). Jusqu’à 8 personnes.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
     landingCta: 'Itinéraires et tarifs',
@@ -62,7 +62,7 @@ const GUIDE_COPY: Record<Locale, {
   es: {
     badge: 'Guía Privado y Dron 4K · Madeira',
     title: '¿Quieres Madeira con la mejor luz — y tomas de dron 4K contigo?',
-    description: 'Rutas privadas de 8 horas por los mejores rincones con Alex (desde €250) o con grabación en dron 4K (€350, archivos en bruto al día siguiente). Hasta 8 personas.',
+    description: 'Rutas privadas de 8 horas por los mejores rincones con Alex (desde €350) o con grabación en dron 4K (€450, archivos en bruto al día siguiente). Hasta 8 personas.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
     landingCta: 'Rutas y precios',
@@ -71,7 +71,7 @@ const GUIDE_COPY: Record<Locale, {
   pl: {
     badge: 'Prywatny Przewodnik i Dron 4K · Madera',
     title: 'Chcesz Maderę w najlepszym świetle — i ujęcia 4K z drona z wami?',
-    description: 'Prywatne 8-godzinne trasy po najpiękniejszych miejscach z Alexem (od €250) lub z filmowaniem dronem 4K (€350, surowe pliki następnego dnia). Do 8 osób.',
+    description: 'Prywatne 8-godzinne trasy po najpiękniejszych miejscach z Alexem (od €350) lub z filmowaniem dronem 4K (€450, surowe pliki następnego dnia). Do 8 osób.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
     landingCta: 'Trasy i ceny',

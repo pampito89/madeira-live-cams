@@ -16,7 +16,17 @@ import { trackEvent } from '../lib/analytics';
 const ORIGIN = 'https://madeiralivecams.com';
 const HERO_IMAGE = '/videos/content-guide/hero-madeira-sunny-poster.webp';
 const HERO_VIDEO_SRC = '/videos/content-guide/hero-madeira-sunny.mp4';
-const ALEX_PORTRAIT = '/images/content-guide/alex-guide-nobg.webp';
+const ALEX_PORTRAIT = '/images/content-guide/alex-guide.webp';
+const REVIEW_SCREENSHOTS = [
+  { src: '/images/content-guide/reviews/review-1.webp', width: 415, height: 105 },
+  { src: '/images/content-guide/reviews/review-2.webp', width: 421, height: 121 },
+  { src: '/images/content-guide/reviews/review-3.webp', width: 437, height: 60 },
+  { src: '/images/content-guide/reviews/review-4.webp', width: 441, height: 103 },
+  { src: '/images/content-guide/reviews/review-5.webp', width: 434, height: 119 },
+  { src: '/images/content-guide/reviews/review-6.webp', width: 444, height: 140 },
+  { src: '/images/content-guide/reviews/review-7.webp', width: 433, height: 106 },
+  { src: '/images/content-guide/reviews/review-8.webp', width: 429, height: 84 },
+] as const;
 const WHATSAPP_BASE = process.env.NEXT_PUBLIC_GUIDE_WHATSAPP_URL || 'https://wa.me/351932006352';
 const TELEGRAM_BASE = process.env.NEXT_PUBLIC_GUIDE_TELEGRAM_URL || 'https://t.me/MadeiraLiveCams';
 
@@ -233,8 +243,8 @@ export default function ContentGuidePage() {
       areaServed: { '@type': 'Place', name: 'Madeira, Portugal' },
       provider: { '@type': 'Person', name: 'Alex' },
       offers: [
-        { '@type': 'Offer', name: copy.pricingSection.items[0].name, price: '250', priceCurrency: 'EUR' },
-        { '@type': 'Offer', name: copy.pricingSection.items[1].name, price: '350', priceCurrency: 'EUR' },
+        { '@type': 'Offer', name: copy.pricingSection.items[0].name, price: '350', priceCurrency: 'EUR' },
+        { '@type': 'Offer', name: copy.pricingSection.items[1].name, price: '450', priceCurrency: 'EUR' },
       ],
     },
     {
@@ -383,18 +393,20 @@ export default function ContentGuidePage() {
                   </div>
                 </div>
 
-                {/* Pure transparent cutout floating directly on #010102 canvas — zero box, zero glow */}
-                <figure className="mx-auto flex w-full max-w-sm flex-col items-center lg:col-span-5 lg:max-w-none">
-                  <img
-                    src={ALEX_PORTRAIT}
-                    alt={copy.about.portraitAlt}
-                    width={900}
-                    height={1080}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-auto w-full max-w-[380px] select-none object-contain"
-                  />
-                  <figcaption className="mt-2 text-center font-mono text-[11px] text-inkTertiary">
+                {/* Centered natural-background portrait */}
+                <figure className="mx-auto flex w-full max-w-[340px] flex-col items-center lg:col-span-5 lg:max-w-[360px]">
+                  <div className="aspect-[3/4] w-full overflow-hidden rounded-2xl border border-hairline bg-surface2">
+                    <img
+                      src={ALEX_PORTRAIT}
+                      alt={copy.about.portraitAlt}
+                      width={900}
+                      height={1200}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full select-none object-cover object-center"
+                    />
+                  </div>
+                  <figcaption className="mt-2.5 text-center font-mono text-[11px] text-inkTertiary">
                     {copy.about.mediaCaption}
                   </figcaption>
                 </figure>
@@ -629,7 +641,7 @@ export default function ContentGuidePage() {
               </div>
             </section>
 
-            {/* 6. Transparent Pricing (€250 / €350 / Custom — no redundant summary strip) */}
+            {/* 6. Transparent Pricing (€350 / €450 / Custom — no redundant summary strip) */}
             <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-24 space-y-8 border-t border-hairline pt-14 sm:pt-20">
               <div className="max-w-3xl space-y-3">
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-inkSubtle">{copy.pricingSection.eyebrow}</p>
@@ -707,7 +719,40 @@ export default function ContentGuidePage() {
               <p className="max-w-3xl text-sm leading-6 text-inkSubtle">{copy.pricingSection.transportNote}</p>
             </section>
 
-            {/* 7. FAQ Accordion (All Collapsed by Default) */}
+            {/* 7. Guest Reviews (Anonymized Telegram Screenshots) */}
+            <section id="reviews" aria-labelledby="reviews-title" className="scroll-mt-24 space-y-8 border-t border-hairline pt-14 sm:pt-20">
+              <div className="max-w-3xl space-y-3">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-inkSubtle">{copy.reviewsSection.eyebrow}</p>
+                <h2 id="reviews-title" className="text-2xl font-semibold tracking-tight text-ink sm:text-4xl">
+                  <span>{copy.reviewsSection.titleLead}</span>
+                  <span className="font-normal italic text-inkMuted">{copy.reviewsSection.titleAccent}</span>
+                </h2>
+                <p className="text-sm leading-relaxed text-inkSubtle sm:text-base">{copy.reviewsSection.subtitle}</p>
+              </div>
+
+              <div className="columns-1 gap-4 space-y-4 md:columns-2">
+                {REVIEW_SCREENSHOTS.map((shot, idx) => (
+                  <figure
+                    key={shot.src}
+                    className="break-inside-avoid overflow-hidden rounded-xl border border-hairline bg-surface1"
+                  >
+                    <img
+                      src={shot.src}
+                      alt={`${copy.reviewsSection.imageAltPrefix} #${idx + 1}`}
+                      width={shot.width}
+                      height={shot.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="block h-auto w-full"
+                    />
+                  </figure>
+                ))}
+              </div>
+
+              <p className="text-xs text-inkTertiary">{copy.reviewsSection.note}</p>
+            </section>
+
+            {/* 8. FAQ Accordion (All Collapsed by Default) */}
             <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24 space-y-6 border-t border-hairline pt-14 sm:pt-20">
               <div className="max-w-3xl space-y-3">
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-inkSubtle">{copy.faqSection.eyebrow}</p>
