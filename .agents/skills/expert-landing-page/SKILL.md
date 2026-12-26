@@ -21,6 +21,7 @@ Load the project-specific reference when working on the Madeira guide & drone co
 3. **Sell the outcome, not the format.** Lead with what the client experiences and takes home, not a dry list of hours and vehicle specs.
 4. **One page, one primary conversion goal.** Every section must either build desire, establish trust, remove an objection, or prompt the next step. Remove anything that creates decision paralysis.
 5. **No unsupported claims or AI clichés.** Never invent reviews, ratings, tour counts, or fake urgency. Avoid AI tells ("it's not just X, it's Y", "elevate your journey", "unlock unforgettable memories"). Use concrete facts, real timestamps, real conditions, and real deliverables.
+6. **Zero repetition across sections (Single Source of Fact).** NEVER repeat the same theses, bullets, pickup details, or package inclusions in multiple sections of the same page. Each section owns ONE distinct job: Hero states the promise & top 4 metrics; About tells the human story only (never add an accordion under the bio repeating Hero/Pricing theses); Routes show geography; Showreel proves visual quality; Process Infographic shows the unique flow of the day; Pricing owns the numbers & inclusions (never duplicate card bullets in a second strip underneath); FAQ answers only *new* objections not already covered above. Before shipping any landing page, audit every section against every other section and cut all duplicate points.
 
 ---
 

@@ -1,24 +1,91 @@
 import type { FormEvent } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
-import Link from 'next/link';
 import Layout from '../components/Layout';
 import { localePath } from '../lib/i18n/config';
-import { contentGuideCopy, type PackageId } from '../lib/i18n/contentGuidePage';
+import {
+  contentGuideCopy,
+  type InfographicIconId,
+  type PackageId,
+} from '../lib/i18n/contentGuidePage';
 import { translatedStaticProps } from '../lib/i18n/pageTranslations';
 import { useMessages } from '../lib/i18n/useMessages';
 import { fitSeoDescription, fitSeoTitle } from '../lib/seoMeta';
 import { trackEvent } from '../lib/analytics';
 
 const ORIGIN = 'https://madeiralivecams.com';
-const HERO_IMAGE = '/videos/content-guide/hero-madeira-poster.webp?v=2';
-const HERO_VIDEO_SRC = '/videos/content-guide/hero-madeira.mp4?v=2';
-const ALEX_PORTRAIT = '/images/content-guide/alex-guide-cutout.webp';
+const HERO_IMAGE = '/videos/content-guide/hero-madeira-sunny-poster.webp';
+const HERO_VIDEO_SRC = '/videos/content-guide/hero-madeira-sunny.mp4';
+const ALEX_PORTRAIT = '/images/content-guide/alex-guide-nobg.webp';
 const WHATSAPP_BASE = process.env.NEXT_PUBLIC_GUIDE_WHATSAPP_URL || 'https://wa.me/351932006352';
 const TELEGRAM_BASE = process.env.NEXT_PUBLIC_GUIDE_TELEGRAM_URL || 'https://t.me/MadeiraLiveCams';
 
 const fieldClass =
   'mt-2 block min-h-11 w-full min-w-0 rounded-lg border border-hairlineStrong bg-surface1 px-3.5 py-2.5 text-sm text-ink placeholder:text-inkTertiary transition focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40 sm:text-base';
+
+function StepIcon({ id }: { id: InfographicIconId }) {
+  const props = {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.75,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    className: 'h-5 w-5 text-ink',
+    'aria-hidden': true,
+  };
+
+  switch (id) {
+    case 'pickup':
+      return (
+        <svg {...props}>
+          <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+          <circle cx="12" cy="11" r="2.2" />
+        </svg>
+      );
+    case 'sun':
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+        </svg>
+      );
+    case 'spots':
+      return (
+        <svg {...props}>
+          <path d="M3 19 9.5 7.5 14 14l2.5-3.5L21 19H3Z" />
+          <circle cx="17.5" cy="6.5" r="1.5" />
+        </svg>
+      );
+    case 'food':
+      return (
+        <svg {...props}>
+          <path d="M4 3v7a2 2 0 0 0 2 2h1v9" />
+          <path d="M7 3v5M10 3v7a2 2 0 0 1-2 2" />
+          <path d="M16 3v18M16 3c2.5 0 4 2.2 4 5.5 0 2.6-1.5 4.5-4 4.5" />
+        </svg>
+      );
+    case 'drone':
+      return (
+        <svg {...props}>
+          <rect x="9" y="9" width="6" height="6" rx="1.5" />
+          <path d="M5 5l4 4M19 5l-4 4M5 19l4-4M19 19l-4-4" />
+          <circle cx="5" cy="5" r="2" />
+          <circle cx="19" cy="5" r="2" />
+          <circle cx="5" cy="19" r="2" />
+          <circle cx="19" cy="19" r="2" />
+        </svg>
+      );
+    case 'files':
+      return (
+        <svg {...props}>
+          <path d="M12 3v12" />
+          <path d="m7.5 10.5 4.5 4.5 4.5-4.5" />
+          <path d="M4 18.5v1a1.5 1.5 0 0 0 1.5 1.5h13a1.5 1.5 0 0 0 1.5-1.5v-1" />
+        </svg>
+      );
+  }
+}
 
 function LazyAutoplayVideo({
   src,
@@ -105,11 +172,9 @@ export default function ContentGuidePage() {
   const [guests, setGuests] = useState(copy.booking.guestsOptions[0].value);
   const [dates, setDates] = useState('');
   const [note, setNote] = useState('');
-  const [showAllFaq, setShowAllFaq] = useState(false);
-  const [openAboutIdx, setOpenAboutIdx] = useState<number | null>(null);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(null);
 
-  const seoTitle = fitSeoTitle(`${copy.seoTitle} | Madeira Live Cams`);
+  const seoTitle = fitSeoTitle(`${copy.seoTitle} | Madeira`);
   const seoDescription = fitSeoDescription(copy.seoDescription, siteLocale, 'generic');
   const pageUrl = `${ORIGIN}${localePath(siteLocale, '/content-guide')}`;
 
@@ -150,9 +215,6 @@ export default function ContentGuidePage() {
     window.open(buildDirectChannelUrl(channel, buildInquiryMessage()), '_blank', 'noopener,noreferrer');
   };
 
-  const visibleFaq = showAllFaq ? copy.faqSection.items : copy.faqSection.items.slice(0, 5);
-  const hasExtraFaq = copy.faqSection.items.length > 5;
-
   const structuredData = [
     {
       '@context': 'https://schema.org',
@@ -171,8 +233,8 @@ export default function ContentGuidePage() {
       areaServed: { '@type': 'Place', name: 'Madeira, Portugal' },
       provider: { '@type': 'Person', name: 'Alex' },
       offers: [
-        { '@type': 'Offer', name: copy.pricingSection.items[0].name, price: '200', priceCurrency: 'EUR' },
-        { '@type': 'Offer', name: copy.pricingSection.items[1].name, price: '300', priceCurrency: 'EUR' },
+        { '@type': 'Offer', name: copy.pricingSection.items[0].name, price: '250', priceCurrency: 'EUR' },
+        { '@type': 'Offer', name: copy.pricingSection.items[1].name, price: '350', priceCurrency: 'EUR' },
       ],
     },
     {
@@ -208,7 +270,7 @@ export default function ContentGuidePage() {
 
       <Layout>
         <main className="w-full min-w-0 bg-canvas pb-24 sm:pb-16">
-          {/* 1. Full-Bleed Editorial Hero (modeled after madeiraprivateguide.com/ru/) */}
+          {/* 1. Full-Bleed Sunny Editorial Hero */}
           <section className="relative isolate w-full overflow-hidden border-b border-hairline">
             <LazyAutoplayVideo
               src={HERO_VIDEO_SRC}
@@ -219,11 +281,11 @@ export default function ContentGuidePage() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 -z-10 bg-gradient-to-r from-canvas/95 via-canvas/70 to-canvas/30"
+              className="absolute inset-0 -z-10 bg-gradient-to-r from-canvas/90 via-canvas/65 to-canvas/25"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 -z-10 bg-gradient-to-t from-canvas via-canvas/25 to-canvas/40"
+              className="absolute inset-0 -z-10 bg-gradient-to-t from-canvas via-canvas/20 to-canvas/35"
             />
 
             <div className="mx-auto flex w-full max-w-6xl flex-col justify-between px-4 pb-8 pt-10 sm:px-6 sm:pb-12 sm:pt-16 lg:min-h-[680px] lg:px-8 lg:pb-14 lg:pt-20">
@@ -265,7 +327,7 @@ export default function ContentGuidePage() {
                 </button>
               </div>
 
-              {/* Frosted 4-column trust bar anchored at the Hero floor (hairline-divided, zero nested boxes) */}
+              {/* Frosted 4-column trust strip anchored at Hero floor */}
               <div className="mt-10 grid grid-cols-2 divide-y divide-hairline overflow-hidden rounded-xl border border-hairlineStrong bg-canvas/75 backdrop-blur-md sm:mt-14 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
                 {copy.hero.trustItems.map((item, idx) => (
                   <a
@@ -281,9 +343,9 @@ export default function ContentGuidePage() {
             </div>
           </section>
 
-          {/* Main Single Page Shell — open-canvas sections */}
+          {/* Main Open-Canvas Shell */}
           <div className="mx-auto w-full max-w-6xl space-y-16 px-4 pt-14 sm:space-y-24 sm:px-6 sm:pt-20 lg:px-8">
-            {/* 2. Meet Alex — 2-column split with expandable accordions + real drone vertical reel */}
+            {/* 2. Meet Alex — Pure Personal Story + Transparent Cutout Portrait Directly on Canvas */}
             <section id="about" aria-labelledby="about-title" className="scroll-mt-24">
               <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
                 <div className="min-w-0 space-y-6 lg:col-span-7">
@@ -301,60 +363,12 @@ export default function ContentGuidePage() {
                     ))}
                   </div>
 
-                  <div className="divide-y divide-hairline border-y border-hairline">
-                    {copy.about.accordions.map((item, index) => {
-                      const isOpen = openAboutIdx === index;
-                      return (
-                        <div key={item.title} className="py-4">
-                          <button
-                            type="button"
-                            aria-expanded={isOpen}
-                            onClick={() => setOpenAboutIdx(isOpen ? null : index)}
-                            className="flex w-full items-center justify-between gap-4 text-left text-sm font-medium text-ink transition hover:text-inkMuted sm:text-base"
-                          >
-                            <span>{item.title}</span>
-                            <span
-                              aria-hidden="true"
-                              className={`shrink-0 font-mono text-lg leading-none text-inkSubtle transition-transform duration-200 ${isOpen ? 'rotate-45 text-ink' : ''}`}
-                            >
-                              +
-                            </span>
-                          </button>
-                          {isOpen ? (
-                            <p className="mt-2.5 max-w-2xl text-sm leading-6 text-inkSubtle">{item.body}</p>
-                          ) : null}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="mx-auto w-full max-w-md min-w-0 space-y-4 lg:col-span-5 lg:max-w-none">
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-hairline bg-[#0d0e11]">
-                    <img
-                      src={ALEX_PORTRAIT}
-                      alt={copy.about.portraitAlt}
-                      width={900}
-                      height={1125}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover object-center"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-canvas/95 via-canvas/45 to-transparent"
-                    />
-                    <p className="absolute bottom-3.5 left-4 right-4 text-center font-mono text-[11px] text-inkMuted">
-                      {copy.about.mediaCaption}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2.5">
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
                     <a
                       href={buildDirectChannelUrl('whatsapp', copy.booking.messageIntro)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-11 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-[#04140a] transition-opacity hover:opacity-90"
+                      className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-[#25D366] px-6 py-2.5 text-sm font-semibold text-[#04140a] transition-opacity hover:opacity-90"
                     >
                       {copy.about.whatsappCta}
                     </a>
@@ -362,16 +376,32 @@ export default function ContentGuidePage() {
                       href={buildDirectChannelUrl('telegram', copy.booking.messageIntro)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="cockpit-btn-secondary min-h-11 flex-1 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-medium"
+                      className="cockpit-btn-secondary min-h-11 whitespace-nowrap rounded-full px-6 py-2.5 text-sm font-medium"
                     >
                       {copy.about.telegramCta}
                     </a>
                   </div>
                 </div>
+
+                {/* Pure transparent cutout floating directly on #010102 canvas — zero box, zero glow */}
+                <figure className="mx-auto flex w-full max-w-sm flex-col items-center lg:col-span-5 lg:max-w-none">
+                  <img
+                    src={ALEX_PORTRAIT}
+                    alt={copy.about.portraitAlt}
+                    width={900}
+                    height={1080}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-auto w-full max-w-[380px] select-none object-contain"
+                  />
+                  <figcaption className="mt-2 text-center font-mono text-[11px] text-inkTertiary">
+                    {copy.about.mediaCaption}
+                  </figcaption>
+                </figure>
               </div>
             </section>
 
-            {/* 3. Author Madeira Routes (modeled after madeiraprivateguide.com/ru/#routes) */}
+            {/* 3. Author Madeira Routes */}
             <section id="routes" aria-labelledby="routes-title" className="scroll-mt-24 space-y-8 border-t border-hairline pt-14 sm:pt-20">
               <div className="max-w-3xl space-y-3">
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-inkSubtle">{copy.routesSection.eyebrow}</p>
@@ -447,13 +477,12 @@ export default function ContentGuidePage() {
                 ))}
               </div>
 
-              {/* Custom route builder strip — clean open-canvas hairline divider */}
               <div className="flex flex-col justify-between gap-5 rounded-xl border border-hairline bg-surface2 p-5 sm:p-7 lg:flex-row lg:items-center">
                 <div className="max-w-2xl space-y-1.5">
                   <h3 className="text-lg font-semibold text-ink sm:text-xl">{copy.routesSection.customBanner.title}</h3>
                   <p className="text-sm leading-6 text-inkSubtle">{copy.routesSection.customBanner.text}</p>
                 </div>
-                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <div className="shrink-0">
                   <a
                     href="#book-guide"
                     onClick={() => {
@@ -464,13 +493,6 @@ export default function ContentGuidePage() {
                   >
                     {copy.routesSection.customBanner.primaryCta}
                   </a>
-                  <Link
-                    href="/trip-plan"
-                    locale={siteLocale}
-                    className="cockpit-btn-secondary min-h-11 rounded-full px-5 py-2.5 text-sm"
-                  >
-                    {copy.routesSection.customBanner.plannerCta}
-                  </Link>
                 </div>
               </div>
             </section>
@@ -513,8 +535,8 @@ export default function ContentGuidePage() {
               <p className="text-xs text-inkTertiary">{copy.reelsSection.note}</p>
             </section>
 
-            {/* 5. Comfort, Transport & Gear — 3-card Fleet/Drone Showcase + 3x2 Logistics */}
-            <section id="comfort" aria-labelledby="comfort-title" className="scroll-mt-24 space-y-8 border-t border-hairline pt-14 sm:pt-20">
+            {/* 5. 6-Step Visual Journey Infographic + Fleet & Gear Showcase */}
+            <section id="comfort" aria-labelledby="comfort-title" className="scroll-mt-24 space-y-12 border-t border-hairline pt-14 sm:pt-20">
               <div className="max-w-3xl space-y-3">
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-inkSubtle">{copy.comfortSection.eyebrow}</p>
                 <h2 id="comfort-title" className="text-2xl font-semibold tracking-tight text-ink sm:text-4xl">
@@ -524,82 +546,90 @@ export default function ContentGuidePage() {
                 <p className="text-sm leading-relaxed text-inkSubtle sm:text-base">{copy.comfortSection.subtitle}</p>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                {copy.comfortSection.showcase.map(item => (
-                  <article key={item.id} className="min-w-0 overflow-hidden rounded-xl border border-hairline bg-surface1">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-surface2">
-                      <img
-                        src={item.image}
-                        alt={item.alt}
-                        width={960}
-                        height={720}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover"
-                      />
-                      <div
+              {/* True Open-Canvas 6-Step Connected Visual Infographic (vertical spine on mobile, 3x2 connected rail on desktop) */}
+              <ol className="relative space-y-8 border-l border-hairlineStrong pl-7 lg:grid lg:grid-cols-3 lg:gap-x-8 lg:gap-y-12 lg:space-y-0 lg:border-l-0 lg:pl-0">
+                {copy.comfortSection.steps.map((step, index) => {
+                  const isRowEnd = index === 2 || index === 5;
+                  return (
+                    <li key={step.num} className="relative min-w-0">
+                      {/* Mobile timeline connector dot */}
+                      <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-canvas/85 to-transparent"
+                        className="absolute -left-[33px] top-4 h-2.5 w-2.5 rounded-full border border-hairlineStrong bg-canvas lg:hidden"
                       />
-                      <span className="absolute bottom-3 left-3 right-3 truncate font-mono text-[10px] font-medium uppercase tracking-wider text-inkMuted">
-                        {item.tag}
-                      </span>
-                    </div>
-                    <div className="space-y-1.5 p-4 sm:p-5">
-                      <h3 className="text-base font-semibold text-ink sm:text-lg">{item.title}</h3>
-                      <p className="text-sm leading-6 text-inkSubtle">{item.description}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {copy.comfortSection.items.map(item => (
-                  <div key={item.num} className="min-w-0 rounded-xl border border-hairline bg-surface1 p-5 sm:p-6">
-                    <span className="font-mono text-xs text-inkTertiary tabular-nums">{item.num}</span>
-                    <h3 className="mt-2.5 text-base font-semibold text-ink">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-inkSubtle">{item.text}</p>
-                  </div>
-                ))}
+                      {/* Desktop node + continuous directional rail */}
+                      <div className="flex items-center gap-3">
+                        <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-hairlineStrong bg-surface2">
+                          <StepIcon id={step.icon} />
+                          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1 font-mono text-[10px] font-bold text-canvas tabular-nums">
+                            {step.num}
+                          </span>
+                        </div>
+
+                        <div className="flex min-w-0 flex-1 items-center gap-2">
+                          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-inkSubtle">
+                            {step.stage}
+                          </span>
+                          {!isRowEnd ? (
+                            <div aria-hidden="true" className="hidden flex-1 items-center lg:flex">
+                              <span className="h-px flex-1 bg-gradient-to-r from-hairlineStrong to-hairline" />
+                              <span className="ml-1 font-mono text-xs text-inkTertiary">→</span>
+                            </div>
+                          ) : (
+                            <div aria-hidden="true" className="hidden flex-1 lg:flex">
+                              <span className="h-px w-full bg-gradient-to-r from-hairlineStrong/60 to-transparent" />
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="mt-4 space-y-1.5 lg:pr-4">
+                        <h3 className="text-base font-semibold text-ink sm:text-lg">{step.title}</h3>
+                        <p className="text-sm leading-6 text-inkSubtle">{step.text}</p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+
+              {/* Fleet & Drone 3-Card Showcase */}
+              <div className="space-y-5 border-t border-hairline pt-10">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-inkSubtle">
+                  {copy.comfortSection.fleetTitle}
+                </p>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                  {copy.comfortSection.showcase.map(item => (
+                    <article key={item.id} className="min-w-0 overflow-hidden rounded-xl border border-hairline bg-surface1">
+                      <div className="relative aspect-[4/3] overflow-hidden bg-surface2">
+                        <img
+                          src={item.image}
+                          alt={item.alt}
+                          width={960}
+                          height={720}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-canvas/85 to-transparent"
+                        />
+                        <span className="absolute bottom-3 left-3 right-3 truncate font-mono text-[10px] font-medium uppercase tracking-wider text-inkMuted">
+                          {item.tag}
+                        </span>
+                      </div>
+                      <div className="space-y-1.5 p-4 sm:p-5">
+                        <h3 className="text-base font-semibold text-ink sm:text-lg">{item.title}</h3>
+                        <p className="text-sm leading-6 text-inkSubtle">{item.description}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
               </div>
             </section>
 
-            {/* 6. Native Live Webcams & Weather Tools Integration */}
-            <section id="live-tools" aria-labelledby="live-tools-title" className="scroll-mt-24 space-y-8 border-t border-hairline pt-14 sm:pt-20">
-              <div className="max-w-3xl space-y-3">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-inkSubtle">{copy.liveToolsSection.eyebrow}</p>
-                <h2 id="live-tools-title" className="text-2xl font-semibold tracking-tight text-ink sm:text-4xl">
-                  <span>{copy.liveToolsSection.titleLead}</span>
-                  <span className="font-normal italic text-inkMuted">{copy.liveToolsSection.titleAccent}</span>
-                </h2>
-                <p className="text-sm leading-relaxed text-inkSubtle sm:text-base">{copy.liveToolsSection.subtitle}</p>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                {copy.liveToolsSection.tools.map(tool => (
-                  <Link
-                    key={tool.href}
-                    href={tool.href}
-                    locale={siteLocale}
-                    className="group flex min-w-0 flex-col justify-between rounded-xl border border-hairline bg-surface1 p-5 transition hover:border-hairlineStrong hover:bg-surface2 sm:p-6"
-                  >
-                    <div className="space-y-2.5">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-inkSubtle">
-                        {tool.tag === 'LIVE' ? <span className="h-1.5 w-1.5 rounded-full bg-statusOk" aria-hidden="true" /> : null}
-                        {tool.tag}
-                      </span>
-                      <h3 className="text-lg font-semibold text-ink">{tool.title}</h3>
-                      <p className="text-sm leading-6 text-inkSubtle">{tool.text}</p>
-                    </div>
-                    <span className="mt-5 inline-flex items-center text-sm font-medium text-inkMuted transition group-hover:text-ink">
-                      {tool.cta}
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </section>
-
-            {/* 7. Pricing & What's Included (modeled after #pricing with per-person math & surface ladder) */}
+            {/* 6. Transparent Pricing (€250 / €350 / Custom — no redundant summary strip) */}
             <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-24 space-y-8 border-t border-hairline pt-14 sm:pt-20">
               <div className="max-w-3xl space-y-3">
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-inkSubtle">{copy.pricingSection.eyebrow}</p>
@@ -674,22 +704,10 @@ export default function ContentGuidePage() {
                 })}
               </div>
 
-              {/* Clean included strip directly on canvas (hairline-divided, zero nested boxes) */}
-              <ul className="grid grid-cols-1 divide-y divide-hairline border-y border-hairline text-sm text-inkMuted sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
-                {copy.pricingSection.included.map(item => (
-                  <li key={item} className="flex items-start gap-2.5 py-4 lg:px-5 lg:first:pl-0 lg:last:pr-0">
-                    <span className="mt-0.5 font-mono text-statusOk" aria-hidden="true">
-                      ✓
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
               <p className="max-w-3xl text-sm leading-6 text-inkSubtle">{copy.pricingSection.transportNote}</p>
             </section>
 
-            {/* 8. FAQ Accordion (modeled after #faq with expandable toggle) */}
+            {/* 7. FAQ Accordion (All Collapsed by Default) */}
             <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24 space-y-6 border-t border-hairline pt-14 sm:pt-20">
               <div className="max-w-3xl space-y-3">
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-inkSubtle">{copy.faqSection.eyebrow}</p>
@@ -700,7 +718,7 @@ export default function ContentGuidePage() {
               </div>
 
               <div className="max-w-3xl divide-y divide-hairline border-y border-hairline">
-                {visibleFaq.map((item, idx) => {
+                {copy.faqSection.items.map((item, idx) => {
                   const isOpen = openFaqIdx === idx;
                   return (
                     <div key={item.q} className="py-4">
@@ -725,23 +743,9 @@ export default function ContentGuidePage() {
                   );
                 })}
               </div>
-
-              {hasExtraFaq ? (
-                <div>
-                  <button
-                    type="button"
-                    onClick={() => setShowAllFaq(prev => !prev)}
-                    className="cockpit-btn-secondary min-h-10 rounded-full px-5 py-2 text-sm"
-                  >
-                    {showAllFaq
-                      ? copy.faqSection.showLess
-                      : `${copy.faqSection.showMore} (${copy.faqSection.items.length - 5})`}
-                  </button>
-                </div>
-              ) : null}
             </section>
 
-            {/* 9. Final Direct Booking & Contact Section */}
+            {/* 8. Direct Booking & Contact Section */}
             <section id="book-guide" aria-labelledby="booking-title" className="scroll-mt-24 border-t border-hairline pt-14 sm:pt-20">
               <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
                 <div className="min-w-0 space-y-4 lg:col-span-5">
