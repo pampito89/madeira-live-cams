@@ -1,4 +1,6 @@
 import React, { useEffect, useRef } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { type Locale } from '../lib/i18n/config';
 import { useMessages } from '../lib/i18n/useMessages';
 import { trackEvent } from '../lib/analytics';
@@ -13,81 +15,84 @@ const GUIDE_COPY: Record<Locale, {
   whatsappText: string;
 }> = {
   en: {
-    badge: 'Private Guide · Madeira',
-    title: 'Need a private guide in Madeira?',
-    description: 'Custom Madeira tours tailored to your pace and the day’s weather — taking you where the island is clearest, sunniest, and most comfortable.',
+    badge: 'Private Guide & 4K Drone · Madeira',
+    title: 'Want Madeira at the right light — plus 4K drone footage of you?',
+    description: 'Private 8-hour routes across the island’s best spots with Alex (from €250) or with 4K drone filming (€350, raw files next day). Pickup from hotel, airport, or port · up to 8 guests.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
-    landingCta: 'Private tours',
-    whatsappText: "Hi! I'm interested in a private guide in Madeira.",
+    landingCta: 'Routes & pricing',
+    whatsappText: "Hi Alex! I'm interested in a private tour in Madeira.",
   },
   uk: {
-    badge: 'Приватний гід · Мадейра',
-    title: 'Потрібен гід на Мадейрі?',
-    description: 'Персональні поїздки Мадейрою під ваш темп і погоду дня — поїдемо туди, де зараз сонячно, комфортно й найкраща видимість.',
+    badge: 'Приватний гід і 4K-дрон · Мадейра',
+    title: 'Хочете Мадейру у правильний час — ще й із 4K-відео з дрону?',
+    description: 'Приватні поїздки на 8 годин топовими локаціями з Алексом (від €250) або зі зйомкою на 4K-дрон (€350, сирі кадри наступного дня). Зустріч у готелі, аеропорту чи порту · до 8 гостей.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
-    landingCta: 'Умови турів',
-    whatsappText: 'Вітаю! Цікавить приватний гід на Мадейрі.',
+    landingCta: 'Маршрути й ціни',
+    whatsappText: 'Привіт, Алексе! Цікавить приватна поїздка Мадейрою.',
   },
   pt: {
-    badge: 'Guia Privado · Madeira',
-    title: 'Precisa de um guia privado na Madeira?',
-    description: 'Passeios personalizados pela Madeira ao seu ritmo e conforme o tempo do dia — levamo-lo onde a ilha está mais soalheira e agradável.',
+    badge: 'Guia Privado & Drone 4K · Madeira',
+    title: 'Quer a Madeira na luz certa — e imagens de drone 4K consigo?',
+    description: 'Tours privados de 8 horas pelos melhores locais da ilha com o Alex (desde €250) ou com filmagem de drone 4K (€350, ficheiros em bruto no dia seguinte). Até 8 pessoas.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
-    landingCta: 'Tours privados',
-    whatsappText: 'Olá! Tenho interesse num guia privado na Madeira.',
+    landingCta: 'Rotas e preços',
+    whatsappText: 'Olá Alex! Tenho interesse num tour privado na Madeira.',
   },
   de: {
-    badge: 'Privater Guide · Madeira',
-    title: 'Privaten Guide auf Madeira gesucht?',
-    description: 'Persönliche Touren auf Madeira in Ihrem Tempo und passend zum Tageswetter — dorthin, wo die Insel gerade am sonnigsten und klarsten ist.',
+    badge: 'Privatguide & 4K-Drohne · Madeira',
+    title: 'Madeira im besten Licht — plus 4K-Drohnenaufnahmen von Ihnen?',
+    description: 'Private 8-Stunden-Touren zu den schönsten Spots mit Alex (ab €250) oder mit 4K-Drohnenaufnahmen (€350, Rohdaten am nächsten Tag). Bis 8 Personen.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
-    landingCta: 'Private Touren',
-    whatsappText: 'Hallo! Ich interessiere mich für einen privaten Guide auf Madeira.',
+    landingCta: 'Routen & Preise',
+    whatsappText: 'Hi Alex! Ich interessiere mich für eine private Madeira-Tour.',
   },
   fr: {
-    badge: 'Guide Privé · Madère',
-    title: 'Besoin d’un guide privé à Madère ?',
-    description: 'Excursions sur mesure à Madère selon votre rythme et la météo du jour — là où l’île est la plus ensoleillée et dégagée.',
+    badge: 'Guide Privé & Drone 4K · Madère',
+    title: 'Madère sous la bonne lumière — avec des images drone 4K de vous ?',
+    description: 'Journées privées de 8 h sur les plus beaux spots avec Alex (dès €250) ou avec film drone 4K (€350, rushs le lendemain). Jusqu’à 8 personnes.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
-    landingCta: 'Visites privées',
-    whatsappText: 'Bonjour ! Je suis intéressé(e) par un guide privé à Madère.',
+    landingCta: 'Itinéraires et tarifs',
+    whatsappText: 'Bonjour Alex ! Je suis intéressé(e) par une journée privée à Madère.',
   },
   es: {
-    badge: 'Guía Privado · Madeira',
-    title: '¿Necesitas un guía privado en Madeira?',
-    description: 'Rutas personalizadas por Madeira a tu ritmo y según el tiempo del día — vamos donde la isla está más soleada, cómoda y despejada.',
+    badge: 'Guía Privado y Dron 4K · Madeira',
+    title: '¿Quieres Madeira con la mejor luz — y tomas de dron 4K contigo?',
+    description: 'Rutas privadas de 8 horas por los mejores rincones con Alex (desde €250) o con grabación en dron 4K (€350, archivos en bruto al día siguiente). Hasta 8 personas.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
-    landingCta: 'Tours privados',
-    whatsappText: '¡Hola! Me interesa un guía privado en Madeira.',
+    landingCta: 'Rutas y precios',
+    whatsappText: '¡Hola Alex! Me interesa una ruta privada por Madeira.',
   },
   pl: {
-    badge: 'Prywatny Przewodnik · Madera',
-    title: 'Szukasz prywatnego przewodnika na Maderze?',
-    description: 'Indywidualne wycieczki po Maderze dopasowane do Twojego tempa i pogody dnia — jedziemy tam, gdzie wyspa jest najbardziej słoneczna i przejrzysta.',
+    badge: 'Prywatny Przewodnik i Dron 4K · Madera',
+    title: 'Chcesz Maderę w najlepszym świetle — i ujęcia 4K z drona z wami?',
+    description: 'Prywatne 8-godzinne trasy po najpiękniejszych miejscach z Alexem (od €250) lub z filmowaniem dronem 4K (€350, surowe pliki następnego dnia). Do 8 osób.',
     whatsapp: 'WhatsApp',
     telegram: 'Telegram',
-    landingCta: 'Wycieczki prywatne',
-    whatsappText: 'Cześć! Interesuje mnie prywatny przewodnik na Maderze.',
+    landingCta: 'Trasy i ceny',
+    whatsappText: 'Cześć Alex! Interesuje mnie prywatna wycieczka po Maderze.',
   },
 };
 
 const ENV_WHATSAPP_URL = process.env.NEXT_PUBLIC_GUIDE_WHATSAPP_URL || '';
 const TELEGRAM_URL = process.env.NEXT_PUBLIC_GUIDE_TELEGRAM_URL || 'https://t.me/MadeiraLiveCams';
-const LANDING_URL = process.env.NEXT_PUBLIC_GUIDE_LANDING_URL || '';
+const EXTERNAL_LANDING_URL = process.env.NEXT_PUBLIC_GUIDE_LANDING_URL || '';
 
 export default function GuidePromoBanner() {
+  const router = useRouter();
   const { siteLocale } = useMessages();
+  const isContentGuidePage = router.pathname === '/content-guide';
   const copy = GUIDE_COPY[siteLocale];
   const whatsappUrl = ENV_WHATSAPP_URL || `https://wa.me/351932006352?text=${encodeURIComponent(copy.whatsappText)}`;
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
+    if (isContentGuidePage) return;
     const video = videoRef.current;
     if (!video) return;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -119,7 +124,11 @@ export default function GuidePromoBanner() {
       document.removeEventListener('visibilitychange', syncPlayback);
       video.pause();
     };
-  }, []);
+  }, [isContentGuidePage]);
+
+  if (isContentGuidePage) {
+    return null;
+  }
 
   return (
     <aside
@@ -148,10 +157,9 @@ export default function GuidePromoBanner() {
       <div className="relative z-10 mx-auto max-w-6xl">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0 space-y-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-hairlineStrong bg-surface2/85 px-2.5 py-0.5 text-[11px] font-medium text-inkMuted backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-statusOk" aria-hidden="true" />
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-inkMuted">
               {copy.badge}
-            </span>
+            </p>
             <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">
               {copy.title}
             </h2>
@@ -161,6 +169,26 @@ export default function GuidePromoBanner() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            {EXTERNAL_LANDING_URL ? (
+              <a
+                href={EXTERNAL_LANDING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('Guide Landing Click', { locale: siteLocale })}
+                className="cockpit-btn-primary h-10 px-4"
+              >
+                {copy.landingCta} →
+              </a>
+            ) : (
+              <Link
+                href="/content-guide"
+                locale={siteLocale}
+                onClick={() => trackEvent('Guide Landing Click', { locale: siteLocale })}
+                className="cockpit-btn-primary h-10 px-4"
+              >
+                {copy.landingCta} →
+              </Link>
+            )}
             <a
               href={whatsappUrl}
               target="_blank"
@@ -179,17 +207,6 @@ export default function GuidePromoBanner() {
             >
               <span>{copy.telegram}</span>
             </a>
-            {LANDING_URL ? (
-              <a
-                href={LANDING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent('Guide Landing Click', { locale: siteLocale })}
-                className="cockpit-btn-primary h-10 px-4"
-              >
-                {copy.landingCta} →
-              </a>
-            ) : null}
           </div>
         </div>
       </div>

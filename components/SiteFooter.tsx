@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useMessages } from '../lib/i18n/useMessages';
 import { useText } from '../lib/i18n/TranslationProvider';
 import { footerUi } from '../lib/i18n/footerUi';
+import { contentGuideCopy } from '../lib/i18n/contentGuidePage';
 import { trackEvent } from '../lib/analytics';
 import { cameras, getLocalizedCamera } from './cameraData';
 
@@ -80,6 +81,7 @@ export default function SiteFooter() {
                 const display = getLocalizedCamera(camera, locale);
                 return <li key={camera.id}><Link href={`/cameras/${camera.id}`} locale={translationLanguage} className={linkClass}>{localize(display.name)}</Link></li>;
               })}
+              <li><Link href="/content-guide" locale={translationLanguage} className={linkClass}>{contentGuideCopy[siteLocale].navLabel}</Link></li>
               {siteLocale === 'uk' && <li><Link href="/car-rental" locale={translationLanguage} className={linkClass}>{ui.carRental}</Link></li>}
               <li><Link href="/parties" locale={translationLanguage} className={linkClass}>{ui.parties}</Link></li>
             </ul>
