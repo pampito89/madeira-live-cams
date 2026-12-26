@@ -5,6 +5,7 @@ import { useText } from '../lib/i18n/TranslationProvider';
 import { footerUi } from '../lib/i18n/footerUi';
 import { contentGuideCopy } from '../lib/i18n/contentGuidePage';
 import { trackEvent } from '../lib/analytics';
+import { openCookieSettings } from '../lib/cookieConsent';
 import { cameras, getLocalizedCamera } from './cameraData';
 
 const EXTRA_FOOTER_CAMERA_IDS = ['eira-do-serrado', 'achada-do-teixeira'] as const;
@@ -93,6 +94,15 @@ export default function SiteFooter() {
             <ul className="space-y-2">
               <li><Link href="/about" locale={translationLanguage} className={linkClass}>{ui.about}</Link></li>
               <li><Link href="/privacy" locale={translationLanguage} className={linkClass}>{ui.privacy}</Link></li>
+              <li>
+                <button
+                  type="button"
+                  onClick={openCookieSettings}
+                  className={`${linkClass} text-left`}
+                >
+                  {ui.cookieSettings}
+                </button>
+              </li>
             </ul>
             <div className="pt-2 text-[11px] leading-relaxed text-inkTertiary">
               <div>{ui.sourcesLabel}:</div>

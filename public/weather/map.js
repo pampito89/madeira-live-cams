@@ -38,6 +38,7 @@ const fmt = new Intl.DateTimeFormat(locale, {
 });
 
 const land = new Image(),
+  coast = document.createElement('canvas'),
   raster = document.createElement('canvas'),
   rc = raster.getContext('2d');
 const nx = (raster.width = 321),
@@ -398,16 +399,36 @@ function paint() {
   dy = bound(dy, H, cy);
   ox = cx + dx;
   oy = cy + dy;
+  const lx = ox - 35.45 * S,
+    ly = oy - 17.8 * S,
+    lw = 70.9 * S,
+    lh = 35.6 * S;
   if (mode === 4) {
-    // Windy Rain layer: neutral greyscale ocean + hillshade terrain underneath, semi-transparent rain overlay on top.
-    ctx.fillStyle = '#6c7175';
+    // Windy Rain layer: slate ocean + clear hillshade terrain, translucent rain overlay, terrain multiply pass, and crisp coastline.
+    ctx.fillStyle = '#4e565e';
     ctx.fillRect(0, 0, W, H);
     if (land.naturalWidth) {
-      ctx.globalAlpha = 0.56;
-      ctx.drawImage(land, ox - 35.45 * S, oy - 17.8 * S, 70.9 * S, 35.6 * S);
+      ctx.globalAlpha = 0.78;
+      ctx.drawImage(land, lx, ly, lw, lh);
       ctx.globalAlpha = 1;
     }
-    if (data) ctx.drawImage(raster, ox - 80.25 * S, oy - 80.25 * S, 160.5 * S, 160.5 * S);
+    if (data) {
+      ctx.globalAlpha = 0.68;
+      ctx.drawImage(raster, ox - 80.25 * S, oy - 80.25 * S, 160.5 * S, 160.5 * S);
+      ctx.globalAlpha = 1;
+    }
+    if (land.naturalWidth) {
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.globalAlpha = 0.58;
+      ctx.drawImage(land, lx, ly, lw, lh);
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    if (coast.width) {
+      ctx.globalAlpha = 0.9;
+      ctx.drawImage(coast, lx, ly, lw, lh);
+      ctx.globalAlpha = 1;
+    }
   } else {
     ctx.fillStyle = '#21334b';
     ctx.fillRect(0, 0, W, H);
@@ -415,11 +436,21 @@ function paint() {
     if (land.naturalWidth) {
       if (data) {
         ctx.globalCompositeOperation = 'multiply';
-        ctx.globalAlpha = mode < 3 ? 0.88 : 0.78;
+        ctx.globalAlpha = mode < 3 ? 0.96 : 0.82;
       }
-      ctx.drawImage(land, ox - 35.45 * S, oy - 17.8 * S, 70.9 * S, 35.6 * S);
+      ctx.drawImage(land, lx, ly, lw, lh);
+      if (data && mode < 3) {
+        // Extra multiply pass preserves mountain ridge contrast under 85-100% light-grey overcast.
+        ctx.globalAlpha = 0.4;
+        ctx.drawImage(land, lx, ly, lw, lh);
+      }
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = 'source-over';
+    }
+    if (coast.width) {
+      ctx.globalAlpha = mode < 3 ? 0.88 : 0.68;
+      ctx.drawImage(coast, lx, ly, lw, lh);
+      ctx.globalAlpha = 1;
     }
   }
   if (!data) return;
@@ -670,7 +701,46 @@ $('#now').onclick = () => {
   draw();
   refresh(true);
 };
-land.onload = paint;
+function buildCoastline() {
+  const cw = land.naturalWidth,
+    ch = land.naturalHeight;
+  if (!cw || !ch) return;
+  coast.width = cw;
+  coast.height = ch;
+  const cc = coast.getContext('2d');
+  cc.drawImage(land, 0, 0);
+  const src = cc.getImageData(0, 0, cw, ch).data;
+  const out = cc.createImageData(cw, ch);
+  const dst = out.data;
+  // Detect 2-pixel coastline border where island pixels meet transparent ocean.
+  for (let y = 2; y < ch - 2; y++) {
+    for (let x = 2; x < cw - 2; x++) {
+      const idx = (y * cw + x) * 4;
+      const a = src[idx + 3];
+      if (a <= 40) continue;
+      const outer =
+        src[((y - 1) * cw + x) * 4 + 3] <= 40 ||
+        src[((y + 1) * cw + x) * 4 + 3] <= 40 ||
+        src[(y * cw + x - 1) * 4 + 3] <= 40 ||
+        src[(y * cw + x + 1) * 4 + 3] <= 40 ||
+        src[((y - 2) * cw + x) * 4 + 3] <= 40 ||
+        src[((y + 2) * cw + x) * 4 + 3] <= 40 ||
+        src[(y * cw + x - 2) * 4 + 3] <= 40 ||
+        src[(y * cw + x + 2) * 4 + 3] <= 40;
+      if (outer) {
+        dst[idx] = 15;
+        dst[idx + 1] = 23;
+        dst[idx + 2] = 42;
+        dst[idx + 3] = 235;
+      }
+    }
+  }
+  cc.putImageData(out, 0, 0);
+}
+land.onload = () => {
+  buildCoastline();
+  paint();
+};
 land.src = './relief.webp';
 resize();
 addEventListener('resize', resize);

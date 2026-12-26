@@ -195,8 +195,8 @@ const ROUTE_IMAGES = {
 } as const;
 
 const GEAR_IMAGES = {
-  nissan: '/images/content-guide/nissan-qashqai.webp',
-  mercedes: '/images/content-guide/mercedes-minivan.webp',
+  nissan: '/images/content-guide/nissan-qashqai.webp?v=2',
+  mercedes: '/images/content-guide/mercedes-minivan.webp?v=2',
   drone: '/images/content-guide/dji-mini-4-pro.webp',
 } as const;
 
