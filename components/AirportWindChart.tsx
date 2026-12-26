@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import type { AirportDayForecast, AirportHourForecast, AirportRiskLevel, IpmaWarning } from '../lib/madeiraToday';
 import { formatCompass } from '../lib/lpmaWindLimits';
 import type { Locale } from '../lib/i18n/config';
@@ -10,6 +11,7 @@ type Props = {
   hourly: AirportHourForecast[];
   warnings: IpmaWarning[];
   locale: Locale;
+  linkLocale?: Locale;
 };
 
 type ViewMode = 'week' | 'day';
@@ -93,7 +95,7 @@ function WindDirArrow({ deg }: { deg: number | null }) {
   );
 }
 
-export default function AirportWindChart({ days, hourly, warnings, locale }: Props) {
+export default function AirportWindChart({ days, hourly, warnings, locale, linkLocale }: Props) {
   const ui = madeiraTodayUi[locale];
   const t = ui.airport;
 
@@ -630,7 +632,16 @@ export default function AirportWindChart({ days, hourly, warnings, locale }: Pro
           <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-orange-500" />{t.legendDelays}</span>
           <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-red-500" />{t.legendDiversion}</span>
         </div>
-        <p className="leading-relaxed">{t.hint}</p>
+        <p className="leading-relaxed">
+          {t.hint}{' '}
+          <Link
+            href="/cameras/madeira-airport"
+            locale={linkLocale ?? locale}
+            className="font-medium text-accent underline decoration-accent/40 underline-offset-2 transition hover:text-accentHover"
+          >
+            {t.runwayCamAnchor}
+          </Link>
+        </p>
       </div>
     </section>
   );

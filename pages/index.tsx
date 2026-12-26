@@ -235,6 +235,7 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
           hourly={data.airport.hourly ?? []}
           warnings={data.airport.warnings}
           locale={siteLocale}
+          linkLocale={translationLanguage}
         />
 
         {/* BLOCK 4B: FLIGHT TRACKER (FLIGHTRADAR24) */}

@@ -332,32 +332,32 @@ export function getCameraSeoOverride(cameraId: string, locale: Locale): CameraSe
 const EXPLORE_SEO_OVERRIDES: Record<string, Record<Locale, SeoMetaOverride>> = {
   'madeira-international-airport': {
     en: {
-      title: 'Madeira Airport (FNC): Runway, Live Cam & Flights',
-      description: 'Guide to Cristiano Ronaldo Madeira International Airport (FNC) in Santa Cruz: famous over-ocean runway history, arrival tips, and link to the live FNC webcam.',
+      title: 'Madeira Airport (FNC): Runway History, Terminal & Arrivals',
+      description: 'Guide to Cristiano Ronaldo Madeira International Airport (FNC) in Santa Cruz: famous 180-pillar over-ocean runway history, terminal overview and arrival tips.',
     },
     pt: {
-      title: 'Aeroporto da Madeira (FNC): Pista, Webcam e Voos',
-      description: 'Guia do Aeroporto Internacional da Madeira Cristiano Ronaldo (FNC) em Santa Cruz: história da pista sobre o mar, dicas de viagem e acesso à webcam em direto.',
+      title: 'Aeroporto da Madeira (FNC): Pista, Terminal e Chegadas',
+      description: 'Guia do Aeroporto Internacional da Madeira Cristiano Ronaldo (FNC) em Santa Cruz: história da pista sobre 180 pilares, terminal e dicas úteis à chegada.',
     },
     de: {
-      title: 'Flughafen Madeira (FNC): Landebahn, Webcam & Tipps',
-      description: 'Überblick zum Flughafen Madeira Cristiano Ronaldo (FNC) in Santa Cruz: Geschichte der Landebahn auf 180 Pfeilern, Reisetipps und Link zur Live-Webcam.',
+      title: 'Flughafen Madeira (FNC): Piste, Terminal & Ankunft',
+      description: 'Reiseführer zum Flughafen Madeira Cristiano Ronaldo (FNC) in Santa Cruz: Geschichte der Landebahn auf 180 Pfeilern, Terminal-Infos und Tipps zur Ankunft.',
     },
     fr: {
-      title: 'Aéroport de Madère (FNC) : Piste, Webcam & Guide',
-      description: 'Guide de l’aéroport international Cristiano Ronaldo de Madère (FNC) à Santa Cruz : piste sur pilotis, conseils pratiques et accès à la webcam en direct.',
+      title: 'Aéroport de Madère (FNC) : Piste, Terminal & Arrivées',
+      description: 'Guide de l’aéroport international Cristiano Ronaldo de Madère (FNC) à Santa Cruz : histoire de la piste sur 180 piliers, terminal et conseils à l’arrivée.',
     },
     es: {
-      title: 'Aeropuerto de Madeira (FNC): Pista, Webcam y Vuelos',
-      description: 'Guía del Aeropuerto Internacional de Madeira Cristiano Ronaldo (FNC) en Santa Cruz: pista sobre 180 pilares, consejos prácticos y webcam en directo.',
+      title: 'Aeropuerto de Madeira (FNC): Pista, Terminal y Llegadas',
+      description: 'Guía del Aeropuerto Internacional de Madeira Cristiano Ronaldo (FNC) en Santa Cruz: historia de la pista sobre 180 pilares, terminal y consejos de llegada.',
     },
     pl: {
-      title: 'Lotnisko Madera (FNC): Pas Startowy, Kamera i Loty',
-      description: 'Przewodnik po Międzynarodowym Lotnisku na Maderze (FNC) w Santa Cruz: historia pasa nad oceanem, praktyczne wskazówki i link do kamery na żywo.',
+      title: 'Lotnisko Madera (FNC): Pas Startowy, Terminal i Przyloty',
+      description: 'Przewodnik po Lotnisku Madera Cristiano Ronaldo (FNC) w Santa Cruz: historia słynnego pasa na 180 filarach nad oceanem, terminal i wskazówki po przylocie.',
     },
     uk: {
-      title: 'Аеропорт Мадейри (FNC): смуга, вебкамера і рейси',
-      description: 'Гід по Міжнародному аеропорту Мадейри (FNC) у Санта-Круш: історія злітної смуги на 180 опорах над океаном, поради пасажирам і перехід на онлайн-камеру.',
+      title: 'Аеропорт Мадейри (FNC): смуга, термінал і приліт',
+      description: 'Гід по Міжнародному аеропорту Мадейри (FNC) у Санта-Круш: історія злітної смуги на 180 опорах над океаном, огляд термінала та практичні поради пасажирам.',
     },
   },
   'anjos-waterfall': {

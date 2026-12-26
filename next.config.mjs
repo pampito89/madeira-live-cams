@@ -14,10 +14,21 @@ const nextConfig = {
     loaderFile: './lib/images/loader.ts',
   },
   async headers() {
-    return [{
-      source: '/images/optimized/:path*',
-      headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
-    }];
+    return [
+      {
+        source: '/:path*',
+        locale: false,
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+        ],
+      },
+      {
+        source: '/images/optimized/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+    ];
   },
   async rewrites() {
     // Preserve existing CSS/plain-image URLs while serving compressed files.
@@ -35,22 +46,32 @@ const nextConfig = {
         source: '/en',
         has: [{ type: 'host', value: 'www.madeiralivecams.com' }],
         destination: 'https://madeiralivecams.com/',
-        permanent: true,
+        statusCode: 301,
         locale: false,
       },
       {
         source: '/en/:path*',
         has: [{ type: 'host', value: 'www.madeiralivecams.com' }],
         destination: 'https://madeiralivecams.com/:path*',
-        permanent: true,
+        statusCode: 301,
         locale: false,
       },
       {
         source: '/:path*',
         has: [{ type: 'host', value: 'www.madeiralivecams.com' }],
         destination: 'https://madeiralivecams.com/:path*',
-        permanent: true,
+        statusCode: 301,
         locale: false,
+      },
+      {
+        source: '/explore',
+        destination: '/cameras',
+        statusCode: 301,
+      },
+      {
+        source: '/stays',
+        destination: '/trip-plan',
+        statusCode: 301,
       },
     ];
   },

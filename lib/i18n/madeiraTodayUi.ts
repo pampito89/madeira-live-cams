@@ -69,6 +69,7 @@ export type MadeiraTodayUi = {
     diversionLineLabel: string;
     delayLineLabel: string;
     hint: string;
+    runwayCamAnchor: string;
     risks: Record<AirportRiskLevel, { label: string; note: string }>;
   };
   flightTracker: {
@@ -182,6 +183,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       diversionLineLabel: '28 / 46 km/h (15 / 25 kt) · mountain turbulence, strictest limit',
       delayLineLabel: 'up to 65 km/h · ocean / runway-aligned, no AIP cap',
       hint: 'Below the red line, planes land normally. We account for both wind speed and direction — wind from the ocean is much safer than wind from the northern mountains.',
+      runwayCamAnchor: 'Madeira Airport (FNC) Live Runway Webcam & Wind',
       risks: {
         ok: { label: 'Smooth', note: 'Flights land normally' },
         mod: { label: 'Bumpy', note: 'Gusty, but flights land' },
@@ -230,7 +232,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       airportDesc: 'Live runway stream, METAR & flight board.',
     },
     seo: {
-      title: 'Madeira Today: Live Weather, Water, Packing & FNC Airport | Madeira Live Cams',
+      title: 'Madeira Weather Today: Live Microclimates, Ocean & Packing',
       description: (d, c, o, m) => `Madeira today (${d}): Funchal ${c}, Atlantic water ${o}, mountains ${m}. What to pack, 7-day rainfall, and FNC airport wind forecast.`,
       faqWeatherQ: 'What is the weather and ocean temperature in Madeira today?',
       faqClothesQ: 'What clothes should I pack for Madeira right now?',
@@ -304,6 +306,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       diversionLineLabel: '28 / 46 km/h (15 / 25 kt) · turbulência da serra, limite mais restritivo',
       delayLineLabel: 'até 65 km/h · vento do oceano alinhado com a pista, sem limite AIP',
       hint: 'Abaixo da linha vermelha, os aviões aterram normalmente. Consideramos a força e a direção do vento — o vento do oceano é muito mais seguro do que o vento norte da serra.',
+      runwayCamAnchor: 'Aeroporto da Madeira (FNC): Webcam da Pista e Vento em Direto',
       risks: {
         ok: { label: 'Tranquilo', note: 'Aterragens sem problemas' },
         mod: { label: 'Rajadas', note: 'Vento irregular, mas voos aterram' },
@@ -352,7 +355,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       airportDesc: 'Câmara da pista em direto, METAR e painel de voos.',
     },
     seo: {
-      title: 'Madeira Hoje: Tempo, Água, Roupa e Aeroporto FNC | Madeira Live Cams',
+      title: 'Tempo na Madeira Hoje: Microclimas, Água e O Que Levar',
       description: (d, c, o, m) => `Madeira hoje (${d}): Funchal ${c}, água ${o}, montanhas ${m}. O que vestir, previsão de chuva para 7 dias e vento no aeroporto FNC.`,
       faqWeatherQ: 'Como está o tempo e a temperatura da água na Madeira hoje?',
       faqClothesQ: 'Que roupa levar para a Madeira agora?',
@@ -426,6 +429,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       diversionLineLabel: '28 / 46 km/h (15 / 25 kt) · Bergturbulenz, strengstes Limit',
       delayLineLabel: 'bis 65 km/h · Wind vom Ozean längs der Piste, kein AIP-Limit',
       hint: 'Unterhalb der roten Linie landen Flugzeuge normal. Wir berücksichtigen Windstärke und -richtung — Wind vom Ozean ist viel sicherer als Nordwind über die Berge.',
+      runwayCamAnchor: 'Flughafen Madeira (FNC): Live-Landebahn-Webcam & Wind',
       risks: {
         ok: { label: 'Ruhig', note: 'Flüge landen normal' },
         mod: { label: 'Böig', note: 'Unruhig, aber Flüge landen' },
@@ -474,7 +478,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       airportDesc: 'Live-Landebahnkamera, METAR & Flugtafel.',
     },
     seo: {
-      title: 'Madeira Heute: Wetter, Wasser, Packliste & Flughafen FNC | Madeira Live Cams',
+      title: 'Madeira Wetter heute: Mikroklima, Meer & Packliste',
       description: (d, c, o, m) => `Madeira heute (${d}): Funchal ${c}, Atlantik ${o}, Berge ${m}. Kleidungstipps, 7-Tage-Regen und FNC-Windprognose.`,
       faqWeatherQ: 'Wie sind Wetter und Wassertemperatur auf Madeira heute?',
       faqClothesQ: 'Welche Kleidung sollte ich jetzt für Madeira einpacken?',
@@ -548,6 +552,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       diversionLineLabel: '28 / 46 km/h (15 / 25 kt) · turbulence montagne, limite la plus stricte',
       delayLineLabel: 'jusqu’à 65 km/h · vent d’océan dans l’axe, sans plafond AIP',
       hint: 'Sous la ligne rouge, les avions atterrissent normalement. Nous tenons compte de la force et de la direction du vent — le vent venant de l’océan est bien plus sûr que le vent du nord venant des montagnes.',
+      runwayCamAnchor: 'Aéroport de Madère (FNC) : Webcam de piste & vent en direct',
       risks: {
         ok: { label: 'Calme', note: 'Atterrissages normaux' },
         mod: { label: 'Rafales', note: 'Secousses, mais les vols atterrissent' },
@@ -596,7 +601,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       airportDesc: 'Caméra de piste en direct, METAR et tableau des vols.',
     },
     seo: {
-      title: 'Madère Aujourd’hui : Météo, Eau, Valise & Aéroport FNC | Madeira Live Cams',
+      title: 'Météo Madère aujourd’hui : Microclimats, Océan & Valise',
       description: (d, c, o, m) => `Madère aujourd’hui (${d}) : Funchal ${c}, océan ${o}, montagnes ${m}. Quoi emporter, pluie sur 7 jours et vent à FNC.`,
       faqWeatherQ: 'Quel temps et quelle température d’eau fait-il à Madère aujourd’hui ?',
       faqClothesQ: 'Quels vêtements emporter à Madère en ce moment ?',
@@ -670,6 +675,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       diversionLineLabel: '28 / 46 km/h (15 / 25 kt) · turbulencia de montaña, límite más estricto',
       delayLineLabel: 'hasta 65 km/h · viento del océano alineado con pista, sin tope AIP',
       hint: 'Por debajo de la línea roja los aviones aterrizan con normalidad. Tenemos en cuenta la fuerza y la dirección del viento: el viento del océano es mucho más seguro que el viento norte de las montañas.',
+      runwayCamAnchor: 'Aeropuerto de Madeira (FNC): Webcam de pista y viento en directo',
       risks: {
         ok: { label: 'Tranquilo', note: 'Aterrizajes normales' },
         mod: { label: 'Rachas', note: 'Movido, pero los vuelos aterrizan' },
@@ -718,7 +724,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       airportDesc: 'Cámara de pista en directo, METAR y panel de vuelos.',
     },
     seo: {
-      title: 'Madeira Hoy: Tiempo, Agua, Maleta y Aeropuerto FNC | Madeira Live Cams',
+      title: 'Tiempo en Madeira hoy: Microclimas, Océano y Qué Llevar',
       description: (d, c, o, m) => `Madeira hoy (${d}): Funchal ${c}, agua ${o}, montaña ${m}. Qué ropa llevar, lluvia en 7 días y viento en FNC.`,
       faqWeatherQ: '¿Qué tiempo y temperatura del agua hace hoy en Madeira?',
       faqClothesQ: '¿Qué ropa llevar a Madeira ahora mismo?',
@@ -792,6 +798,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       diversionLineLabel: '28 / 46 km/h (15 / 25 kt) · turbulencje z gór, najostrzejszy limit',
       delayLineLabel: 'do 65 km/h · wiatr znad oceanu wzdłuż pasa, bez limitu AIP',
       hint: 'Poniżej czerwonej linii samoloty lądują normalnie. Uwzględniamy siłę i kierunek wiatru — wiatr znad oceanu jest znacznie bezpieczniejszy niż północny z gór.',
+      runwayCamAnchor: 'Lotnisko Madera (FNC): Kamera pasa startowego na żywo i wiatr',
       risks: {
         ok: { label: 'Spokojnie', note: 'Lądowania bez przeszkód' },
         mod: { label: 'Porywy', note: 'Może trząść, ale loty lądują' },
@@ -840,7 +847,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       airportDesc: 'Kamera pasa na żywo, METAR i tablica lotów.',
     },
     seo: {
-      title: 'Madera Dziś: Pogoda, Woda, Pakowanie i Lotnisko FNC | Madeira Live Cams',
+      title: 'Pogoda Madera dziś: Mikroklimat, Ocean i Co Spakować',
       description: (d, c, o, m) => `Madera dziś (${d}): Funchal ${c}, ocean ${o}, góry ${m}. Co spakować, opady 7-dniowe i wiatr na lotnisku FNC.`,
       faqWeatherQ: 'Jaka jest dziś pogoda i temperatura wody na Maderze?',
       faqClothesQ: 'Jakie ubrania spakować teraz na Maderę?',
@@ -914,6 +921,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       diversionLineLabel: '28 / 46 км/год (15 / 25 вуз.) · турбулентність з гір, найжорсткіший ліміт',
       delayLineLabel: 'до 65 км/год · вітер з океану вздовж смуги, без обмежень AIP',
       hint: 'Поки лінія нижче червоного ліміту — літаки сідають штатно. Враховуємо і силу, і напрямок вітру: вітер з океану значно безпечніший за північний із гір.',
+      runwayCamAnchor: 'Аеропорт Мадейри (FNC): онлайн-вебкамера смуги та вітер',
       risks: {
         ok: { label: 'Спокійно', note: 'Рейси сідають без затримок' },
         mod: { label: 'Пориви', note: 'Можлива тряска, але рейси сідають' },
@@ -962,7 +970,7 @@ export const madeiraTodayUi: Record<Locale, MadeiraTodayUi> = {
       airportDesc: 'Жива камера смуги, METAR та табло рейсів.',
     },
     seo: {
-      title: 'Мадейра сьогодні: погода, вода, що взяти та аеропорт | Madeira Live Cams',
+      title: 'Погода на Мадейрі сьогодні: мікроклімат, океан і одяг',
       description: (d, c, o, m) => `Мадейра сьогодні (${d}): у Фуншалі ${c}, вода ${o}, у горах ${m}. Поради що вдягати, прогноз опадів на 7 днів та ризики для літаків в аеропорту FNC.`,
       faqWeatherQ: 'Яка сьогодні погода на Мадейрі та температура води?',
       faqClothesQ: 'Який одяг брати на Мадейру зараз?',

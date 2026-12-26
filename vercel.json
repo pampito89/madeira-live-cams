@@ -27,6 +27,16 @@
       "source": "/en/:path*",
       "destination": "/:path*",
       "statusCode": 301
+    },
+    {
+      "source": "/explore",
+      "destination": "/cameras",
+      "statusCode": 301
+    },
+    {
+      "source": "/stays",
+      "destination": "/trip-plan",
+      "statusCode": 301
     }
   ],
   "crons": [
