@@ -5,7 +5,7 @@ import Layout from '../components/Layout';
 import RentalDateRange, { madeiraToday, displayRentalDate, type RentalPeriod } from '../components/RentalDateRange';
 const ORIGIN = 'https://madeiralivecams.com';
 const TITLE = 'Оренда авто на Мадейрі — Nissan та MINI | Madeira Live Cams';
-const DESCRIPTION = 'Оренда авто на Мадейрі: Nissan Qashqai e-Power — 60 €/добу, MINI Countryman S ALL4 — 60 €/добу (або 50 €/добу з депозитом). Без передоплати.';
+const DESCRIPTION = 'Оренда авто на Мадейрі: Nissan Qashqai e-Power — 80 €/добу, MINI Countryman S ALL4 — 80 €/добу (або 70 €/добу з депозитом). Без передоплати.';
 const WHATSAPP_URL = 'https://wa.me/380632558450';
 const TELEGRAM_URL = 'https://t.me/thomasedison33';
 const HERO_SIZES = '(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 48px), (max-width: 1151px) calc(100vw - 64px), 1088px';
@@ -16,8 +16,8 @@ const CAR_SIZES = '(max-width: 639px) calc(100vw - 32px), (max-width: 767px) cal
 // MINI: https://www.press.bmwgroup.com/france/article/attachment/T0275586FR/396497
 // Luggage capacity is measured with rear seats upright; power uses metric horsepower (PS).
 const cars = [
-    { id: 'nissan', name: 'Nissan Qashqai e-Power', color: 'Білий', price: 60, depositPrice: 50, features: ['SUV', 'Автомат', 'Передній привід', 'Панорама', 'Багажник: 455 л', 'Потужність: 190 к. с.', 'Бензин / гібрид'], image: '/images/car-rental/nissan-1080.webp', smallImage: '/images/car-rental/nissan-640.webp', photoModel: 'Nissan Qashqai e-Power' },
-    { id: 'mini', name: 'MINI Countryman S ALL4', color: 'Синій', price: 60, depositPrice: 50, features: ['SUV', 'Автомат', 'Повний привід', 'Панорама', 'Багажник: 450 л', 'Потужність: 192 к. с.', 'Бензин'], image: '/images/car-rental/mini-1080.webp', smallImage: '/images/car-rental/mini-640.webp', photoModel: 'MINI Countryman S ALL4' },
+    { id: 'nissan', name: 'Nissan Qashqai e-Power', color: 'Білий', price: 80, depositPrice: 70, features: ['SUV', 'Автомат', '2WD', 'Панорама', '455 л', '190 к.с.', 'Гібрид'], image: '/images/car-rental/nissan-1080.webp', smallImage: '/images/car-rental/nissan-640.webp', photoModel: 'Nissan Qashqai e-Power' },
+    { id: 'mini', name: 'MINI Countryman S ALL4', color: 'Синій', price: 80, depositPrice: 70, features: ['SUV', 'Автомат', '4x4', 'Панорама', '450 л', '192 к.с.', 'Бензин'], image: '/images/car-rental/mini-1080.webp', smallImage: '/images/car-rental/mini-640.webp', photoModel: 'MINI Countryman S ALL4' },
 ];
 const fieldClass = 'mt-2 block min-h-12 w-full min-w-0 rounded-xl border border-hairlineStrong bg-surface1 px-3 py-3 text-base text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent';
 const breadcrumbs = {
@@ -100,8 +100,8 @@ export default function CarRentalPage() {
             <div className="p-5 sm:p-6">
               <p className="text-sm font-medium text-accent">{item.color}</p>
               <h2 className="mt-1 text-xl font-bold text-ink sm:text-2xl">{item.name}</h2>
-              <ul aria-label={`Характеристики ${item.name}`} className="mt-3 flex flex-wrap gap-2">
-                {item.features.map(feature => <li key={feature} className="rounded-full border border-hairline/50 bg-surface2 px-3 py-1 text-xs font-medium text-ink">{feature}</li>)}
+              <ul aria-label={`Характеристики ${item.name}`} className="mt-2.5 flex flex-wrap gap-1.5">
+                {item.features.map(feature => <li key={feature} className="rounded-md border border-hairline/60 bg-surface2 px-2 py-0.5 text-[11px] font-medium leading-4 text-inkMuted">{feature}</li>)}
               </ul>
               <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
                 <div>
