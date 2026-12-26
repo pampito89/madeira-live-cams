@@ -19,7 +19,7 @@ export default function LanguageSwitcher({ fullWidth = false, placement = 'botto
   const [isOpen, setIsOpen] = useState(false);
   const currentLocale = isSupportedLocale(router.locale) ? router.locale : defaultLocale;
   const currentLanguage = localeDetails[currentLocale];
-  const destination = router.pathname === '/car-rental' ? '/' : router.asPath;
+  const destination = router.asPath;
   useEffect(() => {
     const outside = (event: MouseEvent) => { if (!containerRef.current?.contains(event.target as Node)) setIsOpen(false); };
     const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') setIsOpen(false); };

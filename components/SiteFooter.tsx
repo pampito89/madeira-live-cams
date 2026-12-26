@@ -83,7 +83,7 @@ export default function SiteFooter() {
                 return <li key={camera.id}><Link href={`/cameras/${camera.id}`} locale={translationLanguage} className={linkClass}>{localize(display.name)}</Link></li>;
               })}
               <li><Link href="/content-guide" locale={translationLanguage} className={linkClass}>{contentGuideCopy[siteLocale].navLabel}</Link></li>
-              {siteLocale === 'uk' && <li><Link href="/car-rental" locale={translationLanguage} className={linkClass}>{ui.carRental}</Link></li>}
+              <li><Link href="/car-rental" locale={translationLanguage} className={linkClass}>{ui.carRental}</Link></li>
               <li><Link href="/parties" locale={translationLanguage} className={linkClass}>{ui.parties}</Link></li>
             </ul>
           </div>

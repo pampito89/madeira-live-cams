@@ -97,6 +97,15 @@ const Layout: React.FC<{
     };
     const liveCamLabels = { en: 'Live Webcams', pt: 'Webcams em direto', de: 'Live-Webcams', fr: 'Webcams en direct', es: 'Webcams en directo', pl: 'Kamery na żywo', uk: 'Живі вебкамери' };
     const airportNavLabels = { en: 'Airport FNC', pt: 'Aeroporto FNC', de: 'Flughafen FNC', fr: 'Aéroport FNC', es: 'Aeropuerto FNC', pl: 'Lotnisko FNC', uk: 'Аеропорт FNC' };
+    const carRentalLabel = {
+        en: 'Car Rental',
+        pt: 'Aluguer de Carros',
+        de: 'Mietwagen',
+        fr: 'Location de Voiture',
+        es: 'Alquiler de Coches',
+        pl: 'Wynajem Aut',
+        uk: 'Оренда авто',
+    }[siteLocale];
     const navItems = [
         { href: '/', label: text.home, icon: '⌂' },
         { href: '/live-cams', label: liveCamLabels[siteLocale], icon: '📹' },
@@ -106,7 +115,7 @@ const Layout: React.FC<{
         { href: '/trail-availability', label: text.trails, icon: '📈' },
         { href: '/parties', label: eventLabels[siteLocale], icon: '♫' },
         { href: '/content-guide', label: contentGuideCopy[siteLocale].navLabel, icon: '🎬' },
-        ...(siteLocale === 'uk' ? [{ href: '/car-rental', label: 'Оренда авто', icon: '🚘' }] : []),
+        { href: '/car-rental', label: carRentalLabel, icon: '🚘' },
         { href: '/about', label: messages.nav.about, icon: 'ⓘ' },
     ];
     const isAirportPage = router.pathname === '/cameras/[id]' && router.query.id === 'madeira-airport';
@@ -127,6 +136,7 @@ const Layout: React.FC<{
         { href: '/trail-availability', label: text.trails },
         { href: '/parties', label: eventLabels[siteLocale] },
         { href: '/content-guide', label: contentGuideCopy[siteLocale].navLabel },
+        { href: '/car-rental', label: carRentalLabel },
     ];
     const installButtonLabel = isIosDevice ? text.addIphone : text.installApp;
     const showInstallButton = !isPwaInstalled && (isIosDevice || isAndroidDevice || deferredInstallPrompt);
