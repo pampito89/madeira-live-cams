@@ -17,16 +17,6 @@
       "has": [{ "type": "host", "value": "www.madeiralivecams.com" }],
       "destination": "https://madeiralivecams.com/:path*",
       "statusCode": 301
-    },
-    {
-      "source": "/en",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/en/:path*",
-      "destination": "/:path*",
-      "statusCode": 301
     }
   ],
   "crons": [
