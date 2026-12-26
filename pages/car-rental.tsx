@@ -23,7 +23,6 @@ const baseCars = [
     id: 'nissan' as const,
     name: 'Nissan Qashqai e-Power',
     price: 80,
-    depositPrice: 70,
     image: '/images/car-rental/nissan-1080.webp?v=2',
     smallImage: '/images/car-rental/nissan-640.webp?v=2',
     photoModel: 'Nissan Qashqai e-Power',
@@ -32,7 +31,6 @@ const baseCars = [
     id: 'mini' as const,
     name: 'MINI Countryman S ALL4',
     price: 80,
-    depositPrice: 70,
     image: '/images/car-rental/mini-1080.webp?v=3',
     smallImage: '/images/car-rental/mini-640.webp?v=3',
     photoModel: 'MINI Countryman S ALL4',
@@ -87,7 +85,7 @@ export default function CarRentalPage() {
     const message = [
       copy.message.intro,
       `${copy.message.carPrefix} ${car.name} (${car.color.toLowerCase()}).`,
-      copy.message.priceLine(car.price, car.depositPrice),
+      copy.message.priceLine(car.price),
       `${copy.message.pickupPrefix} ${displayRentalDate(start, copy.calendar.notSet)}.`,
       `${copy.message.returnPrefix} ${displayRentalDate(end, copy.calendar.notSet)}.`,
       note ? `${copy.message.notePrefix} ${note}` : '',
@@ -158,9 +156,7 @@ export default function CarRentalPage() {
                     <p className="text-inkMuted">
                       <span className="text-3xl font-bold text-ink">{item.price} €</span> {copy.perDay}
                     </p>
-                    <p className="mt-1 text-sm leading-5 text-inkMuted">
-                      {copy.depositPrefix} {item.depositPrice} {copy.perDayShort} {copy.depositSuffix}
-                    </p>
+                    <p className="mt-1 text-sm leading-5 text-inkMuted">{copy.fullInsurance}</p>
                   </div>
                   <a
                     href="#rental-contact"

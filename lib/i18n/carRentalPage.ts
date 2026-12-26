@@ -37,8 +37,7 @@ export type CarRentalCopy = {
   featuresAriaPrefix: string;
   perDay: string;
   perDayShort: string;
-  depositPrefix: string;
-  depositSuffix: string;
+  fullInsurance: string;
   chooseCta: string;
   chooseAriaPrefix: string;
   photoDisclaimer: string;
@@ -67,7 +66,7 @@ export type CarRentalCopy = {
   message: {
     intro: string;
     carPrefix: string;
-    priceLine: (price: number, depositPrice: number) => string;
+    priceLine: (price: number) => string;
     pickupPrefix: string;
     returnPrefix: string;
     notePrefix: string;
@@ -80,7 +79,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
   en: {
     navLabel: 'Car Rental',
     seoTitle: 'Car Rental in Madeira — Nissan & MINI | Madeira Live Cams',
-    seoDescription: 'Car rental in Madeira: Nissan Qashqai e-Power — 80 €/day, MINI Countryman S ALL4 — 80 €/day (or 70 €/day with security deposit). No prepayment.',
+    seoDescription: 'Car rental in Madeira: Nissan Qashqai e-Power — 80 €/day, MINI Countryman S ALL4 — 80 €/day. No prepayment.',
     ogImageAlt: 'Illustrative photo of a white Nissan Qashqai e-Power in Madeira',
     breadcrumbHome: 'Home',
     breadcrumbPage: 'Car Rental',
@@ -95,8 +94,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
     featuresAriaPrefix: 'Specifications of',
     perDay: '/ day',
     perDayShort: '€/day',
-    depositPrefix: 'or',
-    depositSuffix: '+ security deposit',
+    fullInsurance: 'Full insurance included',
     chooseCta: 'Choose',
     chooseAriaPrefix: 'Choose',
     photoDisclaimer: 'Photos show the car models available for rent. Trim level and minor details may vary.',
@@ -125,7 +123,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
     message: {
       intro: 'Hello! I am interested in renting a car in Madeira.',
       carPrefix: 'Car:',
-      priceLine: (price, depositPrice) => `Website rates: ${price} €/day or ${depositPrice} €/day + security deposit.`,
+      priceLine: (price) => `Website rate: ${price} €/day (full insurance included).`,
       pickupPrefix: 'Pickup:',
       returnPrefix: 'Return:',
       notePrefix: 'Notes:',
@@ -153,7 +151,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
   uk: {
     navLabel: 'Оренда авто',
     seoTitle: 'Оренда авто на Мадейрі — Nissan та MINI | Madeira Live Cams',
-    seoDescription: 'Оренда авто на Мадейрі: Nissan Qashqai e-Power — 80 €/добу, MINI Countryman S ALL4 — 80 €/добу (або 70 €/добу з депозитом). Без передоплати.',
+    seoDescription: 'Оренда авто на Мадейрі: Nissan Qashqai e-Power — 80 €/добу, MINI Countryman S ALL4 — 80 €/добу. Без передоплати.',
     ogImageAlt: 'Ілюстративне фото білого Nissan Qashqai e-Power на Мадейрі',
     breadcrumbHome: 'Головна',
     breadcrumbPage: 'Оренда авто',
@@ -168,8 +166,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
     featuresAriaPrefix: 'Характеристики',
     perDay: '/ добу',
     perDayShort: '€/добу',
-    depositPrefix: 'або',
-    depositSuffix: '+ страховий депозит',
+    fullInsurance: 'Повне страхування включено',
     chooseCta: 'Обрати',
     chooseAriaPrefix: 'Обрати',
     photoDisclaimer: 'На фото показані моделі авто, доступні для оренди. Комплектація та незначні деталі можуть відрізнятися.',
@@ -198,7 +195,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
     message: {
       intro: 'Вітаю! Цікавить оренда авто на Мадейрі.',
       carPrefix: 'Авто:',
-      priceLine: (price, depositPrice) => `Ціни на сайті: ${price} €/добу або ${depositPrice} €/добу + страховий депозит.`,
+      priceLine: (price) => `Ціна на сайті: ${price} €/добу (повне страхування включено).`,
       pickupPrefix: 'Отримання:',
       returnPrefix: 'Повернення:',
       notePrefix: 'Побажання:',
@@ -226,7 +223,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
   pt: {
     navLabel: 'Aluguer de Carros',
     seoTitle: 'Aluguer de Carros na Madeira — Nissan e MINI | Madeira Live Cams',
-    seoDescription: 'Aluguer de carros na Madeira: Nissan Qashqai e-Power — 80 €/dia, MINI Countryman S ALL4 — 80 €/dia (ou 70 €/dia com caução). Sem pré-pagamento.',
+    seoDescription: 'Aluguer de carros na Madeira: Nissan Qashqai e-Power — 80 €/dia, MINI Countryman S ALL4 — 80 €/dia. Sem pré-pagamento.',
     ogImageAlt: 'Foto ilustrativa de um Nissan Qashqai e-Power branco na Madeira',
     breadcrumbHome: 'Início',
     breadcrumbPage: 'Aluguer de Carros',
@@ -241,8 +238,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
     featuresAriaPrefix: 'Especificações de',
     perDay: '/ dia',
     perDayShort: '€/dia',
-    depositPrefix: 'ou',
-    depositSuffix: '+ caução',
+    fullInsurance: 'Seguro completo incluído',
     chooseCta: 'Escolher',
     chooseAriaPrefix: 'Escolher',
     photoDisclaimer: 'As fotos mostram os modelos disponíveis para aluguer. O equipamento e pequenos detalhes podem variar.',
@@ -271,7 +267,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
     message: {
       intro: 'Olá! Tenho interesse em alugar um carro na Madeira.',
       carPrefix: 'Carro:',
-      priceLine: (price, depositPrice) => `Preços no site: ${price} €/dia ou ${depositPrice} €/dia + caução.`,
+      priceLine: (price) => `Preço no site: ${price} €/dia (seguro completo incluído).`,
       pickupPrefix: 'Levantamento:',
       returnPrefix: 'Devolução:',
       notePrefix: 'Notas:',
@@ -299,7 +295,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
   de: {
     navLabel: 'Mietwagen',
     seoTitle: 'Mietwagen auf Madeira — Nissan & MINI | Madeira Live Cams',
-    seoDescription: 'Mietwagen auf Madeira: Nissan Qashqai e-Power — 80 €/Tag, MINI Countryman S ALL4 — 80 €/Tag (oder 70 €/Tag mit Kaution). Ohne Vorauszahlung.',
+    seoDescription: 'Mietwagen auf Madeira: Nissan Qashqai e-Power — 80 €/Tag, MINI Countryman S ALL4 — 80 €/Tag. Ohne Vorauszahlung.',
     ogImageAlt: 'Symbolfoto eines weißen Nissan Qashqai e-Power auf Madeira',
     breadcrumbHome: 'Startseite',
     breadcrumbPage: 'Mietwagen',
@@ -314,8 +310,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
     featuresAriaPrefix: 'Ausstattung',
     perDay: '/ Tag',
     perDayShort: '€/Tag',
-    depositPrefix: 'oder',
-    depositSuffix: '+ Kaution',
+    fullInsurance: 'Vollkaskoversicherung inklusive',
     chooseCta: 'Auswählen',
     chooseAriaPrefix: 'Auswählen:',
     photoDisclaimer: 'Die Fotos zeigen die verfügbaren Fahrzeugmodelle. Ausstattung und kleine Details können abweichen.',
@@ -344,7 +339,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
     message: {
       intro: 'Hallo! Ich interessiere mich für einen Mietwagen auf Madeira.',
       carPrefix: 'Fahrzeug:',
-      priceLine: (price, depositPrice) => `Website-Preise: ${price} €/Tag oder ${depositPrice} €/Tag + Kaution.`,
+      priceLine: (price) => `Website-Preis: ${price} €/Tag (inkl. Vollkaskoversicherung).`,
       pickupPrefix: 'Abholung:',
       returnPrefix: 'Rückgabe:',
       notePrefix: 'Hinweise:',
@@ -372,7 +367,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
   fr: {
     navLabel: 'Location de Voiture',
     seoTitle: 'Location de voiture à Madère — Nissan & MINI | Madeira Live Cams',
-    seoDescription: 'Location de voiture à Madère : Nissan Qashqai e-Power — 80 €/jour, MINI Countryman S ALL4 — 80 €/jour (ou 70 €/jour avec caution). Sans prépaiement.',
+    seoDescription: 'Location de voiture à Madère : Nissan Qashqai e-Power — 80 €/jour, MINI Countryman S ALL4 — 80 €/jour. Sans prépaiement.',
     ogImageAlt: 'Photo illustrative d’un Nissan Qashqai e-Power blanc à Madère',
     breadcrumbHome: 'Accueil',
     breadcrumbPage: 'Location de Voiture',
@@ -387,8 +382,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
     featuresAriaPrefix: 'Caractéristiques de',
     perDay: '/ jour',
     perDayShort: '€/jour',
-    depositPrefix: 'ou',
-    depositSuffix: '+ caution',
+    fullInsurance: 'Assurance tous risques incluse',
     chooseCta: 'Choisir',
     chooseAriaPrefix: 'Choisir',
     photoDisclaimer: 'Les photos montrent les modèles disponibles à la location. Les finitions et petits détails peuvent varier.',
@@ -417,7 +411,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
     message: {
       intro: 'Bonjour ! Je suis intéressé(e) par une location de voiture à Madère.',
       carPrefix: 'Véhicule :',
-      priceLine: (price, depositPrice) => `Tarifs sur le site : ${price} €/jour ou ${depositPrice} €/jour + caution.`,
+      priceLine: (price) => `Tarif sur le site : ${price} €/jour (assurance tous risques incluse).`,
       pickupPrefix: 'Prise en charge :',
       returnPrefix: 'Retour :',
       notePrefix: 'Remarques :',
@@ -445,7 +439,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
   es: {
     navLabel: 'Alquiler de Coches',
     seoTitle: 'Alquiler de coches en Madeira — Nissan y MINI | Madeira Live Cams',
-    seoDescription: 'Alquiler de coches en Madeira: Nissan Qashqai e-Power — 80 €/día, MINI Countryman S ALL4 — 80 €/día (o 70 €/día con fianza). Sin prepago.',
+    seoDescription: 'Alquiler de coches en Madeira: Nissan Qashqai e-Power — 80 €/día, MINI Countryman S ALL4 — 80 €/día. Sin prepago.',
     ogImageAlt: 'Foto ilustrativa de un Nissan Qashqai e-Power blanco en Madeira',
     breadcrumbHome: 'Inicio',
     breadcrumbPage: 'Alquiler de Coches',
@@ -460,8 +454,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
     featuresAriaPrefix: 'Características de',
     perDay: '/ día',
     perDayShort: '€/día',
-    depositPrefix: 'o',
-    depositSuffix: '+ fianza',
+    fullInsurance: 'Seguro a todo riesgo incluido',
     chooseCta: 'Elegir',
     chooseAriaPrefix: 'Elegir',
     photoDisclaimer: 'Las fotos muestran los modelos disponibles para alquilar. El equipamiento y pequeños detalles pueden variar.',
@@ -490,7 +483,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
     message: {
       intro: '¡Hola! Me interesa alquilar un coche en Madeira.',
       carPrefix: 'Coche:',
-      priceLine: (price, depositPrice) => `Tarifas web: ${price} €/día o ${depositPrice} €/día + fianza.`,
+      priceLine: (price) => `Tarifa web: ${price} €/día (seguro a todo riesgo incluido).`,
       pickupPrefix: 'Recogida:',
       returnPrefix: 'Devolución:',
       notePrefix: 'Notas:',
@@ -518,7 +511,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
   pl: {
     navLabel: 'Wynajem Aut',
     seoTitle: 'Wynajem aut na Maderze — Nissan i MINI | Madeira Live Cams',
-    seoDescription: 'Wynajem aut na Maderze: Nissan Qashqai e-Power — 80 €/dobę, MINI Countryman S ALL4 — 80 €/dobę (lub 70 €/dobę z kaucją). Bez przedpłaty.',
+    seoDescription: 'Wynajem aut na Maderze: Nissan Qashqai e-Power — 80 €/dobę, MINI Countryman S ALL4 — 80 €/dobę. Bez przedpłaty.',
     ogImageAlt: 'Zdjęcie poglądowe białego Nissan Qashqai e-Power na Maderze',
     breadcrumbHome: 'Strona główna',
     breadcrumbPage: 'Wynajem Aut',
@@ -533,8 +526,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
     featuresAriaPrefix: 'Specyfikacja',
     perDay: '/ dobę',
     perDayShort: '€/dobę',
-    depositPrefix: 'lub',
-    depositSuffix: '+ kaucja',
+    fullInsurance: 'Pełne ubezpieczenie w cenie',
     chooseCta: 'Wybierz',
     chooseAriaPrefix: 'Wybierz',
     photoDisclaimer: 'Zdjęcia przedstawiają modele dostępne do wynajęcia. Wersja wyposażenia i drobne szczegóły mogą się różnić.',
@@ -563,7 +555,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
     message: {
       intro: 'Cześć! Interesuje mnie wynajem auta na Maderze.',
       carPrefix: 'Auto:',
-      priceLine: (price, depositPrice) => `Ceny na stronie: ${price} €/dobę lub ${depositPrice} €/dobę + kaucja.`,
+      priceLine: (price) => `Cena na stronie: ${price} €/dobę (pełne ubezpieczenie w cenie).`,
       pickupPrefix: 'Odbiór:',
       returnPrefix: 'Zwrot:',
       notePrefix: 'Uwagi:',
