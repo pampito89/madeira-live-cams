@@ -10,6 +10,7 @@ type Props = {
   latitude?: number;
   longitude?: number;
   area?: string;
+  dateModified?: string;
   placeType?: 'Place' | 'TouristAttraction' | 'Beach' | 'Airport';
 };
 
@@ -22,6 +23,7 @@ export default function PlaceStructuredData({
   latitude,
   longitude,
   area,
+  dateModified,
   placeType = 'TouristAttraction',
 }: Props) {
   const { translate, language } = useText();
@@ -33,6 +35,7 @@ export default function PlaceStructuredData({
     description: translate(description),
     url,
     inLanguage: language,
+    ...(dateModified ? { dateModified } : {}),
     ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', url: image } } : {}),
     mainEntity: {
       '@type': placeType,

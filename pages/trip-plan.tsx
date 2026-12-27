@@ -16,8 +16,13 @@ import CustomDayPoint, { useCustomDayPoint } from '../components/CustomDayPoint'
 import { useEffect, useMemo, useState } from 'react';
 import Head from 'next/head';
 import Layout from '../components/Layout';
+import Breadcrumbs from '../components/Breadcrumbs';
 import { getLocalizedLocation, locations } from "../data/plannerLocations";
 import { useMessages } from '../lib/i18n/useMessages';
+import { localePath } from '../lib/i18n/config';
+import { breadcrumbNavLabels } from '../lib/seoHubs';
+import { fitSeoDescription, fitSeoTitle } from '../lib/seoMeta';
+import { TRIP_PLAN_SEO } from '../lib/tripPlanSeo';
 import { stays } from '../data/stays';
 import { plannerStopDuration } from "../lib/plannerStopDuration";
 type MealType = 'breakfast' | 'lunch' | 'dinner';
@@ -345,7 +350,32 @@ function adviceForWeather(temperature: number, rain: number, locale: 'en' | 'uk'
 }
 export default function TripPlanPage() {
     const { translate: localize, language: translationLanguage, format: localizeFormat } = useText();
-    const { locale, messages } = useMessages();
+    const { locale, siteLocale, messages } = useMessages();
+    const tripSeo = TRIP_PLAN_SEO[siteLocale];
+    const tripPageTitle = fitSeoTitle(tripSeo.title);
+    const tripPageDesc = fitSeoDescription(tripSeo.description, siteLocale, 'generic');
+    const tripCanonicalUrl = `https://madeiralivecams.com${localePath(siteLocale, '/trip-plan')}`;
+    const webAppSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: tripPageTitle,
+        description: tripPageDesc,
+        url: tripCanonicalUrl,
+        applicationCategory: 'TravelApplication',
+        operatingSystem: 'Any',
+        inLanguage: siteLocale,
+        isAccessibleForFree: true,
+        offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'EUR',
+        },
+        publisher: {
+            '@type': 'Organization',
+            name: 'Madeira Live Cams',
+            url: 'https://madeiralivecams.com',
+        },
+    };
     const [date, setDate] = useState(todayValue);
     const [villa, setVilla] = useState(villas[0].slug);
     const [startPoint, setStartPoint] = useState(villas[0].slug);
@@ -832,7 +862,8 @@ export default function TripPlanPage() {
         setCopyStatus('copied');
         window.setTimeout(() => setCopyStatus('idle'), 2000);
     };
-    return <Layout><Head><title>{[localize(text.title), localize(" | Madeira Live Cams")].join("")}</title><meta name="description" content={localize(text.intro)}/><meta property="og:title" content={[localize(text.title), localize(" | Madeira Live Cams")].join("")}/><meta property="og:description" content={localize(text.intro)}/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={[localize(text.title), localize(" | Madeira Live Cams")].join("")}/><meta name="twitter:description" content={localize(text.intro)}/></Head><main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8"><section className="min-w-0"><TripPlanHero><p className="text-sm font-semibold uppercase tracking-wider text-accent">{localize("Madeira Live Cams")}</p><h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">{localize(text.title)}</h1><p className="mt-3 max-w-2xl leading-7 text-inkMuted">{localize(text.intro)}</p></TripPlanHero>
+    return <Layout><Head><title>{tripPageTitle}</title><meta name="description" content={tripPageDesc}/><meta property="og:title" content={tripPageTitle}/><meta property="og:description" content={tripPageDesc}/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={tripPageTitle}/><meta name="twitter:description" content={tripPageDesc}/><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema).replace(/</g, '\\u003c') }}/></Head><main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8"><Breadcrumbs locale={siteLocale} currentPath="/trip-plan" items={[{ label: breadcrumbNavLabels[siteLocale].home, href: '/' }, { label: tripSeo.crumbLabel }]}/><section className="min-w-0"><TripPlanHero><p className="text-sm font-semibold uppercase tracking-wider text-accent">{localize("Madeira Live Cams")}</p><h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">{tripSeo.h1}</h1><p className="mt-3 max-w-2xl leading-7 text-inkMuted">{localize(text.intro)}</p></TripPlanHero>
+    <section aria-labelledby="trip-planner-overview-heading" className="mt-6 rounded-2xl border border-hairline bg-surface1 p-4 sm:p-5 space-y-2.5"><h2 id="trip-planner-overview-heading" className="text-base font-bold text-ink sm:text-lg">{tripSeo.editorialHeading}</h2>{tripSeo.editorialParagraphs.map(paragraph => <p key={paragraph.slice(0, 24)} className="text-sm leading-6 text-inkMuted">{paragraph}</p>)}</section>
     <div className="mt-8 rounded-2xl border border-hairline bg-surface1 p-4 shadow-sm sm:p-5"><h2 className="text-lg font-bold text-ink">{localize(text.dayDetails)}</h2><div className="mt-4 grid gap-4 sm:grid-cols-4"><label className="flex flex-col gap-1.5 text-sm font-semibold text-ink">{localize(text.date)}<input type="date" value={date} onChange={(event) => setDate(event.target.value)} className="min-h-11 rounded-lg border border-hairlineStrong bg-surface1 px-3 text-sm font-medium text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"/></label><label className="flex flex-col gap-1.5 text-sm font-semibold text-ink">{localize(text.startVilla)}<select value={startPoint} onChange={(event) => {
             const value = event.target.value;
             setStartPoint(value);

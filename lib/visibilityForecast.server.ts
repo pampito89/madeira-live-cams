@@ -13,11 +13,13 @@ type CachedRawForecast = {
 };
 
 const CACHE_TTL_MS = 15 * 60 * 1000;
+const FAILURE_COOLDOWN_MS = 60 * 1000;
 const UPSTREAM_TIMEOUT_MS = 4_000;
 const MAX_CACHE_ENTRIES = 20;
 
 const rawCache = new Map<string, CachedRawForecast>();
 const pendingRequests = new Map<string, Promise<CachedRawForecast>>();
+const retryAtBySlug = new Map<string, number>();
 
 function writeCache(slug: string, entry: CachedRawForecast) {
   if (rawCache.size >= MAX_CACHE_ENTRIES && !rawCache.has(slug)) {
@@ -43,15 +45,25 @@ async function fetchRawForecast(config: ViewpointVisibilityConfig): Promise<Cach
     expiresAt: nowMs + CACHE_TTL_MS,
   };
   writeCache(config.slug, entry);
+  retryAtBySlug.delete(config.slug);
   return entry;
 }
 
 export async function getViewpointVisibilityForecast(config: ViewpointVisibilityConfig): Promise<ViewpointVisibilityForecast> {
   let cached = rawCache.get(config.slug);
   if (!cached || Date.now() >= cached.expiresAt) {
+    const retryAt = retryAtBySlug.get(config.slug) ?? 0;
+    if (Date.now() < retryAt) {
+      throw new Error(`Open-Meteo retry cooldown active for ${config.slug}`);
+    }
     let inFlight = pendingRequests.get(config.slug);
     if (!inFlight) {
-      inFlight = fetchRawForecast(config).finally(() => pendingRequests.delete(config.slug));
+      inFlight = fetchRawForecast(config)
+        .catch(error => {
+          retryAtBySlug.set(config.slug, Date.now() + FAILURE_COOLDOWN_MS);
+          throw error;
+        })
+        .finally(() => pendingRequests.delete(config.slug));
       pendingRequests.set(config.slug, inFlight);
     }
     cached = await inFlight;

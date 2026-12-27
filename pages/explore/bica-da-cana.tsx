@@ -19,5 +19,5 @@ export const getServerSideProps = withServerTranslations<LocationDetailProps>(as
         getViewpointVisibilityPreview(config),
     ]);
     if (!props) return { notFound: true };
-    return { props: { ...props, initialForecast } };
+    return { props: { ...props, initialForecast, generatedAt: new Date().toISOString() } };
 }, '/explore/[slug]');
