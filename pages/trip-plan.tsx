@@ -883,7 +883,7 @@ export default function TripPlanPage() {
   {localize(copyStatus === 'copied' ? '\u2713' : '\u{1F5FA}\uFE0F')}
     </button></div>
   </div>
-    </div><textarea readOnly value={localize(programme || text.defaultProgram)} className="mt-4 min-h-[260px] w-full resize-y rounded-xl border border-hairlineStrong bg-surface1 p-4 font-mono text-sm leading-6 text-inkMuted focus:outline-none"/>
+    </div><textarea readOnly aria-label={localize(text.output)} value={localize(programme || text.defaultProgram)} className="mt-4 min-h-[260px] w-full resize-y rounded-xl border border-hairlineStrong bg-surface1 p-4 font-mono text-sm leading-6 text-inkMuted focus:outline-none"/>
     <div className="mt-3 border-t border-hairline pt-3 text-xs leading-5 text-inkTertiary">
   {localize(routeUsageStatus === 'loading' && (<span>
       {localize(locale === 'uk'

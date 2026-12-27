@@ -8,5 +8,5 @@ export function defaultPageLocale(path: string): Locale {
   return path === '/car-rental' ? 'uk' : 'en';
 }
 export function isPrivateOrUtilityPath(path: string): boolean {
-  return path === '/trail-booking-iphone' || /^\/(?:404|500|_error|guide|admin)(?:\/|$)/.test(path);
+  return path === '/trail-booking-iphone' || /^\/(?:404|500|_error|guide|admin|stays)(?:\/|$)/.test(path);
 }

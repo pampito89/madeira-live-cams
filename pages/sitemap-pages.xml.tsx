@@ -1,7 +1,6 @@
 import type { GetServerSideProps } from 'next';
 import { cameras } from '../components/cameraData';
 import { locations } from '../data/plannerLocations';
-import { stays } from '../data/stays';
 import { localePath, type Locale } from '../lib/i18n/config';
 import { defaultPageLocale, indexableLocales } from '../lib/i18n/coverage';
 const ORIGIN = 'https://madeiralivecams.com';
@@ -25,7 +24,6 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     '/', '/live-cams', '/about', '/parties', '/privacy', '/cameras', '/trip-plan', '/trail-availability', '/car-rental',
     ...cameras.map(camera => `/cameras/${camera.id}`),
     ...locations.filter(location => !location.hiddenFromExplore).map(location => `/explore/${location.slug}`),
-    ...stays.map(stay => `/stays/${stay.slug}`),
   ]));
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',

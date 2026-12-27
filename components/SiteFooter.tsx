@@ -63,6 +63,7 @@ export default function SiteFooter() {
             <ul className="space-y-2">
               <li><Link href="/" locale={translationLanguage} className={linkClass}>{ui.home}</Link></li>
               <li><Link href="/live-cams" locale={translationLanguage} className={linkClass}>{ui.liveCams}</Link></li>
+              <li><Link href="/cameras" locale={translationLanguage} className={linkClass}>{ui.locations}</Link></li>
               <li><Link href="/#weather-map" locale={translationLanguage} className={linkClass}>{ui.weatherMap}</Link></li>
               <li><Link href="/trail-availability" locale={translationLanguage} className={linkClass}>{ui.trails}</Link></li>
               <li><Link href="/trip-plan" locale={translationLanguage} className={linkClass}>{ui.tripPlan}</Link></li>
@@ -80,6 +81,10 @@ export default function SiteFooter() {
                 const display = getLocalizedCamera(camera, locale);
                 return <li key={camera.id}><Link href={`/cameras/${camera.id}`} locale={translationLanguage} className={linkClass}>{localize(display.name)}</Link></li>;
               })}
+              <li><Link href="/explore/bica-da-cana" locale={translationLanguage} className={linkClass}>Bica da Cana</Link></li>
+              <li><Link href="/explore/fanal-forest" locale={translationLanguage} className={linkClass}>Fanal Forest</Link></li>
+              <li><Link href="/explore/ponta-de-sao-lourenco" locale={translationLanguage} className={linkClass}>Ponta de São Lourenço</Link></li>
+              <li><Link href="/explore/pr6-25-fontes" locale={translationLanguage} className={linkClass}>PR6 · 25 Fontes</Link></li>
               {siteLocale === 'uk' && <li><Link href="/car-rental" locale={translationLanguage} className={linkClass}>{ui.carRental}</Link></li>}
               <li><Link href="/parties" locale={translationLanguage} className={linkClass}>{ui.parties}</Link></li>
             </ul>

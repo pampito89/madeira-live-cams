@@ -13,6 +13,8 @@ import { useText } from '../lib/i18n/TranslationProvider';
 import { withStaticTranslations } from '../lib/i18n/pageTranslations';
 import { madeiraGreeting } from '../lib/i18n/madeiraGreeting';
 import { madeiraTodayUi, type MadeiraTodayUi } from '../lib/i18n/madeiraTodayUi';
+import { localePath } from '../lib/i18n/config';
+import { buildHomeStructuredData } from '../lib/organizationSchema';
 import { getFallbackMadeiraToday, getMadeiraTodayData, type MadeiraTodayData } from '../lib/madeiraToday';
 import { getPopularTrailsLoad, type PopularTrailsLoadPayload } from '../lib/popularTrailsLoad';
 
@@ -81,15 +83,22 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
   const mix = data.packing?.summerPct;
   const pageTitle = ui.seo.title;
   const pageDesc = hasTemperatures ? ui.seo.description(dateLabel, coastTemp, waterTemp, mountainTemp) : ui.hero.subtitle;
+  const pageUrl = `https://madeiralivecams.com${localePath(siteLocale, '/')}`;
+  const homeSchema = buildHomeStructuredData(siteLocale, pageDesc);
 
   const geoSchema = {
     '@context': 'https://schema.org',
     '@graph': [
+      ...homeSchema['@graph'],
       {
         '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        inLanguage: siteLocale,
         name: pageTitle,
         description: pageDesc,
         dateModified: data.updatedAt,
+        isPartOf: { '@id': 'https://madeiralivecams.com/#website' },
       },
       ...(hasTemperatures || mix != null ? [{
         '@type': 'FAQPage',
@@ -126,6 +135,9 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDesc} />
         <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDesc} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(geoSchema).replace(/</g, '\\u003c') }} />
       </Head>
 

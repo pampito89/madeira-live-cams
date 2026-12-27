@@ -7,6 +7,7 @@ export type FooterUi = {
   infoHeading: string;
   home: string;
   liveCams: string;
+  locations: string;
   weatherMap: string;
   trails: string;
   tripPlan: string;
@@ -29,6 +30,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     infoHeading: 'Info & Legal',
     home: 'Madeira Today',
     liveCams: 'Live Webcams',
+    locations: 'All Locations & Guides',
     weatherMap: '7-day Weather Map',
     trails: 'Trail Availability',
     tripPlan: 'Trip Planner',
@@ -49,6 +51,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     infoHeading: 'Інформація',
     home: 'Мадейра сьогодні',
     liveCams: 'Живі вебкамери',
+    locations: 'Усі локації та гіди',
     weatherMap: 'Карта погоди 7д',
     trails: 'Завантаженість стежок',
     tripPlan: 'Планувальник поїздки',
@@ -69,6 +72,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     infoHeading: 'Informação',
     home: 'Madeira Hoje',
     liveCams: 'Webcams ao Vivo',
+    locations: 'Todos os Locais e Guias',
     weatherMap: 'Mapa do Tempo 7d',
     trails: 'Lotação dos Trilhos',
     tripPlan: 'Planeador de Viagem',
@@ -89,6 +93,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     infoHeading: 'Info & Rechtliches',
     home: 'Madeira Heute',
     liveCams: 'Live-Webcams',
+    locations: 'Alle Orte & Guides',
     weatherMap: '7-Tage-Wetterkarte',
     trails: 'Wanderweg-Auslastung',
     tripPlan: 'Reiseplaner',
@@ -109,6 +114,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     infoHeading: 'Infos & Mentions',
     home: 'Madère Aujourd’hui',
     liveCams: 'Webcams en Direct',
+    locations: 'Tous les Lieux & Guides',
     weatherMap: 'Carte Météo 7j',
     trails: 'Affluence des Sentiers',
     tripPlan: 'Planificateur',
@@ -129,6 +135,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     infoHeading: 'Información',
     home: 'Madeira Hoy',
     liveCams: 'Webcams en Vivo',
+    locations: 'Todos los Lugares y Guías',
     weatherMap: 'Mapa del Tiempo 7d',
     trails: 'Afluencia en Senderos',
     tripPlan: 'Planificador',
@@ -149,6 +156,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     infoHeading: 'Informacje',
     home: 'Madera Dziś',
     liveCams: 'Kamery na Żywo',
+    locations: 'Wszystkie Miejsca i Przewodniki',
     weatherMap: 'Mapa Pogody 7d',
     trails: 'Obłożenie Szlaków',
     tripPlan: 'Planer Podróży',

@@ -38,7 +38,8 @@ export default function App({ Component, pageProps }: AppProps) {
     const normalizedPath = path === '/' ? '/' : path.replace(/\/$/, '');
     const canonicalUrl = `${SITE_URL}${localePath(locale, normalizedPath)}`;
     const alternates = indexableLocales(normalizedPath);
-    const privateOrUtility = isPrivateOrUtilityPath(normalizedPath) || ['/404', '/500', '/_error'].includes(router.pathname);
+    const hiddenLocation = Boolean((pageProps as { location?: { hiddenFromExplore?: boolean } })?.location?.hiddenFromExplore);
+    const privateOrUtility = isPrivateOrUtilityPath(normalizedPath) || hiddenLocation || ['/404', '/500', '/_error'].includes(router.pathname);
     const noindex = privateOrUtility || !alternates.includes(locale);
     const trailBreadcrumbs = normalizedPath === '/trail-availability' && !noindex ? {
         '@context': 'https://schema.org', '@type': 'BreadcrumbList',

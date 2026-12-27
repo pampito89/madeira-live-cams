@@ -17,6 +17,7 @@ type BeforeInstallPromptEvent = Event & {
     }>;
 };
 const eventLabels = { en: 'Events & parties', pt: 'Festas e eventos', de: 'Partys & Veranstaltungen', fr: 'Soirées et événements', es: 'Fiestas y eventos', pl: 'Imprezy i wydarzenia', uk: 'Події та вечірки' };
+const skipLabels = { en: 'Skip to content', pt: 'Saltar para o conteúdo', de: 'Zum Inhalt springen', fr: 'Aller au contenu', es: 'Saltar al contenido', pl: 'Przejdź do treści', uk: 'Перейти до вмісту' };
 function hasMainElement(node: React.ReactNode): boolean {
     let found = false;
     React.Children.forEach(node, child => {
@@ -129,6 +130,7 @@ const Layout: React.FC<{
     const showInstallButton = !isPwaInstalled && (isIosDevice || isAndroidDevice || deferredInstallPrompt);
     const hasInnerMain = hasMainElement(children);
     return <div className="flex min-h-screen w-full min-w-0 flex-col bg-canvas text-ink">
+    <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none">{skipLabels[siteLocale]}</a>
     <header className="sticky top-0 z-40 border-b border-hairline bg-canvas/90 backdrop-blur">
       <div className="mx-auto max-w-6xl px-2 py-2 sm:px-6 sm:py-3 lg:px-8"><div className="flex items-center justify-between gap-2 sm:gap-4">
         <div className="flex min-w-0 items-center gap-2 sm:gap-4">
@@ -173,8 +175,8 @@ const Layout: React.FC<{
       </div>
     </div> : null}
     {hasInnerMain
-        ? <div className="min-w-0 w-full flex-1 bg-canvas">{localize(children)}</div>
-        : <main className="min-w-0 w-full flex-1 bg-canvas">{localize(children)}</main>}
+        ? <div id="main-content" className="min-w-0 w-full flex-1 bg-canvas">{localize(children)}</div>
+        : <main id="main-content" className="min-w-0 w-full flex-1 bg-canvas">{localize(children)}</main>}
     <GuidePromoBanner />
     <SiteFooter />
   </div>;

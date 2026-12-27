@@ -13,7 +13,6 @@ import { homePageText } from '../lib/i18n/homePage';
 import { layoutText } from '../lib/i18n/layoutText';
 import { localePath } from '../lib/i18n/config';
 import { liveCamsGuideCopy } from '../lib/seoHubs';
-import { buildHomeStructuredData } from '../lib/organizationSchema';
 
 const cameraFilters: CameraCategory[] = ['Mountains', 'Beaches', 'Towns', 'North Coast', 'South Coast', 'East Coast'];
 const directoryCameras = cameras.filter(camera => !camera.hiddenFromHome);
@@ -25,7 +24,6 @@ export default function LiveCamsPage() {
     const text = homePageText[siteLocale];
     const navText = layoutText[siteLocale];
     const guide = liveCamsGuideCopy[siteLocale];
-    const homeSchema = buildHomeStructuredData(siteLocale, localize(text.description));
     const camsItemListSchema = {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
@@ -58,7 +56,6 @@ export default function LiveCamsPage() {
         <meta name="twitter:card" content="summary_large_image"/>
         <meta name="twitter:title" content={localize(text.title)}/>
         <meta name="twitter:description" content={localize(text.description)}/>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema).replace(/</g, '\\u003c') }}/>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(camsItemListSchema).replace(/</g, '\\u003c') }}/>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(camsFaqSchema).replace(/</g, '\\u003c') }}/>
       </Head>

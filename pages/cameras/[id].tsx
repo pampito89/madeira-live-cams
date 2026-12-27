@@ -27,6 +27,20 @@ type CameraPageProps = {
 const SITE_URL = 'https://madeiralivecams.com';
 const FALLBACK_CAMERA_IMAGE = '/images/cameras/madeira-camera-2.png';
 const SNAPSHOT_REFRESH_MS = 300_000;
+const CAMERA_TO_EXPLORE_GUIDE: Record<string, { slug: string; label: string }> = {
+    'madeira-airport': { slug: 'madeira-international-airport', label: 'Madeira Airport (FNC) Runway & Arrival Guide' },
+    'pico-do-arieiro': { slug: 'pico-do-arieiro', label: 'Pico do Arieiro Sunrise Forecast & Guide' },
+    'eira-do-serrado': { slug: 'eira-do-serrado', label: 'Eira do Serrado Viewpoint Guide' },
+    'calheta-beach': { slug: 'calheta-beach', label: 'Calheta Beach Visitor Guide' },
+    'machico-beach': { slug: 'machico-beach', label: 'Machico Beach Visitor Guide' },
+    'porto-moniz': { slug: 'porto-moniz-natural-pools', label: 'Porto Moniz Natural Pools Guide' },
+    'seixal-beach': { slug: 'praia-do-porto-do-seixal', label: 'Seixal Black Sand Beach Guide' },
+    'rabacal': { slug: 'pr6-25-fontes', label: 'PR6 Levada das 25 Fontes Guide' },
+    'achada-do-teixeira': { slug: 'pico-ruivo', label: 'Pico Ruivo & PR1.2 Trail Guide' },
+    'funchal-pontinha': { slug: 'funchal', label: 'Funchal Travel Guide' },
+    'ribeira-brava': { slug: 'ribeira-brava-beach', label: 'Ribeira Brava Beach Guide' },
+    'santana': { slug: 'santana-typical-houses', label: 'Santana Typical Houses Guide' },
+};
 export default function CameraPage({ camera, nearby }: CameraPageProps) {
     const { translate: localize } = useText();
     const { locale, siteLocale, messages } = useMessages();
@@ -156,12 +170,26 @@ export default function CameraPage({ camera, nearby }: CameraPageProps) {
             {seoOverride?.localContext && <section className="mt-8 border-t border-hairline pt-6">
               <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">{localize(text.checkHeading)}</h2>
               <p className="mt-2 max-w-3xl leading-7 text-inkMuted">{seoOverride.localContext}</p>
+              {CAMERA_TO_EXPLORE_GUIDE[camera.id] && (
+                <Link href={`/explore/${CAMERA_TO_EXPLORE_GUIDE[camera.id].slug}`} className="mt-3 inline-flex text-sm font-semibold text-accent hover:underline">
+                  {localize(CAMERA_TO_EXPLORE_GUIDE[camera.id].label)} →
+                </Link>
+              )}
             </section>}
           </> : (<section className="mt-8 border-t border-hairline pt-6">
               <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">{localize(text.checkHeading)}</h2>
               {seoOverride?.localContext && <p className="mt-2 max-w-3xl leading-7 text-ink">{seoOverride.localContext}</p>}
               <p className="mt-2 max-w-3xl leading-7 text-inkMuted">{localize(text.cameraCheck)}</p>
-              <Link href="/explore/pico-do-arieiro" className="mt-3 inline-flex text-sm font-semibold text-accent hover:underline">{localize(text.weatherLink)} →</Link>
+              <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+                {CAMERA_TO_EXPLORE_GUIDE[camera.id] && (
+                  <Link href={`/explore/${CAMERA_TO_EXPLORE_GUIDE[camera.id].slug}`} className="inline-flex text-sm font-semibold text-accent hover:underline">
+                    {localize(CAMERA_TO_EXPLORE_GUIDE[camera.id].label)} →
+                  </Link>
+                )}
+                {CAMERA_TO_EXPLORE_GUIDE[camera.id]?.slug !== 'pico-do-arieiro' && (
+                  <Link href="/explore/pico-do-arieiro" className="inline-flex text-sm font-semibold text-accent hover:underline">{localize(text.weatherLink)} →</Link>
+                )}
+              </div>
             </section>)}
           <NearbyLinks nearby={nearby} variant="camera"/>
         </article>

@@ -7,29 +7,43 @@ Disallow: /admin/
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /api/
+Disallow: /guide/
+Disallow: /admin/
 
 User-agent: GPTBot
 Allow: /
 Disallow: /api/
+Disallow: /guide/
+Disallow: /admin/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /api/
+Disallow: /guide/
+Disallow: /admin/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /api/
+Disallow: /guide/
+Disallow: /admin/
 
 User-agent: Claude-Web
 Allow: /
 Disallow: /api/
+Disallow: /guide/
+Disallow: /admin/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
+Disallow: /guide/
+Disallow: /admin/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /api/
+Disallow: /guide/
+Disallow: /admin/
 
 Sitemap: https://madeiralivecams.com/sitemap.xml
