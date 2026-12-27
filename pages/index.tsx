@@ -17,6 +17,7 @@ import { localePath } from '../lib/i18n/config';
 import { buildHomeStructuredData } from '../lib/organizationSchema';
 import { getFallbackMadeiraToday, getMadeiraTodayData, type MadeiraTodayData } from '../lib/madeiraToday';
 import { getPopularTrailsLoad, type PopularTrailsLoadPayload } from '../lib/popularTrailsLoad';
+import { buildHomeSsrSummary } from '../lib/ssrTelemetrySummary';
 
 type Props = {
   initialData: MadeiraTodayData;
@@ -222,7 +223,7 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
             </div>
 
             <div className="rounded-xl border border-hairline bg-surface1/85 p-3 sm:p-4 backdrop-blur-md">
-              <div className="text-[11px] sm:text-xs text-inkSubtle">{ui.hero.rainWindow}, {ui.mm}</div>
+              <div className="text-[11px] sm:text-xs text-inkSubtle">{`${ui.hero.rainWindow}, ${ui.mm}`}</div>
               <dl className="mt-1.5 grid grid-cols-2 gap-x-2 gap-y-1 sm:gap-x-3">
                 {(['north', 'east', 'south', 'mountains'] as const).map(region => (
                   <div key={region} className="flex flex-nowrap items-baseline justify-between gap-x-1">
@@ -234,10 +235,10 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
             </div>
           </div>
 
-          <p className="rounded-xl border border-hairline bg-surface1/80 px-3.5 py-2.5 text-xs leading-relaxed text-inkMuted backdrop-blur-md">
-            <strong className="font-semibold text-ink">Madeira Live Cams ({dateLabel}):</strong>{' '}
-            {hasTemperatures ? `${ui.hero.heading(coastTemp, mountainTemp)} · ${ui.hero.oceanWater} ${waterTemp}. ` : ''}
-            25 live webcams, PR1–PR18 trail slots &amp; LPMA/FNC runway wind · Sources:{' '}
+          <p className="rounded-xl border border-hairline bg-surface1/80 px-3.5 py-2.5 text-xs leading-relaxed text-inkMuted backdrop-blur-md" data-testid="home-ssr-summary">
+            <strong className="font-semibold text-ink">{`Madeira Live Cams (${dateLabel}):`}</strong>{' '}
+            {buildHomeSsrSummary(data, siteLocale)}{' '}
+            Sources:{' '}
             <a href="https://www.ipma.pt/en/otempo/prev.localidade.hora/#Madeira&Funchal" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">IPMA</a>
             {' · '}
             <a href="https://simplifica.madeira.gov.pt/" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">IFCN / SIMplifica</a>

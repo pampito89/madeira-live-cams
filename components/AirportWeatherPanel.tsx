@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react';
 import { assessAirportWeather, type AirportWeather, type WeatherLevel } from '../lib/airportWeather';
+import { computeRunway0523Crosswind } from '../lib/ssrTelemetrySummary';
 import { airportWeatherText } from '../lib/i18n/airportWeather';
 import type { Locale } from '../lib/i18n/config';
 import AirportWarningTimeline from './AirportWarningTimeline';
 
 const colours: Record<WeatherLevel, string> = { green: 'text-emerald-700', yellow: 'text-amber-700', red: 'text-red-700', unknown: 'text-inkSubtle' };
 
-export default function AirportWeatherPanel({ locale }: { locale: Locale }) {
+export default function AirportWeatherPanel({ locale, initialData = null }: { locale: Locale; initialData?: AirportWeather | null }) {
   const text = airportWeatherText(locale);
-  const [data, setData] = useState<AirportWeather | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [now, setNow] = useState(0);
+  const [data, setData] = useState<AirportWeather | null>(initialData);
+  const [loading, setLoading] = useState(!initialData);
+  const [now, setNow] = useState(() => (initialData ? Date.parse(initialData.fetchedAt) : 0));
   useEffect(() => {
     let disposed = false;
     let controller: AbortController | null = null;
@@ -27,7 +28,11 @@ export default function AirportWeatherPanel({ locale }: { locale: Locale }) {
         const next: AirportWeather = await response.json();
         if (!Number.isFinite(Date.parse(next.observedAt))) throw new Error('Invalid observation');
         if (!disposed) setData(next);
-      } catch { if (!disposed) setData(null); }
+      } catch {
+        if (!disposed) {
+          setData(current => (current && Date.now() - Date.parse(current.observedAt) <= 90 * 60_000 ? current : null));
+        }
+      }
       finally { window.clearTimeout(timer); controller = null; if (!disposed) { setLoading(false); setNow(Date.now()); } }
     }
     void load();
@@ -37,6 +42,7 @@ export default function AirportWeatherPanel({ locale }: { locale: Locale }) {
     return () => { disposed = true; controller?.abort(); window.clearInterval(timer); document.removeEventListener('visibilitychange', update); };
   }, []);
   const assessment = data ? assessAirportWeather(data, now) : { level: 'unknown' as const, reasons: [] };
+  const crosswind = data ? computeRunway0523Crosswind(data.windKnots, data.direction) : null;
   const decimal = (value: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value);
   const speed = (value: number | null | undefined) => value == null ? '—' : `${Math.round(value * 1.852)} ${text.speedUnit}`;
   const observed = data ? new Intl.DateTimeFormat(locale, { timeZone: 'Atlantic/Madeira', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(data.observedAt)) : '';
@@ -50,6 +56,7 @@ export default function AirportWeatherPanel({ locale }: { locale: Locale }) {
             [text.wind, speed(data.windKnots)],
             [text.gusts, speed(data.gustKnots)],
             ['Runway 05/23 Dir', data.direction === null ? '—' : data.direction === 'VRB' ? 'VRB' : `${String(Math.round(data.direction)).padStart(3, '0')}°`],
+            ['RWY 05/23 Crosswind', crosswind ? `${crosswind.crosswindKt} kt (${crosswind.crosswindKmh} ${text.speedUnit})` : '—'],
             ['Flight Cat', data.category ?? '—'],
             [text.visibility, data.visibilityKm === null ? '—' : `${data.visibilityAtLeast ? '≥ ' : ''}${decimal(data.visibilityKm)} ${text.distanceUnit}`],
             [text.temperature, data.temperature === null ? '—' : `${decimal(data.temperature)} °C`],

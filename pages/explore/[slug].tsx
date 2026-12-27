@@ -3,6 +3,8 @@ import type { LocationDetailProps } from '../../components/LocationDetailPage';
 import { locations } from '../../data/plannerLocations';
 import { withStaticTranslations } from '../../lib/i18n/pageTranslations';
 import { getLocationDetailProps } from '../../lib/locationDetailProps.server';
+import { getViewpointVisibilityConfig } from '../../lib/visibilityForecast';
+import { getViewpointVisibilityPreview } from '../../lib/visibilityForecast.server';
 
 export { default } from '../../components/LocationDetailPage';
 
@@ -13,6 +15,22 @@ export const getStaticPaths: GetStaticPaths = async () => ({
 });
 
 export const getStaticProps: GetStaticProps<LocationDetailProps> = withStaticTranslations<LocationDetailProps>(async ({ params }) => {
-    const props = typeof params?.slug === 'string' ? await getLocationDetailProps(params.slug) : null;
-    return props ? { props } : { notFound: true };
+    const slug = typeof params?.slug === 'string' ? params.slug : '';
+    const props = slug ? await getLocationDetailProps(slug) : null;
+    if (!props) return { notFound: true };
+
+    const visibilityConfig = getViewpointVisibilityConfig(slug);
+    if (visibilityConfig) {
+        const initialForecast = await getViewpointVisibilityPreview(visibilityConfig, 3500);
+        return {
+            props: {
+                ...props,
+                initialForecast,
+                generatedAt: new Date().toISOString(),
+            },
+            revalidate: 900,
+        };
+    }
+
+    return { props };
 }, '/explore/[slug]');

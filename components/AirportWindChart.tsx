@@ -356,6 +356,9 @@ export default function AirportWindChart({ days, hourly, warnings, locale, linkL
                   {t.peakLabel}: <strong className={selectedDayStyle.text}>{selectedDay.windKmh} {ui.kmh}</strong>{' '}
                   <span className="text-inkSubtle">({selectedDay.peakHour})</span>
                 </span>
+                <span>
+                  {`${t.runwayLimitKey}: ${Math.round(selectedDay.peakLimitRatio * 100)}%`}
+                </span>
                 <WindDirArrow deg={selectedDay.peakWindDirMagDeg} />
                 <span className="text-inkSubtle">
                   {selectedDay.windyWindow ? `${t.windyPrefix} ${selectedDay.windyWindow}` : t.calmAllDay}

@@ -25,6 +25,7 @@ export default function HomeWeatherMap({ locale }: { locale: Locale }) {
         key={locale}
         title={copy.title}
         src="/weather/map.html"
+        loading="lazy"
         data-config={JSON.stringify({ locale, copy, points })}
         className="block h-[600px] w-full rounded-xl border border-hairline bg-[#233e67] sm:h-[580px] lg:h-[640px]"
       />
