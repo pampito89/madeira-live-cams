@@ -76,6 +76,18 @@ const nextConfig = {
         locale: false,
       },
       {
+        source: '/en',
+        destination: '/',
+        statusCode: 301,
+        locale: false,
+      },
+      {
+        source: '/en/:path*',
+        destination: '/:path*',
+        statusCode: 301,
+        locale: false,
+      },
+      {
         source: '/explore',
         destination: '/cameras',
         statusCode: 301,
