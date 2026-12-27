@@ -233,6 +233,17 @@ export default function MadeiraTodayPage({ initialData, initialTrailsLoad }: Pro
               </dl>
             </div>
           </div>
+
+          <p className="rounded-xl border border-hairline bg-surface1/80 px-3.5 py-2.5 text-xs leading-relaxed text-inkMuted backdrop-blur-md">
+            <strong className="font-semibold text-ink">Madeira Live Cams ({dateLabel}):</strong>{' '}
+            {hasTemperatures ? `${ui.hero.heading(coastTemp, mountainTemp)} · ${ui.hero.oceanWater} ${waterTemp}. ` : ''}
+            25 live webcams, PR1–PR18 trail slots &amp; LPMA/FNC runway wind · Sources:{' '}
+            <a href="https://www.ipma.pt/en/otempo/prev.localidade.hora/#Madeira&Funchal" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">IPMA</a>
+            {' · '}
+            <a href="https://simplifica.madeira.gov.pt/" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">IFCN / SIMplifica</a>
+            {' · '}
+            <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">Open-Meteo ECMWF</a>.
+          </p>
         </div>
       </section>
 

@@ -19,6 +19,7 @@ import Layout from '../components/Layout';
 import { getLocalizedLocation, locations, plannerLocationPath } from '../data/plannerLocations';
 import { useMessages } from '../lib/i18n/useMessages';
 import { localePath } from '../lib/i18n/config';
+import { EXPLORE_HUBS, EXPLORE_HUB_SLUGS } from '../lib/exploreHubs';
 import { fitSeoDescription, fitSeoTitle } from '../lib/seoMeta';
 
 const liveCamsCrossLink = {
@@ -152,6 +153,18 @@ export default function CamerasPage({ initialStatuses, venueOperations }: Props)
           <Link href="/live-cams" locale={translationLanguage} className="mt-3 inline-flex items-center text-sm font-semibold text-accent transition hover:underline">
             {liveCamsCrossLink[translationLanguage]}
           </Link>
+          <nav aria-label="Featured Madeira guides" className="mt-4 flex flex-wrap gap-2">
+            {EXPLORE_HUB_SLUGS.map(slug => (
+              <Link
+                key={slug}
+                href={`/explore/${slug}`}
+                locale={translationLanguage}
+                className="rounded-full border border-hairlineStrong bg-surface2/90 px-3 py-1 text-xs font-medium text-inkMuted transition hover:border-accent hover:text-ink"
+              >
+                {EXPLORE_HUBS[slug].copy[translationLanguage].navLabel} →
+              </Link>
+            ))}
+          </nav>
         </section>
         <section className="mt-6" aria-label={localize(messages.exploreList.filterAriaLabel)}>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

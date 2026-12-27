@@ -49,6 +49,14 @@
 - [Porto Moniz Natural Pools Guide](https://madeiralivecams.com/explore/porto-moniz-natural-pools): Volcanic swimming pools visitor guide.
 - [Praia do Porto do Seixal Guide](https://madeiralivecams.com/explore/praia-do-porto-do-seixal): Seixal black sand beach visitor guide.
 
+## Thematic Microclimate & Travel Hubs
+
+- [Where Is It Sunny in Madeira Right Now](https://madeiralivecams.com/explore/where-is-it-sunny-madeira): Compare south-west sun belt, north coast, and mountain cloud inversions using 25 live webcams and Open-Meteo forecasts.
+- [Best Madeira Sunrise Viewpoints](https://madeiralivecams.com/explore/sunrise-viewpoints): Pico do Arieiro, Bica da Cana, Pico Ruivo, Ponta do Rosto, and Miradouro do Guindaste with live cloud-height outlooks.
+- [Madeira PR Levada Walks](https://madeiralivecams.com/explore/levada-walks): Top PR levadas (PR6, PR8, PR9, PR11, PR13, PR18) with rain forecasts and SIMplifica / IFCN slot availability.
+- [Madeira Beaches & Volcanic Natural Pools](https://madeiralivecams.com/explore/beaches-and-natural-pools): Porto Moniz, Seixal black sand beach, Calheta, and Machico paired with live ocean webcams.
+- [Madeira Cable Cars](https://madeiralivecams.com/explore/cable-cars): Achadas da Cruz, Fajã dos Padres, and Funchal–Monte cable cars with live wind and visibility forecasts.
+
 ## Language Editions
 
 - [English (default)](https://madeiralivecams.com/)

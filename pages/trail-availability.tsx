@@ -202,7 +202,22 @@ export default function TrailAvailabilityPage({ trails, initialDate, catalogUnav
         <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={seoTitle} /><meta name="twitter:description" content={seoDescription} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(trailGeoSchema).replace(/</g, '\\u003c') }} />
     </Head><div className={`page-shell ${styles.page}`}>
-        <section className={styles.hero}><div className={styles.eyebrow}>{t('MADEIRA · GROUP PLANNING', 'МАДЕЙРА · ПЛАНУВАННЯ ДЛЯ ГРУП')}</div><h1>{localize(title)}</h1><p>{t('Your group. Your dates. Find the right time slot.', 'Ваша група. Ваші дати. Знайдіть зручний тайм-слот.')}</p></section>
+        <section className={styles.hero}>
+            <div className={styles.eyebrow}>{t('MADEIRA · GROUP PLANNING', 'МАДЕЙРА · ПЛАНУВАННЯ ДЛЯ ГРУП')}</div>
+            <h1>{localize(title)}</h1>
+            <p>{t('Your group. Your dates. Find the right time slot.', 'Ваша група. Ваші дати. Знайдіть зручний тайм-слот.')}</p>
+            <p className="mt-2 max-w-3xl text-xs leading-relaxed text-inkMuted">
+                {t(
+                    `Live 7–60 day slot availability (${initialDate}) for official Madeira PR1–PR18 hiking trails (including PR1 Vereda do Areeiro, PR6 25 Fontes, PR8 Ponta de São Lourenço, PR9 Caldeirão Verde). Non-resident hikers book 30-minute entry windows via `,
+                    `Жива доступність слотів на 7–60 днів (${initialDate}) для офіційних маршрутів PR1–PR18 Мадейри (PR1, PR6 25 Фонтеш, PR8, PR9 Кальдейран-Верде). Нерезиденти бронюють 30-хвилинні вікна через `
+                )}
+                <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">IFCN / SIMplifica</a>
+                {' · '}
+                <a href="https://www.ipma.pt/en/otempo/prev.localidade.hora/#Madeira&Funchal" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">IPMA Madeira</a>
+                {' · '}
+                <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">Open-Meteo</a>.
+            </p>
+        </section>
         <form className={styles.filters} onSubmit={load}>
             <div className={styles.fields} style={{ gridTemplateColumns: 'minmax(0, 1fr)' }}>
                 <label>{t('Walking route', 'Маршрут')}<select value={route} onChange={event => { reset(); setRoute(event.target.value); }} disabled={!trails.length}>

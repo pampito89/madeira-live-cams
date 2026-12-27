@@ -168,8 +168,16 @@ export default function CameraPage({ camera, nearby }: CameraPageProps) {
             <AirportUpdatesPanel locale={siteLocale}/>
             <AirportLandingHistory locale={siteLocale}/>
             {seoOverride?.localContext && <section className="mt-8 border-t border-hairline pt-6">
-              <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">{localize(text.checkHeading)}</h2>
+              <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">Runway 05/23 Wind &amp; Latest LPMA METAR — {localize(text.checkHeading)}</h2>
               <p className="mt-2 max-w-3xl leading-7 text-inkMuted">{seoOverride.localContext}</p>
+              <p className="mt-2 max-w-3xl text-xs leading-6 text-inkSubtle">
+                Runway 05/23 (2,781 m, elevation 58 m, ICAO: LPMA / IATA: FNC) is subject to AIP Portugal wind limits for northerly mountain rotor gusts. Official telemetry:{' '}
+                <a href="https://aviationweather.gov/data/metar/?id=LPMA" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">NOAA AviationWeather (LPMA METAR)</a>
+                {' · '}
+                <a href="https://www.ipma.pt/en/otempo/prev.localidade.hora/#Madeira&Santa%20Cruz" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">IPMA Madeira</a>
+                {' · '}
+                <a href="https://www.aeroportomadeira.pt/en/fnc/home" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">ANA Madeira Airport</a>.
+              </p>
               {CAMERA_TO_EXPLORE_GUIDE[camera.id] && (
                 <Link href={`/explore/${CAMERA_TO_EXPLORE_GUIDE[camera.id].slug}`} className="mt-3 inline-flex text-sm font-semibold text-accent hover:underline">
                   {localize(CAMERA_TO_EXPLORE_GUIDE[camera.id].label)} →
