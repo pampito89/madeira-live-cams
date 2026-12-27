@@ -140,39 +140,39 @@ const CAMERA_SEO_OVERRIDES: Record<string, Record<Locale, CameraSeoOverride>> = 
   },
   'achada-do-teixeira': {
     en: {
-      title: 'Achada do Teixeira Live Webcam — Pico Ruivo Weather',
-      description: 'Check the live Achada do Teixeira webcam (1,592 m) before hiking PR1.2 to Pico Ruivo. See current cloud cover, fog, and mountain visibility now.',
-      localContext: 'Achada do Teixeira (1,592 m) is the starting point for the PR1.2 trail to Pico Ruivo, Madeira’s highest peak. Checking this camera before driving up from Santana helps you see whether the upper ridge sits above the clouds or inside thick mountain fog.',
+      title: 'Achada do Teixeira Webcam Snapshot & Pico Ruivo Clouds',
+      description: 'Live 5-min snapshot of Achada do Teixeira (1,592 m) before hiking PR1.2 to Pico Ruivo. Check mountain fog, cloud layer, and visibility right now.',
+      localContext: 'Achada do Teixeira (1,592 m) is the starting point for the PR1.2 trail to Pico Ruivo, Madeira’s highest peak. This live snapshot refreshes every 5 minutes so you can check whether the upper ridge sits above the clouds or inside mountain fog before driving up from Santana.',
     },
     pt: {
-      title: 'Webcam Achada do Teixeira em Direto — Pico Ruivo',
-      description: 'Veja a webcam da Achada do Teixeira em direto antes de fazer o trilho PR1.2 até ao Pico Ruivo. Confirme nuvens, nevoeiro e visibilidade agora.',
-      localContext: 'A Achada do Teixeira (1 592 m) é o ponto de partida do trilho PR1.2 até ao Pico Ruivo, o ponto mais alto da Madeira. Consulte a imagem atual antes de subir desde Santana para confirmar se os cumes estão acima das nuvens ou com nevoeiro.',
+      title: 'Webcam Achada do Teixeira (Snapshot 5 min) e Pico Ruivo',
+      description: 'Imagem atualizada a cada 5 min da Achada do Teixeira (1 592 m) antes do trilho PR1.2 ao Pico Ruivo. Confirme nuvens, nevoeiro e visibilidade agora.',
+      localContext: 'A Achada do Teixeira (1 592 m) é o ponto de partida do trilho PR1.2 até ao Pico Ruivo. A imagem em direto atualiza a cada 5 minutos para confirmar se os cumes estão acima das nuvens ou com nevoeiro antes de subir desde Santana.',
     },
     de: {
-      title: 'Achada do Teixeira Live-Webcam — Pico Ruivo Wetter',
-      description: 'Prüfen Sie die Live-Webcam Achada do Teixeira (1.592 m) vor der Wanderung PR1.2 zum Pico Ruivo: Wolken, Nebel und aktuelle Bergsicht.',
-      localContext: 'Achada do Teixeira auf 1.592 m ist der Startpunkt der Wanderung PR1.2 zum Pico Ruivo. Ein Blick auf diese Webcam vor der Auffahrt ab Santana zeigt sofort, ob die Gipfel über dem Wolkenmeer oder im Nebel liegen.',
+      title: 'Achada do Teixeira Webcam-Snapshot & Pico Ruivo Wolken',
+      description: 'Alle 5 Min. aktualisiertes Live-Bild von Achada do Teixeira (1.592 m) vor dem PR1.2 zum Pico Ruivo: Nebel, Wolkenhöhe und Bergsicht jetzt prüfen.',
+      localContext: 'Achada do Teixeira auf 1.592 m ist der Startpunkt der Wanderung PR1.2 zum Pico Ruivo. Das alle 5 Minuten aktualisierte Live-Bild zeigt sofort, ob die Gipfel über den Wolken oder im Bergnebel liegen.',
     },
     fr: {
-      title: 'Webcam Achada do Teixeira en Direct — Pico Ruivo',
-      description: 'Consultez la webcam d’Achada do Teixeira (1 592 m) avant la randonnée PR1.2 vers le Pico Ruivo : nuages, brouillard et visibilité en montagne.',
-      localContext: 'Achada do Teixeira (1 592 m) est le point de départ du sentier PR1.2 vers le Pico Ruivo. Vérifiez cette vue avant de monter depuis Santana pour savoir si les crêtes sont dégagées ou dans les nuages.',
+      title: 'Webcam Achada do Teixeira (5 min) & Nuages Pico Ruivo',
+      description: 'Image actualisée toutes les 5 min d’Achada do Teixeira (1 592 m) avant le sentier PR1.2 vers le Pico Ruivo : nuages, brouillard et visibilité.',
+      localContext: 'Achada do Teixeira (1 592 m) est le point de départ du sentier PR1.2 vers le Pico Ruivo. Cette capture actualisée toutes les 5 minutes permet de voir si les crêtes sont dégagées ou dans les nuages avant de monter.',
     },
     es: {
-      title: 'Webcam Achada do Teixeira en Directo — Pico Ruivo',
-      description: 'Consulta la webcam de Achada do Teixeira (1.592 m) antes de hacer la ruta PR1.2 al Pico Ruivo: nubes, niebla y visibilidad actual en la montaña.',
-      localContext: 'Achada do Teixeira (1.592 m) es el punto de inicio de la ruta PR1.2 hacia Pico Ruivo, la cima más alta de Madeira. Revisa esta cámara antes de subir desde Santana para comprobar si hay niebla o cielo despejado.',
+      title: 'Webcam Achada do Teixeira (5 min) y Nubes Pico Ruivo',
+      description: 'Imagen actualizada cada 5 min de Achada do Teixeira (1.592 m) antes de la ruta PR1.2 al Pico Ruivo: niebla, altura de nubes y visibilidad ahora.',
+      localContext: 'Achada do Teixeira (1.592 m) es el inicio de la ruta PR1.2 hacia Pico Ruivo. La captura actualizada cada 5 minutos permite comprobar si las cumbres están despejadas o cubiertas de niebla antes de subir desde Santana.',
     },
     pl: {
-      title: 'Achada do Teixeira Kamera na Żywo — Pogoda Pico Ruivo',
-      description: 'Sprawdź kamerę na żywo z Achada do Teixeira (1592 m) przed szlakiem PR1.2 na Pico Ruivo. Zobacz zachmurzenie, mgłę i widoczność w górach.',
-      localContext: 'Achada do Teixeira (1592 m) to punkt startowy szlaku PR1.2 na najwyższy szczyt Madery, Pico Ruivo. Przed wjazdem z Santany sprawdź obraz z kamery, aby ocenić, czy szczyty są ponad chmurami, czy we mgle.',
+      title: 'Achada do Teixeira Kamera (co 5 min) i Chmury Pico Ruivo',
+      description: 'Aktualizowany co 5 min podgląd z Achada do Teixeira (1592 m) przed szlakiem PR1.2 na Pico Ruivo. Sprawdź mgłę, warstwę chmur i widoczność teraz.',
+      localContext: 'Achada do Teixeira (1592 m) to punkt startowy szlaku PR1.2 na Pico Ruivo. Podgląd odświeżany co 5 minut pozwala sprawdzić przed wjazdem z Santany, czy szczyty są ponad chmurami, czy we mgle.',
     },
     uk: {
-      title: 'Ашада-ду-Тейшейра: вебкамера наживо — Погода Піку-Руйву',
-      description: 'Перевірте вебкамеру Ашада-ду-Тейшейра (1592 м) перед виходом на маршрут PR1.2 до Піку-Руйву: хмарність, туман і видимість у горах зараз.',
-      localContext: 'Ашада-ду-Тейшейра (1 592 м) — точка старту маршруту PR1.2 до найвищої вершини Мадейри, Піку-Руйву. Подивіться кадр перед підйомом із Сантани, щоб зрозуміти, чи відкриті хребти над хмарами, чи все в густому тумані.',
+      title: 'Ашада-ду-Тейшейра: живий кадр (5 хв) і хмари Піку-Руйву',
+      description: 'Оновлюваний кожні 5 хв кадр з Ашада-ду-Тейшейра (1592 м) перед маршрутом PR1.2 на Піку-Руйву: туман, висота хмар і видимість у горах зараз.',
+      localContext: 'Ашада-ду-Тейшейра (1 592 м) — точка старту маршруту PR1.2 до Піку-Руйву. Кадр оновлюється кожні 5 хвилин, щоб ви могли перевірити перед підйомом із Сантани, чи відкриті хребти над хмарами, чи все в тумані.',
     },
   },
   boaventura: {
@@ -450,6 +450,246 @@ const EXPLORE_SEO_OVERRIDES: Record<string, Record<Locale, SeoMetaOverride>> = {
       description: 'Найкраща точка для спостереження за посадками літаків на Rampa do Cano над смугою аеропорту Мадейри (FNC): координати, поради та онлайн-камера.',
     },
   },
+  'fanal-forest': {
+    en: {
+      title: 'Fanal Forest Fog Forecast, Live Conditions & Nearby Cam',
+      description: 'Is there fog in Fanal Forest today? Check hourly cloud-level, mist probability, visibility, wind at 1,150 m, and nearby Rabaçal & Seixal live webcams.',
+    },
+    pt: {
+      title: 'Floresta do Fanal: Nevoeiro Agora, Tempo e Webcam',
+      description: 'Há nevoeiro no Fanal hoje? Consulte a previsão horária de nuvens baixas, visibilidade e vento a 1 150 m, além das webcams próximas do Rabaçal e Seixal.',
+    },
+    de: {
+      title: 'Fanal Wald Nebel-Prognose, Wetter & Live-Webcam',
+      description: 'Gibt es heute Nebel im Fanal-Lorbeerwald auf Madeira? Prüfen Sie stündliche Wolkenhöhe, Sichtweite, Wind auf 1.150 m und nahe Live-Webcams.',
+    },
+    fr: {
+      title: 'Forêt de Fanal : Brouillard en Direct, Météo & Webcam',
+      description: 'Y a-t-il du brouillard à Fanal aujourd’hui ? Vérifiez la hauteur des nuages, la visibilité et le vent à 1 150 m ainsi que les webcams de Rabaçal.',
+    },
+    es: {
+      title: 'Bosque de Fanal: Niebla Hoy, Clima y Webcam Cercana',
+      description: '¿Hay niebla en el Bosque de Fanal hoy? Consulta la previsión horaria de nubes bajas, visibilidad y viento a 1.150 m junto a las webcams de Rabaçal.',
+    },
+    pl: {
+      title: 'Las Fanal: Prognoza Mgły, Pogoda i Kamery na Żywo',
+      description: 'Czy w lesie Fanal jest dziś mgła? Sprawdź godzinową prognozę niskich chmur, widoczności i wiatru na 1150 m oraz pobliskie kamery Rabaçal i Seixal.',
+    },
+    uk: {
+      title: 'Ліс Фанал: прогноз туману, погода та найближчі камери',
+      description: 'Чи є сьогодні туман у лісі Фанал? Перевірте погодинний прогноз низьких хмар, видимості й вітру на 1 150 м та живі вебкамери Рабасал і Сейшал.',
+    },
+  },
+  'cabo-girao-skywalk': {
+    en: {
+      title: 'Cabo Girão Skywalk: Live Clouds, Visibility & Tickets',
+      description: 'Check live cloud cover and ocean visibility at Cabo Girão Skywalk (580 m) before you go, plus nearby Câmara de Lobos webcam, parking and ticket info.',
+    },
+    pt: {
+      title: 'Cabo Girão Skywalk: Nuvens Agora, Visibilidade e Bilhetes',
+      description: 'Confirme nuvens e visibilidade no Miradouro do Cabo Girão (580 m) antes de ir, com webcam próxima de Câmara de Lobos, estacionamento e bilhetes.',
+    },
+    de: {
+      title: 'Cabo Girão Skywalk: Live-Sicht, Wolken & Tickets',
+      description: 'Prüfen Sie aktuelle Wolken und Sicht am Cabo Girão Skywalk (580 m) vor Ihrem Besuch, inklusive Webcam Câmara de Lobos, Parken und Ticket-Infos.',
+    },
+    fr: {
+      title: 'Cabo Girão Skywalk : Nuages, Visibilité & Billets',
+      description: 'Vérifiez la couverture nuageuse et la visibilité au Cabo Girão (580 m) avant votre visite, avec la webcam proche de Câmara de Lobos et les billets.',
+    },
+    es: {
+      title: 'Cabo Girão Skywalk: Nubes, Visibilidad y Entradas',
+      description: 'Comprueba las nubes y visibilidad en Cabo Girão (580 m) antes de ir, con cámara cercana en Câmara de Lobos, aparcamiento e información de entradas.',
+    },
+    pl: {
+      title: 'Cabo Girão Skywalk: Widoczność, Chmury i Bilety',
+      description: 'Sprawdź aktualne chmury i widoczność na tarasie Cabo Girão (580 m) przed wizytą, a także kamerę w Câmara de Lobos, parking i informacje o biletach.',
+    },
+    uk: {
+      title: 'Кабу-Жіран Skywalk: хмари, видимість і квитки',
+      description: 'Перевірте хмарність і видимість океану на скляній платформі Кабу-Жіран (580 м) перед поїздкою, а також камеру Камара-де-Лобуш і квитки.',
+    },
+  },
+  'ponta-de-sao-lourenco': {
+    en: {
+      title: 'Ponta de São Lourenço (PR8): Live Wind, Weather & Cam',
+      description: 'Check live wind gusts, cloud cover, and sunrise visibility on Ponta de São Lourenço (PR8) before hiking Madeira’s eastern peninsula, plus nearby cams.',
+    },
+    pt: {
+      title: 'Ponta de São Lourenço (PR8): Vento, Tempo e Webcam',
+      description: 'Consulte rajadas de vento, nuvens e visibilidade na Ponta de São Lourenço (PR8) antes de caminhar na península leste da Madeira e veja webcams próximas.',
+    },
+    de: {
+      title: 'Ponta de São Lourenço (PR8): Wind, Wetter & Webcam',
+      description: 'Prüfen Sie aktuelle Windböen, Wolken und Sicht für die Wanderung PR8 Ponta de São Lourenço auf Madeiras Osthalbinsel sowie nahegelegene Webcams.',
+    },
+    fr: {
+      title: 'Ponta de São Lourenço (PR8) : Vent, Météo & Webcam',
+      description: 'Vérifiez les rafales de vent, les nuages et la visibilité sur la randonnée PR8 Ponta de São Lourenço avant de partir, avec les webcams proches.',
+    },
+    es: {
+      title: 'Ponta de São Lourenço (PR8): Viento, Clima y Webcam',
+      description: 'Consulta rachas de viento, nubes y visibilidad en la ruta PR8 Ponta de São Lourenço antes de caminar por la península este de Madeira y webcams.',
+    },
+    pl: {
+      title: 'Ponta de São Lourenço (PR8): Wiatr, Pogoda i Kamera',
+      description: 'Sprawdź aktualne porywy wiatru, zachmurzenie i widoczność na szlaku PR8 Ponta de São Lourenço przed wyjściem na wschodni półwysep Madery.',
+    },
+    uk: {
+      title: 'Понта-де-Сан-Лоренсу (PR8): вітер, погода і камера',
+      description: 'Перевірте пориви вітру, хмарність і видимість на маршруті PR8 Понта-де-Сан-Лоренсу перед виходом на східний мис Мадейри та найближчі камери.',
+    },
+  },
+  'pr6-25-fontes': {
+    en: {
+      title: 'PR6 Levada das 25 Fontes: Live Weather, Rain & Cam',
+      description: 'Check live Rabaçal webcam, hourly rain, fog and visibility before hiking PR6 Levada das 25 Fontes, plus SIMplifica trail slots and parking tips.',
+    },
+    pt: {
+      title: 'PR6 Levada das 25 Fontes: Tempo, Chuva e Webcam',
+      description: 'Consulte a webcam do Rabaçal, chuva horária e nevoeiro antes de fazer a PR6 Levada das 25 Fontes, com vagas SIMplifica e dicas de estacionamento.',
+    },
+    de: {
+      title: 'PR6 Levada das 25 Fontes: Wetter, Regen & Webcam',
+      description: 'Prüfen Sie die Rabaçal-Webcam, stündlichen Regen und Nebel vor der Wanderung PR6 Levada das 25 Fontes sowie SIMplifica-Slots und Parktipps.',
+    },
+    fr: {
+      title: 'PR6 Levada das 25 Fontes : Météo, Pluie & Webcam',
+      description: 'Consultez la webcam de Rabaçal, la pluie horaire et le brouillard avant la randonnée PR6 Levada das 25 Fontes, avec créneaux SIMplifica et accès.',
+    },
+    es: {
+      title: 'PR6 Levada das 25 Fontes: Clima, Lluvia y Webcam',
+      description: 'Comprueba la webcam de Rabaçal, lluvia por horas y niebla antes de hacer la PR6 Levada das 25 Fontes, además de plazas SIMplifica y aparcamiento.',
+    },
+    pl: {
+      title: 'PR6 Levada das 25 Fontes: Pogoda, Deszcz i Kamera',
+      description: 'Sprawdź kamerę Rabaçal, godzinowe opady i mgłę przed szlakiem PR6 Levada das 25 Fontes oraz wolne sloty SIMplifica i praktyczne wskazówki.',
+    },
+    uk: {
+      title: 'PR6 Левада 25 Фонтеш: погода, дощ і камера Рабасал',
+      description: 'Перевірте живу камеру Рабасал, погодинні опади й туман перед походом PR6 Левада 25 Фонтеш, а також слоти SIMplifica і поради з паркування.',
+    },
+  },
+  'pr9-levada-do-caldeirao-verde': {
+    en: {
+      title: 'PR9 Caldeirão Verde: Live Rain, Trail Weather & Cam',
+      description: 'Check hourly rainfall, mountain fog, and visibility before hiking PR9 Levada do Caldeirão Verde from Queimadas, plus nearby Santana & Pico cams.',
+    },
+    pt: {
+      title: 'PR9 Caldeirão Verde: Chuva, Tempo no Trilho e Webcam',
+      description: 'Consulte chuva horária, nevoeiro e visibilidade antes de fazer a PR9 Levada do Caldeirão Verde a partir das Queimadas, com webcams próximas.',
+    },
+    de: {
+      title: 'PR9 Caldeirão Verde: Regen, Wanderwetter & Webcam',
+      description: 'Prüfen Sie stündlichen Niederschlag, Nebel und Sicht vor der PR9 Levada do Caldeirão Verde ab Queimadas sowie nahe Webcams bei Santana.',
+    },
+    fr: {
+      title: 'PR9 Caldeirão Verde : Pluie, Météo Sentier & Webcam',
+      description: 'Vérifiez la pluie horaire, le brouillard et la visibilité avant la PR9 Levada do Caldeirão Verde depuis Queimadas et les webcams de Santana.',
+    },
+    es: {
+      title: 'PR9 Caldeirão Verde: Lluvia, Clima de Ruta y Webcam',
+      description: 'Consulta la lluvia por horas, niebla y visibilidad antes de recorrer la PR9 Levada do Caldeirão Verde desde Queimadas, más webcams cercanas.',
+    },
+    pl: {
+      title: 'PR9 Caldeirão Verde: Deszcz, Pogoda na Szlaku i Kamera',
+      description: 'Sprawdź godzinowe opady, mgłę i widoczność przed wędrówką PR9 Levada do Caldeirão Verde z Queimadas oraz pobliskie kamery w Santanie.',
+    },
+    uk: {
+      title: 'PR9 Кальдейран-Верде: дощ, погода на маршруті і камера',
+      description: 'Перевірте погодинні опади, туман і видимість перед походом PR9 Левада Кальдейран-Верде з Кеймадаш, а також найближчі камери Сантани.',
+    },
+  },
+  'achadas-da-cruz-cable-car': {
+    en: {
+      title: 'Achadas da Cruz Cable Car: Live Wind, Hours & Status',
+      description: 'Check live wind speed, clouds, and visibility at Achadas da Cruz cable car before driving to Madeira’s northwest coast, plus Porto Moniz webcams.',
+    },
+    pt: {
+      title: 'Teleférico das Achadas da Cruz: Vento, Horário e Tempo',
+      description: 'Confirme vento, nuvens e visibilidade no Teleférico das Achadas da Cruz antes de ir à costa noroeste da Madeira, com webcams de Porto Moniz.',
+    },
+    de: {
+      title: 'Seilbahn Achadas da Cruz: Wind, Zeiten & Wetter',
+      description: 'Prüfen Sie aktuellen Wind, Wolken und Sicht an der Seilbahn Achadas da Cruz vor der Fahrt an Madeiras Nordwestküste sowie Porto-Moniz-Webcams.',
+    },
+    fr: {
+      title: 'Téléphérique Achadas da Cruz : Vent, Horaires & Météo',
+      description: 'Vérifiez le vent, les nuages et la visibilité au téléphérique d’Achadas da Cruz avant de partir sur la côte nord-ouest, avec webcams Porto Moniz.',
+    },
+    es: {
+      title: 'Teleférico Achadas da Cruz: Viento, Horarios y Clima',
+      description: 'Comprueba el viento, nubes y visibilidad en el teleférico de Achadas da Cruz antes de ir al noroeste de Madeira, junto a webcams de Porto Moniz.',
+    },
+    pl: {
+      title: 'Kolejka Achadas da Cruz: Wiatr, Godziny i Pogoda',
+      description: 'Sprawdź aktualny wiatr, chmury i widoczność przy kolejce Achadas da Cruz przed wyjazdem na północny zachód Madery oraz kamery Porto Moniz.',
+    },
+    uk: {
+      title: 'Канатна дорога Ашадаш-да-Круш: вітер, графік і погода',
+      description: 'Перевірте вітер, хмарність і видимість біля канатної дороги Ашадаш-да-Круш перед поїздкою на північний захід Мадейри та камери Порту-Моніш.',
+    },
+  },
+  'ponta-do-rosto': {
+    en: {
+      title: 'Ponta do Rosto Sunrise: Live Clouds, Visibility & Cam',
+      description: 'Plan sunrise at Miradouro da Ponta do Rosto with hourly cloud cover, wind, and visibility forecasts for Madeira’s eastern cliffs plus nearby cams.',
+    },
+    pt: {
+      title: 'Nascer do Sol Ponta do Rosto: Nuvens, Vento e Webcam',
+      description: 'Planeie o nascer do sol no Miradouro da Ponta do Rosto com previsão horária de nuvens, vento e visibilidade na costa leste e webcams próximas.',
+    },
+    de: {
+      title: 'Ponta do Rosto Sonnenaufgang: Wolken, Sicht & Webcam',
+      description: 'Planen Sie den Sonnenaufgang am Miradouro da Ponta do Rosto mit stündlicher Wolken-, Wind- und Sichtprognose für Madeiras Ostküste plus Webcams.',
+    },
+    fr: {
+      title: 'Lever du Soleil Ponta do Rosto : Nuages, Vent & Webcam',
+      description: 'Préparez le lever du soleil au Miradouro da Ponta do Rosto avec les prévisions horaires de nuages, vent et visibilité sur la côte est de Madère.',
+    },
+    es: {
+      title: 'Amanecer Ponta do Rosto: Nubes, Visibilidad y Webcam',
+      description: 'Planifica el amanecer en el Miradouro da Ponta do Rosto con previsión horaria de nubes, viento y visibilidad en la costa este de Madeira.',
+    },
+    pl: {
+      title: 'Wschód Słońca Ponta do Rosto: Chmury, Wiatr i Kamera',
+      description: 'Zaplanuj wschód słońca na Miradouro da Ponta do Rosto z godzinową prognozą chmur, wiatru i widoczności na wschodnim wybrzeżu Madery.',
+    },
+    uk: {
+      title: 'Схід сонця на Понта-ду-Рошту: хмари, видимість і камера',
+      description: 'Плануйте світанок на Мірадоуру Понта-ду-Рошту з погодинним прогнозом хмарності, вітру та видимості на східному узбережжі Мадейри.',
+    },
+  },
+  'miradouro-do-guindaste': {
+    en: {
+      title: 'Miradouro do Guindaste: Sunrise Clouds, Weather & Cam',
+      description: 'Check live sunrise cloud cover, wind, and visibility at Miradouro do Guindaste skywalk in Faial, plus the nearby Praia do Faial webcam.',
+    },
+    pt: {
+      title: 'Miradouro do Guindaste: Nuvens, Nascer do Sol e Webcam',
+      description: 'Confirme nuvens ao nascer do sol, vento e visibilidade no Miradouro do Guindaste no Faial, com acesso à webcam próxima da Praia do Faial.',
+    },
+    de: {
+      title: 'Miradouro do Guindaste: Sonnenaufgang, Wetter & Webcam',
+      description: 'Prüfen Sie Wolken zum Sonnenaufgang, Wind und Sicht am Miradouro do Guindaste in Faial inklusive der nahen Webcam Praia do Faial.',
+    },
+    fr: {
+      title: 'Miradouro do Guindaste : Lever du Soleil, Météo & Cam',
+      description: 'Vérifiez les nuages au lever du soleil, le vent et la visibilité au Miradouro do Guindaste à Faial avec la webcam voisine de Praia do Faial.',
+    },
+    es: {
+      title: 'Miradouro do Guindaste: Amanecer, Clima y Webcam',
+      description: 'Comprueba las nubes al amanecer, viento y visibilidad en el Miradouro do Guindaste en Faial, junto con la webcam cercana de Praia do Faial.',
+    },
+    pl: {
+      title: 'Miradouro do Guindaste: Wschód Słońca, Pogoda i Kamera',
+      description: 'Sprawdź chmury o wschodzie słońca, wiatr i widoczność na tarasie Miradouro do Guindaste w Faial oraz pobliską kamerę Praia do Faial.',
+    },
+    uk: {
+      title: 'Мірадоуру-ду-Гіндаште: світанок, хмари, погода і камера',
+      description: 'Перевірте хмарність на світанку, вітер і видимість на скляній терасі Мірадоуру-ду-Гіндаште у Фаялі та найближчу камеру Прая-ду-Фаял.',
+    },
+  },
 };
 
 export function getExploreSeoOverride(slug: string, locale: Locale): SeoMetaOverride | null {
@@ -473,6 +713,14 @@ const DIRECT_LOCATION_CAMERA: Record<string, string> = {
   'miradouro-sao-cristovao': 'boaventura',
   'pr6-25-fontes': 'rabacal',
   'pr6-levada-do-risco': 'rabacal',
+  'fanal-forest': 'rabacal',
+  'cabo-girao-skywalk': 'camara-de-lobos',
+  'ponta-de-sao-lourenco': 'canical',
+  'ponta-do-rosto': 'canical',
+  'miradouro-do-guindaste': 'praia-do-faial',
+  'pr9-levada-do-caldeirao-verde': 'achada-do-teixeira',
+  'achadas-da-cruz-cable-car': 'porto-moniz',
+  'anjos-waterfall': 'ponta-do-sol',
 };
 
 const DIRECT_BANNER_COPY: Record<Locale, { eyebrow: string; title: string; description: string; cta: string; airportTitle: string; airportDesc: string; airportCta: string }> = {
