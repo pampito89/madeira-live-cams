@@ -1,5 +1,8 @@
 import type { Camera } from '../components/cameraData';
 import type { Locale } from './i18n/config';
+import { TELEMETRY_LOCATION_H1 } from './locationTelemetryH1';
+import { TELEMETRY_FAQS_PART_A } from './locationTelemetryFaqsA';
+import { TELEMETRY_FAQS_PART_B } from './locationTelemetryFaqsB';
 
 export type SeoMetaOverride = {
   title: string;
@@ -108,9 +111,9 @@ const CAMERA_SEO_OVERRIDES: Record<string, Record<Locale, CameraSeoOverride>> = 
       localContext: 'Positioned beside Funchal’s Pontinha pier, this live HD stream looks over the cruise harbour, marina, and amphitheatre of Funchal bay. It is the quickest way to see whether the south coast is sunny, check docked cruise ships, or gauge sea conditions.',
     },
     pt: {
-      title: 'Webcam Pontinha Funchal em Direto (HD) — Porto e Tempo',
-      description: 'Veja a webcam da Pontinha no Funchal em direto 24h (HD). Confira navios de cruzeiro no Porto do Funchal, estado do mar e tempo na baía agora.',
-      localContext: 'Localizada junto ao cais da Pontinha, esta transmissão HD mostra o Porto do Funchal, os navios de cruzeiro atracados, a marina e o anfiteatro da cidade. Ideal para confirmar em segundos se há sol no Funchal e como está o mar na costa sul.',
+      title: 'Webcam Pontinha Funchal: Navios de Cruzeiro e Mar Hoje',
+      description: 'Veja a webcam da Pontinha no Porto do Funchal: confirme navios de cruzeiro hoje, estado do mar na baía, nuvens e tempo na costa sul da Madeira agora.',
+      localContext: 'Localizada junto ao cais da Pontinha, esta câmara mostra o Porto do Funchal, os navios de cruzeiro atracados hoje, o estado do mar na baía e a nebulosidade na costa sul. Ideal para confirmar rapidamente se há sol no Funchal e acompanhar o movimento portuário (horários oficiais de cruzeiros na APRAM — Portos da Madeira).',
     },
     de: {
       title: 'Funchal Pontinha Live-Webcam (HD) — Hafen & Wetter',
@@ -660,6 +663,66 @@ const EXPLORE_SEO_OVERRIDES: Record<string, Record<Locale, SeoMetaOverride>> = {
       description: 'Плануйте світанок на Мірадоуру Понта-ду-Рошту з погодинним прогнозом хмарності, вітру та видимості на східному узбережжі Мадейри.',
     },
   },
+  'porto-moniz-natural-pools': {
+    en: {
+      title: 'Porto Moniz Natural Pools: Live Webcam, Waves & Weather',
+      description: 'Check live Porto Moniz volcanic pools webcam, Atlantic waves, hourly cloud cover and wind before swimming on Madeira’s northwest coast, plus parking tips.',
+    },
+    pt: {
+      title: 'Piscinas Naturais de Porto Moniz: Webcam, Mar e Tempo',
+      description: 'Veja a webcam em direto das Piscinas Naturais de Porto Moniz, ondulação do mar, nuvens e vento antes de nadar na costa noroeste da Madeira, com mapa.',
+    },
+    de: {
+      title: 'Naturpools Porto Moniz: Live-Webcam, Wellen & Wetter',
+      description: 'Prüfen Sie die Live-Webcam der Vulkan-Naturpools in Porto Moniz, Atlantikwellen, Wolken und Wind vor dem Baden an Madeiras Nordwestküste plus Tipps.',
+    },
+    fr: {
+      title: 'Piscines Naturelles Porto Moniz : Webcam, Mer & Météo',
+      description: 'Consultez la webcam en direct des piscines naturelles volcaniques de Porto Moniz, la houle, les nuages et le vent avant de vous baigner à Madère.',
+    },
+    es: {
+      title: 'Piscinas Naturales Porto Moniz: Webcam, Mar y Clima',
+      description: 'Consulta la webcam en directo de las piscinas naturales de Porto Moniz, oleaje atlántico, nubes y viento antes de bañarte en el noroeste de Madeira.',
+    },
+    pl: {
+      title: 'Baseny Naturalne Porto Moniz: Kamera, Fale i Pogoda',
+      description: 'Sprawdź kamerę na żywo z wulkanicznych basenów naturalnych Porto Moniz, wysokość fal, chmury i wiatr przed kąpielą na północnym zachodzie Madery.',
+    },
+    uk: {
+      title: 'Природні басейни Порту-Моніш: вебкамера, хвилі й погода',
+      description: 'Перевірте живу вебкамеру лавових басейнів Порту-Моніш, хвилі Атлантики, хмарність і вітер перед купанням на північному заході Мадейри та карту.',
+    },
+  },
+  'praia-do-porto-do-seixal': {
+    en: {
+      title: 'Seixal Black Sand Beach: Live Webcam, Clouds & Weather',
+      description: 'Check live Seixal Beach webcam, ocean waves, hourly fog and visibility at Praia do Porto do Seixal on Madeira’s north coast before driving, plus parking.',
+    },
+    pt: {
+      title: 'Praia do Porto do Seixal: Webcam em Direto, Mar e Tempo',
+      description: 'Consulte a webcam em direto da Praia do Porto do Seixal, estado do mar, nuvens e vento nesta praia de areia preta na costa norte da Madeira antes de ir.',
+    },
+    de: {
+      title: 'Seixal Strand (Praia do Porto do Seixal): Webcam & Wetter',
+      description: 'Sehen Sie die Live-Webcam am schwarzen Sandstrand Praia do Porto do Seixal, Wellen, Wolken und Wind an Madeiras Nordküste vor der Fahrt plus Parken.',
+    },
+    fr: {
+      title: 'Plage de Sable Noir de Seixal : Webcam, Mer & Météo',
+      description: 'Vérifiez la webcam en direct de la plage de sable noir de Seixal (Praia do Porto do Seixal), les vagues, nuages et vent sur la côte nord de Madère.',
+    },
+    es: {
+      title: 'Playa de Seixal (Praia do Porto do Seixal): Webcam y Clima',
+      description: 'Mira la webcam en directo de la playa de arena negra de Seixal (Praia do Porto do Seixal), oleaje, nubes y viento en la costa norte de Madeira hoy.',
+    },
+    pl: {
+      title: 'Czarna Plaża Seixal: Kamera na Żywo, Fale i Pogoda',
+      description: 'Sprawdź kamerę na żywo z czarnej plaży Praia do Porto do Seixal, fale oceanu, chmury i wiatr na północnym wybrzeżu Madery przed wyjazdem na miejsce.',
+    },
+    uk: {
+      title: 'Чорний пляж Сейшал (Seixal): вебкамера, хвилі й погода',
+      description: 'Дивіться живу вебкамеру чорного пляжу Прая-ду-Порту-ду-Сейшал, хвилі, хмарність і видимість на північному узбережжі Мадейри перед поїздкою.',
+    },
+  },
   'miradouro-do-guindaste': {
     en: {
       title: 'Miradouro do Guindaste: Sunrise Clouds, Weather & Cam',
@@ -694,6 +757,10 @@ const EXPLORE_SEO_OVERRIDES: Record<string, Record<Locale, SeoMetaOverride>> = {
 
 export function getExploreSeoOverride(slug: string, locale: Locale): SeoMetaOverride | null {
   return EXPLORE_SEO_OVERRIDES[slug]?.[locale] ?? null;
+}
+
+export function getExploreH1Override(slug: string, locale: Locale): string | null {
+  return TELEMETRY_LOCATION_H1[slug]?.[locale] ?? null;
 }
 
 const DIRECT_LOCATION_CAMERA: Record<string, string> = {
@@ -881,6 +948,8 @@ export function getLocationCameraBanner(slug: string, locale: Locale): LocationC
 }
 
 const LOCATION_FAQS: Record<string, Record<Locale, FaqItem[]>> = {
+  ...TELEMETRY_FAQS_PART_A,
+  ...TELEMETRY_FAQS_PART_B,
   'bica-da-cana': {
     en: [
       {
@@ -950,50 +1019,6 @@ const LOCATION_FAQS: Record<string, Record<Locale, FaqItem[]>> = {
       {
         question: 'Коли найкраще їхати на Bica da Cana, щоб побачити море хмар?',
         answer: 'На світанку та рано-вранці шанси побачити інверсію хмар нижче висоти 1 560 м із відкритим краєвидом на Піку-Руйву та Піку-ду-Аріейру найвищі.',
-      },
-    ],
-  },
-  'anjos-waterfall': {
-    en: [
-      {
-        question: 'Is Cascata dos Anjos (Anjos Waterfall) open right now?',
-        answer: 'The old ER101 coastal road section and waterfall area at Cascata dos Anjos are officially closed for safety reasons due to rockfall risk. Always respect local barriers and official municipal notices.',
-      },
-    ],
-    pt: [
-      {
-        question: 'A Cascata dos Anjos na Madeira está aberta ou fechada?',
-        answer: 'O troço da antiga estrada ER101 e a zona da Cascata dos Anjos encontram-se oficialmente encerrados por motivos de segurança devido ao risco de queda de pedras. Respeite sempre as barreiras e os avisos oficiais.',
-      },
-    ],
-    de: [
-      {
-        question: 'Ist die Cascata dos Anjos auf Madeira geöffnet oder gesperrt?',
-        answer: 'Der Abschnitt der alten Küstenstraße ER101 samt Wasserfallbereich an der Cascata dos Anjos ist aus Sicherheitsgründen wegen Steinschlaggefahr offiziell gesperrt. Bitte beachten Sie die Absperrungen vor Ort.',
-      },
-    ],
-    fr: [
-      {
-        question: 'La Cascata dos Anjos à Madère est-elle ouverte ou fermée ?',
-        answer: 'L’ancienne route côtière ER101 et la zone de la Cascata dos Anjos sont officiellement fermées pour des raisons de sécurité liées aux chutes de pierres. Respectez toujours la signalisation sur place.',
-      },
-    ],
-    es: [
-      {
-        question: '¿Está abierta o cerrada la Cascata dos Anjos en Madeira?',
-        answer: 'El tramo de la antigua carretera ER101 y la zona de la Cascata dos Anjos están oficialmente cerrados por motivos de seguridad debido al riesgo de desprendimientos. Respeta siempre las barreras y avisos oficiales.',
-      },
-    ],
-    pl: [
-      {
-        question: 'Czy wodospad Cascata dos Anjos na Maderze jest otwarty czy zamknięty?',
-        answer: 'Odcinek starej drogi nadbrzeżnej ER101 oraz teren przy Cascata dos Anjos są oficjalnie zamknięte ze względów bezpieczeństwa i ryzyka osuwisk skalnych. Należy przestrzegać lokalnych blokad i komunikatów.',
-      },
-    ],
-    uk: [
-      {
-        question: 'Чи відкритий зараз водоспад Cascata dos Anjos на Мадейрі?',
-        answer: 'Ділянка старої прибережної дороги ER101 та зона біля водоспаду Cascata dos Anjos офіційно закриті з міркувань безпеки через ризик каменепадів. Завжди дотримуйтесь огороджень і офіційних попереджень.',
       },
     ],
   },

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import type { Locale } from '../lib/i18n/config';
 import { fetchViewpointVisibility, isUsableVisibilityForecast } from '../lib/viewpointVisibilityClient';
+import { buildViewpointSsrSummary } from '../lib/ssrTelemetrySummary';
 import { viewpointVisibilityCopy, type ViewpointVisibilityCopy } from '../lib/i18n/viewpointVisibility';
 import {
   formatMadeiraDate,
@@ -19,6 +20,7 @@ type Props = {
   config: ViewpointVisibilityConfig;
   locale: Locale;
   initialForecast?: ViewpointVisibilityForecast | null;
+  generatedAt?: string;
 };
 
 function verdictBadgeClass(verdict: VisibilityVerdict): string {
@@ -119,7 +121,7 @@ function HourlyTable({
   );
 }
 
-export default function ViewpointVisibilityBlock({ config, locale, initialForecast = null }: Props) {
+export default function ViewpointVisibilityBlock({ config, locale, initialForecast = null, generatedAt }: Props) {
   const copy = viewpointVisibilityCopy[locale];
   const [forecast, setForecast] = useState(initialForecast);
 
@@ -167,6 +169,13 @@ export default function ViewpointVisibilityBlock({ config, locale, initialForeca
     ? `${forecast.nextSunrise.isTomorrow ? copy.tomorrowLabel : copy.todayLabel} · ${formatMadeiraDate(forecast.nextSunrise.sunriseTime, copy.intlLocale)} · ${formatMadeiraHour(forecast.nextSunrise.sunriseTime, copy.intlLocale)}`
     : null;
 
+  const ssrSummary = buildViewpointSsrSummary(
+    config,
+    forecast,
+    locale,
+    forecast?.fetchedAt ?? generatedAt ?? '2026-12-27T00:00:00.000Z',
+  );
+
   return (
     <section
       aria-labelledby="viewpoint-visibility-heading"
@@ -180,6 +189,9 @@ export default function ViewpointVisibilityBlock({ config, locale, initialForeca
           </h2>
           <span className="text-xs text-inkSubtle">{copy.madeiraTimeNote}</span>
         </div>
+        <p className="rounded-lg border border-hairline bg-surface2/80 px-3 py-2 text-xs leading-6 text-ink sm:text-sm" data-testid="viewpoint-ssr-summary">
+          {ssrSummary}
+        </p>
         <p className="max-w-3xl text-sm leading-6 text-inkMuted">{copy.ssrLead(config.shortName)}</p>
       </div>
 

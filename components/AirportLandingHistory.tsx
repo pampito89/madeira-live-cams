@@ -56,10 +56,10 @@ function formatDateTime(iso: string | null, locale: string): string {
   }
 }
 
-export default function AirportLandingHistory({ locale }: { locale: Locale }) {
+export default function AirportLandingHistory({ locale, initialData = null }: { locale: Locale; initialData?: LandingHistoryStore | null }) {
   const t = airportLandingHistoryCopy(locale);
-  const [data, setData] = useState<LandingHistoryStore | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<LandingHistoryStore | null>(initialData);
+  const [loading, setLoading] = useState(!initialData);
   const [expandedDate, setExpandedDate] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
 
@@ -69,7 +69,9 @@ export default function AirportLandingHistory({ locale }: { locale: Locale }) {
     fetch('/api/airport-landing-history', { signal: controller.signal })
       .then(r => (r.ok ? r.json() : null))
       .then((json: LandingHistoryStore | null) => {
-        if (active && json && Array.isArray(json.days)) setData(json);
+        if (active && json && Array.isArray(json.days) && (json.days.length > 0 || !initialData)) {
+          setData(json);
+        }
       })
       .catch(() => {})
       .finally(() => {
@@ -79,7 +81,7 @@ export default function AirportLandingHistory({ locale }: { locale: Locale }) {
       active = false;
       controller.abort();
     };
-  }, []);
+  }, [initialData]);
 
   const days: LandingDayRecord[] = data?.days ?? [];
   const latest = days[0] ?? null;
