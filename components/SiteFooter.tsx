@@ -88,6 +88,7 @@ export default function SiteFooter() {
               <li><Link href="/explore/ponta-de-sao-lourenco" locale={translationLanguage} className={linkClass}>Ponta de São Lourenço</Link></li>
               <li><Link href="/explore/pr6-25-fontes" locale={translationLanguage} className={linkClass}>PR6 · 25 Fontes</Link></li>
               <li><Link href="/content-guide" locale={translationLanguage} className={linkClass}>{contentGuideCopy[siteLocale].navLabel}</Link></li>
+              <li><Link href="/explore/madeira-in-2006" locale={translationLanguage} className={linkClass}>{ui.madeiraIn2006}</Link></li>
               <li><Link href="/car-rental" locale={translationLanguage} className={linkClass}>{ui.carRental}</Link></li>
               <li><Link href="/parties" locale={translationLanguage} className={linkClass}>{ui.parties}</Link></li>
             </ul>
