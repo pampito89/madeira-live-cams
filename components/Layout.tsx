@@ -8,6 +8,7 @@ import LanguageSwitcher from './LanguageSwitcher';
 import HistoryNavigation from './HistoryNavigation';
 import GuidePromoBanner from './GuidePromoBanner';
 import SiteFooter from './SiteFooter';
+import { contentGuideCopy } from '../lib/i18n/contentGuidePage';
 
 type BeforeInstallPromptEvent = Event & {
     prompt: () => Promise<void>;
@@ -97,6 +98,15 @@ const Layout: React.FC<{
     };
     const liveCamLabels = { en: 'Live Webcams', pt: 'Webcams em direto', de: 'Live-Webcams', fr: 'Webcams en direct', es: 'Webcams en directo', pl: 'Kamery na żywo', uk: 'Живі вебкамери' };
     const airportNavLabels = { en: 'Airport FNC', pt: 'Aeroporto FNC', de: 'Flughafen FNC', fr: 'Aéroport FNC', es: 'Aeropuerto FNC', pl: 'Lotnisko FNC', uk: 'Аеропорт FNC' };
+    const carRentalLabel = {
+        en: 'Car Rental',
+        pt: 'Aluguer de Carros',
+        de: 'Mietwagen',
+        fr: 'Location de Voiture',
+        es: 'Alquiler de Coches',
+        pl: 'Wynajem Aut',
+        uk: 'Оренда авто',
+    }[siteLocale];
     const navItems = [
         { href: '/', label: text.home, icon: '⌂' },
         { href: '/live-cams', label: liveCamLabels[siteLocale], icon: '📹' },
@@ -105,7 +115,8 @@ const Layout: React.FC<{
         { href: '/trip-plan', label: text.tripPlan, icon: '🗺️' },
         { href: '/trail-availability', label: text.trails, icon: '📈' },
         { href: '/parties', label: eventLabels[siteLocale], icon: '♫' },
-        ...(siteLocale === 'uk' ? [{ href: '/car-rental', label: 'Оренда авто', icon: '🚘' }] : []),
+        { href: '/content-guide', label: contentGuideCopy[siteLocale].navLabel, icon: '🎬' },
+        { href: '/car-rental', label: carRentalLabel, icon: '🚘' },
         { href: '/about', label: messages.nav.about, icon: 'ⓘ' },
     ];
     const isAirportPage = router.pathname === '/cameras/[id]' && router.query.id === 'madeira-airport';
@@ -125,6 +136,8 @@ const Layout: React.FC<{
         { href: '/trip-plan', label: text.tripPlan },
         { href: '/trail-availability', label: text.trails },
         { href: '/parties', label: eventLabels[siteLocale] },
+        { href: '/content-guide', label: contentGuideCopy[siteLocale].navLabel },
+        { href: '/car-rental', label: carRentalLabel },
     ];
     const installButtonLabel = isIosDevice ? text.addIphone : text.installApp;
     const showInstallButton = !isPwaInstalled && (isIosDevice || isAndroidDevice || deferredInstallPrompt);
@@ -132,22 +145,24 @@ const Layout: React.FC<{
     return <div className="flex min-h-screen w-full min-w-0 flex-col bg-canvas text-ink">
     <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none">{skipLabels[siteLocale]}</a>
     <header className="sticky top-0 z-40 border-b border-hairline bg-canvas/90 backdrop-blur">
-      <div className="mx-auto max-w-6xl px-2 py-2 sm:px-6 sm:py-3 lg:px-8"><div className="flex items-center justify-between gap-2 sm:gap-4">
-        <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+      <div className="mx-auto max-w-6xl px-2 py-2 sm:px-6 sm:py-3 lg:px-8 xl:max-w-7xl"><div className="flex items-center justify-between gap-2 sm:gap-3">
+        <div className="flex min-w-0 items-center gap-2 sm:shrink-0 sm:gap-3">
           <button type="button" onClick={() => setIsMenuOpen(true)} aria-label={localize(text.openMenu)} aria-expanded={isMenuOpen} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface1 text-xl font-semibold text-ink transition hover:border-hairlineStrong hover:bg-surface2 focus:outline-none focus:ring-2 focus:ring-accent/60">☰</button>
-          <Link href="/" locale={translationLanguage} className="flex items-center gap-2 truncate text-sm font-semibold tracking-tight text-ink transition hover:text-inkMuted sm:text-base">
+          <Link href="/" locale={translationLanguage} className="flex min-w-0 items-center gap-2 truncate text-sm font-semibold tracking-tight text-ink transition hover:text-inkMuted sm:shrink-0 sm:text-base">
             <img src="/favicon.svg" alt="" className="h-6 w-6 shrink-0 rounded-md" />
-            <span className="truncate">Madeira Live Cams</span>
+            <span className="truncate sm:overflow-visible">Madeira Live Cams</span>
           </Link>
           <HistoryNavigation />
         </div>
-        <nav aria-label="Main navigation" className="hidden min-w-0 items-center gap-1 lg:flex">
+        <nav aria-label="Main navigation" className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden xl:flex">
           {desktopNavItems.map(item => {
             const active = isActivePage(item.href);
-            return <Link key={item.href} href={item.href} locale={translationLanguage} className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${active ? 'border border-hairlineStrong bg-surface2 text-ink' : 'text-inkMuted hover:bg-surface2 hover:text-ink'}`}>{localize(item.label)}</Link>;
+            return <Link key={item.href} href={item.href} locale={translationLanguage} className={`shrink-0 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium transition ${active ? 'border border-hairlineStrong bg-surface2 text-ink' : 'text-inkMuted hover:bg-surface2 hover:text-ink'}`}>{localize(item.label)}</Link>;
           })}
         </nav>
-        <LanguageSwitcher />
+        <div className="shrink-0">
+          <LanguageSwitcher />
+        </div>
       </div></div>
     </header>
     <div className={`fixed inset-0 z-50 transition ${isMenuOpen ? 'pointer-events-auto' : 'pointer-events-none'}`} aria-hidden={!isMenuOpen}>

@@ -18,6 +18,7 @@ export type FooterUi = {
   parties: string;
   about: string;
   privacy: string;
+  cookieSettings: string;
   sourcesLabel: string;
   disclaimer: string;
 };
@@ -41,6 +42,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     parties: 'Parties & Events',
     about: 'About',
     privacy: 'Privacy Policy',
+    cookieSettings: 'Cookie Settings',
     sourcesLabel: 'Data sources',
     disclaimer: 'Informational only — not an official aviation or IPMA weather bulletin.',
   },
@@ -62,6 +64,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     parties: 'Події та вечірки',
     about: 'Про проєкт',
     privacy: 'Політика конфіденційності',
+    cookieSettings: 'Налаштування cookies',
     sourcesLabel: 'Джерела даних',
     disclaimer: 'Інформаційний сервіс — не є офіційним авіаційним чи метеорологічним бюлетенем IPMA.',
   },
@@ -83,6 +86,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     parties: 'Festas e Eventos',
     about: 'Sobre',
     privacy: 'Política de Privacidade',
+    cookieSettings: 'Definições de cookies',
     sourcesLabel: 'Fontes de dados',
     disclaimer: 'Apenas informativo — não substitui boletins oficiais de aviação ou do IPMA.',
   },
@@ -104,6 +108,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     parties: 'Events & Partys',
     about: 'Über uns',
     privacy: 'Datenschutz',
+    cookieSettings: 'Cookie-Einstellungen',
     sourcesLabel: 'Datenquellen',
     disclaimer: 'Nur zu Informationszwecken — kein offizieller Luftfahrt- oder IPMA-Wetterbericht.',
   },
@@ -125,6 +130,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     parties: 'Soirées & Événements',
     about: 'À propos',
     privacy: 'Confidentialité',
+    cookieSettings: 'Paramètres cookies',
     sourcesLabel: 'Sources de données',
     disclaimer: 'À titre informatif uniquement — ne remplace pas un bulletin officiel aérien ou IPMA.',
   },
@@ -146,6 +152,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     parties: 'Fiestas y Eventos',
     about: 'Acerca de',
     privacy: 'Privacidad',
+    cookieSettings: 'Ajustes de cookies',
     sourcesLabel: 'Fuentes de datos',
     disclaimer: 'Solo informativo — no es un boletín oficial de aviación ni del IPMA.',
   },
@@ -167,6 +174,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     parties: 'Imprezy i Wydarzenia',
     about: 'O projekcie',
     privacy: 'Polityka Prywatności',
+    cookieSettings: 'Ustawienia cookies',
     sourcesLabel: 'Źródła danych',
     disclaimer: 'Wyłącznie informacyjnie — nie stanowi oficjalnego komunikatu lotniczego ani IPMA.',
   },

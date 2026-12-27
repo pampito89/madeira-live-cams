@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { useMessages } from '../lib/i18n/useMessages';
 import { useText } from '../lib/i18n/TranslationProvider';
 import { footerUi } from '../lib/i18n/footerUi';
+import { contentGuideCopy } from '../lib/i18n/contentGuidePage';
 import { trackEvent } from '../lib/analytics';
+import { openCookieSettings } from '../lib/cookieConsent';
 import { cameras, getLocalizedCamera } from './cameraData';
 
 const EXTRA_FOOTER_CAMERA_IDS = ['eira-do-serrado', 'achada-do-teixeira'] as const;
@@ -85,7 +87,8 @@ export default function SiteFooter() {
               <li><Link href="/explore/fanal-forest" locale={translationLanguage} className={linkClass}>Fanal Forest</Link></li>
               <li><Link href="/explore/ponta-de-sao-lourenco" locale={translationLanguage} className={linkClass}>Ponta de São Lourenço</Link></li>
               <li><Link href="/explore/pr6-25-fontes" locale={translationLanguage} className={linkClass}>PR6 · 25 Fontes</Link></li>
-              {siteLocale === 'uk' && <li><Link href="/car-rental" locale={translationLanguage} className={linkClass}>{ui.carRental}</Link></li>}
+              <li><Link href="/content-guide" locale={translationLanguage} className={linkClass}>{contentGuideCopy[siteLocale].navLabel}</Link></li>
+              <li><Link href="/car-rental" locale={translationLanguage} className={linkClass}>{ui.carRental}</Link></li>
               <li><Link href="/parties" locale={translationLanguage} className={linkClass}>{ui.parties}</Link></li>
             </ul>
           </div>
@@ -96,6 +99,15 @@ export default function SiteFooter() {
             <ul className="space-y-2">
               <li><Link href="/about" locale={translationLanguage} className={linkClass}>{ui.about}</Link></li>
               <li><Link href="/privacy" locale={translationLanguage} className={linkClass}>{ui.privacy}</Link></li>
+              <li>
+                <button
+                  type="button"
+                  onClick={openCookieSettings}
+                  className={`${linkClass} text-left`}
+                >
+                  {ui.cookieSettings}
+                </button>
+              </li>
             </ul>
             <div className="pt-2 text-[11px] leading-relaxed text-inkTertiary">
               <div>{ui.sourcesLabel}:</div>

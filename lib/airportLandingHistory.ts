@@ -313,7 +313,7 @@ export async function readLandingHistory(): Promise<LandingHistoryStore | null> 
       return null;
     }
   }
-  if (process.env.VERCEL || process.env.NETLIFY) return null;
+  if (process.env.VERCEL) return null;
   try {
     const raw = await fs.readFile(localFile(), 'utf8');
     const parsed = JSON.parse(raw) as LandingHistoryStore;
@@ -336,7 +336,7 @@ export async function writeLandingHistory(store: LandingHistoryStore): Promise<b
     await redis.set(REDIS_KEY, trimmed);
     return true;
   }
-  if (process.env.VERCEL || process.env.NETLIFY) return false;
+  if (process.env.VERCEL) return false;
   const file = localFile();
   await fs.mkdir(path.dirname(file), { recursive: true });
   const tmp = `${file}.tmp`;

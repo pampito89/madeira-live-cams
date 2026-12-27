@@ -3,7 +3,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { createHash, randomUUID } from 'node:crypto';
 import { Redis } from '@upstash/redis';
-const isServerless = Boolean(process.env.VERCEL || process.env.NETLIFY);
+const isServerless = Boolean(process.env.VERCEL);
 const redis = process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN ? Redis.fromEnv() : null;
 const directory = isServerless ? path.join(os.tmpdir(), 'madeira-events-v2') : path.join(process.cwd(), 'backups', 'events-cache-v2');
 const keyFor = (key: string) => `events:v2:${createHash('sha256').update(key).digest('hex')}`;

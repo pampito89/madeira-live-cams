@@ -174,12 +174,9 @@ export default async function handler(
   res: NextApiResponse
 ) {
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
-  // Preserve camera identity and refresh buckets in Netlify's cache key,
-  // including legacy query-based clients. Use the same policy on all responses.
-  res.setHeader('Netlify-Vary', 'query=id|t|v');
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('CDN-Cache-Control', 'no-store');
-  res.setHeader('Netlify-CDN-Cache-Control', 'no-store');
+  res.setHeader('Vercel-CDN-Cache-Control', 'no-store');
 
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.setHeader('Allow', 'GET, HEAD');
@@ -245,7 +242,7 @@ export default async function handler(
       'public, max-age=300, s-maxage=300, stale-while-revalidate=600'
     );
     res.setHeader('CDN-Cache-Control', CDN_CACHE_CONTROL);
-    res.setHeader('Netlify-CDN-Cache-Control', CDN_CACHE_CONTROL);
+    res.setHeader('Vercel-CDN-Cache-Control', CDN_CACHE_CONTROL);
 
     if (req.method === 'HEAD') {
       res.status(200).end();

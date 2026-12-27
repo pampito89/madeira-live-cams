@@ -6,6 +6,8 @@ declare global {
   }
 }
 
+import { getCookieConsent } from './cookieConsent';
+
 export const PLAUSIBLE_DOMAIN = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN || '';
 export const PLAUSIBLE_SCRIPT_URL = process.env.NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https://plausible.io/js/script.js';
 export const UMAMI_WEBSITE_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID || '';
@@ -13,6 +15,7 @@ export const UMAMI_SCRIPT_URL = process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL || 'htt
 
 export function trackEvent(name: string, props?: Record<string, string | number | boolean>) {
   if (typeof window === 'undefined') return;
+  if (getCookieConsent() !== 'all') return;
   try {
     if (typeof window.plausible === 'function') {
       window.plausible(name, props ? { props } : undefined);
