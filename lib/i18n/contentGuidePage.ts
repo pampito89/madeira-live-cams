@@ -203,15 +203,15 @@ const GEAR_IMAGES = {
 export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
   uk: {
     navLabel: 'Гід і дрон',
-    seoTitle: 'Приватний контент-гід і 4K дрон-зйомка на Мадейрі — Алекс',
+    seoTitle: 'Гід на Мадейрі — індивідуальні екскурсії з Алексом',
     seoDescription:
-      'Індивідуальні маршрути інстаграмними локаціями Мадейри з Алексом: 8 годин від €350, зі зйомкою на 4K-дрон — €450 (сирі кадри наступного дня). Зустріч у готелі, аеропорту чи порту · до 8 гостей.',
+      'Індивідуальні екскурсії Мадейрою з Алексом: 8 годин від €350 за групу до 4 гостей. Зустріч у готелі, аеропорту чи порту. Дрон-зйомка 4K за бажанням.',
     breadcrumbHome: 'Головна',
     breadcrumbPage: 'Гід і дрон',
     hero: {
-      eyebrow: 'Мадейра · Приватний контент-гід і дрон 4K',
-      titleLead: 'Індивідуальні поїздки та дрон-зйомка — ',
-      titleAccent: 'у правильний час на Мадейрі',
+      eyebrow: 'Мадейра · Приватний гід',
+      titleLead: 'Гід на Мадейрі — ',
+      titleAccent: 'індивідуальні екскурсії з Алексом',
       subtitle:
         'Приватні маршрути найкрасивішими точками острова без натовпів і поспіху. Забираю з готелю, аеропорту чи круїзного порту (до 8 гостей), підбираю ідеальне світло й за бажанням знімаю вас на 4K-дрон.',
       primaryCta: 'Перевірити вільні дати →',
@@ -591,15 +591,15 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
 
   en: {
     navLabel: 'Guide & Drone',
-    seoTitle: 'Private Content Guide & 4K Drone Filming in Madeira — Alex',
+    seoTitle: 'Madeira Private Tour Guide — Tailor-Made Tours with Alex',
     seoDescription:
-      'Private Madeira routes to the island’s most photogenic spots with Alex: 8h day from €350, with 4K drone filming €450 (raw files next day). Hotel, airport, or cruise port pickup · up to 8 guests.',
+      'Private tours in Madeira with Alex: 8 hours from €350 per group of up to 4. Hotel, airport or cruise port pickup. Optional 4K drone filming.',
     breadcrumbHome: 'Home',
     breadcrumbPage: 'Guide & Drone',
     hero: {
-      eyebrow: 'Madeira · Private Content Guide & 4K Drone',
-      titleLead: 'Private island tours & drone filming — ',
-      titleAccent: 'at the right moment in Madeira',
+      eyebrow: 'Madeira · Private Tour Guide',
+      titleLead: 'Madeira private tour guide — ',
+      titleAccent: 'tailor-made tours with Alex',
       subtitle:
         'Custom routes across Madeira’s most photogenic spots without crowds or rushing. Pickup from your hotel, airport, or cruise port (up to 8 guests), timed for great light with optional 4K drone filming.',
       primaryCta: 'Check available dates →',
@@ -979,15 +979,15 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
 
   pt: {
     navLabel: 'Guia & Drone',
-    seoTitle: 'Guia Privado e Filmagem Drone 4K na Madeira — Alex',
+    seoTitle: 'Guia na Madeira — Excursões Privadas com Alex',
     seoDescription:
-      'Rotas privadas pelos locais mais fotogénicos da Madeira com o Alex: 8h desde €350, com drone 4K €450 (ficheiros em bruto no dia seguinte). Recolha em hotel, aeroporto ou porto · até 8 pessoas.',
+      'Passeios privados na Madeira com o Alex: 8 horas desde €350 por grupo até 4 pessoas. Recolha no hotel, aeroporto ou porto. Filmagem com drone 4K opcional.',
     breadcrumbHome: 'Início',
     breadcrumbPage: 'Guia & Drone',
     hero: {
-      eyebrow: 'Madeira · Guia Privado & Drone 4K',
-      titleLead: 'Passeios privados e filmagem com drone — ',
-      titleAccent: 'na hora certa na Madeira',
+      eyebrow: 'Madeira · Guia privado',
+      titleLead: 'Guia na Madeira — ',
+      titleAccent: 'excursões privadas com Alex',
       subtitle:
         'Rotas privadas pelos miradouros mais bonitos da ilha sem multidões nem pressas. Recolha no hotel, aeroporto ou porto de cruzeiros (até 8 pessoas) e filmagem opcional em drone 4K.',
       primaryCta: 'Ver datas disponíveis →',
@@ -1134,15 +1134,15 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
 
   de: {
     navLabel: 'Guide & Drohne',
-    seoTitle: 'Privater Content-Guide & 4K-Drohnenfilm auf Madeira — Alex',
+    seoTitle: 'Tourguide auf Madeira — Private Touren mit Alex',
     seoDescription:
-      'Private Madeira-Touren zu den schönsten Fotospots mit Alex: 8 Std. ab €350, mit 4K-Drohne €450 (Rohdaten am nächsten Tag). Abholung am Hotel, Flughafen oder Kreuzfahrthafen · bis 8 Gäste.',
+      'Private Touren auf Madeira mit Alex: 8 Stunden ab €350 pro Gruppe bis 4 Personen. Abholung am Hotel, Flughafen oder Hafen. 4K-Drohnenaufnahmen optional.',
     breadcrumbHome: 'Start',
     breadcrumbPage: 'Guide & Drohne',
     hero: {
-      eyebrow: 'Madeira · Privater Content-Guide & 4K-Drohne',
-      titleLead: 'Private Inseltouren & Drohnenfilm — ',
-      titleAccent: 'zur richtigen Zeit auf Madeira',
+      eyebrow: 'Madeira · Privater Tourguide',
+      titleLead: 'Tourguide auf Madeira — ',
+      titleAccent: 'private Touren mit Alex',
       subtitle:
         'Individuelle Routen zu Madeiras schönsten Spots ohne Busgruppen und Hektik. Abholung am Hotel, Flughafen oder Kreuzfahrthafen (bis 8 Gäste) — auf Wunsch mit 4K-Drohnenaufnahmen.',
       primaryCta: 'Freie Termine prüfen →',
@@ -1289,15 +1289,15 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
 
   fr: {
     navLabel: 'Guide & Drone',
-    seoTitle: 'Guide Privé et Film Drone 4K à Madère — Alex',
+    seoTitle: 'Guide à Madère — Excursions Privées avec Alex',
     seoDescription:
-      'Journées privées sur les plus beaux spots de Madère avec Alex : 8 h dès €350, avec drone 4K €450 (rushs le lendemain). Prise en charge hôtel, aéroport ou port · jusqu’à 8 personnes.',
+      'Excursions privées à Madère avec Alex : 8 h dès 350 € par groupe de 4 personnes max. Départ hôtel, aéroport ou port. Vidéo drone 4K en option.',
     breadcrumbHome: 'Accueil',
     breadcrumbPage: 'Guide & Drone',
     hero: {
-      eyebrow: 'Madère · Guide Privé & Drone 4K',
-      titleLead: 'Excursions privées et film drone — ',
-      titleAccent: 'au bon moment à Madère',
+      eyebrow: 'Madère · Guide privé',
+      titleLead: 'Guide à Madère — ',
+      titleAccent: 'excursions privées avec Alex',
       subtitle:
         'Itinéraires privés vers les plus beaux points de vue de l’île sans foule ni précipitation. Prise en charge hôtel, aéroport ou port de croisière (jusqu’à 8 personnes) et film drone 4K en option.',
       primaryCta: 'Vérifier les dates →',
@@ -1444,15 +1444,15 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
 
   es: {
     navLabel: 'Guía y Dron',
-    seoTitle: 'Guía Privado y Grabación Dron 4K en Madeira — Alex',
+    seoTitle: 'Guía en Madeira — Excursiones Privadas con Alex',
     seoDescription:
-      'Rutas privadas por los rincones más fotogénicos de Madeira con Alex: 8 h desde €350, con dron 4K €450 (archivos al día siguiente). Recogida en hotel, aeropuerto o puerto · hasta 8 personas.',
+      'Excursiones privadas en Madeira con Alex: 8 h desde 350 € por grupo de hasta 4 personas. Recogida en hotel, aeropuerto o puerto. Dron 4K opcional.',
     breadcrumbHome: 'Inicio',
     breadcrumbPage: 'Guía y Dron',
     hero: {
-      eyebrow: 'Madeira · Guía Privado y Dron 4K',
-      titleLead: 'Rutas privadas y grabación con dron — ',
-      titleAccent: 'en el momento exacto en Madeira',
+      eyebrow: 'Madeira · Guía privado',
+      titleLead: 'Guía en Madeira — ',
+      titleAccent: 'excursiones privadas con Alex',
       subtitle:
         'Rutas privadas por los mejores miradores de la isla sin multitudes ni prisas. Recogida en hotel, aeropuerto o puerto de cruceros (hasta 8 personas) con grabación opcional en dron 4K.',
       primaryCta: 'Consultar fechas →',
@@ -1599,15 +1599,15 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
 
   pl: {
     navLabel: 'Przewodnik i dron',
-    seoTitle: 'Prywatny Przewodnik i Dron 4K na Maderze — Alex',
+    seoTitle: 'Przewodnik po Maderze — Prywatne Wycieczki z Alexem',
     seoDescription:
-      'Prywatne trasy po najpiękniejszych miejscach Madery z Alexem: 8 godz. od €350, z dronem 4K €450 (surowe pliki następnego dnia). Odbiór z hotelu, lotniska lub portu · do 8 osób.',
+      'Prywatne wycieczki po Maderze z Alexem: 8 godz. od 350 € za grupę do 4 osób. Odbiór z hotelu, lotniska lub portu. Ujęcia dronem 4K opcjonalnie.',
     breadcrumbHome: 'Start',
     breadcrumbPage: 'Przewodnik i dron',
     hero: {
-      eyebrow: 'Madera · Prywatny Przewodnik & Dron 4K',
-      titleLead: 'Prywatne wycieczki i film z drona — ',
-      titleAccent: 'o właściwej porze na Maderze',
+      eyebrow: 'Madera · Prywatny przewodnik',
+      titleLead: 'Przewodnik po Maderze — ',
+      titleAccent: 'prywatne wycieczki z Alexem',
       subtitle:
         'Autorskie trasy po najpiękniejszych punktach wyspy bez tłumów i pośpiechu. Odbiór z hotelu, lotniska lub portu wycieczkowego (do 8 osób) oraz opcjonalne ujęcia dronem 4K.',
       primaryCta: 'Sprawdź wolne terminy →',
