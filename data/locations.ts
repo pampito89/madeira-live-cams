@@ -264,7 +264,7 @@ const pingoDoceLocations: Location[] = [
     }),
     createPingoDoceLocation({
         slug: 'pingo-doce-plaza-madeira',
-        name: 'Pingo Doce Plaza Madeira',
+        name: 'Pingo Doce Forum Madeira',
         area: 'São Martinho, Funchal',
         latitude: 32.6369198,
         longitude: -16.9438398,
@@ -299,7 +299,7 @@ const pingoDoceLocations: Location[] = [
     }),
     createPingoDoceLocation({
         slug: 'pingo-doce-brito-camara',
-        name: 'Pingo Doce Brito Câmara',
+        name: 'Pingo Doce Plaza Madeira (Brito Câmara)',
         area: 'Funchal',
         latitude: 32.6475054,
         longitude: -16.9135832,
