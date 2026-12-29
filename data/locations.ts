@@ -453,6 +453,42 @@ export const locations: Location[] = [
         },
     },
     {
+        slug: 'free-parking-lot-praia-formosa',
+        name: { en: 'Free parking lot - Praia Formosa', uk: 'Free parking lot - Praia Formosa' },
+        area: { en: 'São Martinho, Funchal', uk: 'São Martinho, Funchal' },
+        category: { en: 'City', uk: 'Місто' },
+        tags: ['City & culture'],
+        summary: {
+            en: 'Free parking by Praia Formosa in western Funchal.',
+            uk: 'Безкоштовна парковка біля пляжу Praia Formosa на заході Фуншала.',
+        },
+        image: '/images/explore/free-parking-lot-praia-formosa.webp',
+        imageAlt: {
+            en: 'The pebble beach and coastline at Praia Formosa, Funchal',
+            uk: 'Гальковий пляж і узбережжя Praia Formosa у Фуншалі',
+        },
+        mapQuery: '32.641161,-16.9522039',
+        article: {
+            intro: {
+                en: 'Use this parking lot as a starting point for a walk along Praia Formosa in São Martinho.',
+                uk: 'З цієї парковки зручно почати прогулянку вздовж пляжу Praia Formosa у районі São Martinho.',
+            },
+            history: {
+                en: 'The Portuguese name on Google Maps is Parque de Estacionamento. The pin marks the car park beside the beach.',
+                uk: 'Португальська назва в Google Maps — Parque de Estacionamento. Позначка вказує на парковку біля пляжу.',
+            },
+            highlights: {
+                en: ['Praia Formosa pebble beach', 'Atlantic coastal views'],
+                uk: ['Гальковий пляж Praia Formosa', 'Краєвиди Атлантики'],
+            },
+            practicalTip: {
+                en: 'Check the signs at the entrance for current parking restrictions.',
+                uk: 'На в’їзді перевірте знаки з актуальними умовами паркування.',
+            },
+        },
+        sources: [{ label: 'Google Maps', url: 'https://maps.app.goo.gl/S2SHA5a5tGb2fbWa9' }],
+    },
+    {
         slug: 'funchal',
         name: {
             en: 'Funchal',
