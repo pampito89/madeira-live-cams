@@ -22,7 +22,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const sunrise = Date.parse(forecast.nextSunrise.sunriseTime ?? '');
     const secondsToSunrise = Number.isFinite(sunrise) ? Math.floor((sunrise - now) / 1000) : 0;
     const secondsToNextHour = Math.floor((3_600_000 - (now % 3_600_000)) / 1000);
-    const ttl = Math.max(0, Math.min(60, secondsToSunrise, secondsToNextHour));
+    const ttl = Math.max(0, Math.min(300, secondsToSunrise, secondsToNextHour));
     if (ttl > 0) {
       res.setHeader('Cache-Control', `public, max-age=${ttl}, s-maxage=${ttl}`);
       res.setHeader('CDN-Cache-Control', `public, s-maxage=${ttl}`);

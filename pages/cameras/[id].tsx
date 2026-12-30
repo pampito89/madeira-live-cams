@@ -1,3 +1,4 @@
+import { useSnapshotRefresh } from '../../lib/useSnapshotRefresh';
 import { useEffect, useRef, useState } from 'react';
 import { localizeStructuredData } from '../../lib/i18n/structuredData';
 import { withStaticTranslations } from '../../lib/i18n/pageTranslations';
@@ -35,7 +36,6 @@ type CameraPageProps = {
 };
 const SITE_URL = 'https://madeiralivecams.com';
 const FALLBACK_CAMERA_IMAGE = '/images/cameras/madeira-camera-2.png';
-const SNAPSHOT_REFRESH_MS = 300_000;
 const CAMERA_TO_EXPLORE_GUIDE: Record<string, { slug: string; label: string }> = {
     'madeira-airport': { slug: 'madeira-international-airport', label: 'Madeira Airport (FNC) Runway & Arrival Guide' },
     'pico-do-arieiro': { slug: 'pico-do-arieiro', label: 'Pico do Arieiro Sunrise Forecast & Guide' },
@@ -55,36 +55,22 @@ export default function CameraPage({ camera, nearby, initialWeather = null, init
     const { locale, siteLocale, messages } = useMessages();
     const displayCamera = getLocalizedCamera(camera, locale);
     const snapshotImageRef = useRef<HTMLImageElement | null>(null);
-    const [snapshotBucket, setSnapshotBucket] = useState<number | null>(null);
     const [failedCameraId, setFailedCameraId] = useState<string | null>(null);
     const isSnapshotCamera = !displayCamera.youtubeId && (displayCamera.sourceUrl.includes('netmadeira.com/webcams-madeira/') || displayCamera.sourceUrl.includes('worldcam.eu/'));
     const snapshotFailed = failedCameraId === camera.id;
-    useEffect(() => {
-        setSnapshotBucket(null);
-        if (!isSnapshotCamera)
-            return;
-        const interval = window.setInterval(() => {
-            if (document.visibilityState !== 'visible')
-                return;
-            setFailedCameraId(null);
-            setSnapshotBucket(Math.floor(Date.now() / SNAPSHOT_REFRESH_MS));
-        }, SNAPSHOT_REFRESH_MS);
-        return () => window.clearInterval(interval);
-    }, [camera.id, isSnapshotCamera]);
+    const { frame, url: snapshotUrl } = useSnapshotRefresh(camera.id, isSnapshotCamera);
+    useEffect(() => { setFailedCameraId(null); }, [snapshotUrl]);
     useEffect(() => {
         if (!isSnapshotCamera || snapshotFailed)
             return;
         const img = snapshotImageRef.current;
         if (img && img.complete && img.naturalWidth === 0)
             setFailedCameraId(camera.id);
-    }, [camera.id, isSnapshotCamera, snapshotFailed, snapshotBucket]);
+    }, [camera.id, isSnapshotCamera, snapshotFailed, snapshotUrl]);
     const text = cameraPageText[siteLocale];
     const isAirport = camera.id === 'madeira-airport';
     const region = translateCameraLabel(siteLocale, displayCamera.region);
     const previewLabel = cameraPreviewLabel(siteLocale);
-    const snapshotUrl = snapshotBucket === null
-        ? `/api/camera-snapshot?id=${encodeURIComponent(camera.id)}`
-        : `/api/camera-snapshot?id=${encodeURIComponent(camera.id)}&t=${snapshotBucket}`;
     const seoOverride = getCameraSeoOverride(camera.id, siteLocale);
     const rawPageTitle = seoOverride?.title ?? (isAirport ? text.airportTitle : text.title(localize(displayCamera.name)));
     const rawDescription = seoOverride?.description ?? (isAirport ? text.airportDescription : text.description(localize(displayCamera.name), region));
@@ -185,7 +171,7 @@ export default function CameraPage({ camera, nearby, initialWeather = null, init
           </header>
           <section className={`${isAirport ? 'mt-4' : 'mt-6'} grid items-start gap-6 md:grid-cols-[2fr,1.2fr]`}>
             <div className="flex min-w-0 flex-col gap-4">
-              <div className="aspect-video overflow-hidden rounded-xl bg-surface3">
+              <div ref={frame} className="aspect-video overflow-hidden rounded-xl bg-surface3">
                 {displayCamera.youtubeId ? (<iframe key={displayCamera.youtubeId} className="h-full w-full" src={`https://www.youtube.com/embed/${displayCamera.youtubeId}?autoplay=0&mute=1`} title={`${localize(displayCamera.name)} ${localize(messages.cameraCard.liveStreamTitleSuffix)}`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/>) : (<div className="relative h-full overflow-hidden">
                     <img ref={snapshotImageRef} key={camera.id} src={isSnapshotCamera && !snapshotFailed ? snapshotUrl : FALLBACK_CAMERA_IMAGE} alt={isSnapshotCamera && !snapshotFailed ? localize(`${localize(displayCamera.name)} — ${previewLabel}`) : ''} aria-hidden={!isSnapshotCamera || snapshotFailed} decoding="async" className="absolute inset-0 h-full w-full object-cover" onError={() => setFailedCameraId(camera.id)}/>
                     <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-navy/20 to-navy/15"/>

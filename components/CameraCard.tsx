@@ -6,7 +6,7 @@ import { useMessages } from '../lib/i18n/useMessages';
 import { cameraPreviewLabel, cameraPreviewUnavailableLabel, translateCameraLabel } from '../lib/i18n/cameraUi';
 import { getLocalizedCamera, type Camera } from './cameraData';
 
-const SNAPSHOT_REFRESH_MS = 300_000;
+import { useSnapshotRefresh } from '../lib/useSnapshotRefresh';
 
 export default function CameraCard({ camera }: {
     camera: Camera;
@@ -14,33 +14,19 @@ export default function CameraCard({ camera }: {
     const { translate: localize, language } = useText();
     const { locale, siteLocale, messages } = useMessages();
     const displayCamera = getLocalizedCamera(camera, locale);
-    const [snapshotBucket, setSnapshotBucket] = useState<number | null>(null);
     const [snapshotFailed, setSnapshotFailed] = useState(false);
     const [playEmbed, setPlayEmbed] = useState(false);
     const isSnapshotCamera = !camera.youtubeId && (camera.sourceUrl.includes('netmadeira.com/webcams-madeira/') || camera.sourceUrl.includes('worldcam.eu/'));
-    useEffect(() => {
-        setPlayEmbed(false);
-        setSnapshotFailed(false);
-        if (!isSnapshotCamera)
-            return;
-        const interval = window.setInterval(() => {
-            if (document.visibilityState !== 'visible')
-                return;
-            setSnapshotFailed(false);
-            setSnapshotBucket(Math.floor(Date.now() / SNAPSHOT_REFRESH_MS));
-        }, SNAPSHOT_REFRESH_MS);
-        return () => window.clearInterval(interval);
-    }, [camera.id, isSnapshotCamera]);
-    // A distinct path isolates each camera even when a CDN ignores query strings.
-    const snapshotPath = `/api/camera-snapshot/${encodeURIComponent(camera.id)}`;
-    const snapshotUrl = snapshotBucket === null ? snapshotPath : `${snapshotPath}?t=${snapshotBucket}`;
+    const { frame, url: snapshotUrl } = useSnapshotRefresh(camera.id, isSnapshotCamera);
+    useEffect(() => { setPlayEmbed(false); }, [camera.id]);
+    useEffect(() => { setSnapshotFailed(false); }, [snapshotUrl]);
     const previewLabel = cameraPreviewLabel(siteLocale);
     const region = translateCameraLabel(siteLocale, displayCamera.region);
     const cameraHref = `/cameras/${camera.id}`;
     const youtubeTitle = localize(`${localize(displayCamera.name)} ${messages.cameraCard.liveStreamTitleSuffix}`);
     const youtubeThumbUrl = camera.youtubeId ? `https://i.ytimg.com/vi/${camera.youtubeId}/hqdefault.jpg` : null;
     return <article className={tileStyles.camera + " group flex flex-col overflow-hidden rounded-xl border border-hairline bg-surface1 transition-colors hover:border-hairlineStrong hover:bg-surface2"}>
-      <div className="h-48 overflow-hidden bg-surface3">
+      <div ref={frame} className="h-48 overflow-hidden bg-surface3">
         {camera.youtubeId ? (playEmbed ? <iframe className="h-full w-full" src={`https://www.youtube.com/embed/${camera.youtubeId}?autoplay=1&mute=1&rel=0`} title={youtubeTitle} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/> : <button type="button" onClick={() => setPlayEmbed(true)} aria-label={youtubeTitle} className="relative block h-full w-full overflow-hidden bg-canvas text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent">
           <img src={youtubeThumbUrl!} alt={youtubeTitle} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"/>
           <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-black/35"/>
@@ -67,20 +53,20 @@ export default function CameraCard({ camera }: {
           </div>
           <div className="relative z-10 flex h-full flex-col items-center justify-end gap-3 p-4 text-center">
             {(!isSnapshotCamera || snapshotFailed) && <span role="status" className="max-w-[220px] text-xs font-medium text-inkMuted">{isSnapshotCamera ? cameraPreviewUnavailableLabel(siteLocale) : localize(messages.cameraCard.streamOnSource)}</span>}
-            <Link href={cameraHref} locale={language} className="rounded-lg border border-hairlineStrong bg-surface1/90 px-3 py-2 text-xs font-medium text-ink backdrop-blur transition hover:border-accent hover:bg-surface2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60">{localize(messages.cameraCard.openLiveCamera)}</Link>
+            <Link prefetch={false} href={cameraHref} locale={language} className="rounded-lg border border-hairlineStrong bg-surface1/90 px-3 py-2 text-xs font-medium text-ink backdrop-blur transition hover:border-accent hover:bg-surface2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60">{localize(messages.cameraCard.openLiveCamera)}</Link>
           </div>
         </div>}
       </div>
       <div className="flex items-center justify-between gap-2 p-3.5">
         <div className="min-w-0">
           <h3 className="truncate text-sm font-medium text-ink">
-            <Link href={cameraHref} locale={language} className="transition hover:text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60">{localize(displayCamera.name)}</Link>
+            <Link prefetch={false} href={cameraHref} locale={language} className="transition hover:text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60">{localize(displayCamera.name)}</Link>
           </h3>
           <p className="truncate text-xs text-inkSubtle">{localize(region)}</p>
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
           {camera.youtubeId && playEmbed && typeof camera.altitudeMeters === 'number' ? <span className="rounded-full border border-hairline bg-surface2 px-2 py-0.5 font-mono text-[11px] tabular-nums text-inkMuted">{camera.altitudeMeters} m</span> : null}
-          <Link href={cameraHref} locale={language} className="whitespace-nowrap rounded-lg border border-hairline bg-surface2 px-2.5 py-1 text-xs font-medium text-inkMuted transition hover:border-accent hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60">{localize(messages.cameraCard.watchDetails)} →</Link>
+          <Link prefetch={false} href={cameraHref} locale={language} className="whitespace-nowrap rounded-lg border border-hairline bg-surface2 px-2.5 py-1 text-xs font-medium text-inkMuted transition hover:border-accent hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60">{localize(messages.cameraCard.watchDetails)} →</Link>
         </div>
       </div>
     </article>;

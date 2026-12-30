@@ -10,7 +10,7 @@ const ALLOWED_CAMERA_HOSTS = new Set([
 ]);
 
 const SNAPSHOT_MAX_WIDTH = 800;
-const SNAPSHOT_JPEG_QUALITY = 75;
+const SNAPSHOT_WEBP_QUALITY = 65;
 const SNAPSHOT_CACHE_TTL_MS = 300_000;
 const UPSTREAM_TIMEOUT_MS = 8_000;
 const MAX_MEMORY_CACHE_ENTRIES = 40;
@@ -68,17 +68,13 @@ async function optimizeSnapshotBuffer(
     const optimized = await sharp(imageBuffer, { failOn: 'none' })
       .rotate()
       .resize({ width: SNAPSHOT_MAX_WIDTH, withoutEnlargement: true })
-      .jpeg({
-        quality: SNAPSHOT_JPEG_QUALITY,
-        progressive: true,
-        mozjpeg: true,
-      })
+      .webp({ quality: SNAPSHOT_WEBP_QUALITY, effort: 4 })
       .toBuffer();
 
     if (optimized.length > 0 && optimized.length < imageBuffer.length) {
       return {
         buffer: optimized,
-        contentType: 'image/jpeg',
+        contentType: 'image/webp',
       };
     }
   } catch {
