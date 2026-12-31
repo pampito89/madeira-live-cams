@@ -50,18 +50,13 @@ export type SunriseDay = {
     windSpeed: number | null;
     windDirection: number | null;
     totalClouds: number | null;
-    cloud2000: number | null;
-    summitCloud: number | null;
-    humidity850: number | null;
-    humidity800: number | null;
+    visibilityMetres: number | null;
     pressureHpa: number | null;
 };
 
 export function summitCloudHint(day: SunriseDay): SummitCloudHint | null {
-    if ((day.summitCloud !== null && day.summitCloud >= 40)
-        || (day.humidity850 !== null && day.humidity850 >= 85)
-        || (day.humidity800 !== null && day.humidity800 >= 85)) return 'fogRisk';
-    return null;
+    // Native IFS cloud layers cannot locate clouds precisely at the summit.
+    return day.visibilityMetres !== null && day.visibilityMetres < 1000 ? 'fogRisk' : null;
 }
 
 type ForecastResponse = {
@@ -94,10 +89,7 @@ export function sunriseDays(data: ForecastResponse, now = new Date()): SunriseDa
             windSpeed: readOptional('wind_speed_10m'),
             windDirection: readOptional('wind_direction_10m'),
             totalClouds: readOptional('cloud_cover'),
-            cloud2000: readOptional('cloud_2000m'),
-            summitCloud: readOptional('cloud_at_summit'),
-            humidity850: readOptional('relative_humidity_850hPa'),
-            humidity800: readOptional('relative_humidity_800hPa'),
+            visibilityMetres: readOptional('visibility'),
             pressureHpa: readOptional('pressure_msl'),
         };
     }).filter(day => day.date > today).slice(0, 10);
