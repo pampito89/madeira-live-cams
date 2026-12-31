@@ -289,7 +289,7 @@ function draw() {
     (mode === 3 ? windLabel : layers[mode]) +
     ' · ' +
     (mode < 3
-      ? ['0–2', '2–6', '≥6'][mode] + (locale === 'uk' ? ' км' : ' km') + ' · %'
+      ? (locale === 'en' ? ['0–2', '2–6.5', '≥6.5'] : ['0–2', '2–6,5', '≥6,5'])[mode] + (locale === 'uk' ? ' км' : ' km') + ' · %'
       : mode === 3
         ? speedUnit.trim()
         : rainUnit.trim() + (locale === 'uk' ? ' / 3 год' : ' / 3h'));
@@ -481,7 +481,13 @@ function paint() {
     tip.innerHTML = reading(...spot, true) + detail(...spot);
   }
   ink.clearRect(0, 0, W, H);
-  flow.hidden = false;
+  flow.hidden = mode !== 3;
+  if (flow.hidden && windFrame !== null) {
+    cancelAnimationFrame(windFrame);
+    windFrame = null;
+  } else if (!flow.hidden && data && windFrame === null) {
+    windFrame = requestAnimationFrame(animate);
+  }
 }
 function resize() {
   W = innerWidth;
@@ -504,8 +510,9 @@ new IntersectionObserver(([entry]) => {
   if (!visible) stop();
 }).observe(map);
 let last = 0;
+let windFrame = null;
 function animate(ms) {
-  requestAnimationFrame(animate);
+  windFrame = requestAnimationFrame(animate);
   if (!data || !visible || document.hidden || ms - last < 28) return;
   const dt = Math.min(0.06, (ms - last) / 1000);
   last = ms;
@@ -513,7 +520,7 @@ function animate(ms) {
   ink.fillStyle = 'rgba(0,0,0,' + (1 - Math.exp(-dt * 3.6)) + ')';
   ink.fillRect(0, 0, W, H);
   ink.globalCompositeOperation = 'source-over';
-  ink.strokeStyle = mode === 3 ? '#ffffffb0' : mode === 4 ? '#ffffff7a' : '#ffffff6e';
+  ink.strokeStyle = '#ffffffb0';
   ink.lineWidth = 1.35;
   ink.lineCap = 'round';
   ink.beginPath();
@@ -755,6 +762,5 @@ addEventListener('online', () => {
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && (!data || offline)) refresh(true);
 });
-requestAnimationFrame(animate);
 refresh();
 setInterval(() => refresh(), 900000);
