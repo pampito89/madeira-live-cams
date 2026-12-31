@@ -29,9 +29,9 @@ type WeatherUi = {
 
 export const weatherUi: Record<Locale, WeatherUi> = {
   en: {
-    cloudMethod: 'Heights are above sea level. Each band shows the peak estimated cloud cover above local terrain. Values are medians across the available ECMWF, GFS and ICON forecasts. Total cover comes directly from the models.',
+    cloudMethod: 'ECMWF IFS (9 km) provides cloud cover for each layer. Layer heights are approximate and vary with local surface pressure.',
     totalClouds: 'Total',
-    exactCloud: 'Cloud cover at 2,000 m above sea level',
+    exactCloud: 'Approximate upper limit of low clouds',
     unavailable: 'Insufficient data',
     intlLocale: 'en-GB',
     windUnit: 'km/h',
@@ -51,9 +51,9 @@ export const weatherUi: Record<Locale, WeatherUi> = {
     },
   },
   pt: {
-    cloudMethod: 'Altitudes acima do nível do mar. Cada camada mostra a nebulosidade máxima estimada acima do terreno. Os valores são medianas das previsões disponíveis de ECMWF, GFS e ICON. A nebulosidade total vem diretamente dos modelos.',
+    cloudMethod: 'O ECMWF IFS (9 km) indica a nebulosidade de cada camada. As alturas são aproximadas e variam com a pressão à superfície.',
     totalClouds: 'Total',
-    exactCloud: 'Nebulosidade a 2 000 m acima do nível do mar',
+    exactCloud: 'Limite superior aproximado das nuvens baixas',
     unavailable: 'Dados insuficientes',
     intlLocale: 'pt-PT',
     windUnit: 'km/h',
@@ -73,9 +73,9 @@ export const weatherUi: Record<Locale, WeatherUi> = {
     },
   },
   de: {
-    cloudMethod: 'Die Höhen beziehen sich auf den Meeresspiegel. Jede Schicht zeigt die maximale geschätzte Bewölkung oberhalb des Geländes. Angegeben ist der Median der verfügbaren ECMWF-, GFS- und ICON-Prognosen. Die Gesamtbewölkung stammt direkt aus den Modellen.',
+    cloudMethod: 'ECMWF IFS (9 km) liefert den Bewölkungsgrad je Schicht. Die Höhen sind Richtwerte und hängen vom lokalen Bodendruck ab.',
     totalClouds: 'Gesamt',
-    exactCloud: 'Bewölkung auf 2.000 m über dem Meeresspiegel',
+    exactCloud: 'Ungefähre Obergrenze der tiefen Wolken',
     unavailable: 'Zu wenig Daten',
     intlLocale: 'de-DE',
     windUnit: 'km/h',
@@ -95,9 +95,9 @@ export const weatherUi: Record<Locale, WeatherUi> = {
     },
   },
   fr: {
-    cloudMethod: 'Les altitudes sont mesurées depuis le niveau de la mer. Chaque couche indique la couverture nuageuse maximale estimée au-dessus du terrain. Les valeurs sont les médianes des prévisions ECMWF, GFS et ICON disponibles. La couverture totale provient directement des modèles.',
+    cloudMethod: 'ECMWF IFS (9 km) fournit la couverture nuageuse de chaque couche. Les hauteurs sont approximatives et varient selon la pression au sol.',
     totalClouds: 'Total',
-    exactCloud: 'Couverture nuageuse à 2 000 m au-dessus du niveau de la mer',
+    exactCloud: 'Limite supérieure approximative des nuages bas',
     unavailable: 'Données insuffisantes',
     intlLocale: 'fr-FR',
     windUnit: 'km/h',
@@ -117,9 +117,9 @@ export const weatherUi: Record<Locale, WeatherUi> = {
     },
   },
   es: {
-    cloudMethod: 'Las alturas se miden sobre el nivel del mar. Cada capa indica la nubosidad máxima estimada sobre el terreno. Los valores son medianas de los pronósticos disponibles de ECMWF, GFS e ICON. La nubosidad total procede directamente de los modelos.',
+    cloudMethod: 'ECMWF IFS (9 km) proporciona la nubosidad de cada capa. Las alturas son aproximadas y varían según la presión en superficie.',
     totalClouds: 'Total',
-    exactCloud: 'Nubosidad a 2 000 m sobre el nivel del mar',
+    exactCloud: 'Límite superior aproximado de las nubes bajas',
     unavailable: 'Datos insuficientes',
     intlLocale: 'es-ES',
     windUnit: 'km/h',
@@ -139,9 +139,9 @@ export const weatherUi: Record<Locale, WeatherUi> = {
     },
   },
   pl: {
-    cloudMethod: 'Wysokości podano nad poziomem morza. Każda warstwa pokazuje maksymalne szacowane zachmurzenie ponad terenem. Wartości są medianami dostępnych prognoz ECMWF, GFS i ICON. Zachmurzenie całkowite pochodzi bezpośrednio z modeli.',
+    cloudMethod: 'ECMWF IFS (9 km) podaje zachmurzenie w każdej warstwie. Wysokości są orientacyjne i zależą od ciśnienia przy powierzchni ziemi.',
     totalClouds: 'Łącznie',
-    exactCloud: 'Zachmurzenie na wysokości 2 000 m n.p.m.',
+    exactCloud: 'Przybliżona górna granica piętra niskiego',
     unavailable: 'Za mało danych',
     intlLocale: 'pl-PL',
     windUnit: 'km/h',
@@ -161,9 +161,9 @@ export const weatherUi: Record<Locale, WeatherUi> = {
     },
   },
   uk: {
-    cloudMethod: 'Висоти вказано над рівнем моря. Для кожного шару наведено максимальну оцінку хмарності над місцевим рельєфом. Значення є медіаною доступних прогнозів ECMWF, GFS та ICON. Загальну хмарність отримано безпосередньо з моделей.',
+    cloudMethod: 'Хмарність кожного шару показано за прогнозом ECMWF IFS (9 км). Межі шарів орієнтовні й залежать від атмосферного тиску біля поверхні.',
     totalClouds: 'Разом',
-    exactCloud: 'Хмарність на висоті 2 000 м над рівнем моря',
+    exactCloud: 'Орієнтовна верхня межа шару низьких хмар',
     unavailable: 'Недостатньо даних',
     intlLocale: 'uk-UA',
     windUnit: 'км/год',
