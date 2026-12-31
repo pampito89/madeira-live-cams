@@ -119,7 +119,8 @@ export function cloudBands(hourly: Hourly, index: number, ground: number, levels
   }
   const ceiling = profile.length ? profile[profile.length - 1][0] : 0;
   return {
-    cloud_cover_low: band(Math.max(0, ground), 2000),
+    // The 0–2 km band uses altitude above sea level, including levels below the summit.
+    cloud_cover_low: band(0, 2000),
     cloud_cover_mid: band(Math.max(2000, ground), 6000),
     // Native high cover retains thin upper decks missed between sampled levels.
     cloud_cover_high: maximum([band(Math.max(6000, ground), ceiling), readNumber(hourly, 'cloud_cover_high', index)]),
