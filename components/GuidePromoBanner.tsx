@@ -109,6 +109,26 @@ function detectContextualSubpage(asPath: string): GuideSubpageSlug | null {
   if (cleanPath === '/car-rental' || cleanPath === '/trip-plan' || cleanPath === '/cameras/madeira-airport') {
     return 'private-driver';
   }
+  if (cleanPath === '/explore/fanal-forest' || cleanPath === '/explore/pr13-vereda-do-fanal') {
+    return 'photo-drone-tour';
+  }
+  if (
+    cleanPath === '/explore/porto-moniz-natural-pools' ||
+    cleanPath === '/explore/praia-do-porto-do-seixal' ||
+    cleanPath === '/explore/cabo-girao-skywalk' ||
+    cleanPath === '/cameras/porto-moniz' ||
+    cleanPath === '/cameras/seixal-beach' ||
+    cleanPath === '/cameras/rabacal'
+  ) {
+    return 'west-madeira';
+  }
+  if (
+    cleanPath === '/explore/ponta-de-sao-lourenco' ||
+    cleanPath === '/explore/pr9-levada-do-caldeirao-verde' ||
+    cleanPath === '/cameras/boaventura'
+  ) {
+    return 'east-madeira';
+  }
   return null;
 }
 

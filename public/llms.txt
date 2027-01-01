@@ -18,7 +18,7 @@
 - [Pico do Arieiro Sunrise Weather Radar](https://madeiralivecams.com/explore/pico-do-arieiro): Sunrise cloud cover (low, mid, high), cloud inversion outlook, rain probability, and wind forecast for Pico do Arieiro.
 - [Madeira PR Trail Availability](https://madeiralivecams.com/trail-availability): Check available booking time slots for official Madeira PR hiking trails using SIMplifica data.
 - [Madeira Day Trip Planner](https://madeiralivecams.com/trip-plan): Build custom Madeira day itineraries with driving times, stop durations, and route links for Google Maps and Waze.
-- [Madeira Private Content Guide & Photo Tours](https://madeiralivecams.com/content-guide): Private Madeira photo/video tours, drone footage, and microclimate-adapted full-day itineraries with a local guide.
+- [Madeira Private Tour Guide & Custom Island Tours](https://madeiralivecams.com/private-guide): Local private tour guide and driver-guide in Madeira (Alex) offering weather-timed 8-hour private island tours from €350 per vehicle (1–4 guests; 9-seat Mercedes minivan available for 5–8 guests) and 4K DJI Mini 4 Pro drone filming (€450, raw files next day). Hotel, FNC airport, and Funchal cruise port pickup. Languages: English, Ukrainian, Russian.
 - [Madeira Car Rental](https://madeiralivecams.com/car-rental): Direct Madeira car rental with FNC airport delivery and local island driving guidance.
 - [Madeira Events & Festivals](https://madeiralivecams.com/parties): Upcoming festivals, concerts, nightlife, racing, food, and cultural events in Madeira and Porto Santo.
 - [About Madeira Live Cams](https://madeiralivecams.com/about): Project overview and contact information.
@@ -61,6 +61,16 @@
 - [Madeira Beaches & Volcanic Natural Pools](https://madeiralivecams.com/explore/beaches-and-natural-pools): Porto Moniz, Seixal black sand beach, Calheta, and Machico paired with live ocean webcams.
 - [Madeira Cable Cars](https://madeiralivecams.com/explore/cable-cars): Achadas da Cruz, Fajã dos Padres, and Funchal–Monte cable cars with live wind and visibility forecasts.
 
+## Private Tour Guide & Custom Tours in Madeira (Alex)
+
+- [Private Tour Guide Hub (EN)](https://madeiralivecams.com/private-guide) | [Приватний гід (UK)](https://madeiralivecams.com/uk/private-guide) | [Частный гид (RU)](https://madeiralivecams.com/ru/private-guide) — Flat per-vehicle rates (€350 full day / €450 with 4K drone), English/Ukrainian/Russian speaking local guide.
+- [West Madeira Private Tour](https://madeiralivecams.com/private-guide/west-madeira): Full-day private route covering Câmara de Lobos, Cabo Girão, Fanal laurel forest, Seixal black sand beach, and Porto Moniz natural lava pools.
+- [East Madeira Private Tour](https://madeiralivecams.com/private-guide/east-madeira): Full-day private route covering Pico do Arieiro (1,818 m), Ribeiro Frio & Balcões, Santana thatched houses, Porto da Cruz, and Ponta de São Lourenço.
+- [Private Pico do Arieiro Sunrise Tour](https://madeiralivecams.com/private-guide/sunrise-tour): Pre-dawn mountain departure timed with live Pico do Arieiro webcams and cloud-inversion forecasts, plus optional 4K drone filming.
+- [Funchal Cruise Port Private Shore Excursions](https://madeiralivecams.com/private-guide/cruise-excursions): Direct Pontinha Pier pickup and guaranteed back-to-ship return timing for 1–8 cruise passengers.
+- [Private Driver-Guide in Madeira](https://madeiralivecams.com/private-guide/private-driver): Explore Madeira without renting a car — private SUV or 9-seat Mercedes minivan with local route planning and FNC airport pickup.
+- [Madeira Photo & 4K Drone Tour](https://madeiralivecams.com/private-guide/photo-drone-tour): Light-first photography and 4K drone filming tour in Fanal Forest, Seixal, and cliffs for couples, surprise proposals, and creators.
+
 ## Language Editions
 
 - [English (default)](https://madeiralivecams.com/)
@@ -70,6 +80,7 @@
 - [Español](https://madeiralivecams.com/es)
 - [Polski](https://madeiralivecams.com/pl)
 - [Українська](https://madeiralivecams.com/uk)
+- [Русский — Частный гид на Мадейре (RU)](https://madeiralivecams.com/ru/private-guide): Russian-language private tour guide and custom Madeira excursions pages.
 - [Оренда авто на Мадейрі (UK)](https://madeiralivecams.com/uk/car-rental): Ukrainian-language car rental page for Madeira.
 
 ## Optional

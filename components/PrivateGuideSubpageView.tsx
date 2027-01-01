@@ -301,7 +301,7 @@ export default function PrivateGuideSubpageView({ slug }: { slug: GuideSubpageSl
             {/* Cross-links to sibling spokes */}
             <section className="space-y-4 border-t border-hairline pt-10">
               <h2 className="text-lg font-semibold text-ink">{ui.otherFormatsTitle}</h2>
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {otherSlugs.map(otherSlug => {
                   const other = privateGuideSubpages[siteLocale][otherSlug];
                   return (
