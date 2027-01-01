@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { type Locale } from '../lib/i18n/config';
+import { privateGuideSubpages, type GuideSubpageSlug } from '../lib/i18n/privateGuideSubpages';
 import { useMessages } from '../lib/i18n/useMessages';
 import { trackEvent } from '../lib/analytics';
 
@@ -83,16 +84,47 @@ const ENV_WHATSAPP_URL = process.env.NEXT_PUBLIC_GUIDE_WHATSAPP_URL || '';
 const TELEGRAM_URL = process.env.NEXT_PUBLIC_GUIDE_TELEGRAM_URL || 'https://t.me/MadeiraLiveCams';
 const EXTERNAL_LANDING_URL = process.env.NEXT_PUBLIC_GUIDE_LANDING_URL || '';
 
+function detectContextualSubpage(asPath: string): GuideSubpageSlug | null {
+  const cleanPath = asPath.split(/[?#]/)[0].replace(/^\/(?:en|pt|de|fr|es|pl|uk)(?=\/|$)/, '') || '/';
+  if (
+    cleanPath === '/cameras/pico-do-arieiro' ||
+    cleanPath === '/explore/pico-ruivo' ||
+    cleanPath === '/explore/sunrise-viewpoints' ||
+    cleanPath === '/explore/bica-da-cana'
+  ) {
+    return 'sunrise-tour';
+  }
+  if (cleanPath === '/cameras/funchal-pontinha' || cleanPath === '/cameras/funchal-bay') {
+    return 'cruise-excursions';
+  }
+  if (cleanPath === '/car-rental' || cleanPath === '/trip-plan' || cleanPath === '/cameras/madeira-airport') {
+    return 'private-driver';
+  }
+  return null;
+}
+
 export default function GuidePromoBanner() {
   const router = useRouter();
   const { siteLocale } = useMessages();
-  const isContentGuidePage = router.pathname === '/content-guide';
-  const copy = GUIDE_COPY[siteLocale];
+  const isGuidePage = router.pathname === '/private-guide' || router.pathname.startsWith('/private-guide/');
+  const baseCopy = GUIDE_COPY[siteLocale];
+  const contextSlug = detectContextualSubpage(router.asPath || router.pathname);
+  const contextSubpage = contextSlug ? privateGuideSubpages[siteLocale][contextSlug] : null;
+  const copy = contextSubpage
+    ? {
+        ...baseCopy,
+        badge: contextSubpage.heroEyebrow,
+        title: contextSubpage.navTitle,
+        description: contextSubpage.cardSummary,
+        whatsappText: contextSubpage.whatsappText,
+      }
+    : baseCopy;
+  const landingHref = contextSlug ? `/private-guide/${contextSlug}` : '/private-guide';
   const whatsappUrl = ENV_WHATSAPP_URL || `https://wa.me/351932006352?text=${encodeURIComponent(copy.whatsappText)}`;
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    if (isContentGuidePage) return;
+    if (isGuidePage) return;
     const video = videoRef.current;
     if (!video) return;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -124,9 +156,9 @@ export default function GuidePromoBanner() {
       document.removeEventListener('visibilitychange', syncPlayback);
       video.pause();
     };
-  }, [isContentGuidePage]);
+  }, [isGuidePage]);
 
-  if (isContentGuidePage) {
+  if (isGuidePage) {
     return null;
   }
 
@@ -181,9 +213,9 @@ export default function GuidePromoBanner() {
               </a>
             ) : (
               <Link
-                href="/content-guide"
+                href={landingHref}
                 locale={siteLocale}
-                onClick={() => trackEvent('Guide Landing Click', { locale: siteLocale })}
+                onClick={() => trackEvent('Guide Landing Click', { locale: siteLocale, target: landingHref })}
                 className="cockpit-btn-primary h-10 px-4"
               >
                 {copy.landingCta} →

@@ -4,6 +4,7 @@ import { useMessages } from '../lib/i18n/useMessages';
 import { useText } from '../lib/i18n/TranslationProvider';
 import { footerUi } from '../lib/i18n/footerUi';
 import { contentGuideCopy } from '../lib/i18n/contentGuidePage';
+import { GUIDE_SUBPAGE_SLUGS, privateGuideSubpages } from '../lib/i18n/privateGuideSubpages';
 import { trackEvent } from '../lib/analytics';
 import { openCookieSettings } from '../lib/cookieConsent';
 import { cameras, getLocalizedCamera } from './cameraData';
@@ -87,7 +88,14 @@ export default function SiteFooter() {
               <li><Link href="/explore/fanal-forest" locale={translationLanguage} className={linkClass}>Fanal Forest</Link></li>
               <li><Link href="/explore/ponta-de-sao-lourenco" locale={translationLanguage} className={linkClass}>Ponta de São Lourenço</Link></li>
               <li><Link href="/explore/pr6-25-fontes" locale={translationLanguage} className={linkClass}>PR6 · 25 Fontes</Link></li>
-              <li><Link href="/content-guide" locale={translationLanguage} className={linkClass}>{contentGuideCopy[siteLocale].navLabel}</Link></li>
+              <li><Link href="/private-guide" locale={translationLanguage} className={linkClass}>{contentGuideCopy[siteLocale].navLabel}</Link></li>
+              {GUIDE_SUBPAGE_SLUGS.map(slug => (
+                <li key={slug}>
+                  <Link href={`/private-guide/${slug}`} locale={translationLanguage} className={linkClass}>
+                    {privateGuideSubpages[siteLocale][slug].navTitle}
+                  </Link>
+                </li>
+              ))}
               <li><Link href="/car-rental" locale={translationLanguage} className={linkClass}>{ui.carRental}</Link></li>
               <li><Link href="/parties" locale={translationLanguage} className={linkClass}>{ui.parties}</Link></li>
             </ul>

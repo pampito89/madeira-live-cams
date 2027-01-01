@@ -85,6 +85,11 @@ const nextConfig = {
         destination: '/trip-plan',
         statusCode: 301,
       },
+      {
+        source: '/content-guide',
+        destination: '/private-guide',
+        statusCode: 301,
+      },
     ];
   },
 };

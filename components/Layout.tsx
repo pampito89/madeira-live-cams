@@ -115,7 +115,7 @@ const Layout: React.FC<{
         { href: '/trip-plan', label: text.tripPlan, icon: '🗺️' },
         { href: '/trail-availability', label: text.trails, icon: '📈' },
         { href: '/parties', label: eventLabels[siteLocale], icon: '♫' },
-        { href: '/content-guide', label: contentGuideCopy[siteLocale].navLabel, icon: '🎬' },
+        { href: '/private-guide', label: contentGuideCopy[siteLocale].navLabel, icon: '🎬' },
         { href: '/car-rental', label: carRentalLabel, icon: '🚘' },
         { href: '/about', label: messages.nav.about, icon: 'ⓘ' },
     ];
@@ -136,7 +136,7 @@ const Layout: React.FC<{
         { href: '/trip-plan', label: text.tripPlan },
         { href: '/trail-availability', label: text.trails },
         { href: '/parties', label: eventLabels[siteLocale] },
-        { href: '/content-guide', label: contentGuideCopy[siteLocale].navLabel },
+        { href: '/private-guide', label: contentGuideCopy[siteLocale].navLabel },
         { href: '/car-rental', label: carRentalLabel },
     ];
     const installButtonLabel = isIosDevice ? text.addIphone : text.installApp;

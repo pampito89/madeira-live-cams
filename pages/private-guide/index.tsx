@@ -1,17 +1,23 @@
 import type { FormEvent } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
-import Layout from '../components/Layout';
-import { localePath } from '../lib/i18n/config';
+import Link from 'next/link';
+import Layout from '../../components/Layout';
+import { localePath } from '../../lib/i18n/config';
 import {
   contentGuideCopy,
   type InfographicIconId,
   type PackageId,
-} from '../lib/i18n/contentGuidePage';
-import { translatedStaticProps } from '../lib/i18n/pageTranslations';
-import { useMessages } from '../lib/i18n/useMessages';
-import { fitSeoDescription, fitSeoTitle } from '../lib/seoMeta';
-import { trackEvent } from '../lib/analytics';
+} from '../../lib/i18n/contentGuidePage';
+import {
+  GUIDE_SUBPAGE_SLUGS,
+  guideSubpagesUi,
+  privateGuideSubpages,
+} from '../../lib/i18n/privateGuideSubpages';
+import { translatedStaticProps } from '../../lib/i18n/pageTranslations';
+import { useMessages } from '../../lib/i18n/useMessages';
+import { fitSeoDescription, fitSeoTitle } from '../../lib/seoMeta';
+import { trackEvent } from '../../lib/analytics';
 
 const ORIGIN = 'https://madeiralivecams.com';
 const HERO_IMAGE = '/videos/content-guide/hero-madeira-sunny-poster.webp';
@@ -186,7 +192,9 @@ export default function ContentGuidePage() {
 
   const seoTitle = fitSeoTitle(`${copy.seoTitle} | Madeira`);
   const seoDescription = fitSeoDescription(copy.seoDescription, siteLocale, 'generic');
-  const pageUrl = `${ORIGIN}${localePath(siteLocale, '/content-guide')}`;
+  const pageUrl = `${ORIGIN}${localePath(siteLocale, '/private-guide')}`;
+  const subpagesUi = guideSubpagesUi[siteLocale];
+  const subpages = privateGuideSubpages[siteLocale];
 
   const activePackage =
     copy.pricingSection.items.find(item => item.id === selectedPackage) ?? copy.pricingSection.items[1];
@@ -238,10 +246,15 @@ export default function ContentGuidePage() {
       '@context': 'https://schema.org',
       '@type': 'Service',
       name: copy.seoTitle,
+      serviceType: 'Private Tour Guide & Custom Island Tours',
       description: seoDescription,
       url: pageUrl,
       areaServed: { '@type': 'Place', name: 'Madeira, Portugal' },
-      provider: { '@type': 'Person', name: 'Alex' },
+      provider: {
+        '@type': 'Person',
+        name: 'Alex',
+        knowsLanguage: ['en', 'uk', 'ru'],
+      },
       offers: [
         { '@type': 'Offer', name: copy.pricingSection.items[0].name, price: '350', priceCurrency: 'EUR' },
         { '@type': 'Offer', name: copy.pricingSection.items[1].name, price: '450', priceCurrency: 'EUR' },
@@ -752,6 +765,38 @@ export default function ContentGuidePage() {
               <p className="text-xs text-inkTertiary">{copy.reviewsSection.note}</p>
             </section>
 
+            {/* 7b. Specialized Private Guide Formats (Hub-to-Spoke Links) */}
+            <section aria-labelledby="specialized-formats-title" className="space-y-6 border-t border-hairline pt-14 sm:pt-20">
+              <div className="max-w-3xl space-y-3">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-inkSubtle">{subpagesUi.hubEyebrow}</p>
+                <h2 id="specialized-formats-title" className="text-2xl font-semibold tracking-tight text-ink sm:text-4xl">
+                  {subpagesUi.hubTitle}
+                </h2>
+                <p className="text-sm leading-relaxed text-inkSubtle sm:text-base">{subpagesUi.hubSubtitle}</p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                {GUIDE_SUBPAGE_SLUGS.map(slug => {
+                  const sub = subpages[slug];
+                  return (
+                    <Link
+                      key={slug}
+                      href={`/private-guide/${slug}`}
+                      locale={siteLocale}
+                      className="cockpit-card group flex flex-col justify-between gap-3 p-5 transition hover:border-ink/30"
+                    >
+                      <div className="space-y-2">
+                        <p className="font-mono text-[11px] uppercase tracking-wider text-inkSubtle">{sub.cardTag}</p>
+                        <h3 className="text-base font-semibold text-ink group-hover:text-accent">{sub.navTitle}</h3>
+                        <p className="text-sm leading-relaxed text-inkMuted">{sub.cardSummary}</p>
+                      </div>
+                      <span className="text-xs font-semibold text-ink">{subpagesUi.hubLinkLabel}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+
             {/* 8. FAQ Accordion (All Collapsed by Default) */}
             <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24 space-y-6 border-t border-hairline pt-14 sm:pt-20">
               <div className="max-w-3xl space-y-3">
@@ -922,4 +967,4 @@ export default function ContentGuidePage() {
   );
 }
 
-export const getStaticProps = translatedStaticProps('/content-guide');
+export const getStaticProps = translatedStaticProps('/private-guide');

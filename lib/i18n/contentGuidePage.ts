@@ -202,16 +202,16 @@ const GEAR_IMAGES = {
 
 export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
   uk: {
-    navLabel: 'Гід і дрон',
-    seoTitle: 'Приватний контент-гід і 4K дрон-зйомка на Мадейрі — Алекс',
+    navLabel: 'Приватний гід',
+    seoTitle: 'Приватний гід на Мадейрі — індивідуальні екскурсії та 4K дрон',
     seoDescription:
-      'Індивідуальні маршрути інстаграмними локаціями Мадейри з Алексом: 8 годин від €350, зі зйомкою на 4K-дрон — €450 (сирі кадри наступного дня). Зустріч у готелі, аеропорту чи порту · до 8 гостей.',
+      'Україномовний та англомовний приватний гід на Мадейрі (Алекс): індивідуальні екскурсії на авто або мінівені 8 год від €350, зі зйомкою на 4K-дрон — €450. Зустріч у готелі, аеропорту чи круїзному порту Фуншала · 1–8 гостей.',
     breadcrumbHome: 'Головна',
-    breadcrumbPage: 'Гід і дрон',
+    breadcrumbPage: 'Приватний гід',
     hero: {
-      eyebrow: 'Мадейра · Приватний контент-гід і дрон 4K',
-      titleLead: 'Індивідуальні поїздки та дрон-зйомка — ',
-      titleAccent: 'у правильний час на Мадейрі',
+      eyebrow: 'Мадейра · Приватний гід, авто-тури та 4K-дрон',
+      titleLead: 'Приватний гід на Мадейрі — ',
+      titleAccent: 'індивідуальні екскурсії у правильний час',
       subtitle:
         'Приватні маршрути найкрасивішими точками острова без натовпів і поспіху. Забираю з готелю, аеропорту чи круїзного порту (до 8 гостей), підбираю ідеальне світло й за бажанням знімаю вас на 4K-дрон.',
       primaryCta: 'Перевірити вільні дати →',
@@ -554,6 +554,14 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
           q: 'Як працює поїздка для 5–8 людей і що оплачується окремо?',
           a: 'Для компанії 5–8 гостей я бронюю 9-місний мінівен Mercedes-Benz на день поїздки й узгоджую фінальну суму наперед. Окремо оплачуються лише ваші обіди/напої в традиційних ресторанах та офіційні квитки або збори троп, якщо вони є на маршруті.',
         },
+        {
+          q: 'Чи потрібен приватний гід на Мадейрі, чи краще орендувати авто?',
+          a: 'Якщо ви впевнено керуєте на крутих гірських серпантинах і готові самі відстежувати хмари, парковки та черги — авто в оренду теж хороший варіант. Приватний гід-водій знімає весь стрес доріг, адаптує порядок точок під реальну погоду за вебкамерами й показує ракурси без автобусів.',
+        },
+        {
+          q: 'Якими мовами проходять індивідуальні екскурсії?',
+          a: 'Я вільно проводжу індивідуальні екскурсії українською, англійською та російською мовами.',
+        },
       ],
     },
     booking: {
@@ -590,16 +598,16 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
   },
 
   en: {
-    navLabel: 'Guide & Drone',
-    seoTitle: 'Private Content Guide & 4K Drone Filming in Madeira — Alex',
+    navLabel: 'Private Guide',
+    seoTitle: 'Private Tour Guide in Madeira — Custom Island Tours & 4K Drone',
     seoDescription:
-      'Private Madeira routes to the island’s most photogenic spots with Alex: 8h day from €350, with 4K drone filming €450 (raw files next day). Hotel, airport, or cruise port pickup · up to 8 guests.',
+      'Book a local private tour guide & driver in Madeira (Alex): custom 8h West, East & sunrise island tours from €350 per vehicle, or €450 with 4K drone filming. Hotel, FNC airport & Funchal cruise port pickup · 1–8 guests.',
     breadcrumbHome: 'Home',
-    breadcrumbPage: 'Guide & Drone',
+    breadcrumbPage: 'Private Guide',
     hero: {
-      eyebrow: 'Madeira · Private Content Guide & 4K Drone',
-      titleLead: 'Private island tours & drone filming — ',
-      titleAccent: 'at the right moment in Madeira',
+      eyebrow: 'Madeira · Private Tour Guide, Driver & 4K Drone',
+      titleLead: 'Private tour guide in Madeira — ',
+      titleAccent: 'custom island tours at the right light',
       subtitle:
         'Custom routes across Madeira’s most photogenic spots without crowds or rushing. Pickup from your hotel, airport, or cruise port (up to 8 guests), timed for great light with optional 4K drone filming.',
       primaryCta: 'Check available dates →',
@@ -942,6 +950,14 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
           q: 'How does transport work for 5–8 guests, and what is paid separately?',
           a: 'For 5–8 guests I arrange a 9-seat Mercedes-Benz minivan rental for the day and confirm the full total up front. Only personal meals/drinks at traditional restaurants and any official entrance or trail fees are paid separately.',
         },
+        {
+          q: 'Do I need a private guide in Madeira, or should I rent a car?',
+          a: 'Renting a car works if you enjoy steep mountain switchbacks and checking microclimates yourself. A private driver-guide removes parking and mountain-driving stress, routes around real-time cloud cover using live webcams, and times viewpoints ahead of tour buses.',
+        },
+        {
+          q: 'What languages are private tours available in?',
+          a: 'Private tours are conducted fluently in English, Ukrainian, and Russian.',
+        },
       ],
     },
     booking: {
@@ -978,16 +994,16 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
   },
 
   pt: {
-    navLabel: 'Guia & Drone',
-    seoTitle: 'Guia Privado e Filmagem Drone 4K na Madeira — Alex',
+    navLabel: 'Guia Privado',
+    seoTitle: 'Guia Privado na Madeira — Tours Personalizados e Drone 4K',
     seoDescription:
-      'Rotas privadas pelos locais mais fotogénicos da Madeira com o Alex: 8h desde €350, com drone 4K €450 (ficheiros em bruto no dia seguinte). Recolha em hotel, aeroporto ou porto · até 8 pessoas.',
+      'Guia privado e motorista na Madeira (Alex): tours personalizados de 8h desde €350 por viatura, ou €450 com filmagem drone 4K. Recolha em hotel, aeroporto FNC ou porto de cruzeiros do Funchal · 1–8 pessoas.',
     breadcrumbHome: 'Início',
-    breadcrumbPage: 'Guia & Drone',
+    breadcrumbPage: 'Guia Privado',
     hero: {
-      eyebrow: 'Madeira · Guia Privado & Drone 4K',
-      titleLead: 'Passeios privados e filmagem com drone — ',
-      titleAccent: 'na hora certa na Madeira',
+      eyebrow: 'Madeira · Guia Privado, Motorista & Drone 4K',
+      titleLead: 'Guia privado na Madeira — ',
+      titleAccent: 'tours personalizados na hora certa',
       subtitle:
         'Rotas privadas pelos miradouros mais bonitos da ilha sem multidões nem pressas. Recolha no hotel, aeroporto ou porto de cruzeiros (até 8 pessoas) e filmagem opcional em drone 4K.',
       primaryCta: 'Ver datas disponíveis →',
@@ -1133,16 +1149,16 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
   },
 
   de: {
-    navLabel: 'Guide & Drohne',
-    seoTitle: 'Privater Content-Guide & 4K-Drohnenfilm auf Madeira — Alex',
+    navLabel: 'Privatguide',
+    seoTitle: 'Privatguide auf Madeira — Private Touren & 4K-Drohne',
     seoDescription:
-      'Private Madeira-Touren zu den schönsten Fotospots mit Alex: 8 Std. ab €350, mit 4K-Drohne €450 (Rohdaten am nächsten Tag). Abholung am Hotel, Flughafen oder Kreuzfahrthafen · bis 8 Gäste.',
+      'Privater Tourguide & Fahrer auf Madeira (Alex): individuelle 8-Std.-Inseltouren ab €350 pro Fahrzeug oder €450 mit 4K-Drohnenfilm. Abholung am Hotel, Flughafen FNC oder Kreuzfahrthafen Funchal · 1–8 Gäste.',
     breadcrumbHome: 'Start',
-    breadcrumbPage: 'Guide & Drohne',
+    breadcrumbPage: 'Privatguide',
     hero: {
-      eyebrow: 'Madeira · Privater Content-Guide & 4K-Drohne',
-      titleLead: 'Private Inseltouren & Drohnenfilm — ',
-      titleAccent: 'zur richtigen Zeit auf Madeira',
+      eyebrow: 'Madeira · Privatguide, Fahrer & 4K-Drohne',
+      titleLead: 'Privatguide auf Madeira — ',
+      titleAccent: 'private Touren zur richtigen Zeit',
       subtitle:
         'Individuelle Routen zu Madeiras schönsten Spots ohne Busgruppen und Hektik. Abholung am Hotel, Flughafen oder Kreuzfahrthafen (bis 8 Gäste) — auf Wunsch mit 4K-Drohnenaufnahmen.',
       primaryCta: 'Freie Termine prüfen →',
@@ -1288,16 +1304,16 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
   },
 
   fr: {
-    navLabel: 'Guide & Drone',
-    seoTitle: 'Guide Privé et Film Drone 4K à Madère — Alex',
+    navLabel: 'Guide Privé',
+    seoTitle: 'Guide Privé à Madère — Circuits sur Mesure et Drone 4K',
     seoDescription:
-      'Journées privées sur les plus beaux spots de Madère avec Alex : 8 h dès €350, avec drone 4K €450 (rushs le lendemain). Prise en charge hôtel, aéroport ou port · jusqu’à 8 personnes.',
+      'Guide privé et chauffeur à Madère (Alex) : excursions privées de 8 h dès €350 par véhicule, ou €450 avec film drone 4K. Prise en charge hôtel, aéroport FNC ou port de croisière de Funchal · 1–8 personnes.',
     breadcrumbHome: 'Accueil',
-    breadcrumbPage: 'Guide & Drone',
+    breadcrumbPage: 'Guide Privé',
     hero: {
-      eyebrow: 'Madère · Guide Privé & Drone 4K',
-      titleLead: 'Excursions privées et film drone — ',
-      titleAccent: 'au bon moment à Madère',
+      eyebrow: 'Madère · Guide Privé, Chauffeur & Drone 4K',
+      titleLead: 'Guide privé à Madère — ',
+      titleAccent: 'circuits sur mesure au bon moment',
       subtitle:
         'Itinéraires privés vers les plus beaux points de vue de l’île sans foule ni précipitation. Prise en charge hôtel, aéroport ou port de croisière (jusqu’à 8 personnes) et film drone 4K en option.',
       primaryCta: 'Vérifier les dates →',
@@ -1443,16 +1459,16 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
   },
 
   es: {
-    navLabel: 'Guía y Dron',
-    seoTitle: 'Guía Privado y Grabación Dron 4K en Madeira — Alex',
+    navLabel: 'Guía Privado',
+    seoTitle: 'Guía Privado en Madeira — Tours Personalizados y Dron 4K',
     seoDescription:
-      'Rutas privadas por los rincones más fotogénicos de Madeira con Alex: 8 h desde €350, con dron 4K €450 (archivos al día siguiente). Recogida en hotel, aeropuerto o puerto · hasta 8 personas.',
+      'Guía privado y conductor en Madeira (Alex): excursiones privadas de 8 h desde €350 por vehículo o €450 con grabación en dron 4K. Recogida en hotel, aeropuerto FNC o puerto de cruceros de Funchal · 1–8 personas.',
     breadcrumbHome: 'Inicio',
-    breadcrumbPage: 'Guía y Dron',
+    breadcrumbPage: 'Guía Privado',
     hero: {
-      eyebrow: 'Madeira · Guía Privado y Dron 4K',
-      titleLead: 'Rutas privadas y grabación con dron — ',
-      titleAccent: 'en el momento exacto en Madeira',
+      eyebrow: 'Madeira · Guía Privado, Conductor y Dron 4K',
+      titleLead: 'Guía privado en Madeira — ',
+      titleAccent: 'tours personalizados en el momento exacto',
       subtitle:
         'Rutas privadas por los mejores miradores de la isla sin multitudes ni prisas. Recogida en hotel, aeropuerto o puerto de cruceros (hasta 8 personas) con grabación opcional en dron 4K.',
       primaryCta: 'Consultar fechas →',
@@ -1598,16 +1614,16 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
   },
 
   pl: {
-    navLabel: 'Przewodnik i dron',
-    seoTitle: 'Prywatny Przewodnik i Dron 4K na Maderze — Alex',
+    navLabel: 'Prywatny Przewodnik',
+    seoTitle: 'Prywatny Przewodnik na Maderze — Wycieczki i Dron 4K',
     seoDescription:
-      'Prywatne trasy po najpiękniejszych miejscach Madery z Alexem: 8 godz. od €350, z dronem 4K €450 (surowe pliki następnego dnia). Odbiór z hotelu, lotniska lub portu · do 8 osób.',
+      'Prywatny przewodnik i kierowca na Maderze (Alex): indywidualne wycieczki 8 godz. od €350 za auto lub €450 z filmowaniem dronem 4K. Odbiór z hotelu, lotniska FNC lub portu w Funchal · 1–8 osób.',
     breadcrumbHome: 'Start',
-    breadcrumbPage: 'Przewodnik i dron',
+    breadcrumbPage: 'Prywatny Przewodnik',
     hero: {
-      eyebrow: 'Madera · Prywatny Przewodnik & Dron 4K',
-      titleLead: 'Prywatne wycieczki i film z drona — ',
-      titleAccent: 'o właściwej porze na Maderze',
+      eyebrow: 'Madera · Prywatny Przewodnik, Kierowca i Dron 4K',
+      titleLead: 'Prywatny przewodnik na Maderze — ',
+      titleAccent: 'indywidualne trasy o właściwej porze',
       subtitle:
         'Autorskie trasy po najpiękniejszych punktach wyspy bez tłumów i pośpiechu. Odbiór z hotelu, lotniska lub portu wycieczkowego (do 8 osób) oraz opcjonalne ujęcia dronem 4K.',
       primaryCta: 'Sprawdź wolne terminy →',
