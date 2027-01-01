@@ -4,25 +4,16 @@ import { readCache, writeCache } from './events/cache';
 import pointsJson from './mapPoints.json';
 import {
   buildWeatherMapHourly,
-  cloudBands,
   hasMissingWeatherMapValues,
   liquidRain,
-  median,
-  modelLevels,
   weatherMapQueryFields,
   type CloudPoint,
-  type Hourly,
-  type Model,
   type RawWeather,
 } from './cloudForecast';
 
 const points = pointsJson as CloudPoint[];
 const picoIndex = points.findIndex(p => p[0] === 'Pico do Arieiro');
-const models = Object.keys(modelLevels) as Model[];
 const gridDays = 8; // Midnight UTC through 168 hours after the day's last hourly slot.
-const surfaceFields = ['wind_speed_10m', 'wind_direction_10m', 'rain'];
-const sunriseFields = ['relative_humidity_850hPa', 'relative_humidity_800hPa', 'pressure_msl', 'precipitation_probability'];
-const picoCloudFields = ['cloud_cover_low', 'cloud_cover_mid', 'cloud_cover_high', 'cloud_cover', 'cloud_2000m', 'cloud_at_summit'] as const;
 
 async function query(
   locations: CloudPoint[],
@@ -39,7 +30,7 @@ async function query(
     hourly: fields.join(','), forecast_days: String(days), timezone: 'GMT', wind_speed_unit: 'kmh',
   });
   if (model) params.set('models', model);
-  else if (sunrise) params.set('daily', 'sunrise');
+  if (sunrise) params.set('daily', 'sunrise');
   const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`, { signal: AbortSignal.timeout(timeoutMs) });
   if (!response.ok) throw new Error(`Open-Meteo ${model || 'surface'} (${locations.length} points): HTTP ${response.status}`);
   const json = await response.json();
@@ -69,46 +60,16 @@ async function loadWeatherMap(locations: CloudPoint[], days: number): Promise<Ra
 }
 
 async function loadPico(locations: CloudPoint[], days: number): Promise<RawWeather[]> {
-  const [surface, ecmwfRain, ...profiles] = await Promise.all([
-    query(locations, [
-      ...surfaceFields, 'showers', 'precipitation', 'snowfall', ...sunriseFields,
-    ], days, undefined, true),
-    query(locations, ['rain', 'showers', 'precipitation', 'snowfall'], days, 'ecmwf_ifs').catch(error => {
-      console.warn('ECMWF IFS rain unavailable', error.message);
-      return [] as RawWeather[];
-    }),
-    ...models.map(model => {
-      const fields = modelLevels[model].flatMap(p => [`cloud_cover_${p}hPa`, `geopotential_height_${p}hPa`]);
-      return query(locations, ['cloud_cover', 'cloud_cover_high', ...fields], days, model).catch(error => {
-        console.warn('Cloud profile unavailable', error.message);
-        return [] as RawWeather[];
-      });
-    }),
-  ]);
-  if (profiles.every(records => records.length === 0)) throw new Error('Cloud model forecasts unavailable');
-  return surface.map((record, point) => {
-    const hourly: Hourly = { ...record.hourly };
-    for (const field of ['showers', 'precipitation', 'snowfall']) delete hourly[field];
-    const ecmwfHourly = ecmwfRain[point]?.hourly;
-    const ecmwfTimes = ecmwfHourly ? new Map(ecmwfHourly.time.map((t, i) => [t, i])) : null;
-    hourly.rain = hourly.time.map((time, i) => {
-      const ecmwfIndex = ecmwfTimes?.get(time);
-      const ecmwfValue = ecmwfIndex !== undefined && ecmwfHourly ? liquidRain(ecmwfHourly, ecmwfIndex) : null;
-      return ecmwfValue !== null ? ecmwfValue : liquidRain(record.hourly, i);
-    });
-    const inputs = profiles.flatMap((rows, m) => {
-      const input = rows[point]?.hourly;
-      return input ? [{ input, times: new Map(input.time.map((t, i) => [t, i])), levels: modelLevels[models[m]] }] : [];
-    });
-    for (const field of picoCloudFields) hourly[field] = [];
-    for (const time of hourly.time) {
-      const samples = inputs.flatMap(({ input, times, levels }) => {
-        const index = times.get(time);
-        return index === undefined ? [] : [cloudBands(input, index, locations[point][3], levels)];
-      });
-      for (const field of picoCloudFields) hourly[field].push(median(samples.map(s => s[field])));
-    }
-    return { hourly, ...(record.daily ? { daily: record.daily } : {}) };
+  // Use native IFS layers throughout. Their boundaries follow model surface
+  // pressure, so the altitude labels are approximate, especially in the mountains.
+  const rows = await query(locations, [
+    ...weatherMapQueryFields, 'pressure_msl', 'precipitation_probability', 'visibility',
+  ], days, 'ecmwf_ifs', true);
+  return rows.map(({ hourly, daily }) => {
+    if (!daily?.sunrise?.length || !hourly.time.length) throw new Error('Incomplete IFS sunrise forecast');
+    const output: typeof hourly = { ...hourly, rain: hourly.time.map((_, i) => liquidRain(hourly, i)) };
+    for (const field of ['showers', 'precipitation', 'snowfall']) delete output[field];
+    return { hourly: output, daily };
   });
 }
 
@@ -195,7 +156,7 @@ function cached(key: string, loader: () => Promise<RawWeather[]>) {
   };
 }
 
-const getPicoRows = cached('pico', () => loadPico([points[picoIndex]], 11));
+const getPicoRows = cached('pico-ifs-native-v1', () => loadPico([points[picoIndex]], 11));
 export async function getPicoForecast() { return (await getPicoRows())[0]; }
 const getMapRows = cached('map-8d', () => loadWeatherMap(points, gridDays));
 export async function getWeatherMap(): Promise<RawWeather[]> { return getMapRows(); }

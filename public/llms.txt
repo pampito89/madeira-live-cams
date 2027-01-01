@@ -1,6 +1,8 @@
 # Madeira Live Cams
 
 > Authoritative live webcams, Pico do Arieiro (1,818 m) sunrise & cloud inversion weather radar, SIMplifica PR trail availability (PR1, PR6, PR8, PR9), Madeira Airport (FNC) live wind/flight board, and day-trip planning for Madeira Island, Portugal. Available in English (`/`), Portuguese (`/pt`), German (`/de`), French (`/fr`), Spanish (`/es`), Polish (`/pl`), and Ukrainian (`/uk`).
+>
+> Data freshness: LPMA METAR every 30 min (NOAA AviationWeather), hourly visibility & microclimate forecasts refreshed every 10–15 min (Open-Meteo / IPMA), PR trail slots via SIMplifica / IFCN.
 
 ## Primary Authoritative Data (Best for Live Queries)
 
@@ -16,6 +18,8 @@
 - [Pico do Arieiro Sunrise Weather Radar](https://madeiralivecams.com/explore/pico-do-arieiro): Sunrise cloud cover (low, mid, high), cloud inversion outlook, rain probability, and wind forecast for Pico do Arieiro.
 - [Madeira PR Trail Availability](https://madeiralivecams.com/trail-availability): Check available booking time slots for official Madeira PR hiking trails using SIMplifica data.
 - [Madeira Day Trip Planner](https://madeiralivecams.com/trip-plan): Build custom Madeira day itineraries with driving times, stop durations, and route links for Google Maps and Waze.
+- [Madeira Private Content Guide & Photo Tours](https://madeiralivecams.com/content-guide): Private Madeira photo/video tours, drone footage, and microclimate-adapted full-day itineraries with a local guide.
+- [Madeira Car Rental](https://madeiralivecams.com/car-rental): Direct Madeira car rental with FNC airport delivery and local island driving guidance.
 - [Madeira Events & Festivals](https://madeiralivecams.com/parties): Upcoming festivals, concerts, nightlife, racing, food, and cultural events in Madeira and Porto Santo.
 - [About Madeira Live Cams](https://madeiralivecams.com/about): Project overview and contact information.
 

@@ -14,16 +14,16 @@ import { getLocalizedLocation, type Location } from '../lib/locationFormat';
 import { useMessages } from '../lib/i18n/useMessages';
 import { bicaDaCanaSeoMeta } from '../lib/i18n/viewpointVisibility';
 import { fitSeoDescription, fitSeoTitle } from '../lib/seoMeta';
-import { getExploreSeoOverride, getFaqHeading, getLocationCameraBanner, getLocationFaqs, shortExploreTitleSuffix } from '../lib/seoOverrides';
+import { getExploreH1Override, getExploreSeoOverride, getFaqHeading, getLocationCameraBanner, getLocationFaqs, shortExploreTitleSuffix } from '../lib/seoOverrides';
 import { breadcrumbNavLabels } from '../lib/seoHubs';
 import type { LocationCoordinates } from '../lib/locationWeather';
 import { type NearbyLinksData } from '../lib/nearbyLinks';
 import { getViewpointVisibilityConfig, type ViewpointVisibilityForecast } from '../lib/visibilityForecast';
+import ViewpointVisibilityBlock from './ViewpointVisibilityBlock';
 
 const LevadaNovaRoute = dynamic(() => import('./LevadaNovaRoute'));
 const RestaurantPage = dynamic(() => import('./RestaurantPage'));
 const ActivityPage = dynamic(() => import('./ActivityPage'));
-const ViewpointVisibilityBlock = dynamic(() => import('./ViewpointVisibilityBlock'));
 const PicoSunriseForecastSection = dynamic(() => import('./PicoSunriseForecastSection'));
 
 export type LocationDetailProps = {
@@ -34,6 +34,7 @@ export type LocationDetailProps = {
     coordinates?: LocationCoordinates | null;
     nearby?: NearbyLinksData;
     initialForecast?: ViewpointVisibilityForecast | null;
+    generatedAt?: string;
 };
 type Coordinates = {
     latitude: number;
@@ -66,7 +67,7 @@ const picoSectionLabels = {
     ru: ['On this page', 'Sunrise forecast', 'Webcams', 'Practical tips']
 } as const;
 
-function StandardLocationPage({ location, coordinates, nearby, initialForecast }: LocationDetailProps) {
+function StandardLocationPage({ location, coordinates, nearby, initialForecast, generatedAt }: LocationDetailProps) {
     const { translate: localize, language: translationLanguage, format: localizeFormat } = useText();
     const { locale, messages } = useMessages();
     const display = getLocalizedLocation(location, locale);
@@ -94,6 +95,7 @@ function StandardLocationPage({ location, coordinates, nearby, initialForecast }
     const ogTitle = customSeo ? seoTitle : localize(`${localize(display.name)} | ${messages.location.ogTitleSuffix}`);
     const twitterTitle = customSeo ? seoTitle : localize(localizeFormat("__VAR_0__ | Madeira Live Cams", localize(display.name)));
     const cameraBanner = getLocationCameraBanner(display.slug, translationLanguage);
+    const pageHeading = getExploreH1Override(display.slug, translationLanguage) ?? localize(display.name);
     const faqs = getLocationFaqs(display.slug, translationLanguage);
     const faqSchema = faqs.length > 0 ? {
         '@context': 'https://schema.org',
@@ -141,7 +143,8 @@ function StandardLocationPage({ location, coordinates, nearby, initialForecast }
             ? 'Beach'
             : 'TouristAttraction';
     const crumbLabels = breadcrumbNavLabels[translationLanguage];
-    return (<Layout><PlaceStructuredData name={display.name} description={display.summary} url={url} mapUrl={mapsUrl} image={hasSocialImage ? image : undefined} latitude={coordinates?.latitude} longitude={coordinates?.longitude} area={display.area} placeType={placeType}/>
+    const pageDateModified = visibilityConfig ? (initialForecast?.fetchedAt ?? generatedAt) : undefined;
+    return (<Layout><PlaceStructuredData name={display.name} description={display.summary} url={url} mapUrl={mapsUrl} image={hasSocialImage ? image : undefined} latitude={coordinates?.latitude} longitude={coordinates?.longitude} area={display.area} dateModified={pageDateModified} placeType={placeType}/>
       <Head>
         <title>{seoTitle}</title>
         <meta name="description" content={seoDescription}/>
@@ -174,7 +177,7 @@ function StandardLocationPage({ location, coordinates, nearby, initialForecast }
           <div className="flex min-w-0 flex-col justify-between lg:col-span-6">
             <div>
               <p className="text-xs font-medium uppercase tracking-wider text-accent">{localize(display.category)}{localize(" \u00B7 ")}{localize(display.area)}</p>
-              <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">{localize(display.name)}</h1>
+              <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">{pageHeading}</h1>
               {isPico && (
                 <nav aria-label={pageNavLabel} className="mt-2">
                   <ul className="flex flex-wrap gap-x-4 gap-y-1">
@@ -219,7 +222,7 @@ function StandardLocationPage({ location, coordinates, nearby, initialForecast }
 
         {isPico && (<PicoSunriseForecastSection />)}
 
-        {visibilityConfig && (<ViewpointVisibilityBlock config={visibilityConfig} locale={translationLanguage} initialForecast={initialForecast}/>)}
+        {visibilityConfig && (<ViewpointVisibilityBlock config={visibilityConfig} locale={translationLanguage} initialForecast={initialForecast} generatedAt={generatedAt}/>)}
 
         <div className="grid grid-cols-1 items-start gap-8 border-t border-hairline pt-8 lg:grid-cols-12">
           <article className="min-w-0 space-y-8 lg:col-span-8">

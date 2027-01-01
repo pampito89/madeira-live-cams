@@ -34,7 +34,7 @@ export default function PicoSunriseForecastSection() {
   const text = messages.weatherGuide;
 
   function sunriseRating(day: SunriseDay, hint: SummitCloudHint | null) {
-    if ([day.summitCloud, day.lowClouds, day.midClouds, day.highClouds, day.rainChance, day.windSpeed].includes(null)) {
+    if ([day.visibilityMetres, day.lowClouds, day.midClouds, day.highClouds, day.rainChance, day.windSpeed].includes(null)) {
       return { title: ui.unavailable, description: ui.unavailable, className: 'border-hairlineStrong text-inkMuted', icon: '—' };
     }
     const clear = hint !== 'fogRisk' && day.midClouds === 0 && day.highClouds === 0 && day.lowClouds! <= 70 && day.rainChance === 0;

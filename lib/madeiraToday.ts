@@ -91,6 +91,7 @@ export type MadeiraTodayData = {
 
 type CachedEntry = { expiresAt: number; data: MadeiraTodayData };
 let cache: CachedEntry | null = null;
+let pendingMadeiraToday: Promise<MadeiraTodayData> | null = null;
 const CACHE_TTL_MS = 10 * 60_000;
 
 async function fetchJsonWithTimeout(url: string, timeoutMs = 4500): Promise<unknown> {
@@ -298,6 +299,15 @@ export async function getMadeiraTodayData(): Promise<MadeiraTodayData> {
   if (cache && Date.now() < cache.expiresAt) {
     return cache.data;
   }
+  if (!pendingMadeiraToday) {
+    pendingMadeiraToday = fetchMadeiraTodayData().finally(() => {
+      pendingMadeiraToday = null;
+    });
+  }
+  return pendingMadeiraToday;
+}
+
+async function fetchMadeiraTodayData(): Promise<MadeiraTodayData> {
 
   const sourcesUsed: string[] = [];
 

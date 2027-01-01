@@ -16,6 +16,7 @@ export type FooterUi = {
   funchal: string;
   carRental: string;
   parties: string;
+  madeiraIn2006: string;
   about: string;
   privacy: string;
   cookieSettings: string;
@@ -40,6 +41,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     funchal: 'Funchal',
     carRental: 'Car Rental',
     parties: 'Parties & Events',
+    madeiraIn2006: 'Madeira in 2006',
     about: 'About',
     privacy: 'Privacy Policy',
     cookieSettings: 'Cookie Settings',
@@ -62,6 +64,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     funchal: 'Фуншал',
     carRental: 'Оренда авто',
     parties: 'Події та вечірки',
+    madeiraIn2006: 'Мадейра у 2006 році',
     about: 'Про проєкт',
     privacy: 'Політика конфіденційності',
     cookieSettings: 'Налаштування cookies',
@@ -82,6 +85,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     pico: 'Пику-ду-Ариейру',
     airport: 'Аэропорт FNC',
     funchal: 'Фуншал',
+    madeiraIn2006: 'Мадейра в 2006',
     carRental: 'Аренда авто',
     parties: 'События и вечеринки',
     about: 'О проекте',
@@ -106,6 +110,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     funchal: 'Funchal',
     carRental: 'Aluguer de Carros',
     parties: 'Festas e Eventos',
+    madeiraIn2006: 'Madeira em 2006',
     about: 'Sobre',
     privacy: 'Política de Privacidade',
     cookieSettings: 'Definições de cookies',
@@ -128,6 +133,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     funchal: 'Funchal',
     carRental: 'Mietwagen',
     parties: 'Events & Partys',
+    madeiraIn2006: 'Madeira im Jahr 2006',
     about: 'Über uns',
     privacy: 'Datenschutz',
     cookieSettings: 'Cookie-Einstellungen',
@@ -150,6 +156,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     funchal: 'Funchal',
     carRental: 'Location de Voiture',
     parties: 'Soirées & Événements',
+    madeiraIn2006: 'Madère en 2006',
     about: 'À propos',
     privacy: 'Confidentialité',
     cookieSettings: 'Paramètres cookies',
@@ -172,6 +179,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     funchal: 'Funchal',
     carRental: 'Alquiler de Coches',
     parties: 'Fiestas y Eventos',
+    madeiraIn2006: 'Madeira en 2006',
     about: 'Acerca de',
     privacy: 'Privacidad',
     cookieSettings: 'Ajustes de cookies',
@@ -194,6 +202,7 @@ export const footerUi: Record<Locale, FooterUi> = {
     funchal: 'Funchal',
     carRental: 'Wynajem Aut',
     parties: 'Imprezy i Wydarzenia',
+    madeiraIn2006: 'Madera w 2006 roku',
     about: 'O projekcie',
     privacy: 'Polityka Prywatności',
     cookieSettings: 'Ustawienia cookies',

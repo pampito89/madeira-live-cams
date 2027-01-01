@@ -16,8 +16,13 @@ import CustomDayPoint, { useCustomDayPoint } from '../components/CustomDayPoint'
 import { useEffect, useMemo, useState } from 'react';
 import Head from 'next/head';
 import Layout from '../components/Layout';
+import Breadcrumbs from '../components/Breadcrumbs';
 import { getLocalizedLocation, locations } from "../data/plannerLocations";
 import { useMessages } from '../lib/i18n/useMessages';
+import { localePath } from '../lib/i18n/config';
+import { breadcrumbNavLabels } from '../lib/seoHubs';
+import { fitSeoDescription, fitSeoTitle } from '../lib/seoMeta';
+import { TRIP_PLAN_SEO } from '../lib/tripPlanSeo';
 import { stays } from '../data/stays';
 import { plannerStopDuration } from "../lib/plannerStopDuration";
 type MealType = 'breakfast' | 'lunch' | 'dinner';
@@ -345,7 +350,32 @@ function adviceForWeather(temperature: number, rain: number, locale: 'en' | 'uk'
 }
 export default function TripPlanPage() {
     const { translate: localize, language: translationLanguage, format: localizeFormat } = useText();
-    const { locale, messages } = useMessages();
+    const { locale, siteLocale, messages } = useMessages();
+    const tripSeo = TRIP_PLAN_SEO[siteLocale];
+    const tripPageTitle = fitSeoTitle(tripSeo.title);
+    const tripPageDesc = fitSeoDescription(tripSeo.description, siteLocale, 'generic');
+    const tripCanonicalUrl = `https://madeiralivecams.com${localePath(siteLocale, '/trip-plan')}`;
+    const webAppSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: tripPageTitle,
+        description: tripPageDesc,
+        url: tripCanonicalUrl,
+        applicationCategory: 'TravelApplication',
+        operatingSystem: 'Any',
+        inLanguage: siteLocale,
+        isAccessibleForFree: true,
+        offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'EUR',
+        },
+        publisher: {
+            '@type': 'Organization',
+            name: 'Madeira Live Cams',
+            url: 'https://madeiralivecams.com',
+        },
+    };
     const [date, setDate] = useState(todayValue);
     const [villa, setVilla] = useState(villas[0].slug);
     const [startPoint, setStartPoint] = useState(villas[0].slug);
@@ -678,7 +708,7 @@ export default function TripPlanPage() {
         }
         if (recommendations.levada && hasLevada) {
             lines.push(localizeFormat("\uD83C\uDF3F __VAR_0__", text.levada));
-            lines.push(locale === 'uk' ? localize("\u0412\u0456\u0437\u044C\u043C\u0456\u0442\u044C \u0437\u0440\u0443\u0447\u043D\u0435 \u0432\u0437\u0443\u0442\u0442\u044F \u0434\u043B\u044F \u043B\u0435\u0432\u0430\u0434\u0438 \u0437 \u0445\u043E\u0440\u043E\u0448\u0438\u043C \u0437\u0447\u0435\u043F\u043B\u0435\u043D\u043D\u044F\u043C. \u042F\u043A\u0449\u043E \u043B\u0435\u0432\u0430\u043B\u0430 \u0432\u0438\u0439\u0448\u043B\u0430 \u0437 \u0431\u0435\u0440\u0435\u0433\u0456\u0432 \u0430\u0431\u043E \u0441\u0442\u0435\u0436\u043A\u0430 \u043C\u043E\u043A\u0440\u0430, \u0432\u0456\u0437\u044C\u043C\u0456\u0442\u044C \u0432\u043E\u0434\u043E\u043D\u0435\u043F\u0440\u043E\u043D\u0438\u043A\u043D\u0456 \u0447\u043E\u0445\u043B\u0438, \u0449\u043E\u0431 \u043D\u0435 \u043F\u0440\u043E\u043C\u043E\u043A\u043B\u0438 \u043D\u043E\u0433\u0438. \u0412\u043E\u0434\u0430 \u043E\u0431\u043E\u0432\u2019\u044F\u0437\u043A\u043E\u0432\u0430. \u0423\u0441\u0456\u043C, \u0445\u0442\u043E \u0432\u0438\u0449\u0438\u0439 \u0437\u0430 175 \u0441\u043C, \u043F\u043E\u0442\u0440\u0456\u0431\u043D\u043E \u0443\u0432\u0430\u0436\u043D\u043E \u043F\u0440\u043E\u0445\u043E\u0434\u0438\u0442\u0438 \u0442\u0443\u043D\u0435\u043B\u0456: \u0454 \u0440\u0438\u0437\u0438\u043A \u0432\u0434\u0430\u0440\u0438\u0442\u0438\u0441\u044F \u0433\u043E\u043B\u043E\u0432\u043E\u044E. \u042F\u043A\u0449\u043E \u0431\u043E\u0457\u0442\u0435\u0441\u044F \u0432\u0438\u0441\u043E\u0442\u0438, \u0439\u0434\u0456\u0442\u044C \u043F\u043E\u0440\u0443\u0447 \u0456\u0437 \u0433\u0456\u0434\u043E\u043C.") : localize("Wear comfortable levada shoes with good grip. If the levada has overflowed or the path is wet, take waterproof overshoes to keep your feet dry. Carry water. If you are taller than 175 cm, take care in tunnels because there is a risk of hitting your head. If you are afraid of heights, stay close to your guide."), '');
+            lines.push(locale === 'uk' ? localize("\u0412\u0437\u0443\u0432\u0430\u0439\u0442\u0435 \u0437\u0440\u0443\u0447\u043D\u0435 \u0442\u0440\u0435\u043A\u0456\u043D\u0433\u043E\u0432\u0435 \u0432\u0437\u0443\u0442\u0442\u044F \u0437 \u043D\u0435\u0441\u043B\u0438\u0437\u044C\u043A\u043E\u044E \u043F\u0456\u0434\u043E\u0448\u0432\u043E\u044E. \u0412\u0456\u0437\u044C\u043C\u0456\u0442\u044C \u0432\u043E\u0434\u043E\u043D\u0435\u043F\u0440\u043E\u043D\u0438\u043A\u043D\u0443 \u043A\u0443\u0440\u0442\u043A\u0443, \u0432\u043E\u0434\u0443, \u043B\u0435\u0433\u043A\u0438\u0439 \u043F\u0435\u0440\u0435\u043A\u0443\u0441 \u0456 \u043B\u0456\u0445\u0442\u0430\u0440\u0438\u043A \u0434\u043B\u044F \u043F\u0440\u043E\u0445\u043E\u0434\u0436\u0435\u043D\u043D\u044F \u0442\u0443\u043D\u0435\u043B\u0456\u0432. \u041D\u0430 \u043C\u0430\u0440\u0448\u0440\u0443\u0442\u0456 \u043C\u043E\u0436\u0443\u0442\u044C \u0431\u0443\u0442\u0438 \u043C\u043E\u043A\u0440\u0456 \u0442\u0430 \u0441\u043B\u0438\u0437\u044C\u043A\u0456 \u0434\u0456\u043B\u044F\u043D\u043A\u0438. \u042F\u043A\u0449\u043E \u0431\u043E\u0457\u0442\u0435\u0441\u044F \u0432\u0438\u0441\u043E\u0442\u0438, \u0442\u0440\u0438\u043C\u0430\u0439\u0442\u0435\u0441\u044F \u043F\u043E\u0440\u0443\u0447 \u0456\u0437 \u0433\u0456\u0434\u043E\u043C. \u0423 \u0442\u0443\u043D\u0435\u043B\u044F\u0445 \u0443\u0432\u0430\u0436\u043D\u043E \u0441\u0442\u0435\u0436\u0442\u0435 \u0437\u0430 \u0432\u0438\u0441\u043E\u0442\u043E\u044E \u0441\u0442\u0435\u043B\u0456.") : localize("Wear comfortable trekking shoes with non-slip soles. Bring a waterproof jacket, water, a light snack and a torch for passing through tunnels. The route may have wet and slippery sections. If you are afraid of heights, stay close to your guide. In tunnels, pay close attention to the ceiling height."), '');
         }
         if (recommendations.trekking && hasTrekking) {
             lines.push(localizeFormat("\uD83E\uDD7E __VAR_0__", text.trekking));
@@ -704,8 +734,8 @@ export default function TripPlanPage() {
         }
         if (recommendations.lastDay && hasLastDay) {
             lines.push(localizeFormat("\uD83E\uDDF3 __VAR_0__", locale === 'uk' ? localize("\u041E\u0441\u0442\u0430\u043D\u043D\u0456\u0439 \u0434\u0435\u043D\u044C") : localize("Final day")));
-            lines.push(locale === 'uk' ? localize("\u0426\u0435 \u043E\u0441\u0442\u0430\u043D\u043D\u0456\u0439 \u0434\u0435\u043D\u044C \u043F\u0440\u043E\u0433\u0440\u0430\u043C\u0438. \u0420\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0443\u044E \u0441\u043F\u0430\u043A\u0443\u0432\u0430\u0442\u0438 \u0440\u0435\u0447\u0456 \u0437\u0432\u0435\u0447\u043E\u0440\u0430, \u0449\u043E\u0431 \u0443\u0440\u0430\u043D\u0446\u0456 \u0431\u0443\u0442\u0438 \u0433\u043E\u0442\u043E\u0432\u0438\u043C\u0438 \u0434\u043E \u0432\u0438\u0441\u0435\u043B\u0435\u043D\u043D\u044F. \u0427\u0435\u0440\u0435\u0437 \u043E\u0431\u043C\u0435\u0436\u0435\u043D\u0438\u0439 \u0447\u0430\u0441 \u043E\u0440\u0433\u0430\u043D\u0456\u0437\u043E\u0432\u0430\u043D\u043E\u0433\u043E \u043E\u0431\u0456\u0434\u0443 \u0446\u044C\u043E\u0433\u043E \u0434\u043D\u044F \u043D\u0435 \u0431\u0443\u0434\u0435. \u0417\u0430 \u0431\u0430\u0436\u0430\u043D\u043D\u044F\u043C \u043C\u043E\u0436\u043D\u0430 \u0441\u0430\u043C\u043E\u0441\u0442\u0456\u0439\u043D\u043E \u043F\u043E\u043E\u0431\u0456\u0434\u0430\u0442\u0438 \u0432 Loft Brunch e Cocktails [na.zona velha] \u0431\u0456\u043B\u044F \u043F\u0430\u0440\u043A\u043E\u0432\u043A\u0438.") : localize("This is the final day of the programme. I recommend packing your bags the evening before so you are ready to check out in the morning. Time is limited, so there is no organised lunch today. For an optional independent lunch, consider Loft Brunch e Cocktails [na.zona velha] by the car park."));
-            lines.push('https://maps.app.goo.gl/QW9bqQU3QPrirTej8', '');
+            lines.push(locale === 'uk' ? localize("\u0426\u0435 \u043E\u0441\u0442\u0430\u043D\u043D\u0456\u0439 \u0434\u0435\u043D\u044C \u043F\u0440\u043E\u0433\u0440\u0430\u043C\u0438. \u0420\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0443\u044E \u0441\u043F\u0430\u043A\u0443\u0432\u0430\u0442\u0438 \u0440\u0435\u0447\u0456 \u0437\u0432\u0435\u0447\u043E\u0440\u0430, \u0449\u043E\u0431 \u0443\u0440\u0430\u043D\u0446\u0456 \u0431\u0443\u0442\u0438 \u0433\u043E\u0442\u043E\u0432\u0438\u043C\u0438 \u0434\u043E \u0432\u0438\u0441\u0435\u043B\u0435\u043D\u043D\u044F.") : localize("This is the final day of the programme. I recommend packing your bags the evening before so you are ready to check out in the morning."));
+            lines.push('');
         }
         if (recommendations.food && hasRestaurant)
             lines.push(localizeFormat("\uD83C\uDF7D\uFE0F __VAR_0__", text.whatToTry), madeiraFoodRecommendations, '');
@@ -832,7 +862,8 @@ export default function TripPlanPage() {
         setCopyStatus('copied');
         window.setTimeout(() => setCopyStatus('idle'), 2000);
     };
-    return <Layout><Head><title>{[localize(text.title), localize(" | Madeira Live Cams")].join("")}</title><meta name="description" content={localize(text.intro)}/><meta property="og:title" content={[localize(text.title), localize(" | Madeira Live Cams")].join("")}/><meta property="og:description" content={localize(text.intro)}/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={[localize(text.title), localize(" | Madeira Live Cams")].join("")}/><meta name="twitter:description" content={localize(text.intro)}/></Head><main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8"><section className="min-w-0"><TripPlanHero><p className="text-sm font-semibold uppercase tracking-wider text-accent">{localize("Madeira Live Cams")}</p><h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">{localize(text.title)}</h1><p className="mt-3 max-w-2xl leading-7 text-inkMuted">{localize(text.intro)}</p></TripPlanHero>
+    return <Layout><Head><title>{tripPageTitle}</title><meta name="description" content={tripPageDesc}/><meta property="og:title" content={tripPageTitle}/><meta property="og:description" content={tripPageDesc}/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={tripPageTitle}/><meta name="twitter:description" content={tripPageDesc}/><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema).replace(/</g, '\\u003c') }}/></Head><main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8"><Breadcrumbs locale={siteLocale} currentPath="/trip-plan" items={[{ label: breadcrumbNavLabels[siteLocale].home, href: '/' }, { label: tripSeo.crumbLabel }]}/><section className="min-w-0"><TripPlanHero><p className="text-sm font-semibold uppercase tracking-wider text-accent">{localize("Madeira Live Cams")}</p><h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">{tripSeo.h1}</h1><p className="mt-3 max-w-2xl leading-7 text-inkMuted">{localize(text.intro)}</p></TripPlanHero>
+    <section aria-labelledby="trip-planner-overview-heading" className="mt-6 rounded-2xl border border-hairline bg-surface1 p-4 sm:p-5 space-y-2.5"><h2 id="trip-planner-overview-heading" className="text-base font-bold text-ink sm:text-lg">{tripSeo.editorialHeading}</h2>{tripSeo.editorialParagraphs.map(paragraph => <p key={paragraph.slice(0, 24)} className="text-sm leading-6 text-inkMuted">{paragraph}</p>)}</section>
     <div className="mt-8 rounded-2xl border border-hairline bg-surface1 p-4 shadow-sm sm:p-5"><h2 className="text-lg font-bold text-ink">{localize(text.dayDetails)}</h2><div className="mt-4 grid gap-4 sm:grid-cols-4"><label className="flex flex-col gap-1.5 text-sm font-semibold text-ink">{localize(text.date)}<input type="date" value={date} onChange={(event) => setDate(event.target.value)} className="min-h-11 rounded-lg border border-hairlineStrong bg-surface1 px-3 text-sm font-medium text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"/></label><label className="flex flex-col gap-1.5 text-sm font-semibold text-ink">{localize(text.startVilla)}<select value={startPoint} onChange={(event) => {
             const value = event.target.value;
             setStartPoint(value);

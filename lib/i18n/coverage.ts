@@ -9,6 +9,7 @@ export function isRuIndexablePath(path: string): boolean {
 /** Public language editions have their own canonical URLs. */
 export function indexableLocales(path: string): readonly Locale[] {
   if (isPrivateOrUtilityPath(path)) return [];
+  if (path === '/explore/madeira-in-2006') return ['en', 'uk'];
   if (isRuIndexablePath(path)) return supportedLocales;
   return FULL_CORE_LOCALES;
 }

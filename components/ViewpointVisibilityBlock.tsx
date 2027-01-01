@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import type { Locale } from '../lib/i18n/config';
 import { fetchViewpointVisibility, isUsableVisibilityForecast } from '../lib/viewpointVisibilityClient';
+import { buildViewpointSsrSummary } from '../lib/ssrTelemetrySummary';
 import { viewpointVisibilityCopy, type ViewpointVisibilityCopy } from '../lib/i18n/viewpointVisibility';
 import {
   formatMadeiraDate,
@@ -19,6 +20,7 @@ type Props = {
   config: ViewpointVisibilityConfig;
   locale: Locale;
   initialForecast?: ViewpointVisibilityForecast | null;
+  generatedAt?: string;
 };
 
 function verdictBadgeClass(verdict: VisibilityVerdict): string {
@@ -119,21 +121,37 @@ function HourlyTable({
   );
 }
 
-export default function ViewpointVisibilityBlock({ config, locale, initialForecast = null }: Props) {
+export default function ViewpointVisibilityBlock({ config, locale, initialForecast = null, generatedAt }: Props) {
   const copy = viewpointVisibilityCopy[locale];
   const [forecast, setForecast] = useState(initialForecast);
 
   useEffect(() => {
     const lifetime = new AbortController();
     let pending = false;
+    let timer: number | undefined;
+    let nextCheck = 0;
+    function schedule(value: Props['initialForecast']) {
+      const now = Date.now();
+      const evaluated = Date.parse(value?.evaluatedAt ?? '');
+      const sunrise = Date.parse(value?.nextSunrise.sunriseTime ?? '');
+      // Retry failures after a minute. Refresh valid windows at most every five
+      // minutes, but never carry a verdict over sunrise or the hour boundary.
+      nextCheck = value && Number.isFinite(evaluated)
+        ? Math.min(evaluated + 300_000, (Math.floor(evaluated / 3_600_000) + 1) * 3_600_000,
+            Number.isFinite(sunrise) ? sunrise : Infinity)
+        : now + 60_000;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(onVisible, nextCheck > now ? nextCheck - now : value === initialForecast ? 0 : 60_000);
+    }
     const load = async () => {
       if (pending) return;
       pending = true;
       try {
         const payload = await fetchViewpointVisibility(config.slug, lifetime.signal);
-        if (!lifetime.signal.aborted) setForecast(payload);
+        if (!lifetime.signal.aborted) { setForecast(payload); schedule(payload); }
       } catch {
         if (!lifetime.signal.aborted) {
+          schedule(null);
           setForecast(current => isUsableVisibilityForecast(current, config.slug) ? current : null);
         }
       } finally {
@@ -141,17 +159,17 @@ export default function ViewpointVisibilityBlock({ config, locale, initialForeca
       }
     };
     setForecast(isUsableVisibilityForecast(initialForecast, config.slug) ? initialForecast : null);
-    if (!isUsableVisibilityForecast(initialForecast, config.slug)) void load();
-    const interval = window.setInterval(() => { if (!document.hidden) void load(); }, 60_000);
-    const onVisible = () => {
-      if (document.hidden) return;
+    function onVisible() {
+      if (document.hidden || lifetime.signal.aborted) return;
       setForecast(current => isUsableVisibilityForecast(current, config.slug) ? current : null);
-      void load();
-    };
+      if (Date.now() >= nextCheck) void load();
+    }
+    if (isUsableVisibilityForecast(initialForecast, config.slug)) schedule(initialForecast);
+    else onVisible();
     document.addEventListener('visibilitychange', onVisible);
     return () => {
       lifetime.abort();
-      window.clearInterval(interval);
+      window.clearTimeout(timer);
       document.removeEventListener('visibilitychange', onVisible);
     };
   }, [config.slug, initialForecast]);
@@ -167,6 +185,13 @@ export default function ViewpointVisibilityBlock({ config, locale, initialForeca
     ? `${forecast.nextSunrise.isTomorrow ? copy.tomorrowLabel : copy.todayLabel} · ${formatMadeiraDate(forecast.nextSunrise.sunriseTime, copy.intlLocale)} · ${formatMadeiraHour(forecast.nextSunrise.sunriseTime, copy.intlLocale)}`
     : null;
 
+  const ssrSummary = buildViewpointSsrSummary(
+    config,
+    forecast,
+    locale,
+    forecast?.fetchedAt ?? generatedAt ?? '2026-12-27T00:00:00.000Z',
+  );
+
   return (
     <section
       aria-labelledby="viewpoint-visibility-heading"
@@ -180,6 +205,9 @@ export default function ViewpointVisibilityBlock({ config, locale, initialForeca
           </h2>
           <span className="text-xs text-inkSubtle">{copy.madeiraTimeNote}</span>
         </div>
+        <p className="rounded-lg border border-hairline bg-surface2/80 px-3 py-2 text-xs leading-6 text-ink sm:text-sm" data-testid="viewpoint-ssr-summary">
+          {ssrSummary}
+        </p>
         <p className="max-w-3xl text-sm leading-6 text-inkMuted">{copy.ssrLead(config.shortName)}</p>
       </div>
 

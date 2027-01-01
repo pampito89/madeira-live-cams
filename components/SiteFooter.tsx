@@ -96,6 +96,7 @@ export default function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li><Link href="/explore/madeira-in-2006" locale={translationLanguage} className={linkClass}>{ui.madeiraIn2006}</Link></li>
               <li><Link href="/car-rental" locale={translationLanguage} className={linkClass}>{ui.carRental}</Link></li>
               <li><Link href="/parties" locale={translationLanguage} className={linkClass}>{ui.parties}</Link></li>
             </ul>
