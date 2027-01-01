@@ -88,14 +88,14 @@ export const TRIP_PLAN_SEO: Record<Locale, TripPlanSeoCopy> = {
     ],
   },
   ru: {
-    title: 'Madeira Day Trip Planner: Routes, Drive Times & Weather',
-    description: 'Plan your Madeira day itinerary with real Google Routes drive times, stop durations, live mountain and coast weather, and one-tap Google Maps & Waze links.',
-    h1: 'Madeira Day Trip Planner: Routes, Drive Times & Weather',
-    crumbLabel: 'Day Trip Planner',
-    editorialHeading: 'How to plan a smart Madeira day itinerary',
+    title: 'Планировщик маршрута по Мадейре: время в пути и погода',
+    description: 'Составьте дневной маршрут по Мадейре с реальным временем в пути Google Routes, остановками, прогнозом погоды в горах и на побережье и ссылками Google Maps и Waze.',
+    h1: 'Планировщик маршрута по Мадейре: маршруты, время и погода',
+    crumbLabel: 'План поездки',
+    editorialHeading: 'Как спланировать удобный день путешествия по Мадейре',
     editorialParagraphs: [
-      'Driving across Madeira takes more time than raw kilometres suggest because steep volcanic valleys, tunnels, and mountain roads connect microclimates that can shift from bright sunshine on the south-west coast to dense mist on Paul da Serra within 25 minutes. This free Madeira Day Trip Planner helps you combine viewpoints, PR levada walks, natural pools, cable cars, restaurants, and airport transfers into one realistic schedule with calculated driving legs instead of guesswork.',
-      'Choose your departure point (hotel, villa, Madeira Airport FNC, or any Google Maps pin), pick stops by region or category, adjust how long you plan to spend at each sight, and run the route calculator for accurate drive times. Toggle day recommendations to automatically include live Open-Meteo weather checks for mountain peaks like Pico do Arieiro and Fanal Forest, beach water temperatures, SIMplifica PR trail timing, and local dining ideas, then export a ready-to-share itinerary with direct Google Maps and Waze navigation links.',
+      'Поездки по Мадейре всегда занимают больше времени, чем кажется по километражу на карте: крутые вулканические долины, тоннели и горные серпантины за 25 минут переносят с солнечного юго-западного побережья в густой туман на плато Paul da Serra. Этот бесплатный планировщик помогает объединить смотровые площадки, левады и официальные маршруты PR, природные лавовые бассейны, канатные дороги, рестораны и трансфер в аэропорт FNC в один реалистичный график с точным временем переездов без догадок.',
+      'Выберите точку отправления (отель, виллу, аэропорт Мадейры или любую ссылку Google Maps), добавьте локации по категориям, настройте длительность каждой остановки и рассчитайте реальный маршрут. Перед выездом в горы также проверяйте наши живые вебкамеры и доступные слоты бронирования SIMplifica для популярных маршрутов PR. При желании включите автоматические рекомендации с прогнозом Open-Meteo для Пику-ду-Ариейру и леса Фанал, температурой океана и местной кухней — и получите готовую программу с прямыми ссылками для Google Maps и Waze.',
     ],
   }
 };

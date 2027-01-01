@@ -61,9 +61,9 @@ export const partyPageText: Record<Locale, PartyPageText> = {
     loadError: 'Не вдалося завантажити актуальну подію.', noEvent: 'Зараз немає посилання на найближчу вечірку.',
   },
   ru: {
-    intlLocale: 'en-GB', pageTitle: 'Parties & Events | Madeira Live Cams', pageDescription: 'Current parties and events in Madeira.',
-    eyebrow: 'Madeira nightlife', title: 'Parties & events', intro: 'The current event from The Purple Fridays. Information updates automatically from Instagram and the ticket page.',
-    loading: 'Finding the current event…', currentEvent: 'Current event', dateTime: 'Date & time', location: 'Location', tickets: 'Tickets & details', organiserInstagram: 'Organiser Instagram',
-    loadError: 'Unable to load the current event.', noEvent: 'There is no link to an upcoming party at the moment.',
+    intlLocale: 'ru-RU', pageTitle: 'Вечеринки и события | Madeira Live Cams', pageDescription: 'Актуальные вечеринки и события на Мадейре.',
+    eyebrow: 'Ночная жизнь Мадейры', title: 'Вечеринки и события', intro: 'Актуальное событие от The Purple Fridays. Информация автоматически обновляется из Instagram и со страницы билетов.',
+    loading: 'Ищем актуальное событие…', currentEvent: 'Актуальное событие', dateTime: 'Дата и время', location: 'Локация', tickets: 'Билеты и подробности', organiserInstagram: 'Instagram организатора',
+    loadError: 'Не удалось загрузить актуальное событие.', noEvent: 'Сейчас нет ссылки на ближайшую вечеринку.',
   }
 };

@@ -57,9 +57,9 @@ const SUNNY_TABLE_COPY: Record<Locale, {
     sourceNote: 'Джерело: Open-Meteo (оновлення кожні 15 хв).',
   },
   ru: {
-    heading: 'Live Madeira Microclimate Comparison (Where Is It Sunny Now)',
-    cols: { spot: 'Location', temp: 'Temp', clouds: 'Clouds', wind: 'Wind', rain: 'Rain', status: 'Sky now' },
-    sourceNote: 'Source: Open-Meteo current hourly model (refreshed every 15 min).',
+    heading: 'Сравнение микроклимата Мадейры в реальном времени (где сейчас солнечно)',
+    cols: { spot: 'Локация', temp: 'Темп.', clouds: 'Облака', wind: 'Ветер', rain: 'Дождь', status: 'Небо сейчас' },
+    sourceNote: 'Источник: Open-Meteo (обновление каждые 15 мин).',
   }
 };
 

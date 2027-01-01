@@ -108,16 +108,16 @@ export const TELEMETRY_FAQS_PART_A: Record<string, Record<Locale, FaqItem[]>> = 
     ],
     ru: [
       {
-        question: 'Is there fog in Fanal Forest today?',
-        answer: 'Check the hourly visibility and 850 hPa cloud-layer forecast above. When low clouds exceed 55% or visibility drops below 5 km at 1,150 m elevation, mystical mist is likely among the ancient laurel trees.',
+        question: 'Есть ли сегодня туман в лесу Фанал?',
+        answer: 'Проверьте почасовой прогноз видимости и облачности на уровне 850 гПа выше. Когда низкая облачность превышает 55% или видимость падает ниже 5 км на высоте 1 150 м, среди древних лавровых деревьев вероятен мистический туман.',
       },
       {
-        question: 'Is there a live webcam directly inside Fanal Forest?',
-        answer: 'There is no fixed public webcam mounted inside Fanal Forest itself. Use our Open-Meteo hourly fog telemetry together with the nearby Rabaçal (5.1 km) and Seixal (3.3 km) live webcams before driving up.',
+        question: 'Есть ли живая вебкамера прямо в лесу Фанал?',
+        answer: 'В самом лесу Фанал нет стационарной публичной вебкамеры. Используйте наш почасовой прогноз тумана от Open-Meteo вместе с ближайшими живыми вебкамерами в Рабасале (5,1 км) и Сейшале (3,3 км) перед поездкой.',
       },
       {
-        question: 'What is the best time of day to see fog in Fanal Forest?',
-        answer: 'Early morning and late afternoon bring the highest mist probability on the Paul da Serra plateau, especially when northeast trade winds push humid air up Madeira’s north slope.',
+        question: 'В какое время суток лучше всего увидеть туман в лесу Фанал?',
+        answer: 'Раннее утро и поздний день дают наибольшую вероятность тумана на плато Paul da Serra, особенно когда северо-восточные пассаты поднимают влажный воздух по северному склону Мадейры.',
       },
     ]
   },
@@ -222,16 +222,16 @@ export const TELEMETRY_FAQS_PART_A: Record<string, Record<Locale, FaqItem[]>> = 
     ],
     ru: [
       {
-        question: 'Is Cabo Girão Skywalk clear or in clouds right now?',
-        answer: 'At 580 m elevation, Cabo Girão usually sits below the mountain cloud layer, though passing coastal clouds can lower visibility. Check the hourly table above and the Câmara de Lobos webcam (1.1 km away).',
+        question: 'Открыт ли обзор на Кабу-Жиран Skywalk прямо сейчас?',
+        answer: 'На высоте 580 м Кабу-Жиран обычно находится ниже горного слоя облаков, однако проходящие прибрежные облака могут снижать видимость. Проверьте почасовую таблицу выше и вебкамеру Камара-де-Лобуш (в 1,1 км).',
       },
       {
-        question: 'Do I need tickets for Cabo Girão Skywalk?',
-        answer: 'Yes, entry to the glass skywalk platform requires a low-cost official ticket (available online via SIMplifica Madeira or at the entrance kiosk). Use the official Tickets button above.',
+        question: 'Нужны ли билеты на Кабу-Жиран Skywalk?',
+        answer: 'Да, для выхода на стеклянную смотровую платформу требуется недорогой официальный билет (доступен онлайн через SIMplifica Madeira или в киоске на входе). Воспользуйтесь официальной кнопкой «Билеты» выше.',
       },
       {
-        question: 'What is the best time to visit Cabo Girão Skywalk?',
-        answer: 'Early morning before tour buses arrive (08:30–10:00) or late afternoon offers lighter crowds and clearer views over Funchal and the terraced Fajãs do Cabo Girão below.',
+        question: 'Когда лучше всего посетить Кабу-Жиран Skywalk?',
+        answer: 'Раннее утро до прибытия туристических автобусов (08:30–10:00) или поздний день предлагают меньше людей и более ясные виды на Фуншал и террасы Fajãs do Cabo Girão внизу.',
       },
     ]
   },
@@ -336,16 +336,16 @@ export const TELEMETRY_FAQS_PART_A: Record<string, Record<Locale, FaqItem[]>> = 
     ],
     ru: [
       {
-        question: 'How windy is Ponta de São Lourenço (PR8) today?',
-        answer: 'Ponta de São Lourenço is Madeira’s most wind-exposed peninsula with almost no trees. Check the hourly wind speed above — gusts above 30–35 km/h feel noticeably stronger on the narrow ridge.',
+        question: 'Сильный ли ветер сегодня на Понта-де-Сан-Лоренсу (PR8)?',
+        answer: 'Понта-де-Сан-Лоренсу — самый открытый ветрам полуостров Мадейры, почти без деревьев. Проверьте почасовую скорость ветра выше — порывы свыше 30–35 км/ч на узком хребте ощущаются заметно сильнее.',
       },
       {
-        question: 'Do I need a SIMplifica booking to hike PR8 Ponta de São Lourenço?',
-        answer: 'Yes. Non-resident hikers must book an official entry fee and 30-minute time slot on SIMplifica Madeira before starting PR8.',
+        question: 'Нужно ли бронирование в SIMplifica для маршрута PR8 Понта-де-Сан-Лоренсу?',
+        answer: 'Да. Нерезидентам необходимо оплатить официальный сбор и забронировать 30-минутный временной слот на портале SIMplifica Madeira перед выходом на маршрут PR8.',
       },
       {
-        question: 'Is Ponta de São Lourenço sunny when the rest of Madeira is cloudy?',
-        answer: 'Often yes. The eastern peninsula is Madeira’s driest microclimate and frequently stays bright when the north coast or central peaks are in fog.',
+        question: 'Бывает ли на Понта-де-Сан-Лоренсу солнечно, когда остальная Мадейра в облаках?',
+        answer: 'Часто да. Восточный полуостров — самый сухой микроклимат Мадейры, и там нередко остаётся ясно, даже когда северное побережье или центральные вершины скрыты в тумане.',
       },
     ]
   },
@@ -450,16 +450,16 @@ export const TELEMETRY_FAQS_PART_A: Record<string, Record<Locale, FaqItem[]>> = 
     ],
     ru: [
       {
-        question: 'Is it raining at PR6 Levada das 25 Fontes right now?',
-        answer: 'Check the hourly precipitation and low-cloud table above (980 m elevation at Rabaçal) together with the live Rabaçal webcam just 2.1 km away before starting the descent.',
+        question: 'Идёт ли сейчас дождь на PR6 Леваде 25 Фонтеш?',
+        answer: 'Перед началом спуска проверьте почасовую таблицу осадков и низкой облачности выше (высота 980 м в Рабасале) вместе с живой вебкамерой Рабасала всего в 2,1 км.',
       },
       {
-        question: 'Do I need a SIMplifica slot for PR6 Levada das 25 Fontes?',
-        answer: 'Yes. PR6 is one of Madeira’s busiest official trails and requires a booked 30-minute entry slot on SIMplifica for non-residents. Check open dates on our Trail Availability page.',
+        question: 'Нужен ли слот SIMplifica для PR6 Левада даш 25 Фонтеш?',
+        answer: 'Да. PR6 — один из самых популярных официальных маршрутов Мадейры, для нерезидентов требуется забронированный 30-минутный слот входа в SIMplifica. Свободные даты смотрите на нашей странице доступности маршрутов.',
       },
       {
-        question: 'Can I combine PR6 25 Fontes with PR6.1 Levada do Risco?',
-        answer: 'Yes, both start from the same Rabaçal Forestry House hub. Pack a waterproof layer and grippy shoes because stone steps stay damp even on dry coastal days.',
+        question: 'Можно ли совместить PR6 25 Фонтеш с PR6.1 Левада-ду-Ришку?',
+        answer: 'Да, оба маршрута начинаются от лесничества Rabaçal Forestry House. Возьмите непромокаемую куртку и обувь с хорошим сцеплением, так как каменные ступени остаются влажными даже в сухие дни на побережье.',
       },
     ]
   },
@@ -564,16 +564,16 @@ export const TELEMETRY_FAQS_PART_A: Record<string, Record<Locale, FaqItem[]>> = 
     ],
     ru: [
       {
-        question: 'What is the weather like on PR9 Levada do Caldeirão Verde today?',
-        answer: 'PR9 runs through humid north-slope Laurissilva forest around 900 m altitude, where showers and mist occur even when Funchal is sunny. Check hourly rain above plus the Santana and Achada do Teixeira cameras.',
+        question: 'Какая сегодня погода на PR9 Леваде-ду-Калдейран-Верде?',
+        answer: 'Маршрут PR9 проходит по влажному лавровому лесу Laurissilva на северном склоне на высоте около 900 м, где дожди и туман случаются даже тогда, когда в Фуншале солнечно. Проверьте почасовой прогноз осадков выше, а также камеры Сантаны и Ашада-ду-Тейшейра.',
       },
       {
-        question: 'Do I need a headlamp and SIMplifica booking for PR9?',
-        answer: 'Yes to both. PR9 passes through four unlit rock tunnels where a headlamp or torch is essential, and non-residents must reserve a 30-minute SIMplifica entry slot.',
+        question: 'Нужны ли налобный фонарик и бронь в SIMplifica для PR9?',
+        answer: 'Да, нужно и то и другое. Маршрут PR9 проходит через четыре неосвещённых скальных туннеля, где необходим фонарик, а нерезидентам требуется забронировать 30-минутный слот входа в SIMplifica.',
       },
       {
-        question: 'How long does the PR9 Caldeirão Verde hike take?',
-        answer: 'Plan 3.5 to 4.5 hours for the ~12 km round trip from Parque Florestal das Queimadas to the Caldeirão Verde waterfall and back.',
+        question: 'Сколько времени занимает поход PR9 Калдейран-Верде?',
+        answer: 'Закладывайте от 3,5 до 4,5 часов на маршрут туда и обратно (~12 км) от лесного парка Parque Florestal das Queimadas до водопада Caldeirão Verde.',
       },
     ]
   },
@@ -678,16 +678,16 @@ export const TELEMETRY_FAQS_PART_A: Record<string, Record<Locale, FaqItem[]>> = 
     ],
     ru: [
       {
-        question: 'Is Cascata dos Anjos (Anjos Waterfall) open right now?',
-        answer: 'The old ER101 coastal road section and waterfall area at Cascata dos Anjos are officially closed for safety reasons due to rockfall risk. Always respect local barriers and municipal notices.',
+        question: 'Открыт ли водопад Cascata dos Anjos прямо сейчас?',
+        answer: 'Участок старой прибрежной дороги ER101 и зона водопада Cascata dos Anjos официально закрыты из соображений безопасности из-за риска камнепадов. Всегда соблюдайте местные ограждения и муниципальные предупреждения.',
       },
       {
-        question: 'Where is Cascata dos Anjos located in Madeira?',
-        answer: 'Cascata dos Anjos is located along the old ER101 coastal road just west of Ponta do Sol on Madeira’s sunny south-west coast, about 25 minutes by car from Funchal.',
+        question: 'Где находится водопад Cascata dos Anjos на Мадейре?',
+        answer: 'Cascata dos Anjos расположен вдоль старой прибрежной дороги ER101 сразу к западу от Понта-ду-Сол на солнечном юго-западном побережье Мадейры, примерно в 25 минутах езды от Фуншала.',
       },
       {
-        question: 'What can I check nearby instead of entering the closed road?',
-        answer: 'Check our live Ponta do Sol webcam (1.5 km away) and hourly microclimate forecast above, or visit Ponta do Sol promenade and nearby Calheta Beach.',
+        question: 'Что можно посмотреть рядом вместо закрытой дороги?',
+        answer: 'Проверьте нашу живую вебкамеру Понта-ду-Сол (в 1,5 км) и почасовой прогноз микроклимата выше или посетите набережную Понта-ду-Сол и соседний пляж Кальета.',
       },
     ]
   },

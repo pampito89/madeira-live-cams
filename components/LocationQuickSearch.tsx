@@ -10,7 +10,7 @@ export const locationSearchCopy: Record<Locale, { placeholder: string; clear: st
   fr: { placeholder: 'Rechercher un lieu…', clear: 'Effacer la recherche', empty: 'Aucun lieu trouvé.' },
   es: { placeholder: 'Buscar lugares…', clear: 'Borrar búsqueda', empty: 'No se encontraron lugares.' },
   pl: { placeholder: 'Szukaj miejsc…', clear: 'Wyczyść wyszukiwanie', empty: 'Nie znaleziono miejsc.' },
-  ru: { placeholder: 'Search locations…', clear: 'Clear search', empty: 'No locations found.' }
+  ru: { placeholder: 'Поиск локаций…', clear: 'Очистить поиск', empty: 'Локации не найдены.' }
 };
 
 export function normalizeLocationSearch(value: string) {

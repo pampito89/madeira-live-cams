@@ -21,7 +21,7 @@ const sunriseTravelNote = {
   es: "Comprueba nubes, lluvia y viento antes de salir temprano.",
   pl: "Sprawdź zachmurzenie, deszcz i wiatr przed zaplanowaniem wczesnego wyjazdu w góry.",
   uk: "Перевіряйте хмарність, дощ і вітер перед ранньою поїздкою в гори.",
-  ru: "Check clouds, rain and wind before planning an early mountain visit."
+  ru: "Проверяйте облачность, дождь и ветер перед ранней поездкой в горы."
 } as const;
 
 type ForecastState = { loading: boolean; error: string | null; days: SunriseDay[] };

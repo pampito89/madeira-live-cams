@@ -23,7 +23,7 @@ export const LPMA_WIND_LIMIT_ROWS: AirportWindLimitRow[] = [
       es: 'Sector más estricto — rotor de montaña del norte y turbulencia severa',
       pl: 'Najbardziej restrykcyjny sektor — północny rotor górski i silne turbulencje',
       uk: 'Найсуворіший сектор — північний гірський ротор і сильна турбулентність',
-      ru: 'Strictest sector — northerly mountain rotor & severe turbulence'
+      ru: 'Самый строгий сектор — северный горный ротор и сильная турбулентность'
     },
   },
   {
@@ -39,7 +39,7 @@ export const LPMA_WIND_LIMIT_ROWS: AirportWindLimitRow[] = [
       es: 'Alisios del noreste — turbulencia costera moderada',
       pl: 'Pasaty północno-wschodnie — umiarkowane turbulencje przybrzeżne',
       uk: 'Північно-східні пасати — помірна прибережна турбулентність',
-      ru: 'Northeast trade winds — moderate coastal turbulence'
+      ru: 'Северо-восточные пассаты — умеренная прибрежная турбулентность'
     },
   },
   {
@@ -55,7 +55,7 @@ export const LPMA_WIND_LIMIT_ROWS: AirportWindLimitRow[] = [
       es: 'Viento lateral del sureste en la Pista 05',
       pl: 'Boczny wiatr południowo-wschodni na pasie 05',
       uk: 'Південно-східний боковий вітер на смузі 05',
-      ru: 'Southeast crosswind component on Runway 05'
+      ru: 'Юго-восточный боковой ветер на полосе 05'
     },
   },
   {
@@ -71,7 +71,7 @@ export const LPMA_WIND_LIMIT_ROWS: AirportWindLimitRow[] = [
       es: 'Límite de viento lateral del sur en la Pista 23',
       pl: 'Południowy limit wiatru bocznego na pasie 23',
       uk: 'Південний ліміт бокового вітру на смузі 23',
-      ru: 'Southerly crosswind limit on Runway 23'
+      ru: 'Южное ограничение бокового ветра на полосе 23'
     },
   },
   {
@@ -87,7 +87,7 @@ export const LPMA_WIND_LIMIT_ROWS: AirportWindLimitRow[] = [
       es: 'Flujo del suroeste — medido en los anemómetros MID / Rosário',
       pl: 'Wiatr południowo-zachodni — pomiar na anemometrach MID / Rosário',
       uk: 'Південно-західний потік — вимірюється на анемометрах MID / Rosário',
-      ru: 'Southwest flow — measured on MID / Rosário anemometers'
+      ru: 'Юго-западный поток — измеряется анемометрами MID / Rosário'
     },
   },
 ];
@@ -141,10 +141,10 @@ export const AIRPORT_WIND_TABLE_COPY: Record<Locale, {
     sourceNote: 'Джерело: AIP Portugal LPMA AD 2.20 (NAV Portugal) та NOAA AviationWeather METAR.',
   },
   ru: {
-    heading: 'Official Madeira Airport (LPMA / FNC) Runway 05/23 Wind Limits',
-    intro: 'Mandatory landing wind limits published in AIP Portugal (LPMA AD 2.20, NAV Portugal) for magnetic wind sectors on Runway 05/23. Individual airlines may apply stricter aircraft-specific crosswind caps.',
-    cols: { sector: 'Wind sector (MAG)', runway: 'Runway', mean: 'Mean limit', gusts: 'Gust limit', note: 'Operational note' },
-    sourceNote: 'Reference: AIP Portugal LPMA AD 2.20 (NAV Portugal) & NOAA AviationWeather METAR.',
+    heading: 'Официальные ограничения ветра в аэропорту Мадейры (LPMA / FNC) — полоса 05/23',
+    intro: 'Обязательные ограничения ветра при посадке, опубликованные в AIP Portugal (LPMA AD 2.20, NAV Portugal) для магнитных секторов на полосе 05/23. Отдельные авиакомпании могут применять более строгие ограничения по боковому ветру для конкретного типа самолёта.',
+    cols: { sector: 'Сектор ветра (MAG)', runway: 'Полоса', mean: 'Средний предел', gusts: 'Предел порывов', note: 'Примечание' },
+    sourceNote: 'Источник: AIP Portugal LPMA AD 2.20 (NAV Portugal) и NOAA AviationWeather METAR.',
   }
 };
 
@@ -277,20 +277,20 @@ export const AIRPORT_FAQS: Record<Locale, FaqItem[]> = {
   ],
   ru: [
     {
-      question: 'Why are flights diverted at Madeira Airport (FNC)?',
-      answer: 'Madeira Airport sits between steep northern mountains and the Atlantic Ocean. When winds blow from 300°–010° magnetic across the peaks, mountain rotor turbulence and windshear form over Runway 05/23. If gusts exceed mandatory AIP Portugal limits, pilots hold offshore or divert to Porto Santo (PXO), Lisbon, Faro, or Tenerife.',
+      question: 'Почему рейсы в аэропорту Мадейры (FNC) уходят на запасной аэродром?',
+      answer: 'Аэропорт Мадейры расположен между крутыми северными горами и Атлантическим океаном. При ветре с магнитного направления 300°–010° через вершины над полосой 05/23 образуются горный ротор и сдвиг ветра. Если порывы превышают обязательные ограничения AIP Portugal, экипажи уходят в зону ожидания над океаном или перенаправляются в Порту-Санту (PXO), Лиссабон, Фару или на Тенерифе.',
     },
     {
-      question: 'What are the official wind limits for landing at Madeira Airport (LPMA)?',
-      answer: 'Under AIP Portugal LPMA AD 2.20, the strictest mandatory limit is 15 kt mean / 25 kt gusts (28 / 46 km/h) for winds from 300°–010° MAG and 141°–190° MAG (RWY 23). For 020°–040° MAG and 120°–140° MAG (RWY 05) the limit is 20 kt mean / 30 kt gusts (37 / 56 km/h).',
+      question: 'Каковы официальные ограничения ветра для посадки в аэропорту Мадейры (LPMA)?',
+      answer: 'Согласно AIP Portugal LPMA AD 2.20, самое строгое обязательное ограничение — 15 kt среднего ветра / 25 kt в порывах (28 / 46 km/h) для секторов 300°–010° MAG и 141°–190° MAG (RWY 23). Для 020°–040° MAG и 120°–140° MAG (RWY 05) действует лимит 20 kt среднего ветра / 30 kt в порывах (37 / 56 km/h).',
     },
     {
-      question: 'How do I read the live LPMA METAR on this page?',
-      answer: 'METAR LPMA reports official weather every 30 minutes from NOAA AviationWeather. The wind group (for example 02018G28KT) means wind from 020° true at 18 knots with gusts to 28 knots; 9999 or CAVOK means at least 10 km visibility, and Q followed by four digits is barometric pressure in hPa.',
+      question: 'Как читать сводку METAR LPMA в реальном времени на этой странице?',
+      answer: 'METAR LPMA передаёт официальную погоду каждые 30 минут от NOAA AviationWeather. Группа ветра (например, 02018G28KT) означает ветер с направления 020° скоростью 18 узлов с порывами до 28 узлов; 9999 или CAVOK означает видимость не менее 10 км, а Q с четырьмя цифрами — атмосферное давление в гПа.',
     },
     {
-      question: 'Does a yellow or red wind status mean Madeira Airport is closed?',
-      answer: 'No. Our weather indicator compares observed METAR wind and Open-Meteo gusts against AIP sector limits to flag delay or diversion risk. Actual landing decisions belong to air traffic control, airlines, and flight crews — always confirm your flight on ANA Madeira Airport real-time arrivals.',
+      question: 'Означает ли жёлтый или красный статус ветра, что аэропорт Мадейры закрыт?',
+      answer: 'Нет. Наш индикатор сравнивает фактический ветер из METAR и порывы из Open-Meteo с секторальными ограничениями AIP, чтобы оценить риск задержек или ухода на запасной аэродром. Окончательные решения о посадке принимают диспетчеры, авиакомпании и экипажи — всегда проверяйте статус рейса на официальном онлайн-табло прилётов ANA Madeira Airport.',
     },
   ]
 };

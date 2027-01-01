@@ -64,7 +64,7 @@ const picoSectionLabels = {
     es: ['En esta página', 'Previsión del amanecer', 'Webcams', 'Consejos prácticos'],
     pl: ['Na tej stronie', 'Prognoza wschodu słońca', 'Kamery', 'Praktyczne wskazówki'],
     uk: ['На цій сторінці', 'Прогноз світанку', 'Вебкамери', 'Практичні поради'],
-    ru: ['On this page', 'Sunrise forecast', 'Webcams', 'Practical tips']
+    ru: ['На этой странице', 'Прогноз рассвета', 'Вебкамеры', 'Практические советы']
 } as const;
 
 function StandardLocationPage({ location, coordinates, nearby, initialForecast, generatedAt }: LocationDetailProps) {
@@ -116,7 +116,7 @@ function StandardLocationPage({ location, coordinates, nearby, initialForecast, 
         ? `https://www.waze.com/ul?ll=${encodeURIComponent(navigationQuery)}&navigate=yes`
         : `https://www.waze.com/ul?q=${encodeURIComponent(navigationQuery)}&navigate=yes`;
     const actionClass = 'inline-flex h-10 items-center justify-center rounded-lg border border-accent px-3 text-sm font-semibold text-accent transition hover:bg-accentHover hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean focus-visible:ring-offset-2';
-    const ticketLabel = { en: 'Tickets', pt: 'Bilhetes', de: 'Tickets', fr: 'Billets', es: 'Entradas', pl: 'Bilety', uk: 'Квитки', ru: 'Tickets' }[translationLanguage];
+    const ticketLabel = { en: 'Tickets', pt: 'Bilhetes', de: 'Tickets', fr: 'Billets', es: 'Entradas', pl: 'Bilety', uk: 'Квитки', ru: 'Билеты' }[translationLanguage];
     const share = async () => {
         try {
             if (navigator.share) {

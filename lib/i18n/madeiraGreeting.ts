@@ -15,5 +15,5 @@ export const madeiraGreeting: Record<Locale, {
   es: { h1: 'Madeira en Vivo: Webcams y Tiempo', cams: 'Webcams en Vivo', map: 'Mapa de Sol 7d', packing: 'Maleta', airport: 'Viento FNC', trails: 'Senderos' },
   pl: { h1: 'Madera na Żywo: Kamery i Pogoda', cams: 'Kamery na Żywo', map: 'Mapa Słońca 7d', packing: 'Pakowanie', airport: 'Wiatr FNC', trails: 'Szlaki' },
   uk: { h1: 'Мадейра наживо: камери й погода', cams: 'Живі вебкамери', map: 'Карта сонця 7д', packing: 'Що взяти', airport: 'Вітер FNC', trails: 'Стежки' },
-  ru: { h1: 'Madeira Live: Webcams & Weather', cams: 'Live Webcams', map: '7-day Sun Map', packing: 'Packing', airport: 'FNC Wind', trails: 'Trails' }
+  ru: { h1: 'Мадейра онлайн: вебкамеры и погода', cams: 'Живые вебкамеры', map: 'Карта солнца 7д', packing: 'Что взять', airport: 'Ветер FNC', trails: 'Тропы' }
 };

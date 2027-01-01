@@ -108,16 +108,16 @@ export const TELEMETRY_FAQS_PART_B: Record<string, Record<Locale, FaqItem[]>> = 
     ],
     ru: [
       {
-        question: 'Can wind close the Achadas da Cruz cable car today?',
-        answer: 'Yes. Achadas da Cruz drops steeply down an exposed 450 m northwest Atlantic cliff, so strong wind gusts or maintenance can pause service. Check hourly wind above and nearby Porto Moniz webcams (4.4 km) before driving.',
+        question: 'Может ли ветер закрыть канатную дорогу Ашадаш-да-Круш сегодня?',
+        answer: 'Да. Ашадаш-да-Круш круто спускается по открытому 450-метровому северо-западному атлантическому утёсу, поэтому сильные порывы ветра или техобслуживание могут приостановить работу. Проверьте почасовой ветер выше и ближайшие вебкамеры Порту-Мониш (4,4 км) перед поездкой.',
       },
       {
-        question: 'How steep is the Achadas da Cruz cable car (Teleférico)?',
-        answer: 'With a gradient up to 98%, it is one of Europe’s steepest cliff cable cars, descending from the Achadas da Cruz plateau down to the secluded coastal fajã of Quebrada Nova in about 5 minutes.',
+        question: 'Насколько крута канатная дорога Ашадаш-да-Круш (Teleférico)?',
+        answer: 'С уклоном до 98% это одна из самых крутых скальных канатных дорог Европы: она спускается с плато Achadas da Cruz к уединённой прибрежной фаже Quebrada Nova примерно за 5 минут.',
       },
       {
-        question: 'Is there a webcam directly at Achadas da Cruz cable car?',
-        answer: 'There is no public fixed webcam at the station itself. Pair our Open-Meteo wind and visibility forecast above with the Porto Moniz live webcams to judge northwest coast conditions.',
+        question: 'Есть ли вебкамера прямо на канатной дороге Ашадаш-да-Круш?',
+        answer: 'На самой станции нет стационарной публичной вебкамеры. Совмещайте наш прогноз ветра и видимости Open-Meteo выше с живыми вебкамерами Порту-Мониш, чтобы оценить обстановку на северо-западном побережье.',
       },
     ]
   },
@@ -222,16 +222,16 @@ export const TELEMETRY_FAQS_PART_B: Record<string, Record<Locale, FaqItem[]>> = 
     ],
     ru: [
       {
-        question: 'Can I swim in Porto Moniz Natural Pools today?',
-        answer: 'Swimming depends on Atlantic swell height and lifeguards’ flag status. Watch our live Porto Moniz webcam (0.1 km away) to see if waves are breaking over the lava walls, and check the hourly wind and cloud forecast above.',
+        question: 'Можно ли сегодня купаться в природных бассейнах Порту-Мониш?',
+        answer: 'Купание зависит от высоты атлантической зыби и флага спасателей. Посмотрите нашу живую вебкамеру Порту-Мониш (в 0,1 км), чтобы увидеть, перекатываются ли волны через лавовые стены, и проверьте почасовой прогноз ветра и облачности выше.',
       },
       {
-        question: 'What is the difference between the paid and free pools in Porto Moniz?',
-        answer: 'Piscinas Naturais (paid, small entry fee) offer lifeguards, changing rooms, concrete sun decks, and calmer protected basins; Piscinas do Cachalote nearby are free and more rugged with direct volcanic rock access.',
+        question: 'В чём разница между платными и бесплатными бассейнами в Порту-Мониш?',
+        answer: 'Piscinas Naturais (платные, небольшой входной билет) предлагают спасателей, раздевалки, бетонные террасы для загара и более спокойные защищённые чаши; соседние Piscinas do Cachalote бесплатные и более дикие, с прямым выходом на вулканические скалы.',
       },
       {
-        question: 'Is the weather in Porto Moniz different from Funchal?',
-        answer: 'Yes. Porto Moniz sits on Madeira’s northwest coast, which is often windier and cloudier than Funchal, so checking the live camera and hourly telemetry before the 50-minute drive is essential.',
+        question: 'Отличается ли погода в Порту-Мониш от Фуншала?',
+        answer: 'Да. Порту-Мониш находится на северо-западном побережье Мадейры, где часто ветренее и облачнее, чем в Фуншале, поэтому перед 50-минутной поездкой важно проверить живую камеру и почасовую телеметрию.',
       },
     ]
   },
@@ -336,16 +336,16 @@ export const TELEMETRY_FAQS_PART_B: Record<string, Record<Locale, FaqItem[]>> = 
     ],
     ru: [
       {
-        question: 'What are the live weather and wave conditions at Seixal Beach today?',
-        answer: 'Check the hourly cloud, rain, and wind forecast above paired with our live Seixal Beach webcam (0.3 km away) to see whether the green cliffs are clear and the bay is calm.',
+        question: 'Какие сегодня погодные и волновые условия на пляже Сейшал?',
+        answer: 'Проверьте почасовой прогноз облачности, дождя и ветра выше в паре с нашей живой вебкамерой пляжа Сейшал (в 0,3 км), чтобы увидеть, открыты ли зелёные скалы и спокойна ли бухта.',
       },
       {
-        question: 'Is Praia do Porto do Seixal good for sunrise and photography?',
-        answer: 'Yes. Early morning brings soft light onto the dramatic north-coast cliffs and black volcanic sand, plus much easier parking near the small harbour.',
+        question: 'Подходит ли Praia do Porto do Seixal для рассвета и фотографии?',
+        answer: 'Да. Раннее утро дарит мягкий свет на драматичных скалах северного побережья и чёрном вулканическом песке, а также гораздо более свободную парковку возле маленького порта.',
       },
       {
-        question: 'Are there lifeguards and facilities at Seixal Black Sand Beach?',
-        answer: 'Seixal Beach has outdoor showers, a beach café, board rentals, and seasonal lifeguards. Because it faces north, swells can build quickly — always check the live camera first.',
+        question: 'Есть ли спасатели и удобства на чёрном пляже Сейшал?',
+        answer: 'На пляже Сейшал есть душевые на открытом воздухе, пляжное кафе, прокат досок и сезонные спасатели. Поскольку пляж обращён на север, волны могут быстро расти — всегда сначала проверяйте живую камеру.',
       },
     ]
   },
@@ -450,16 +450,16 @@ export const TELEMETRY_FAQS_PART_B: Record<string, Record<Locale, FaqItem[]>> = 
     ],
     ru: [
       {
-        question: 'Is Miradouro da Ponta do Rosto good for sunrise today?',
-        answer: 'Check the Next Sunrise visibility and low-cloud forecast above. Ponta do Rosto sits at 110 m on Madeira’s dry east coast, making it a reliable ocean sunrise alternative when Pico do Arieiro is inside clouds.',
+        question: 'Подходит ли Miradouro da Ponta do Rosto для рассвета сегодня?',
+        answer: 'Проверьте прогноз видимости и низкой облачности на ближайший рассвет выше. Понта-ду-Рошту находится на высоте 110 м на сухом восточном побережье Мадейры — это надёжная океанская альтернатива для рассвета, когда Пику-ду-Ариейру скрыт в облаках.',
       },
       {
-        question: 'Can you see both the north and south coasts from Ponta do Rosto?',
-        answer: 'Yes. On clear mornings you can look across both sides of the São Lourenço peninsula and even spot Porto Santo Island on the northern horizon.',
+        question: 'Видны ли с Понта-ду-Рошту северное и южное побережья?',
+        answer: 'Да. В ясное утро можно увидеть оба берега полуострова Сан-Лоренсу и даже разглядеть остров Порту-Санту на северном горизонте.',
       },
       {
-        question: 'Is there a webcam at Ponta do Rosto?',
-        answer: 'There is no webcam mounted on the cliff itself, so pair the hourly telemetry above with the Caniçal webcam (2.9 km away) before heading out.',
+        question: 'Есть ли вебкамера на Понта-ду-Рошту?',
+        answer: 'На самом утёсе вебкамеры нет, поэтому перед выездом сопоставляйте почасовую телеметрию выше с вебкамерой Канисала (в 2,9 км).',
       },
     ]
   },
@@ -564,16 +564,16 @@ export const TELEMETRY_FAQS_PART_B: Record<string, Record<Locale, FaqItem[]>> = 
     ],
     ru: [
       {
-        question: 'Is Miradouro do Guindaste clear for sunrise today?',
-        answer: 'Check the Next Sunrise cloud and visibility forecast above together with the Praia do Faial camera just 0.2 km away. Its two glass skywalks face straight east over the Atlantic.',
+        question: 'Ясно ли на Miradouro do Guindaste для рассвета сегодня?',
+        answer: 'Проверьте прогноз облачности и видимости на ближайший рассвет выше вместе с камерой Прая-ду-Фаял всего в 0,2 км. Две его стеклянные смотровые площадки выходят прямо на восток над Атлантикой.',
       },
       {
-        question: 'Is Miradouro do Guindaste free to visit?',
-        answer: 'Yes. Access to both glass viewing platforms at Miradouro do Guindaste in Faial (Santana) is free, with small roadside parking right beside the viewpoint.',
+        question: 'Вход на Miradouro do Guindaste бесплатный?',
+        answer: 'Да. Доступ на обе стеклянные смотровые площадки в Фаяле (Сантана) бесплатный, а прямо рядом с точкой есть небольшая парковка у дороги.',
       },
       {
-        question: 'When is the best time to visit Miradouro do Guindaste?',
-        answer: 'Sunrise is the highlight, illuminating Ponta de São Lourenço and the Penha d’Águia rock formation; arrive 20–30 minutes early for the cleanest sky colors.',
+        question: 'Когда лучше всего посетить Miradouro do Guindaste?',
+        answer: 'Рассвет — лучшее время, когда солнце освещает Понта-де-Сан-Лоренсу и скалу Penha d’Águia; приезжайте за 20–30 минут до восхода, чтобы застать самые чистые краски неба.',
       },
     ]
   },

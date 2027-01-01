@@ -9,7 +9,7 @@ const labels = {
   fr: ['Ouvert', 'Fermé', 'Restreint', 'Travaux', 'Inconnu', 'Vérifié', 'État signalé par la source ; aucune garantie de sécurité.', 'Aucune confirmation actuelle de l’accès.'],
   es: ['Abierto', 'Cerrado', 'Restringido', 'Obras', 'Desconocido', 'Verificado', 'Estado comunicado por la fuente; no garantiza la seguridad.', 'Sin confirmación actual del acceso.'],
   pl: ['Otwarte', 'Zamknięte', 'Ograniczenia', 'Remont', 'Nieznany', 'Sprawdzono', 'Status według źródła; nie jest gwarancją bezpieczeństwa.', 'Brak aktualnego potwierdzenia dostępu.'],
-  ru: ['Open', 'Closed', 'Restricted', 'Maintenance', 'Unknown', 'Checked', 'Source-reported status; not a safety guarantee.', 'No current confirmation of access.']
+  ru: ['Открыто', 'Закрыто', 'Ограничено', 'Ремонт', 'Неизвестно', 'Проверено', 'Статус по данным источника; не является гарантией безопасности.', 'Нет актуального подтверждения доступа.']
 };
 const operationLabels = {
   uk: ['Працює', 'За опублікованим графіком. Поточний доступ не перевіряється наживо.'],
@@ -19,7 +19,7 @@ const operationLabels = {
   fr: ['En activité', 'Selon les horaires publiés. L’accès actuel n’est pas vérifié en direct.'],
   es: ['En funcionamiento', 'Según el horario publicado. El acceso actual no se verifica en directo.'],
   pl: ['Działa', 'Według opublikowanych godzin. Dostęp nie jest sprawdzany na żywo.'],
-  ru: ['Operating', 'Based on published hours. Current access is not checked live.']
+  ru: ['Работает', 'По опубликованному расписанию. Текущий доступ не проверяется в реальном времени.']
 };
 const states = ['open', 'closed', 'restricted', 'maintenance', 'unknown'] as const;
 const colors = {

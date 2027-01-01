@@ -30,7 +30,7 @@ const liveCamsCrossLink = {
     es: '¿Buscas webcams en directo? Abrir Webcams de Madeira →',
     pl: 'Szukasz kamer na żywo? Otwórz Kamery na Maderze →',
     uk: 'Шукаєте живі вебкамери? Відкрити вебкамери Мадейри →',
-    ru: 'Looking for live webcams? Open Madeira Live Webcams →'
+    ru: 'Ищете живые вебкамеры? Открыть вебкамеры Мадейры →'
 } as const;
 type Props = {
     initialStatuses: Record<string, LocationStatus>;

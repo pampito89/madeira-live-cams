@@ -1,6 +1,6 @@
 # Madeira Live Cams
 
-> Authoritative live webcams, Pico do Arieiro (1,818 m) sunrise & cloud inversion weather radar, SIMplifica PR trail availability (PR1, PR6, PR8, PR9), Madeira Airport (FNC) live wind/flight board, and day-trip planning for Madeira Island, Portugal. Available in English (`/`), Portuguese (`/pt`), German (`/de`), French (`/fr`), Spanish (`/es`), Polish (`/pl`), and Ukrainian (`/uk`).
+> Authoritative live webcams, Pico do Arieiro (1,818 m) sunrise & cloud inversion weather radar, SIMplifica PR trail availability (PR1, PR6, PR8, PR9), Madeira Airport (FNC) live wind/flight board, and day-trip planning for Madeira Island, Portugal. Available in English (`/`), Portuguese (`/pt`), German (`/de`), French (`/fr`), Spanish (`/es`), Polish (`/pl`), Ukrainian (`/uk`), and Russian (`/ru`).
 >
 > Data freshness: LPMA METAR every 30 min (NOAA AviationWeather), hourly visibility & microclimate forecasts refreshed every 10–15 min (Open-Meteo / IPMA), PR trail slots via SIMplifica / IFCN.
 
@@ -80,10 +80,11 @@
 - [Español](https://madeiralivecams.com/es)
 - [Polski](https://madeiralivecams.com/pl)
 - [Українська](https://madeiralivecams.com/uk)
-- [Русский — Частный гид на Мадейре (RU)](https://madeiralivecams.com/ru/private-guide): Russian-language private tour guide and custom Madeira excursions pages.
+- [Русский](https://madeiralivecams.com/ru)
+- [Частный гид на Мадейре (RU)](https://madeiralivecams.com/ru/private-guide): Russian-language private tour guide and custom Madeira excursions pages.
 - [Оренда авто на Мадейрі (UK)](https://madeiralivecams.com/uk/car-rental): Ukrainian-language car rental page for Madeira.
 
 ## Optional
 
-- [XML Sitemap](https://madeiralivecams.com/sitemap.xml): Index of all public canonical pages across all 7 languages.
+- [XML Sitemap](https://madeiralivecams.com/sitemap.xml): Index of all public canonical pages across all 8 languages.
 - [Privacy Policy](https://madeiralivecams.com/privacy): Privacy and data usage notice.

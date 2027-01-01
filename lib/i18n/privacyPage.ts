@@ -113,17 +113,17 @@ export const privacyPageText: Record<Locale, PrivacyPageText> = {
     ],
   },
   ru: {
-    title: 'Privacy Policy',
-    description: 'Madeira Live Cams privacy policy.',
-    lastUpdated: 'Last updated: 15 December 2026.',
+    title: 'Политика конфиденциальности',
+    description: 'Политика конфиденциальности Madeira Live Cams.',
+    lastUpdated: 'Последнее обновление: 15 декабря 2026 года.',
     sections: [
-      { heading: '1. General information', paragraphs: ['Madeira Live Cams is an information website about Madeira. We provide links to public webcams, weather information, travel locations and selected public events.'] },
-      { heading: '2. Information we collect', paragraphs: ['The site does not require visitors to create an account and does not collect names, passwords, payment details or private messages from visitors.', 'For technical operation, Vercel and other infrastructure providers may automatically process standard technical data, including IP address, browser type, device type, date, time and visited pages.'] },
-      { heading: '3. Instagram and events', paragraphs: ['The Parties page may use the Meta Instagram API to retrieve public information from professional Instagram accounts, including profile name, public biography and the current external event link. We do not access private messages, passwords or private-profile information.', 'When an event links to Eventbrite or another external service, visitors choose whether to continue to that service. The external service’s own privacy policy applies separately.'] },
-      { heading: '4. Cookies & cookie-free analytics', paragraphs: ['We use the essential NEXT_LOCALE cookie to remember the selected website language. This cookie is not used for advertising or cross-site behavioural tracking.', 'To understand which pages are most helpful and where visitors come from, we may use privacy-friendly, cookie-free analytics (such as Plausible or Umami) that collect only aggregated visit statistics without storing personal data or tracking cookies.'] },
-      { heading: '5. Third-party services', paragraphs: ['We do not sell personal information. The site may link to third-party services, including YouTube, Instagram, Open-Meteo, Eventbrite, Google Maps, Vercel and webcam providers. Their own privacy policies apply when you use their services.'] },
-      { heading: '6. Data deletion requests', paragraphs: ['Madeira Live Cams does not store visitor user profiles or visitor personal information. For privacy or data deletion requests, contact us at:'], email: 'info@madeiralivecams.com' },
-      { heading: '7. Changes to this policy', paragraphs: ['We may update this policy when the website, applicable law or connected services change. The current version will always be available on this page.'] },
+      { heading: '1. Общая информация', paragraphs: ['Madeira Live Cams — информационный сайт о Мадейре. Мы предоставляем ссылки на публичные вебкамеры, погодную информацию, туристические локации и отдельные публичные мероприятия.'] },
+      { heading: '2. Какие данные мы собираем', paragraphs: ['Сайт не требует создания учётной записи и не собирает имена, пароли, платёжные данные или личные сообщения посетителей.', 'Для технической работы сайта Vercel и другие поставщики инфраструктуры могут автоматически обрабатывать стандартные технические данные, включая IP-адрес, тип браузера, тип устройства, дату, время и посещённые страницы.'] },
+      { heading: '3. Instagram и мероприятия', paragraphs: ['Страница мероприятий может использовать Meta Instagram API для получения публичной информации из профессиональных аккаунтов Instagram, включая название профиля, публичное описание и актуальную внешнюю ссылку на событие. Мы не получаем доступ к личным сообщениям, паролям или данным закрытых профилей.', 'Когда ссылка ведёт на Eventbrite или другой внешний сервис, посетитель сам решает, переходить ли на него. Политика конфиденциальности такого внешнего сервиса применяется отдельно.'] },
+      { heading: '4. Cookies и аналитика без cookies', paragraphs: ['Мы используем необходимый файл cookie NEXT_LOCALE, чтобы запомнить выбранный язык сайта. Этот cookie не используется для рекламы или межсайтового отслеживания поведения.', 'Чтобы понимать, какие страницы наиболее полезны и откуда приходят посетители, мы можем использовать бережную к приватности аналитику без cookies (например, Plausible или Umami), которая собирает только агрегированную статистику посещений без хранения персональных данных или отслеживающих cookies.'] },
+      { heading: '5. Сторонние сервисы', paragraphs: ['Мы не продаём персональные данные. Сайт может ссылаться на сторонние сервисы, включая YouTube, Instagram, Open-Meteo, Eventbrite, Google Maps, Vercel и владельцев вебкамер. При использовании этих сервисов действуют их собственные политики конфиденциальности.'] },
+      { heading: '6. Запросы на удаление данных', paragraphs: ['Madeira Live Cams не хранит профили пользователей или персональные данные посетителей. По вопросам конфиденциальности или удаления данных свяжитесь с нами по адресу:'], email: 'info@madeiralivecams.com' },
+      { heading: '7. Изменения этой политики', paragraphs: ['Мы можем обновлять эту политику при изменении работы сайта, применимого законодательства или подключённых сервисов. Актуальная версия всегда будет доступна на этой странице.'] },
     ],
   }
 };

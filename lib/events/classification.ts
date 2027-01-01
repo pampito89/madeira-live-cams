@@ -3,7 +3,7 @@ import type { Locale } from '../i18n/config';
 import type { ImportedEvent } from './types';
 import { eventText } from './text';
 
-const racingNames: Record<Locale, string> = { en: 'Motorsport', uk: 'Перегони', pt: 'Desporto motorizado', de: 'Motorsport', fr: 'Sports mécaniques', es: 'Deportes de motor', pl: 'Sporty motorowe', ru: 'Motorsport' };
+const racingNames: Record<Locale, string> = { en: 'Motorsport', uk: 'Перегони', pt: 'Desporto motorizado', de: 'Motorsport', fr: 'Sports mécaniques', es: 'Deportes de motor', pl: 'Sporty motorowe', ru: 'Автоспорт' };
 export function eventCategoryName(locale: Locale, category: IslandEvent['category']) {
   return category === 'Racing' ? racingNames[locale] : eventText(locale).categories[categories.indexOf(category)];
 }

@@ -56,7 +56,7 @@ const AS_OF: Record<Locale, (utc: string) => string> = {
   es: u => `A las ${u}`,
   pl: u => `Stan na ${u}`,
   uk: u => `Станом на ${u}`,
-  ru: u => `As of ${u}`
+  ru: u => `По состоянию на ${u}`
 };
 
 const AIRPORT_STATUS_PHRASE: Record<Locale, Record<'green' | 'yellow' | 'red' | 'unknown', string>> = {
@@ -103,10 +103,10 @@ const AIRPORT_STATUS_PHRASE: Record<Locale, Record<'green' | 'yellow' | 'red' | 
     unknown: 'статус не підтверджено через неповний звіт',
   },
   ru: {
-    green: 'landings within normal range',
-    yellow: 'moderate wind/visibility — delays possible',
-    red: 'severe wind or low visibility — diversion risk',
-    unknown: 'status unconfirmed from partial report',
+    green: 'посадки в пределах нормы',
+    yellow: 'умеренный ветер или видимость — возможны задержки',
+    red: 'сильный ветер или низкая видимость — риск ухода на запасной',
+    unknown: 'статус не подтверждён из-за неполного отчёта',
   }
 };
 
@@ -118,7 +118,7 @@ const AIRPORT_FALLBACK: Record<Locale, (utc: string) => string> = {
   es: u => `A las ${u}: el METAR LPMA de NOAA AviationWeather no está disponible temporalmente; consulta la cámara en directo de la Pista 05/23 y las llegadas oficiales de ANA.`,
   pl: u => `Stan na ${u}: aktualny METAR LPMA z NOAA AviationWeather jest chwilowo niedostępny; sprawdź kamerę pasa 05/23 i oficjalną tablicę przylotów ANA.`,
   uk: u => `Станом на ${u}: живий METAR LPMA від NOAA AviationWeather тимчасово недоступний; перевірте пряму трансляцію смуги 05/23 та офіційне табло прильотів ANA.`,
-  ru: u => `As of ${u}: live LPMA METAR from NOAA AviationWeather is temporarily unavailable; check the live Runway 05/23 stream and ANA Madeira Airport arrivals board for current conditions.`
+  ru: u => `По состоянию на ${u}: данные LPMA METAR от NOAA AviationWeather в реальном времени временно недоступны; проверьте прямую трансляцию полосы 05/23 и табло прилётов аэропорта Мадейры ANA.`
 };
 
 export function buildAirportSsrSummary(
@@ -177,7 +177,7 @@ const VIEWPOINT_FALLBACK: Record<Locale, (name: string, utc: string) => string> 
   es: (n, u) => `A las ${u}: la telemetría de visibilidad de Open-Meteo para ${n} no está disponible temporalmente — revisa las webcams cercanas abajo antes de ir.`,
   pl: (n, u) => `Stan na ${u}: telemetria widoczności Open-Meteo dla ${n} jest chwilowo niedostępna — sprawdź pobliskie kamery poniżej przed wyjazdem.`,
   uk: (n, u) => `Станом на ${u}: прогноз видимості Open-Meteo для ${n} тимчасово недоступний — перевірте найближчі вебкамери нижче перед поїздкою.`,
-  ru: (n, u) => `As of ${u}: live Open-Meteo visibility telemetry for ${n} is temporarily unavailable — check the nearby webcams below before driving.`
+  ru: (n, u) => `По состоянию на ${u}: данные видимости Open-Meteo для ${n} временно недоступны — перед поездкой проверьте соседние вебкамеры ниже.`
 };
 
 export function buildViewpointSsrSummary(
@@ -217,7 +217,7 @@ export const SUNNY_CONDITION_LABELS: Record<Locale, Record<SunnySpotCondition, s
   es: { sunny: 'Soleado', partly_cloudy: 'Parcialmente nublado', cloudy: 'Nublado', rainy: 'Lluvia / chubascos', unknown: 'No disponible' },
   pl: { sunny: 'Słonecznie', partly_cloudy: 'Częściowo pochmurno', cloudy: 'Pochmurno', rainy: 'Deszcz / przelotne opady', unknown: 'Niedostępne' },
   uk: { sunny: 'Сонячно', partly_cloudy: 'Мінлива хмарність', cloudy: 'Хмарно', rainy: 'Дощ / зливи', unknown: 'Недоступно' },
-  ru: { sunny: 'Sunny', partly_cloudy: 'Partly cloudy', cloudy: 'Cloudy', rainy: 'Rain / showers', unknown: 'Unavailable' }
+  ru: { sunny: 'Солнечно', partly_cloudy: 'Переменная облачность', cloudy: 'Облачно', rainy: 'Дождь / ливни', unknown: 'Недоступно' }
 };
 
 const SUNNY_SPOT_SHORT_NAMES: Record<string, string> = {
@@ -239,7 +239,7 @@ const SUNNY_HUB_FALLBACK: Record<Locale, (utc: string) => string> = {
   es: u => `A las ${u}: la telemetría de microclimas de Open-Meteo para Madeira no está disponible temporalmente — revisa las webcams en directo abajo.`,
   pl: u => `Stan na ${u}: dane mikroklimatyczne Open-Meteo dla Madery są chwilowo niedostępne — sprawdź słońce na żywo na kamerach poniżej.`,
   uk: u => `Станом на ${u}: живі дані мікроклімату Open-Meteo для Мадейри тимчасово недоступні — перевіряйте сонце наживо на вебкамерах нижче.`,
-  ru: u => `As of ${u}: live Open-Meteo microclimate telemetry across Madeira is temporarily unavailable — use the 25 live webcams below to check sunshine in real time.`
+  ru: u => `По состоянию на ${u}: данные микроклимата Open-Meteo по Мадейре временно недоступны — проверьте солнце в реальном времени на 25 вебкамерах ниже.`
 };
 
 export function buildSunnyHubSsrSummary(
@@ -277,7 +277,7 @@ const HOME_FALLBACK: Record<Locale, (utc: string) => string> = {
   es: u => `A las ${u}: las lecturas en directo de IPMA / Open-Meteo para Madeira se están actualizando — consulta nuestras 25 webcams en directo y la pista del aeropuerto FNC.`,
   pl: u => `Stan na ${u}: bieżące odczyty IPMA / Open-Meteo dla Madery są aktualizowane — sprawdź 25 kamer na żywo oraz kamerę lotniska FNC.`,
   uk: u => `Станом на ${u}: живі показники станцій IPMA / Open-Meteo для Мадейри тимчасово оновлюються — перевірте 25 вебкамер наживо та камеру аеропорту FNC.`,
-  ru: u => `As of ${u}: live IPMA / Open-Meteo station readings for Madeira are temporarily refreshing — check our 25 live webcams and FNC airport runway stream for real-time conditions.`
+  ru: u => `По состоянию на ${u}: данные станций IPMA / Open-Meteo по Мадейре временно обновляются — проверьте актуальные условия на 25 онлайн-вебкамерах и трансляции полосы аэропорта FNC.`
 };
 
 export function buildHomeSsrSummary(data: MadeiraTodayData, locale: Locale): string {

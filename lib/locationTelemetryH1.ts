@@ -14,7 +14,7 @@ export const TELEMETRY_LOCATION_H1: Record<string, Record<Locale, string>> = {
     es: 'Bosque de Fanal: Previsión de Niebla y Visibilidad Hoy',
     pl: 'Las Fanal: Prognoza Mgły i Widoczność Dziś',
     uk: 'Ліс Фанал: прогноз туману та видимість сьогодні',
-    ru: 'Fanal Forest: Fog Forecast & Live Visibility Today'
+    ru: 'Лес Фанал: прогноз тумана и видимость сегодня'
   },
   'cabo-girao-skywalk': {
     en: 'Cabo Girão Skywalk: Live Clouds, Visibility & Tickets',
@@ -24,7 +24,7 @@ export const TELEMETRY_LOCATION_H1: Record<string, Record<Locale, string>> = {
     es: 'Cabo Girão Skywalk: Nubes, Visibilidad y Entradas Hoy',
     pl: 'Cabo Girão Skywalk: Chmury, Widoczność i Bilety',
     uk: 'Кабу-Жіран Skywalk: хмари, видимість і квитки сьогодні',
-    ru: 'Cabo Girão Skywalk: Live Clouds, Visibility & Tickets'
+    ru: 'Кабу-Жиран Skywalk: облака, видимость и билеты сегодня'
   },
   'ponta-de-sao-lourenco': {
     en: 'Ponta de São Lourenço (PR8): Live Wind & Trail Weather',
@@ -34,7 +34,7 @@ export const TELEMETRY_LOCATION_H1: Record<string, Record<Locale, string>> = {
     es: 'Ponta de São Lourenço (PR8): Viento y Clima de la Ruta',
     pl: 'Ponta de São Lourenço (PR8): Wiatr i Pogoda na Szlaku',
     uk: 'Понта-де-Сан-Лоренсу (PR8): вітер і погода на маршруті',
-    ru: 'Ponta de São Lourenço (PR8): Live Wind & Trail Weather'
+    ru: 'Понта-де-Сан-Лоренсу (PR8): ветер и погода на маршруте'
   },
   'pr6-25-fontes': {
     en: 'PR6 Levada das 25 Fontes: Live Rain, Weather & Slots',
@@ -44,7 +44,7 @@ export const TELEMETRY_LOCATION_H1: Record<string, Record<Locale, string>> = {
     es: 'PR6 Levada das 25 Fontes: Lluvia, Clima y Plazas Hoy',
     pl: 'PR6 Levada das 25 Fontes: Deszcz, Pogoda i Sloty',
     uk: 'PR6 Левада 25 Фонтеш: дощ, погода і слоти сьогодні',
-    ru: 'PR6 Levada das 25 Fontes: Live Rain, Weather & Slots'
+    ru: 'PR6 Левада 25 Фонтеш: дождь, погода и слоты сегодня'
   },
   'pr9-levada-do-caldeirao-verde': {
     en: 'PR9 Levada do Caldeirão Verde: Rain & Trail Visibility',
@@ -54,7 +54,7 @@ export const TELEMETRY_LOCATION_H1: Record<string, Record<Locale, string>> = {
     es: 'PR9 Levada do Caldeirão Verde: Lluvia y Visibilidad Hoy',
     pl: 'PR9 Levada do Caldeirão Verde: Deszcz i Widoczność',
     uk: 'PR9 Левада Кальдейран-Верде: дощ і видимість на маршруті',
-    ru: 'PR9 Levada do Caldeirão Verde: Rain & Trail Visibility'
+    ru: 'PR9 Левада Кальдейран-Верде: дождь и видимость на маршруте'
   },
   'anjos-waterfall': {
     en: 'Cascata dos Anjos (Anjos Waterfall): Closure Status & Weather',
@@ -64,7 +64,7 @@ export const TELEMETRY_LOCATION_H1: Record<string, Record<Locale, string>> = {
     es: 'Cascata dos Anjos (Cascada de Anjos): Estado y Clima Hoy',
     pl: 'Cascata dos Anjos: Status Zamknięcia i Pogoda Dziś',
     uk: 'Водоспад Cascata dos Anjos: статус доступу та погода',
-    ru: 'Cascata dos Anjos (Anjos Waterfall): Closure Status & Weather'
+    ru: 'Водопад Cascata dos Anjos: статус доступа и погода'
   },
   'achadas-da-cruz-cable-car': {
     en: 'Achadas da Cruz Cable Car: Live Wind, Hours & Visibility',
@@ -74,7 +74,7 @@ export const TELEMETRY_LOCATION_H1: Record<string, Record<Locale, string>> = {
     es: 'Teleférico de Achadas da Cruz: Viento, Horarios y Clima',
     pl: 'Kolejka Achadas da Cruz: Wiatr, Godziny i Widoczność',
     uk: 'Канатна дорога Ашадаш-да-Круш: вітер, графік і видимість',
-    ru: 'Achadas da Cruz Cable Car: Live Wind, Hours & Visibility'
+    ru: 'Канатная дорога Ашадаш-да-Круш: ветер, график и видимость'
   },
   'porto-moniz-natural-pools': {
     en: 'Porto Moniz Natural Pools: Live Webcam, Waves & Weather',
@@ -84,7 +84,7 @@ export const TELEMETRY_LOCATION_H1: Record<string, Record<Locale, string>> = {
     es: 'Piscinas Naturales de Porto Moniz: Webcam, Mar y Clima',
     pl: 'Baseny Naturalne Porto Moniz: Kamera, Fale i Pogoda',
     uk: 'Природні басейни Порту-Моніш: вебкамера, хвилі й погода',
-    ru: 'Porto Moniz Natural Pools: Live Webcam, Waves & Weather'
+    ru: 'Природные бассейны Порту-Мониш: вебкамера, волны и погода'
   },
   'praia-do-porto-do-seixal': {
     en: 'Seixal Black Sand Beach: Live Webcam, Clouds & Waves',
@@ -94,7 +94,7 @@ export const TELEMETRY_LOCATION_H1: Record<string, Record<Locale, string>> = {
     es: 'Playa de Seixal (Praia do Porto do Seixal): Webcam y Clima',
     pl: 'Czarna Plaża Seixal: Kamera na Żywo, Chmury i Fale',
     uk: 'Чорний пляж Сейшал (Seixal): вебкамера, хмари і хвилі',
-    ru: 'Seixal Black Sand Beach: Live Webcam, Clouds & Waves'
+    ru: 'Чёрный пляж Сейшал (Seixal): вебкамера, облака и волны'
   },
   'ponta-do-rosto': {
     en: 'Miradouro da Ponta do Rosto: Sunrise Clouds & Visibility',
@@ -104,7 +104,7 @@ export const TELEMETRY_LOCATION_H1: Record<string, Record<Locale, string>> = {
     es: 'Miradouro da Ponta do Rosto: Amanecer y Visibilidad Hoy',
     pl: 'Miradouro da Ponta do Rosto: Wschód Słońca i Widoczność',
     uk: 'Мірадоуру Понта-ду-Рошту: світанок, хмари й видимість',
-    ru: 'Miradouro da Ponta do Rosto: Sunrise Clouds & Visibility'
+    ru: 'Мирадоуру Понта-ду-Рошту: рассвет, облака и видимость'
   },
   'miradouro-do-guindaste': {
     en: 'Miradouro do Guindaste: Sunrise Clouds, Skywalk & Weather',
@@ -114,7 +114,7 @@ export const TELEMETRY_LOCATION_H1: Record<string, Record<Locale, string>> = {
     es: 'Miradouro do Guindaste: Amanecer, Nubes y Clima Hoy',
     pl: 'Miradouro do Guindaste: Wschód Słońca, Chmury i Pogoda',
     uk: 'Мірадоуру-ду-Гіндаште: світанок, хмари і погода сьогодні',
-    ru: 'Miradouro do Guindaste: Sunrise Clouds, Skywalk & Weather'
+    ru: 'Мирадоуру-ду-Гиндаште: рассвет, облака и погода сегодня'
   },
   'bica-da-cana': {
     en: 'Miradouro da Bica da Cana: Sunrise Clouds & Visibility',
@@ -124,6 +124,6 @@ export const TELEMETRY_LOCATION_H1: Record<string, Record<Locale, string>> = {
     es: 'Miradouro da Bica da Cana: Nubes, Amanecer y Visibilidad',
     pl: 'Miradouro da Bica da Cana: Chmury, Wschód Słońca i Widok',
     uk: 'Мірадоуру Біка-да-Кана: хмари, світанок і видимість',
-    ru: 'Miradouro da Bica da Cana: Sunrise Clouds & Visibility'
+    ru: 'Мирадоуру Бика-да-Кана: облака, рассвет и видимость'
   },
 };

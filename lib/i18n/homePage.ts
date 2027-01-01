@@ -63,10 +63,10 @@ export const homePageText: Record<Locale, HomePageText> = {
     filters: { Mountains: 'Гори', Beaches: 'Пляжі', Towns: 'Міста', 'North Coast': 'Північ', 'South Coast': 'Південь', 'East Coast': 'Схід', 'Sunrise spots': 'Схід сонця' },
   },
   ru: {
-    title: 'Madeira Live Cams: Webcams, Weather & Trip Planner',
-    description: 'Watch Madeira live webcams, including the FNC airport camera, compare mountain and coastal conditions, and plan your day around the island.',
-    heading: 'Madeira live webcams', airportCta: airportTimelineText('en').button,
-    showing: (visible, total) => `Showing ${visible} of ${total} cameras`, filtersLabel: 'Camera filters', all: 'All',
-    filters: { Mountains: 'Mountains', Beaches: 'Beaches', Towns: 'Towns', 'North Coast': 'North', 'South Coast': 'South', 'East Coast': 'East', 'Sunrise spots': 'Sunrise' },
+    title: 'Madeira Live Cams: Вебкамеры, Погода и План Поездки',
+    description: 'Смотрите онлайн-вебкамеры Мадейры, включая камеру аэропорта FNC, сравнивайте условия в горах и на побережье и планируйте свой день на острове.',
+    heading: 'Вебкамеры Мадейры онлайн', airportCta: airportTimelineText('ru').button,
+    showing: (visible, total) => `Показано ${visible} из ${total} камер`, filtersLabel: 'Фильтры камер', all: 'Все',
+    filters: { Mountains: 'Горы', Beaches: 'Пляжи', Towns: 'Города', 'North Coast': 'Север', 'South Coast': 'Юг', 'East Coast': 'Восток', 'Sunrise spots': 'Рассвет' },
   }
 };

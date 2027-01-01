@@ -1,17 +1,10 @@
 import { supportedLocales, type Locale } from './config';
 
-const FULL_CORE_LOCALES: readonly Locale[] = ['en', 'pt', 'de', 'fr', 'es', 'pl', 'uk'];
-
-export function isRuIndexablePath(path: string): boolean {
-  return path === '/private-guide' || path.startsWith('/private-guide/');
-}
-
 /** Public language editions have their own canonical URLs. */
 export function indexableLocales(path: string): readonly Locale[] {
   if (isPrivateOrUtilityPath(path)) return [];
   if (path === '/explore/madeira-in-2006') return ['en', 'uk'];
-  if (isRuIndexablePath(path)) return supportedLocales;
-  return FULL_CORE_LOCALES;
+  return supportedLocales;
 }
 export function defaultPageLocale(_path: string): Locale {
   return 'en';

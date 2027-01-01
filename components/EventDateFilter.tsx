@@ -11,7 +11,7 @@ const copy: Record<Locale, string[]> = {
   fr: ['Dates', 'Toutes les dates', 'Choisir les dates', 'Choisissez un jour, puis une date de fin si besoin.', 'Choisissez la fin ou appliquez un seul jour.', 'Mois précédent', 'Mois suivant', 'Effacer les dates', 'Appliquer', 'Fermer'],
   es: ['Fechas', 'Todas las fechas', 'Elegir fechas', 'Elige un día y, si lo necesitas, una fecha final.', 'Elige la fecha final o aplica un solo día.', 'Mes anterior', 'Mes siguiente', 'Borrar fechas', 'Aplicar', 'Cerrar'],
   pl: ['Daty', 'Dowolne daty', 'Wybierz daty', 'Wybierz dzień, a w razie potrzeby datę końcową.', 'Wybierz datę końcową lub zastosuj jeden dzień.', 'Poprzedni miesiąc', 'Następny miesiąc', 'Wyczyść daty', 'Zastosuj', 'Zamknij'],
-  ru: ['Dates', 'Any dates', 'Choose dates', 'Choose a day, then an end date if needed.', 'Choose an end date, or apply for one day.', 'Previous month', 'Next month', 'Clear dates', 'Apply', 'Close']
+  ru: ['Даты', 'Любые даты', 'Выберите даты', 'Выберите день, а при необходимости — конечную дату.', 'Выберите конечную дату или примените один день.', 'Предыдущий месяц', 'Следующий месяц', 'Сбросить даты', 'Применить', 'Закрыть']
 };
 export default function EventDateFilter({ locale, today, value, onChange }: {
   locale: Locale; today: string; value: EventDateRange; onChange: (range: EventDateRange) => void;

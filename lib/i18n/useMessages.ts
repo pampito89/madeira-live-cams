@@ -1,19 +1,12 @@
 import { useRouter } from 'next/router';
 import { enMessages } from './en';
 import { ukMessages } from './uk';
+import { ruMessages } from './ru';
 import { deMessages, esMessages, frMessages, plMessages, ptMessages } from './additional';
 import { defaultLocale, isSupportedLocale, type Locale } from './config';
 
 export type { Locale } from './config';
 export type ContentLocale = 'en' | 'uk';
-
-const ruMessages = {
-  ...enMessages,
-  nav: {
-    ...enMessages.nav,
-    about: 'О проекте',
-  },
-};
 
 const messagesByLocale = {
   en: enMessages,

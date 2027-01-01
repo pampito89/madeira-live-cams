@@ -91,14 +91,14 @@ export const aboutPageText: Record<Locale, AboutPageText> = {
     whatsappMessage: 'Привіт, Олександре! Маю ідею для Madeira Live Cams.',
   },
   ru: {
-    title: 'About Madeira Live Cams',
-    description: 'Learn about Madeira Live Cams and send feedback or suggestions.',
-    intro: 'Madeira Live Cams is a practical web app for Madeira guides and visitors who want to plan a better day on the island.',
-    purpose: 'Madeira weather can vary greatly by area, altitude and time of day, and it can change quickly. This service helps you quickly check available live cameras and weather information, so you can choose the right location, route or activity at the right time.',
-    feedback: 'Feedback',
-    idea: 'Have an idea for Madeira Live Cams?',
-    feedbackText: 'Message us on WhatsApp. You can suggest a new camera, report an issue, or share an idea to make the app more useful.',
-    whatsapp: 'Message on WhatsApp',
-    whatsappMessage: 'Hello Oleksandr, I have an idea for Madeira Live Cams.',
+    title: 'О Madeira Live Cams',
+    description: 'Узнайте о Madeira Live Cams и отправьте отзыв или предложение.',
+    intro: 'Madeira Live Cams — это практичное веб-приложение для гидов и путешественников, которые хотят лучше спланировать свой день на острове.',
+    purpose: 'Погода на Мадейре может сильно различаться в зависимости от района, высоты и времени суток, а также быстро меняться. Этот сервис помогает быстро проверить доступные онлайн-камеры и погодные данные, чтобы выбрать подходящее место, маршрут или активность в нужный момент.',
+    feedback: 'Обратная связь',
+    idea: 'Есть идея для Madeira Live Cams?',
+    feedbackText: 'Напишите нам в WhatsApp. Вы можете предложить новую камеру, сообщить о проблеме или поделиться идеей, которая сделает приложение полезнее.',
+    whatsapp: 'Написать в WhatsApp',
+    whatsappMessage: 'Привет, Александр! У меня есть идея для Madeira Live Cams.',
   }
 };

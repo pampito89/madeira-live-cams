@@ -23,7 +23,7 @@ export const breadcrumbNavLabels: Record<Locale, { home: string; liveCams: strin
   es: { home: 'Inicio', liveCams: 'Webcams en directo', locations: 'Lugares' },
   pl: { home: 'Start', liveCams: 'Kamery na żywo', locations: 'Miejsca' },
   uk: { home: 'Головна', liveCams: 'Живі вебкамери', locations: 'Локації' },
-  ru: { home: 'Home', liveCams: 'Live Webcams', locations: 'Locations' }
+  ru: { home: 'Главная', liveCams: 'Онлайн-камеры', locations: 'Локации' }
 };
 
 export const trailAvailabilitySeo: Record<Locale, HubSeoCopy> = {
@@ -70,10 +70,10 @@ export const trailAvailabilitySeo: Record<Locale, HubSeoCopy> = {
     guidesIntro: 'Перегляньте опис маршруту, координати, поради щодо погоди й найближчі камери перед бронюванням у SIMplifica:',
   },
   ru: {
-    title: 'Madeira PR Trail Availability & SIMplifica Slots (PR1–PR18)',
-    description: 'Check live 7–60 day SIMplifica booking slots for official Madeira PR hiking trails (PR1, PR6, PR8, PR9, PR11, PR13) with weather per entry window.',
-    guidesHeading: 'Popular Madeira PR trail guides',
-    guidesIntro: 'Read route details, coordinates, weather tips, and nearby webcams before booking your SIMplifica entry slot:',
+    title: 'Маршруты PR Мадейры: свободные слоты SIMplifica (PR1–PR18)',
+    description: 'Проверяйте свободные слоты SIMplifica для официальных маршрутов PR на Мадейре (PR1, PR6, PR8, PR9, PR11, PR13) на 7–60 дней с прогнозом погоды по часам.',
+    guidesHeading: 'Гиды по популярным маршрутам PR на Мадейре',
+    guidesIntro: 'Посмотрите описание маршрута, координаты, советы по погоде и ближайшие камеры перед бронированием в SIMplifica:',
   }
 };
 
@@ -293,31 +293,31 @@ export const liveCamsGuideCopy: Record<Locale, LiveCamsGuideCopy> = {
     ],
   },
   ru: {
-    heading: 'How to use Madeira live webcams for microclimate planning',
-    intro: 'Madeira has sharp microclimates: one coast can sit under low cloud while another valley 20 minutes away has clear sun. Check cameras by elevation and coast before driving.',
+    heading: 'Как использовать онлайн-камеры Мадейры для планирования по микроклимату',
+    intro: 'На Мадейре очень контрастные микроклиматические зоны: на одном побережье может быть облачно, а в 20 минутах езды — яркое солнце. Сравнивайте камеры по высоте и сторонам острова перед выездом.',
     regions: [
       {
-        title: 'Mountains & Sunrise Peaks',
-        body: 'Check Pico do Arieiro (1,818 m), Achada do Teixeira (1,592 m), Eira do Serrado, and Rabaçal to see if summits sit above a sea of clouds or inside fog.',
+        title: 'Горы и рассветы',
+        body: 'Проверяйте Пику-ду-Ариейру (1 818 м), Ашада-ду-Тейшейра (1 592 м), Эйра-ду-Серраду и Рабасал, чтобы увидеть, находятся ли вершины над облаками или в тумане.',
       },
       {
-        title: 'South & West Coast',
-        body: 'Funchal Pontinha, Ponta do Sol, Ribeira Brava, and Calheta Beach usually get the highest sunshine hours and warmest afternoon sea conditions.',
+        title: 'Южное и западное побережье',
+        body: 'Фуншал Понтинья, Понта-ду-Сол, Рибейра-Брава и пляж Кальета обычно получают больше всего солнечных часов и более спокойное море.',
       },
       {
-        title: 'North & East Coast + Airport',
-        body: 'Check Madeira Airport (FNC) for runway visibility and wind, plus Seixal, Porto Moniz, Boaventura, and Machico before heading to north-coast pools or beaches.',
+        title: 'Север, восток и аэропорт FNC',
+        body: 'Смотрите камеру аэропорта Мадейры (FNC) для контроля ветра и посадок, а также Сейшал, Порту-Мониш, Боавентуру и Машику перед поездкой на север.',
       },
     ],
-    faqHeading: 'Madeira webcams FAQ',
+    faqHeading: 'Частые вопросы о вебкамерах Мадейры',
     faqs: [
       {
-        question: 'Which webcam shows Madeira Airport (Funchal FNC) landings live?',
-        answer: 'Open our dedicated Madeira Airport (FNC) live webcam page to watch the 24/7 runway stream alongside current IPMA wind warnings and recent landing history.',
+        question: 'Какая вебкамера показывает взлётно-посадочную полосу аэропорта Мадейры (FNC) в прямом эфире?',
+        answer: 'Откройте страницу камеры аэропорта Мадейры (FNC), чтобы смотреть трансляцию 24/7 вместе с предупреждениями IPMA о ветре и историей посадок.',
       },
       {
-        question: 'How can I check if Pico do Arieiro or Bica da Cana is above the clouds?',
-        answer: 'Combine the Pico do Arieiro and Rabaçal live cameras with the hourly cloud-height and sunrise visibility forecasts on our Pico do Arieiro and Bica da Cana guides.',
+        question: 'Как проверить, находятся ли Пику-ду-Ариейру или Bica da Cana сейчас над облаками?',
+        answer: 'Сочетайте камеры Пику-ду-Ариейру и Рабасал с почасовым прогнозом высоты облаков на наших страницах Пику-ду-Ариейру и Bica da Cana.',
       },
     ],
   }

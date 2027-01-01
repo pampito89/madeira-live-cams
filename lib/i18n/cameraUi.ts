@@ -3,7 +3,7 @@ import type { Locale } from './config';
 const previewLabels: Record<Locale, string> = {
   en: 'Latest live preview', pt: 'Pré-visualização mais recente', de: 'Neueste Live-Vorschau',
   fr: 'Dernier aperçu en direct', es: 'Última vista en directo', pl: 'Najnowszy podgląd na żywo', uk: 'Останній кадр трансляції',
-  ru: 'Latest live preview'
+  ru: 'Последний кадр трансляции'
 };
 
 const previewUnavailableLabels: Record<Locale, string> = {
@@ -11,7 +11,7 @@ const previewUnavailableLabels: Record<Locale, string> = {
   de: 'Vorschau vorübergehend nicht verfügbar', fr: 'Aperçu temporairement indisponible',
   es: 'Vista previa temporalmente no disponible', pl: 'Podgląd chwilowo niedostępny',
   uk: 'Перегляд тимчасово недоступний',
-  ru: 'Preview temporarily unavailable'
+  ru: 'Предпросмотр временно недоступен'
 };
 
 const labelMaps: Record<Locale, Record<string, string>> = {
