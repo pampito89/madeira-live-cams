@@ -112,4 +112,18 @@ export const privacyPageText: Record<Locale, PrivacyPageText> = {
       { heading: '7. Зміни до цієї політики', paragraphs: ['Ми можемо оновлювати цю політику, якщо змінюється робота сайту, законодавство або підключені сервіси. Актуальна версія завжди буде доступна на цій сторінці.'] },
     ],
   },
+  ru: {
+    title: 'Privacy Policy',
+    description: 'Madeira Live Cams privacy policy.',
+    lastUpdated: 'Last updated: 15 December 2026.',
+    sections: [
+      { heading: '1. General information', paragraphs: ['Madeira Live Cams is an information website about Madeira. We provide links to public webcams, weather information, travel locations and selected public events.'] },
+      { heading: '2. Information we collect', paragraphs: ['The site does not require visitors to create an account and does not collect names, passwords, payment details or private messages from visitors.', 'For technical operation, Vercel and other infrastructure providers may automatically process standard technical data, including IP address, browser type, device type, date, time and visited pages.'] },
+      { heading: '3. Instagram and events', paragraphs: ['The Parties page may use the Meta Instagram API to retrieve public information from professional Instagram accounts, including profile name, public biography and the current external event link. We do not access private messages, passwords or private-profile information.', 'When an event links to Eventbrite or another external service, visitors choose whether to continue to that service. The external service’s own privacy policy applies separately.'] },
+      { heading: '4. Cookies & cookie-free analytics', paragraphs: ['We use the essential NEXT_LOCALE cookie to remember the selected website language. This cookie is not used for advertising or cross-site behavioural tracking.', 'To understand which pages are most helpful and where visitors come from, we may use privacy-friendly, cookie-free analytics (such as Plausible or Umami) that collect only aggregated visit statistics without storing personal data or tracking cookies.'] },
+      { heading: '5. Third-party services', paragraphs: ['We do not sell personal information. The site may link to third-party services, including YouTube, Instagram, Open-Meteo, Eventbrite, Google Maps, Vercel and webcam providers. Their own privacy policies apply when you use their services.'] },
+      { heading: '6. Data deletion requests', paragraphs: ['Madeira Live Cams does not store visitor user profiles or visitor personal information. For privacy or data deletion requests, contact us at:'], email: 'info@madeiralivecams.com' },
+      { heading: '7. Changes to this policy', paragraphs: ['We may update this policy when the website, applicable law or connected services change. The current version will always be available on this page.'] },
+    ],
+  }
 };

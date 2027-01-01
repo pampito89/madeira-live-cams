@@ -9,8 +9,9 @@ const labels: Record<Locale, Record<Meal | 'meal', string>> = {
   es: { breakfast: 'Desayuno', lunch: 'Almuerzo', dinner: 'Cena', meal: 'Comida' },
   pl: { breakfast: 'Śniadanie', lunch: 'Obiad', dinner: 'Kolacja', meal: 'Posiłek' },
   uk: { breakfast: 'Сніданок', lunch: 'Обід', dinner: 'Вечеря', meal: 'Прийом їжі' },
+  ru: { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', meal: 'Meal' }
 };
-const at: Record<Locale, string> = { en: 'at', pt: 'em', de: 'bei', fr: 'chez', es: 'en', pl: 'w', uk: 'в' };
+const at: Record<Locale, string> = { en: 'at', pt: 'em', de: 'bei', fr: 'chez', es: 'en', pl: 'w', uk: 'в', ru: 'at' };
 export function mealTypeForTime(time: string): Meal | null {
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return null;
   const hour = Number(time.slice(0, 2));

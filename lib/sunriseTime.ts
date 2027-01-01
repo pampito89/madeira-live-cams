@@ -29,6 +29,7 @@ export const clockMessages: Record<Locale, { forward: string; back: string }> = 
     fr: { forward: 'À Madère, les horloges avancent de 1 heure. Lever du soleil à l’heure d’été.', back: 'À Madère, les horloges reculent de 1 heure. Lever du soleil à l’heure d’hiver.' },
     es: { forward: 'En Madeira, el reloj se adelanta 1 hora. Amanecer en horario de verano.', back: 'En Madeira, el reloj se atrasa 1 hora. Amanecer en horario de invierno.' },
     pl: { forward: 'Na Maderze zegary przesuwa się o 1 godzinę do przodu. Wschód słońca w czasie letnim.', back: 'Na Maderze zegary przesuwa się o 1 godzinę do tyłu. Wschód słońca w czasie zimowym.' },
+    ru: { forward: 'Clocks go forward 1 hour in Madeira. Sunrise is shown in summer time.', back: 'Clocks go back 1 hour in Madeira. Sunrise is shown in winter time.' }
 };
 
 export function windyCloudUrl(sunrise: string): string {

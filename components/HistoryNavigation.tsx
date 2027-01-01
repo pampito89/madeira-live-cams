@@ -12,6 +12,7 @@ const labels: Record<Locale, {
     fr: { navigation: 'Historique de navigation', back: 'Retour', forward: 'Suivant' },
     es: { navigation: 'Historial de navegación', back: 'Atrás', forward: 'Adelante' },
     pl: { navigation: 'Historia przeglądania', back: 'Wstecz', forward: 'Dalej' },
+    ru: { navigation: 'История переходов', back: 'Назад', forward: 'Вперед' },
 };
 export default function HistoryNavigation() {
     const { siteLocale } = useMessages();

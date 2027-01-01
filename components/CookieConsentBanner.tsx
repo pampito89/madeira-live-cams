@@ -74,6 +74,14 @@ const BANNER_COPY: Record<Locale, BannerCopy> = {
     essentialOnly: 'Tylko niezbędne',
     acceptAll: 'Akceptuj wszystko',
   },
+  ru: {
+    ariaLabel: 'Настройки cookies и конфиденциальности',
+    title: 'Cookies и конфиденциальность (GDPR)',
+    text: 'Мы используем технически необходимые cookies и хранилище браузера для выбора языка и работы инструментов сайта. С вашего согласия также включаем анонимную аналитику (без рекламы и стороннего отслеживания).',
+    privacyLink: 'Политика конфиденциальности',
+    essentialOnly: 'Только необходимые',
+    acceptAll: 'Принять все',
+  },
 };
 
 export default function CookieConsentBanner({ locale }: { locale: Locale }) {

@@ -171,6 +171,27 @@ const copy: Record<Locale, AirportLandingHistoryCopy> = {
     delaySuffix: 'хв',
     riskLabels: { ok: 'Спокійно', mod: 'Пориви', hard: 'Затримки', danger: 'Ризик' },
   },
+  ru: {
+    heading: 'Landing History & Forecast Check',
+    subtitle: 'Actual FNC arrivals compared with our wind forecast (updated automatically twice daily).',
+    updatedLabel: 'Last snapshot',
+    officialBoard: 'Official live FNC arrivals',
+    emptyNotice: 'Landing history will appear here after the next automatic snapshot (15:00 & 23:45 UTC).',
+    loading: 'Loading landing history…',
+    landed: 'Landed',
+    delayed: 'Delayed',
+    diverted: 'Diverted',
+    canceled: 'Canceled',
+    dateCol: 'Date',
+    forecastCol: 'Forecast',
+    windCol: 'Peak wind',
+    realityCol: 'Actual flights',
+    showMore: n => `Show all ${n} days`,
+    showLess: 'Show fewer days',
+    disruptedTitle: 'Disrupted arrivals',
+    delaySuffix: 'min',
+    riskLabels: { ok: 'Smooth', mod: 'Bumpy', hard: 'Delays', danger: 'High risk' },
+  }
 };
 
 export function airportLandingHistoryCopy(locale: Locale): AirportLandingHistoryCopy {

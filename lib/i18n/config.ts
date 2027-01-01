@@ -1,4 +1,4 @@
-export const supportedLocales = ['en', 'pt', 'de', 'fr', 'es', 'pl', 'uk'] as const;
+export const supportedLocales = ['en', 'pt', 'de', 'fr', 'es', 'pl', 'uk', 'ru'] as const;
 
 export type Locale = (typeof supportedLocales)[number];
 
@@ -17,6 +17,7 @@ export const localeDetails: Record<Locale, {
   es: { code: 'ES', name: 'Español', flag: '🇪🇸', htmlLang: 'es' },
   pl: { code: 'PL', name: 'Polski', flag: '🇵🇱', htmlLang: 'pl' },
   uk: { code: 'UK', name: 'Українська', flag: '🇺🇦', htmlLang: 'uk' },
+  ru: { code: 'RU', name: 'Русский', flag: '🌐', htmlLang: 'ru' },
 };
 
 export function isSupportedLocale(value: string | undefined): value is Locale {

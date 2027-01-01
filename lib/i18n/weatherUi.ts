@@ -182,4 +182,26 @@ export const weatherUi: Record<Locale, WeatherUi> = {
       ratings: '☀️ Відмінно · 🌤️ Добре · ☁️ Змінні умови · 🌧️ Ризик хмарності/дощу',
     },
   },
+  ru: {
+    cloudMethod: 'Heights are above sea level. Each band shows the peak estimated cloud cover above local terrain. Values are medians across the available ECMWF, GFS and ICON forecasts. Total cover comes directly from the models.',
+    totalClouds: 'Total',
+    exactCloud: 'Cloud cover at 2,000 m above sea level',
+    unavailable: 'Insufficient data',
+    intlLocale: 'en-GB',
+    windUnit: 'km/h',
+    pressureLabel: 'Atmospheric pressure',
+    cloudLayers: { low: '0–2 km', mid: '2–6 km', high: '6+ km' },
+    legend: {
+      title: 'Forecast symbols',
+      sunrise: 'sunrise time',
+      lowClouds: 'low clouds (0–2,000 m)',
+      midClouds: 'mid-level clouds (2,000–6,000 m)',
+      highClouds: 'high clouds (above 6,000 m)',
+      rain: 'rain probability',
+      wind: 'wind speed and direction',
+      pressure: 'sea-level pressure (>1020 hPa — high pressure / more stable skies)',
+      arrow: 'the blue arrow shows wind direction',
+      ratings: '☀️ Excellent · 🌤️ Good · ☁️ Mixed conditions · 🌧️ Rain / cloud risk',
+    },
+  }
 };

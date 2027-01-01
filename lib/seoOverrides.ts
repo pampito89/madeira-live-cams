@@ -32,6 +32,7 @@ const SHORT_EXPLORE_TITLE_SUFFIX: Record<Locale, string> = {
   es: 'Guía Madeira',
   pl: 'Madera',
   uk: 'Гід Мадейрою',
+  ru: 'Madeira Guide'
 };
 
 export function shortExploreTitleSuffix(locale: Locale): string {
@@ -100,6 +101,11 @@ const CAMERA_SEO_OVERRIDES: Record<string, Record<Locale, CameraSeoOverride>> = 
       description: 'Дивіться онлайн-камеру злітної смуги аеропорту Мадейри (FNC/Фуншал) 24/7: вітер, погодні попередження, прибуття та вильоти в реальному часі.',
       localContext: 'Аеропорт Мадейри (FNC/LPMA) у Санта-Круш відомий сильним боковим вітром, через який рейси інколи затримують або перенаправляють. Перевіряйте трансляцію смуги разом із попередженнями IPMA та історією посадок нижче.',
     },
+    ru: {
+      title: 'Madeira (Funchal) Airport Live Webcam (FNC) & Flights',
+      description: 'Watch the Madeira Funchal Airport (FNC) runway live stream 24/7. Check current wind warnings, live arrivals, departures, and weather conditions.',
+      localContext: 'Cristiano Ronaldo Madeira International Airport (FNC/LPMA) in Santa Cruz is famous for crosswinds and low coastal clouds that can delay or divert landings. Check the live runway stream alongside the wind alerts and landing history below before heading to the terminal.',
+    }
   },
   'funchal-pontinha': {
     en: {
@@ -137,6 +143,11 @@ const CAMERA_SEO_OVERRIDES: Record<string, Record<Locale, CameraSeoOverride>> = 
       description: 'Дивіться HD-вебкамеру причалу Понтінья у Фуншалі (Мадейра) 24/7: круїзні лайнери в порту, стан океану та погода на південному узбережжі зараз.',
       localContext: 'Ця HD-камера біля пірсу Понтінья показує порт Фуншала, круїзні лайнери, набережну та амфітеатр міста. Зручно миттєво перевірити, чи сонячно на південному узбережжі та яка ситуація на морі.',
     },
+    ru: {
+      title: 'Funchal Pontinha Live Webcam (HD) — Harbour & Bay',
+      description: 'Watch the live HD webcam at Funchal Pontinha pier in Madeira. Check cruise ships in Funchal harbour, ocean waves, sunshine, and south-coast weather now.',
+      localContext: 'Positioned beside Funchal’s Pontinha pier, this live HD stream looks over the cruise harbour, marina, and amphitheatre of Funchal bay. It is the quickest way to see whether the south coast is sunny, check docked cruise ships, or gauge sea conditions.',
+    }
   },
   'achada-do-teixeira': {
     en: {
@@ -174,6 +185,11 @@ const CAMERA_SEO_OVERRIDES: Record<string, Record<Locale, CameraSeoOverride>> = 
       description: 'Оновлюваний кожні 5 хв кадр з Ашада-ду-Тейшейра (1592 м) перед маршрутом PR1.2 на Піку-Руйву: туман, висота хмар і видимість у горах зараз.',
       localContext: 'Ашада-ду-Тейшейра (1 592 м) — точка старту маршруту PR1.2 до Піку-Руйву. Кадр оновлюється кожні 5 хвилин, щоб ви могли перевірити перед підйомом із Сантани, чи відкриті хребти над хмарами, чи все в тумані.',
     },
+    ru: {
+      title: 'Achada do Teixeira Webcam Snapshot & Pico Ruivo Clouds',
+      description: 'Live 5-min snapshot of Achada do Teixeira (1,592 m) before hiking PR1.2 to Pico Ruivo. Check mountain fog, cloud layer, and visibility right now.',
+      localContext: 'Achada do Teixeira (1,592 m) is the starting point for the PR1.2 trail to Pico Ruivo, Madeira’s highest peak. This live snapshot refreshes every 5 minutes so you can check whether the upper ridge sits above the clouds or inside mountain fog before driving up from Santana.',
+    }
   },
   boaventura: {
     en: {
@@ -211,6 +227,11 @@ const CAMERA_SEO_OVERRIDES: Record<string, Record<Locale, CameraSeoOverride>> = 
       description: 'Дивіться вебкамеру Боавентури на північному узбережжі Мадейри: поточна хмарність, дощ і видимість у зелених долинах перед поїздкою.',
       localContext: 'Боавентура розташована на північному узбережжі Мадейри, де часто хмарно або йде дощ навіть тоді, коли у Фуншалі сонячно. Перевірте камеру перед поїздкою на північ острова.',
     },
+    ru: {
+      title: 'Boaventura Live Webcam — Madeira North Coast Weather',
+      description: 'Check the Boaventura live webcam on Madeira’s north coast. See real-time cloud cover, rain, and green valley visibility before driving north.',
+      localContext: 'Boaventura sits on Madeira’s lush north coast, where trade winds frequently bring clouds and showers even when Funchal is bright and dry. Use this camera to check north-coast visibility before visiting São Cristóvão or nearby levadas.',
+    }
   },
   'eira-do-serrado': {
     en: {
@@ -248,6 +269,11 @@ const CAMERA_SEO_OVERRIDES: Record<string, Record<Locale, CameraSeoOverride>> = 
       description: 'Перевірте вебкамеру Ейра-ду-Серраду над долиною Curral das Freiras (Мадейра): хмарність, туман і видимість перед підйомом із Фуншала.',
       localContext: 'На висоті 1 095 м над долиною Curral das Freiras видимість змінюється за лічені хвилини. Перевірте цю вебкамеру перед тим, як підніматися гірським серпантином із Фуншала.',
     },
+    ru: {
+      title: 'Eira do Serrado Live Webcam — Curral das Freiras',
+      description: 'Check the Eira do Serrado live webcam overlooking Curral das Freiras (Nuns Valley), Madeira. See mountain clouds and valley visibility before driving up.',
+      localContext: 'At 1,095 m above Curral das Freiras (Nuns Valley), Eira do Serrado can shift from clear panoramas to dense valley cloud in minutes. Check this live webcam before taking the winding mountain road up from Funchal.',
+    }
   },
   'pico-do-arieiro': {
     en: {
@@ -285,6 +311,11 @@ const CAMERA_SEO_OVERRIDES: Record<string, Record<Locale, CameraSeoOverride>> = 
       description: 'Дивіться вебкамеру Піку-ду-Аріейру (1 818 м) на Мадейрі: море хмар, видимість на схід сонця та погода на вершині перед виїздом у гори.',
       localContext: 'Піку-ду-Аріейру (1 818 м) — головна точка Мадейри для зустрічі світанку над хмарами. Поєднуйте цю камеру з нашим прогнозом світанків, щоб обрати найясніший ранок.',
     },
+    ru: {
+      title: 'Pico do Arieiro Live Webcam (1,818 m) — Clouds & Sunrise',
+      description: 'Check the Pico do Arieiro live webcam at 1,818 m in Madeira. Verify cloud inversions, sunrise visibility, and mountain weather before driving up.',
+      localContext: 'At 1,818 m, Pico do Arieiro is Madeira’s most famous sunrise spot and the gateway to the PR1 mountain ridge. Pair this live view with our sunrise cloud forecast on the Pico do Arieiro guide to catch a clear sea of clouds.',
+    }
   },
   machico: {
     en: {
@@ -322,6 +353,11 @@ const CAMERA_SEO_OVERRIDES: Record<string, Record<Locale, CameraSeoOverride>> = 
       description: 'Дивіться вебкамеру Машіку на східному узбережжі Мадейри біля аеропорту FNC: поточна погода, хмарність і стан бухти в реальному часі.',
       localContext: 'Машіку розташоване в затишній бухті на східному узбережжі за кілька хвилин від аеропорту Мадейри. Зручно швидко перевірити погоду на пляжі та хмарність на сході острова.',
     },
+    ru: {
+      title: 'Machico Live Webcam — East Coast Bay & Weather',
+      description: 'Check the Machico live webcam on Madeira’s east coast near FNC airport. See bay conditions, cloud cover, and beach weather in real time.',
+      localContext: 'Machico sits in a sheltered east-coast valley just minutes from Madeira Airport, featuring a golden sand beach and calm bay. Check this view for quick east-coast sunshine and wind conditions.',
+    }
   },
 };
 
@@ -359,6 +395,10 @@ const EXPLORE_SEO_OVERRIDES: Record<string, Record<Locale, SeoMetaOverride>> = {
       title: 'Аеропорт Мадейри (FNC): смуга, термінал і приліт',
       description: 'Гід по Міжнародному аеропорту Мадейри (FNC) у Санта-Круш: історія злітної смуги на 180 опорах над океаном, огляд термінала та практичні поради пасажирам.',
     },
+    ru: {
+      title: 'Madeira Airport (FNC): Runway History, Terminal & Arrivals',
+      description: 'Guide to Cristiano Ronaldo Madeira International Airport (FNC) in Santa Cruz: famous 180-pillar over-ocean runway history, terminal overview and arrival tips.',
+    }
   },
   'anjos-waterfall': {
     en: {
@@ -389,6 +429,10 @@ const EXPLORE_SEO_OVERRIDES: Record<string, Record<Locale, SeoMetaOverride>> = {
       title: 'Водоспад Cascata dos Anjos, Мадейра: відкритий чи закритий?',
       description: 'Водоспад Anjos біля Понта-ду-Сол на Мадейрі: офіційний статус закриття старої дороги ER101 з міркувань безпеки, карта та практичні поради.',
     },
+    ru: {
+      title: 'Cascata dos Anjos (Anjos Waterfall): Open or Closed?',
+      description: 'Cascata dos Anjos near Ponta do Sol, Madeira: current closure status, safety notice for the old ER101 coastal road, map coordinates, and practical tips.',
+    }
   },
   'pr13-vereda-do-fanal': {
     en: {
@@ -419,6 +463,10 @@ const EXPLORE_SEO_OVERRIDES: Record<string, Record<Locale, SeoMetaOverride>> = {
       title: 'PR13 Vereda do Fanal, Мадейра: маршрут, карта і статус',
       description: 'Гід по маршруту PR13 Vereda do Fanal від плато Paul da Serra до лаврового лісу Fanal: головні враження, поради щодо погоди та перевірка доступності.',
     },
+    ru: {
+      title: 'PR13 Vereda do Fanal, Madeira: Trail Guide & Status',
+      description: 'Complete guide to PR13 Vereda do Fanal from Paul da Serra to Fanal Forest: route highlights, weather tips, directions, and official trail availability check.',
+    }
   },
   'madeira-airport-spotting': {
     en: {
@@ -449,6 +497,10 @@ const EXPLORE_SEO_OVERRIDES: Record<string, Record<Locale, SeoMetaOverride>> = {
       title: 'Споттинг в аеропорту Мадейри: огляд смуги (FNC)',
       description: 'Найкраща точка для спостереження за посадками літаків на Rampa do Cano над смугою аеропорту Мадейри (FNC): координати, поради та онлайн-камера.',
     },
+    ru: {
+      title: 'Madeira Airport Spotting: Best Runway Viewpoint (FNC)',
+      description: 'Plan plane spotting at Rampa do Cano above Madeira Airport (FNC) runway in Santa Cruz. Exact coordinates, arrival-window tips, and link to live FNC webcam.',
+    }
   },
   'fanal-forest': {
     en: {
@@ -479,6 +531,10 @@ const EXPLORE_SEO_OVERRIDES: Record<string, Record<Locale, SeoMetaOverride>> = {
       title: 'Ліс Фанал: прогноз туману, погода та найближчі камери',
       description: 'Чи є сьогодні туман у лісі Фанал? Перевірте погодинний прогноз низьких хмар, видимості й вітру на 1 150 м та живі вебкамери Рабасал і Сейшал.',
     },
+    ru: {
+      title: 'Fanal Forest Fog Forecast, Live Conditions & Nearby Cam',
+      description: 'Is there fog in Fanal Forest today? Check hourly cloud-level, mist probability, visibility, wind at 1,150 m, and nearby Rabaçal & Seixal live webcams.',
+    }
   },
   'cabo-girao-skywalk': {
     en: {
@@ -509,6 +565,10 @@ const EXPLORE_SEO_OVERRIDES: Record<string, Record<Locale, SeoMetaOverride>> = {
       title: 'Кабу-Жіран Skywalk: хмари, видимість і квитки',
       description: 'Перевірте хмарність і видимість океану на скляній платформі Кабу-Жіран (580 м) перед поїздкою, а також камеру Камара-де-Лобуш і квитки.',
     },
+    ru: {
+      title: 'Cabo Girão Skywalk: Live Clouds, Visibility & Tickets',
+      description: 'Check live cloud cover and ocean visibility at Cabo Girão Skywalk (580 m) before you go, plus nearby Câmara de Lobos webcam, parking and ticket info.',
+    }
   },
   'ponta-de-sao-lourenco': {
     en: {
@@ -539,6 +599,10 @@ const EXPLORE_SEO_OVERRIDES: Record<string, Record<Locale, SeoMetaOverride>> = {
       title: 'Понта-де-Сан-Лоренсу (PR8): вітер, погода і камера',
       description: 'Перевірте пориви вітру, хмарність і видимість на маршруті PR8 Понта-де-Сан-Лоренсу перед виходом на східний мис Мадейри та найближчі камери.',
     },
+    ru: {
+      title: 'Ponta de São Lourenço (PR8): Live Wind, Weather & Cam',
+      description: 'Check live wind gusts, cloud cover, and sunrise visibility on Ponta de São Lourenço (PR8) before hiking Madeira’s eastern peninsula, plus nearby cams.',
+    }
   },
   'pr6-25-fontes': {
     en: {
@@ -569,6 +633,10 @@ const EXPLORE_SEO_OVERRIDES: Record<string, Record<Locale, SeoMetaOverride>> = {
       title: 'PR6 Левада 25 Фонтеш: погода, дощ і камера Рабасал',
       description: 'Перевірте живу камеру Рабасал, погодинні опади й туман перед походом PR6 Левада 25 Фонтеш, а також слоти SIMplifica і поради з паркування.',
     },
+    ru: {
+      title: 'PR6 Levada das 25 Fontes: Live Weather, Rain & Cam',
+      description: 'Check live Rabaçal webcam, hourly rain, fog and visibility before hiking PR6 Levada das 25 Fontes, plus SIMplifica trail slots and parking tips.',
+    }
   },
   'pr9-levada-do-caldeirao-verde': {
     en: {
@@ -599,6 +667,10 @@ const EXPLORE_SEO_OVERRIDES: Record<string, Record<Locale, SeoMetaOverride>> = {
       title: 'PR9 Кальдейран-Верде: дощ, погода на маршруті і камера',
       description: 'Перевірте погодинні опади, туман і видимість перед походом PR9 Левада Кальдейран-Верде з Кеймадаш, а також найближчі камери Сантани.',
     },
+    ru: {
+      title: 'PR9 Caldeirão Verde: Live Rain, Trail Weather & Cam',
+      description: 'Check hourly rainfall, mountain fog, and visibility before hiking PR9 Levada do Caldeirão Verde from Queimadas, plus nearby Santana & Pico cams.',
+    }
   },
   'achadas-da-cruz-cable-car': {
     en: {
@@ -629,6 +701,10 @@ const EXPLORE_SEO_OVERRIDES: Record<string, Record<Locale, SeoMetaOverride>> = {
       title: 'Канатна дорога Ашадаш-да-Круш: вітер, графік і погода',
       description: 'Перевірте вітер, хмарність і видимість біля канатної дороги Ашадаш-да-Круш перед поїздкою на північний захід Мадейри та камери Порту-Моніш.',
     },
+    ru: {
+      title: 'Achadas da Cruz Cable Car: Live Wind, Hours & Status',
+      description: 'Check live wind speed, clouds, and visibility at Achadas da Cruz cable car before driving to Madeira’s northwest coast, plus Porto Moniz webcams.',
+    }
   },
   'ponta-do-rosto': {
     en: {
@@ -659,6 +735,10 @@ const EXPLORE_SEO_OVERRIDES: Record<string, Record<Locale, SeoMetaOverride>> = {
       title: 'Схід сонця на Понта-ду-Рошту: хмари, видимість і камера',
       description: 'Плануйте світанок на Мірадоуру Понта-ду-Рошту з погодинним прогнозом хмарності, вітру та видимості на східному узбережжі Мадейри.',
     },
+    ru: {
+      title: 'Ponta do Rosto Sunrise: Live Clouds, Visibility & Cam',
+      description: 'Plan sunrise at Miradouro da Ponta do Rosto with hourly cloud cover, wind, and visibility forecasts for Madeira’s eastern cliffs plus nearby cams.',
+    }
   },
   'miradouro-do-guindaste': {
     en: {
@@ -689,6 +769,10 @@ const EXPLORE_SEO_OVERRIDES: Record<string, Record<Locale, SeoMetaOverride>> = {
       title: 'Мірадоуру-ду-Гіндаште: світанок, хмари, погода і камера',
       description: 'Перевірте хмарність на світанку, вітер і видимість на скляній терасі Мірадоуру-ду-Гіндаште у Фаялі та найближчу камеру Прая-ду-Фаял.',
     },
+    ru: {
+      title: 'Miradouro do Guindaste: Sunrise Clouds, Weather & Cam',
+      description: 'Check live sunrise cloud cover, wind, and visibility at Miradouro do Guindaste skywalk in Faial, plus the nearby Praia do Faial webcam.',
+    }
   },
 };
 
@@ -787,6 +871,15 @@ const DIRECT_BANNER_COPY: Record<Locale, { eyebrow: string; title: string; descr
     airportDesc: 'Дивіться трансляцію злітної смуги наживо, попередження IPMA та історію посадок FNC.',
     airportCta: 'Відкрити камеру FNC і вітер →',
   },
+  ru: {
+    eyebrow: 'Live webcam available',
+    title: 'Check live conditions before you go',
+    description: 'View the current camera feed, cloud cover, and weather visibility for this location.',
+    cta: 'Open live webcam →',
+    airportTitle: 'Watch Madeira Airport (FNC) live webcam & wind status',
+    airportDesc: 'See the live runway stream, current IPMA wind warnings, and landing history for FNC.',
+    airportCta: 'Open FNC live webcam & wind →',
+  }
 };
 
 const SPECIAL_BANNERS: Record<string, Record<Locale, LocationCameraBanner>> = {
@@ -854,6 +947,15 @@ const SPECIAL_BANNERS: Record<string, Record<Locale, LocationCameraBanner>> = {
         { href: '/cameras/rabacal', label: 'Камера Rabaçal (поруч)' },
       ],
     },
+    ru: {
+      eyebrow: 'Trail booking & mountain cams',
+      title: 'Check PR13 availability & plateau weather',
+      description: 'Before hiking PR13 Vereda do Fanal, check official SIMplifica PR trail booking slots and the nearest Paul da Serra webcam:',
+      links: [
+        { href: '/trail-availability', label: 'Check PR trail availability →' },
+        { href: '/cameras/rabacal', label: 'Rabaçal live cam (nearby)' },
+      ],
+    }
   },
 };
 
@@ -952,6 +1054,16 @@ const LOCATION_FAQS: Record<string, Record<Locale, FaqItem[]>> = {
         answer: 'На світанку та рано-вранці шанси побачити інверсію хмар нижче висоти 1 560 м із відкритим краєвидом на Піку-Руйву та Піку-ду-Аріейру найвищі.',
       },
     ],
+    ru: [
+      {
+        question: 'Is there a live webcam at Miradouro da Bica da Cana?',
+        answer: 'There is no public fixed live webcam mounted directly at Bica da Cana. Use the hourly visibility and cloud-height forecast above together with the nearby Rabaçal and Pico do Arieiro webcams before driving up to Paul da Serra.',
+      },
+      {
+        question: 'What is the best time to visit Bica da Cana for a cloud inversion?',
+        answer: 'Sunrise and early morning offer the highest chance of seeing a cloud inversion below the 1,560 m plateau while looking across toward Pico Ruivo and Pico do Arieiro.',
+      },
+    ]
   },
   'anjos-waterfall': {
     en: [
@@ -996,6 +1108,12 @@ const LOCATION_FAQS: Record<string, Record<Locale, FaqItem[]>> = {
         answer: 'Ділянка старої прибережної дороги ER101 та зона біля водоспаду Cascata dos Anjos офіційно закриті з міркувань безпеки через ризик каменепадів. Завжди дотримуйтесь огороджень і офіційних попереджень.',
       },
     ],
+    ru: [
+      {
+        question: 'Is Cascata dos Anjos (Anjos Waterfall) open right now?',
+        answer: 'The old ER101 coastal road section and waterfall area at Cascata dos Anjos are officially closed for safety reasons due to rockfall risk. Always respect local barriers and official municipal notices.',
+      },
+    ]
   },
 };
 
@@ -1011,6 +1129,7 @@ const FAQ_HEADING: Record<Locale, string> = {
   es: 'Preguntas frecuentes',
   pl: 'Najczęstsze pytania',
   uk: 'Часті запитання',
+  ru: 'Frequently asked questions'
 };
 
 export function getFaqHeading(locale: Locale): string {

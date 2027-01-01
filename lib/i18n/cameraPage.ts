@@ -111,4 +111,17 @@ export const cameraPageText: Record<Locale, CameraPageText> = {
     airportCheck: 'Камера показує лише візуальні умови. Час прибуття, вильоту, затримку або скасування завжди перевіряйте на офіційному сайті аеропорту чи в авіакомпанії.',
     cameraCheck: 'Порівняйте зображення з актуальним прогнозом, врахуйте висоту й район острова та перевірте офіційні повідомлення, якщо плануєте гірський маршрут.', weatherLink: 'Перевірити погоду та схід сонця',
   },
+  ru: {
+    airportTitle: 'Madeira Airport Live Webcam (FNC), Arrivals & Departures',
+    airportDescription: 'Watch the Madeira Airport FNC live webcam and open official real-time arrivals and departures. Check runway visibility and conditions before travelling.',
+    airportHeading: 'Madeira Airport live webcam (FNC)',
+    airportIntro: 'This live view shows the runway area at Cristiano Ronaldo Madeira International Airport (FNC/LPMA). Use it to check cloud cover, visibility and general conditions. For an exact flight status, use the airport’s official arrivals and departures pages.',
+    title: (name) => `${name} Live Webcam, Madeira | Madeira Live Cams`,
+    description: (name, region) => `Watch the ${name} live webcam in ${region}, Madeira, and check current visual conditions before you travel.`,
+    heading: (name) => `${name} live webcam`, intro: (name) => `Check the current view at ${name} before setting out. The webcam can help you assess cloud cover and visibility, but it does not replace an official forecast or safety notice.`,
+    streamNotice: 'The stream belongs to its source and may be temporarily unavailable. Madeira Live Cams does not operate the camera or guarantee continuous video.',
+    airportInfo: 'Airport and flight information', arrivals: 'Official FNC arrivals', departures: 'Official FNC departures', checkHeading: 'What to check before travelling',
+    airportCheck: 'The webcam shows visual conditions only. Always confirm arrival time, departure time, delays or cancellations with the official airport or your airline.',
+    cameraCheck: 'Compare the live view with the current forecast, account for the location and elevation, and check official notices before a mountain walk.', weatherLink: 'Check weather and sunrise information',
+  }
 };

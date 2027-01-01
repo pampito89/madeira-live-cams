@@ -10,6 +10,7 @@ const text = {
   es: { title: 'Página no encontrada', body: 'Esta página no existe o su dirección ha cambiado.', home: 'Volver al inicio' },
   pl: { title: 'Nie znaleziono strony', body: 'Ta strona nie istnieje lub jej adres uległ zmianie.', home: 'Wróć na stronę główną' },
   uk: { title: 'Сторінку не знайдено', body: 'Цієї сторінки не існує або її адресу змінено.', home: 'На головну' },
+  ru: { title: 'Page not found', body: 'This page does not exist or its address has changed.', home: 'Back to the homepage' }
 };
 export default function NotFound() {
   const { siteLocale } = useMessages();

@@ -51,6 +51,7 @@ export const EXPLORE_HUBS: Record<ExploreHubSlug, ExploreHubConfig> = {
       es: 'Abrir mapa de microclimas (7 días)',
       pl: 'Otwórz 7-dniową mapę mikroklimatu',
       uk: 'Відкрити карту мікроклімату на 7 днів',
+      ru: 'Open 7-Day Microclimate Weather Map'
     },
     spots: [
       { slug: 'calheta-beach', cameraId: 'calheta-beach', badge: 'South-West Sun Belt' },
@@ -189,6 +190,24 @@ export const EXPLORE_HUBS: Record<ExploreHubSlug, ExploreHubConfig> = {
           },
         ],
       },
+      ru: {
+        navLabel: 'Where Is It Sunny?',
+        title: 'Where Is It Sunny in Madeira Right Now? Microclimates',
+        description: 'Check where the sun is shining in Madeira right now. Compare live webcams and microclimates across Ponta do Sol, Calheta, Funchal, the north coast and peaks.',
+        h1: 'Where Is It Sunny in Madeira Right Now?',
+        answerFirst: 'Because Madeira’s central mountains block northeast trade winds, the south-west coast (Ponta do Sol, Calheta, Ribeira Brava) and eastern peninsula (Ponta de São Lourenço) are frequently sunny even when the north coast or Funchal hills are cloudy. Compare the 25 live webcams and Open-Meteo microclimate forecasts below before driving.',
+        faqHeading: 'Madeira microclimate FAQ',
+        faqs: [
+          {
+            question: 'Which part of Madeira is sunniest when the north is cloudy?',
+            answer: 'Ponta do Sol, Madalena do Mar, and Calheta on the south-west coast sit in the island’s rain shadow and receive the highest sunshine hours year-round.',
+          },
+          {
+            question: 'Can the mountains be sunny while Funchal is overcast?',
+            answer: 'Yes. Madeira frequently has a cloud inversion between 900 m and 1,400 m, leaving Pico do Arieiro (1,818 m) and Bica da Cana (1,580 m) in bright sun above a sea of clouds.',
+          },
+        ],
+      }
     },
   },
   'sunrise-viewpoints': {
@@ -202,6 +221,7 @@ export const EXPLORE_HUBS: Record<ExploreHubSlug, ExploreHubConfig> = {
       es: 'Abrir radar de amanecer (10 días)',
       pl: 'Otwórz 10-dniowy radar wschodu słońca',
       uk: 'Відкрити 10-денний радар світанків Піку',
+      ru: 'Open 10-Day Pico do Arieiro Sunrise Radar'
     },
     spots: [
       { slug: 'pico-do-arieiro', cameraId: 'pico-do-arieiro', badge: '1,818 m · Cloud Inversion' },
@@ -338,6 +358,24 @@ export const EXPLORE_HUBS: Record<ExploreHubSlug, ExploreHubConfig> = {
           },
         ],
       },
+      ru: {
+        navLabel: 'Sunrise Viewpoints',
+        title: 'Best Madeira Sunrise Viewpoints: Cloud Forecast & Cams',
+        description: 'Compare Madeira’s best sunrise viewpoints with live cloud-height forecasts and nearby webcams: Pico do Arieiro, Bica da Cana, Pico Ruivo, Ponta do Rosto.',
+        h1: 'Best Madeira Sunrise Viewpoints & Live Cloud Forecast',
+        answerFirst: 'For an above-the-clouds sunrise in Madeira, check cloud altitude before leaving: Pico do Arieiro (1,818 m), Bica da Cana (1,580 m), and Pico Ruivo (1,862 m) shine above inversions under 1,400 m, while Ponta do Rosto and Miradouro do Guindaste offer dramatic eastern ocean sunrises when peaks are in fog.',
+        faqHeading: 'Madeira sunrise planning FAQ',
+        faqs: [
+          {
+            question: 'What is the best alternative if Pico do Arieiro is in fog?',
+            answer: 'Check Bica da Cana (1,580 m) on Paul da Serra or head to the east coast at Ponta do Rosto and Miradouro do Guindaste, which sit below the mountain cloud cap.',
+          },
+          {
+            question: 'How early should I arrive for sunrise at Pico do Arieiro?',
+            answer: 'Arrive 45–60 minutes before sunrise to secure parking at the upper lot and check our live webcam and cloud-layer forecast before driving up.',
+          },
+        ],
+      }
     },
   },
   'levada-walks': {
@@ -351,6 +389,7 @@ export const EXPLORE_HUBS: Record<ExploreHubSlug, ExploreHubConfig> = {
       es: 'Ver plazas SIMplifica de rutas PR',
       pl: 'Sprawdź wolne sloty SIMplifica PR',
       uk: 'Перевірити вільні слоти SIMplifica PR',
+      ru: 'Check Live SIMplifica PR Trail Slots'
     },
     spots: [
       { slug: 'pr6-25-fontes', cameraId: 'rabacal', badge: 'PR6 · Waterfalls' },
@@ -488,6 +527,24 @@ export const EXPLORE_HUBS: Record<ExploreHubSlug, ExploreHubConfig> = {
           },
         ],
       },
+      ru: {
+        navLabel: 'Levada Walks & PR',
+        title: 'Madeira Levada Walks (PR): Weather, Rain & SIMplifica',
+        description: 'Plan Madeira’s best levada walks and PR trails with hourly rain, fog forecasts, nearby webcams, and live SIMplifica / IFCN entry slot availability.',
+        h1: 'Madeira Levada Walks & Official PR Trails',
+        answerFirst: 'Official Madeira PR trails (including PR1, PR6 Levada das 25 Fontes, PR8 Ponta de São Lourenço, and PR9 Caldeirão Verde) require an online entry fee and 30-minute time slot via IFCN / SIMplifica for non-residents. Check live rain, mountain fog, and open entry slots below before hiking.',
+        faqHeading: 'Madeira levada & PR trail FAQ',
+        faqs: [
+          {
+            question: 'Do I need to book Madeira PR levada walks in advance?',
+            answer: 'Yes. Non-resident hikers must book a 30-minute entry slot on SIMplifica (simplifica.madeira.gov.pt). Use our Trail Availability tool to scan 7–60 days of open slots.',
+          },
+          {
+            question: 'Which levada walk is best on a rainy day?',
+            answer: 'South-west trails like Levada Nova / Levada do Moinho stay drier than north-coast valleys, while PR11 Balcões is short and easy if mountain weather is mixed.',
+          },
+        ],
+      }
     },
   },
   'beaches-and-natural-pools': {
@@ -501,6 +558,7 @@ export const EXPLORE_HUBS: Record<ExploreHubSlug, ExploreHubConfig> = {
       es: 'Ver todas las webcams de playas',
       pl: 'Zobacz wszystkie kamery z plaż',
       uk: 'Дивитися всі пляжні вебкамери',
+      ru: 'Watch All Coastal & Beach Live Cams'
     },
     spots: [
       { slug: 'porto-moniz-natural-pools', cameraId: 'porto-moniz', badge: 'Volcanic Lava Pools' },
@@ -637,6 +695,24 @@ export const EXPLORE_HUBS: Record<ExploreHubSlug, ExploreHubConfig> = {
           },
         ],
       },
+      ru: {
+        navLabel: 'Beaches & Pools',
+        title: 'Madeira Beaches & Natural Pools: Live Cams & Weather',
+        description: 'Check Madeira’s best beaches and volcanic natural pools with live webcams and ocean conditions: Porto Moniz, Seixal black sand beach, Calheta and Machico.',
+        h1: 'Madeira Beaches & Volcanic Natural Pools',
+        answerFirst: 'Madeira combines sheltered golden-sand beaches on the south and east coasts (Calheta, Machico) with dramatic volcanic lava pools and black sand on the north coast (Porto Moniz, Seixal). Always check live ocean webcams below before swimming on the north coast, where Atlantic swells can temporarily close natural pools.',
+        faqHeading: 'Madeira swimming & pools FAQ',
+        faqs: [
+          {
+            question: 'Which beaches in Madeira are safest when Atlantic waves are big?',
+            answer: 'Calheta Beach and Machico Beach have protective breakwaters, keeping water calm even when north-coast surf is rough.',
+          },
+          {
+            question: 'Can I check if Porto Moniz natural pools are open before driving?',
+            answer: 'Yes — watch our live Porto Moniz Pools webcam to see real-time swell height and whether waves are breaking over the lava walls.',
+          },
+        ],
+      }
     },
   },
   'cable-cars': {
@@ -650,6 +726,7 @@ export const EXPLORE_HUBS: Record<ExploreHubSlug, ExploreHubConfig> = {
       es: 'Explorar todos los lugares de Madeira',
       pl: 'Przeglądaj wszystkie miejsca na Maderze',
       uk: 'Переглянути всі локації Мадейри',
+      ru: 'Browse All Madeira Locations'
     },
     spots: [
       { slug: 'achadas-da-cruz-cable-car', cameraId: 'porto-moniz', badge: 'Steepest Cliff Descent' },
@@ -784,6 +861,24 @@ export const EXPLORE_HUBS: Record<ExploreHubSlug, ExploreHubConfig> = {
           },
         ],
       },
+      ru: {
+        navLabel: 'Cable Cars',
+        title: 'Madeira Cable Cars: Wind Status, Viewpoints & Guides',
+        description: 'Plan Madeira’s scenic cable cars (Achadas da Cruz, Fajã dos Padres, Funchal–Monte, Rancho) with live wind, visibility forecasts, and nearby webcams.',
+        h1: 'Madeira Cable Cars & Cliff Lifts',
+        answerFirst: 'Madeira’s dramatic cliffside cable cars — including Achadas da Cruz (one of Europe’s steepest descents), Fajã dos Padres, and Funchal–Monte — can pause during strong coastal gusts. Check live wind, cloud cover, and nearby webcams below before driving.',
+        faqHeading: 'Madeira cable cars FAQ',
+        faqs: [
+          {
+            question: 'Can wind close Madeira’s coastal cable cars?',
+            answer: 'Yes, exposed northwest cable cars like Achadas da Cruz may temporarily pause in high winds. Check our hourly wind & visibility forecast before driving out.',
+          },
+          {
+            question: 'Which cable car is closest to Funchal?',
+            answer: 'The Funchal–Monte cable car departs directly from Funchal Old Town up to Monte Palace Tropical Garden.',
+          },
+        ],
+      }
     },
   },
 };

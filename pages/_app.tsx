@@ -22,6 +22,7 @@ const ogLocales = {
     es: 'es_ES',
     pl: 'pl_PL',
     uk: 'uk_UA',
+    ru: 'ru_RU',
 } as const;
 const breadcrumbLabels = {
     en: ['Home', 'Trail availability'],
@@ -31,6 +32,7 @@ const breadcrumbLabels = {
     es: ['Inicio', 'Disponibilidad de los senderos'],
     pl: ['Strona główna', 'Dostępność szlaków'],
     uk: ['Головна', 'Завантаженість маршрутів'],
+    ru: ['Главная', 'Загруженность маршрутов'],
 };
 export default function App({ Component, pageProps }: AppProps) {
     useNavigationMemory();
@@ -43,7 +45,7 @@ export default function App({ Component, pageProps }: AppProps) {
     const router = useRouter();
     const locale = isSupportedLocale(router.locale) ? router.locale : defaultLocale;
     const rawPath = router.asPath.split(/[?#]/)[0] || '/';
-    const path = rawPath.replace(/^\/(?:en|pt|de|fr|es|pl|uk)(?=\/|$)/, '') || '/';
+    const path = rawPath.replace(/^\/(?:en|pt|de|fr|es|pl|uk|ru)(?=\/|$)/, '') || '/';
     const normalizedPath = path === '/' ? '/' : path.replace(/\/$/, '');
     const canonicalUrl = `${SITE_URL}${localePath(locale, normalizedPath)}`;
     const alternates = indexableLocales(normalizedPath);

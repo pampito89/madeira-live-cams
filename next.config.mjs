@@ -6,7 +6,7 @@ const optimizedImages = JSON.parse(readFileSync(new URL('./data/optimized-images
 const nextConfig = {
   reactStrictMode: true,
   i18n: {
-    locales: ['en', 'pt', 'de', 'fr', 'es', 'pl', 'uk'],
+    locales: ['en', 'pt', 'de', 'fr', 'es', 'pl', 'uk', 'ru'],
     defaultLocale: 'en',
   },
   images: {

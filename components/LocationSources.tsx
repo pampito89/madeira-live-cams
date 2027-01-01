@@ -10,6 +10,7 @@ const labels = {
   es: ['Fuentes', 'Descripción verificada', 'Esta información no confirma el acceso en tiempo real.', 'Foto próximamente'],
   pl: ['Źródła', 'Opis sprawdzony', 'To nie jest bieżący komunikat o dostępności.', 'Zdjęcie wkrótce'],
   uk: ['Джерела', 'Опис перевірено', 'Це не підтвердження поточної доступності.', 'Фото незабаром'],
+  ru: ['Sources', 'Description checked', 'This is not a live access report.', 'Photo coming soon']
 };
 
 export default function LocationSources({ location }: { location: LocationEvidence }) {

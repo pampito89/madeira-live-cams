@@ -25,6 +25,7 @@ const copy: Record<Locale, {
   es: { nearbyPlaces: 'Lugares y rutas cercanos', nearbyCameras: 'Webcams más cercanas', otherCameras: 'Otras webcams cercanas', exploreAround: 'Explorar cerca', sameArea: 'Aquí', km: 'km' },
   pl: { nearbyPlaces: 'Miejsca i szlaki w pobliżu', nearbyCameras: 'Najbliższe kamery na żywo', otherCameras: 'Inne kamery w pobliżu', exploreAround: 'Odkryj w pobliżu', sameArea: 'Tutaj', km: 'km' },
   uk: { nearbyPlaces: 'Локації та маршрути поруч', nearbyCameras: 'Найближчі онлайн-камери', otherCameras: 'Інші камери поруч', exploreAround: 'Що подивитися поруч', sameArea: 'Поруч', km: 'км' },
+  ru: { nearbyPlaces: 'Nearby places & trails', nearbyCameras: 'Nearest live webcams', otherCameras: 'Nearby webcams', exploreAround: 'Explore nearby', sameArea: 'Here', km: 'km' }
 };
 
 function formatDistance(distanceKm: number, locale: Locale): string {

@@ -15,7 +15,7 @@ import type { EventFeed, ImportedEvent } from '../lib/events/types';
 import { fitSeoDescription, fitSeoTitle } from '../lib/seoMeta';
 import styles from '../styles/events.module.css';
 const visibleCategories = categories.filter(category => category !== 'Talks');
-const detailLabels = { en: 'Details', uk: 'Деталі', pt: 'Detalhes', de: 'Details', fr: 'Détails', es: 'Detalles', pl: 'Szczegóły' };
+const detailLabels = { en: 'Details', uk: 'Деталі', pt: 'Detalhes', de: 'Details', fr: 'Détails', es: 'Detalles', pl: 'Szczegóły', ru: 'Details' };
 const icons: Record<string, string> = { Festivals: '✦', Music: '♫', Nightlife: '◒', Sport: '⚑', Racing: '🏁', Food: '♨', Culture: '◇' };
 const artwork: Record<string, string> = { Nightlife: 'madeira-nightlife', Music: 'madeira-festival', Festivals: 'madeira-festivals-day', Sport: 'madeira-sport', Racing: 'madeira-racing', Food: 'madeira-food', Culture: 'madeira-culture' };
 const EVENTS_REFRESH_MS = 12 * 60 * 60_000;

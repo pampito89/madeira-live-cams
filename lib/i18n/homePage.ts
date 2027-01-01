@@ -62,4 +62,11 @@ export const homePageText: Record<Locale, HomePageText> = {
     showing: (visible, total) => `Показано ${visible} з ${total} камер`, filtersLabel: 'Фільтри камер', all: 'Усі',
     filters: { Mountains: 'Гори', Beaches: 'Пляжі', Towns: 'Міста', 'North Coast': 'Північ', 'South Coast': 'Південь', 'East Coast': 'Схід', 'Sunrise spots': 'Схід сонця' },
   },
+  ru: {
+    title: 'Madeira Live Cams: Webcams, Weather & Trip Planner',
+    description: 'Watch Madeira live webcams, including the FNC airport camera, compare mountain and coastal conditions, and plan your day around the island.',
+    heading: 'Madeira live webcams', airportCta: airportTimelineText('en').button,
+    showing: (visible, total) => `Showing ${visible} of ${total} cameras`, filtersLabel: 'Camera filters', all: 'All',
+    filters: { Mountains: 'Mountains', Beaches: 'Beaches', Towns: 'Towns', 'North Coast': 'North', 'South Coast': 'South', 'East Coast': 'East', 'Sunrise spots': 'Sunrise' },
+  }
 };

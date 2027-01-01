@@ -114,4 +114,18 @@ export const packingUi: Record<Locale, PackingUi> = {
     water: value => `Вода у Фуншалі ${value}`,
     waves: value => `хвилі ${value}`,
   },
+  ru: {
+    layering: 'Dress in layers on Madeira. Even when it’s warm and sunny by the ocean, higher levadas and peaks can be much cooler.',
+    rainForecast: mm => `Island (7 days) · up to ${mm}`,
+    rainDays: days => (days === 1 ? '1 rainy day' : `${days} rainy days`),
+    rainAlert: 'Active rain warning for Madeira',
+    feelsLow: value => `Pico do Arieiro · feels as low as ${value}`,
+    windMax: value => `Wind up to ${value}`,
+    warmTitle: 'Warm layers for the mountains',
+    shoesWhy: 'For mountain trails and walks along the levadas.',
+    uv: value => `Funchal · UV index up to ${value}`,
+    swimwear: 'Swimwear',
+    water: value => `Funchal water ${value}`,
+    waves: value => `waves ${value}`,
+  }
 };

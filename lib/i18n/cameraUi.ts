@@ -3,6 +3,7 @@ import type { Locale } from './config';
 const previewLabels: Record<Locale, string> = {
   en: 'Latest live preview', pt: 'Pré-visualização mais recente', de: 'Neueste Live-Vorschau',
   fr: 'Dernier aperçu en direct', es: 'Última vista en directo', pl: 'Najnowszy podgląd na żywo', uk: 'Останній кадр трансляції',
+  ru: 'Latest live preview'
 };
 
 const previewUnavailableLabels: Record<Locale, string> = {
@@ -10,6 +11,7 @@ const previewUnavailableLabels: Record<Locale, string> = {
   de: 'Vorschau vorübergehend nicht verfügbar', fr: 'Aperçu temporairement indisponible',
   es: 'Vista previa temporalmente no disponible', pl: 'Podgląd chwilowo niedostępny',
   uk: 'Перегляд тимчасово недоступний',
+  ru: 'Preview temporarily unavailable'
 };
 
 const labelMaps: Record<Locale, Record<string, string>> = {
@@ -20,6 +22,7 @@ const labelMaps: Record<Locale, Record<string, string>> = {
   es: { Mountains: 'Montañas', Beaches: 'Playas', Towns: 'Localidades', 'North Coast': 'Costa norte', 'South Coast': 'Costa sur', 'East Coast': 'Costa este', 'Sunrise spots': 'Lugares para el amanecer', 'Central Mountains': 'Montañas centrales' },
   pl: { Mountains: 'Góry', Beaches: 'Plaże', Towns: 'Miejscowości', 'North Coast': 'Północne wybrzeże', 'South Coast': 'Południowe wybrzeże', 'East Coast': 'Wschodnie wybrzeże', 'Sunrise spots': 'Miejsca na wschód słońca', 'Central Mountains': 'Góry centralne' },
   uk: {},
+  ru: {}
 };
 
 export function cameraPreviewLabel(locale: Locale) {

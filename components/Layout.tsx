@@ -17,8 +17,8 @@ type BeforeInstallPromptEvent = Event & {
         platform: string;
     }>;
 };
-const eventLabels = { en: 'Events & parties', pt: 'Festas e eventos', de: 'Partys & Veranstaltungen', fr: 'Soirées et événements', es: 'Fiestas y eventos', pl: 'Imprezy i wydarzenia', uk: 'Події та вечірки' };
-const skipLabels = { en: 'Skip to content', pt: 'Saltar para o conteúdo', de: 'Zum Inhalt springen', fr: 'Aller au contenu', es: 'Saltar al contenido', pl: 'Przejdź do treści', uk: 'Перейти до вмісту' };
+const eventLabels = { en: 'Events & parties', pt: 'Festas e eventos', de: 'Partys & Veranstaltungen', fr: 'Soirées et événements', es: 'Fiestas y eventos', pl: 'Imprezy i wydarzenia', uk: 'Події та вечірки', ru: 'События и вечеринки' };
+const skipLabels = { en: 'Skip to content', pt: 'Saltar para o conteúdo', de: 'Zum Inhalt springen', fr: 'Aller au contenu', es: 'Saltar al contenido', pl: 'Przejdź do treści', uk: 'Перейти до вмісту', ru: 'Перейти к содержимому' };
 function hasMainElement(node: React.ReactNode): boolean {
     let found = false;
     React.Children.forEach(node, child => {
@@ -96,8 +96,8 @@ const Layout: React.FC<{
         if (isAndroidDevice)
             setIsInstallGuideOpen(true);
     };
-    const liveCamLabels = { en: 'Live Webcams', pt: 'Webcams em direto', de: 'Live-Webcams', fr: 'Webcams en direct', es: 'Webcams en directo', pl: 'Kamery na żywo', uk: 'Живі вебкамери' };
-    const airportNavLabels = { en: 'Airport FNC', pt: 'Aeroporto FNC', de: 'Flughafen FNC', fr: 'Aéroport FNC', es: 'Aeropuerto FNC', pl: 'Lotnisko FNC', uk: 'Аеропорт FNC' };
+    const liveCamLabels = { en: 'Live Webcams', pt: 'Webcams em direto', de: 'Live-Webcams', fr: 'Webcams en direct', es: 'Webcams en directo', pl: 'Kamery na żywo', uk: 'Живі вебкамери', ru: 'Живые вебкамеры' };
+    const airportNavLabels = { en: 'Airport FNC', pt: 'Aeroporto FNC', de: 'Flughafen FNC', fr: 'Aéroport FNC', es: 'Aeropuerto FNC', pl: 'Lotnisko FNC', uk: 'Аеропорт FNC', ru: 'Аэропорт FNC' };
     const carRentalLabel = {
         en: 'Car Rental',
         pt: 'Aluguer de Carros',
@@ -106,6 +106,7 @@ const Layout: React.FC<{
         es: 'Alquiler de Coches',
         pl: 'Wynajem Aut',
         uk: 'Оренда авто',
+        ru: 'Аренда авто',
     }[siteLocale];
     const navItems = [
         { href: '/', label: text.home, icon: '⌂' },

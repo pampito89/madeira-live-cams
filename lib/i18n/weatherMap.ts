@@ -171,4 +171,20 @@ export const weatherCopy: Record<Locale, WeatherCopy> = {
     total: 'Zachmurzenie ogólne',
     direction: 'N NE E SE S SW W NW',
   },
+  ru: {
+    title: '7-day cloud, wind & rain map',
+    intro: "Hourly Madeira forecast — check",
+    camerasLink: "Madeira webcams",
+    or: "or",
+    guideLink: "book a weather-smart guide",
+    outro: ".",
+    layers: ['Low clouds', 'Mid clouds', 'High clouds', 'Wind', 'Rain'],
+    controls: ['Now', 'Show island', 'Zoom out', 'Zoom in', 'Play or pause forecast', 'Forecast hour'],
+    forecast: 'Forecast',
+    error: 'Forecast unavailable',
+    calm: 'Calm',
+    maximum: 'Layer maximum',
+    total: 'Total cloud cover',
+    direction: 'N NE E SE S SW W NW',
+  }
 };

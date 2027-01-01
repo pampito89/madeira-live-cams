@@ -393,6 +393,56 @@ export const viewpointVisibilityCopy: Record<Locale, ViewpointVisibilityCopy> = 
     alternativeLinkLabel: 'Прогноз світанку на Піку-ду-Аріейру',
     alternativeNote: 'Окрема локація в центральних горах — перевіряйте її власний прогноз окремо.',
   },
+  ru: {
+    intlLocale: 'en-GB',
+    heading: (name) => `What is the visibility at ${name}?`,
+    ssrLead: (name) => `There is no live webcam directly at ${name}. Check the model visibility forecast for the next few hours and next sunrise below, plus nearby cameras.`,
+    nextHoursTitle: 'Next few hours',
+    nextSunriseTitle: 'Next sunrise',
+    todayLabel: 'Today',
+    tomorrowLabel: 'Tomorrow',
+    madeiraTimeNote: 'Madeira time (Atlantic/Madeira)',
+    verdicts: {
+      good: 'Likely good visibility',
+      fog_risk: 'Possible fog or low clouds',
+      insufficient_data: 'Not enough data',
+    },
+    cloudLayers: {
+      clouds_below: 'Clouds likely below viewpoint',
+      in_cloud: 'Viewpoint likely in cloud',
+    },
+    loadingNote: 'Loading latest forecast…',
+    unavailableNote: 'Forecast service is temporarily unavailable. Use the nearby cameras below and check again later.',
+    staleNote: 'Forecast data is outdated, so no visibility conclusion is shown.',
+    incompleteNote: 'Some forecast fields are missing, so visibility cannot be confirmed.',
+    columns: {
+      time: 'Time',
+      visibility: 'Visibility',
+      lowClouds: 'Low clouds',
+      precipitation: 'Rain',
+      wind: 'Wind',
+    },
+    units: { km: 'km', m: 'm', mm: 'mm', kmh: 'km/h' },
+    sourceLabel: 'Source',
+    updatedLabel: 'Updated',
+    forecastNotice: 'Weather model forecast, not live observation. It does not confirm road or trail access status.',
+    nearbyCamerasTitle: (name) => `Nearby cameras (not a view from ${name})`,
+    nearbyCamerasNote: (name) => `These cameras show nearby locations, not ${name} itself. Cloud height and visibility at the viewpoint can differ.`,
+    cameraKindLabels: {
+      video: 'nearby webcam',
+      snapshot: 'periodic snapshots',
+    },
+    cameraNames: {
+      rabacal: 'Rabaçal',
+      boaventura: 'Boaventura',
+      'achada-do-teixeira': 'Achada do Teixeira',
+      'pico-do-arieiro': 'Pico do Arieiro',
+    },
+    distanceAway: (km) => `${km} km away`,
+    alternativeHeading: 'Separate mountain viewpoint',
+    alternativeLinkLabel: 'Pico do Arieiro sunrise forecast',
+    alternativeNote: 'Separate location on the central ridge — check its own forecast before deciding.',
+  }
 };
 
 export const bicaDaCanaSeoMeta: Record<Locale, { title: string; description: string }> = {
@@ -424,4 +474,8 @@ export const bicaDaCanaSeoMeta: Record<Locale, { title: string; description: str
     title: 'Bica da Cana: видимість, світанок і сусідні камери',
     description: 'Перевірте прогноз видимості й найближчого світанку на Bica da Cana (Мадейра), сусідні вебкамери Рабасал і Боавентура, карту та маршрут проїзду.',
   },
+  ru: {
+    title: 'Bica da Cana Visibility, Sunrise & Nearby Webcams',
+    description: 'Check Bica da Cana visibility and next sunrise forecast in Madeira, plus nearby Rabaçal and Boaventura webcams, map coordinates, and driving directions.',
+  }
 };

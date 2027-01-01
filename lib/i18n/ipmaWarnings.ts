@@ -449,6 +449,62 @@ const IPMA_COPY: Record<Locale, IpmaLocaleCopy> = {
     heat: 'Стійкі високі максимальні температури.',
     weather: 'Активне погодне попередження для Мадейри.',
   },
+  ru: {
+    levels: { yellow: 'Yellow', orange: 'Orange', red: 'Red' },
+    areas: {
+      MCS: 'South coast',
+      MCN: 'North coast',
+      MRM: 'Mountains',
+      MPS: 'Porto Santo',
+    },
+    types: {
+      wind: 'Wind',
+      rain: 'Rain',
+      thunderstorm: 'Thunderstorms',
+      seas: 'Rough seas',
+      fog: 'Fog',
+      snow: 'Snow',
+      cold: 'Cold weather',
+      heat: 'Hot weather',
+      weather: 'Weather',
+    },
+    rain: {
+      showersHeavyThunder: 'Periods of rain or showers, at times heavy and with thunderstorms.',
+      showersThunder: 'Periods of rain or showers, locally with thunderstorms.',
+      heavyThunder: 'Heavy rain, locally accompanied by thunderstorms.',
+      showersHeavy: 'Periods of rain or showers, at times heavy.',
+      persistentHeavy: 'Persistent rain, at times heavy.',
+      heavy: 'Occasionally heavy rain.',
+      default: 'Periods of rain or showers expected.',
+      hailSuffix: ' Possible hail.',
+    },
+    wind: {
+      gustsUpTo: kmh => `Strong wind with gusts up to ${kmh} km/h.`,
+      gustsUpToHighlands: kmh => `Strong wind with gusts up to ${kmh} km/h, especially in the mountains.`,
+      strongHighlands: 'Strong wind and gusts, especially in the mountains.',
+      default: 'Strong wind and gusts expected.',
+    },
+    seas: {
+      wavesRange: (min, max) => `Rough seas with waves of ${min}–${max} m.`,
+      wavesUpTo: max => `Rough seas with waves up to ${max} m.`,
+      default: 'Rough seas and high waves expected.',
+    },
+    thunderstorm: {
+      frequent: 'Frequent and scattered thunderstorms.',
+      default: 'Thunderstorms expected.',
+    },
+    fog: {
+      persistent: 'Persistent dense fog.',
+      default: 'Dense fog expected.',
+    },
+    snow: {
+      aboveAltitude: m => `Snowfall expected above ${m} m.`,
+      default: 'Snowfall expected in the mountains.',
+    },
+    cold: 'Persistent low minimum temperatures.',
+    heat: 'Persistent high maximum temperatures.',
+    weather: 'Active weather warning for Madeira.',
+  }
 };
 
 function norm(value: string): string {

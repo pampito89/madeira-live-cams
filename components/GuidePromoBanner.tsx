@@ -78,6 +78,15 @@ const GUIDE_COPY: Record<Locale, {
     landingCta: 'Trasy i ceny',
     whatsappText: 'Cześć Alex! Interesuje mnie prywatna wycieczka po Maderze.',
   },
+  ru: {
+    badge: 'Частный гид и 4K-дрон · Мадейра',
+    title: 'Хотите Мадейру в идеальный свет — и 4K-видео с дрона с вами?',
+    description: 'Индивидуальные экскурсии на 8 часов с русскоязычным гидом Алексом (от €350 за авто) или со съемкой на 4K-дрон (€450, исходники на следующий день). Встреча в отеле, аэропорту или порту · 1–8 гостей.',
+    whatsapp: 'WhatsApp',
+    telegram: 'Telegram',
+    landingCta: 'Маршруты и цены',
+    whatsappText: 'Привет, Алекс! Интересует индивидуальная экскурсия по Мадейре.',
+  },
 };
 
 const ENV_WHATSAPP_URL = process.env.NEXT_PUBLIC_GUIDE_WHATSAPP_URL || '';
@@ -85,7 +94,7 @@ const TELEGRAM_URL = process.env.NEXT_PUBLIC_GUIDE_TELEGRAM_URL || 'https://t.me
 const EXTERNAL_LANDING_URL = process.env.NEXT_PUBLIC_GUIDE_LANDING_URL || '';
 
 function detectContextualSubpage(asPath: string): GuideSubpageSlug | null {
-  const cleanPath = asPath.split(/[?#]/)[0].replace(/^\/(?:en|pt|de|fr|es|pl|uk)(?=\/|$)/, '') || '/';
+  const cleanPath = asPath.split(/[?#]/)[0].replace(/^\/(?:en|pt|de|fr|es|pl|uk|ru)(?=\/|$)/, '') || '/';
   if (
     cleanPath === '/cameras/pico-do-arieiro' ||
     cleanPath === '/explore/pico-ruivo' ||

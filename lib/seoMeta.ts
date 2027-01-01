@@ -17,6 +17,7 @@ const fullSuffix: Record<SeoDescriptionKind, Record<Locale, string>> = {
     es: 'Consulta visibilidad en directo, altitud y el tiempo en Madeira.',
     pl: 'Sprawdź widoczność na żywo, wysokość i pogodę na Maderze.',
     uk: 'Дивіться видимість наживо, висоту та поточну погоду на Мадейрі.',
+    ru: 'Смотрите видимость в реальном времени, высоту и текущую погоду на Мадейре.',
   },
   explore: {
     en: 'Explore map coordinates, highlights, practical tips, and driving directions on Madeira Live Cams.',
@@ -26,6 +27,7 @@ const fullSuffix: Record<SeoDescriptionKind, Record<Locale, string>> = {
     es: 'Consulta mapa, puntos clave, consejos prácticos y cómo llegar en Madeira Live Cams.',
     pl: 'Sprawdź mapę, najważniejsze punkty, wskazówki i dojazd na Madeira Live Cams.',
     uk: 'Карта, координати, головні враження, практичні поради та маршрути на Madeira Live Cams.',
+    ru: 'Карта, координаты, главные впечатления, практические советы и маршруты на Madeira Live Cams.',
   },
   stay: {
     en: 'View exact coordinates, Google Maps and Waze directions, and day-trip planning details on Madeira Live Cams.',
@@ -35,6 +37,7 @@ const fullSuffix: Record<SeoDescriptionKind, Record<Locale, string>> = {
     es: 'Consulta coordenadas exactas, rutas en Google Maps y Waze y datos para planificar excursiones en Madeira.',
     pl: 'Sprawdź dokładne współrzędne, dojazd w Google Maps i Waze oraz informacje do planowania wycieczek na Maderze.',
     uk: 'Точні координати, маршрути в Google Maps і Waze та зручна точка для планування поїздок Мадейрою.',
+    ru: 'Точные координаты, маршруты в Google Maps и Waze и удобная точка для планирования поездок по Мадейре.',
   },
   restaurant: {
     en: 'See Google Maps ratings, visitor summary, and directions on Madeira Live Cams.',
@@ -44,6 +47,7 @@ const fullSuffix: Record<SeoDescriptionKind, Record<Locale, string>> = {
     es: 'Consulta valoraciones de Google Maps, resumen de visitantes y cómo llegar en Madeira Live Cams.',
     pl: 'Sprawdź oceny w Google Maps, podsumowanie opinii i dojazd na Madeira Live Cams.',
     uk: 'Рейтинг у Google Maps, підсумок відгуків і маршрут проїзду на Madeira Live Cams.',
+    ru: 'Рейтинг в Google Maps, сводка отзывов и маршрут проезда на Madeira Live Cams.',
   },
   activity: {
     en: 'See Google Maps reviews, practical visitor tips, booking link, and directions on Madeira Live Cams.',
@@ -53,6 +57,7 @@ const fullSuffix: Record<SeoDescriptionKind, Record<Locale, string>> = {
     es: 'Consulta reseñas en Google Maps, consejos prácticos, enlace oficial y cómo llegar en Madeira Live Cams.',
     pl: 'Sprawdź opinie Google Maps, praktyczne wskazówki, link do rezerwacji i dojazd na Madeira Live Cams.',
     uk: 'Відгуки в Google Maps, практичні поради, офіційний сайт і маршрут проїзду на Madeira Live Cams.',
+    ru: 'Отзывы в Google Maps, практические советы, официальный сайт и маршрут проезда на Madeira Live Cams.',
   },
   generic: {
     en: 'Plan your Madeira trip with live webcams, sunrise weather forecasts, trail availability, and local guides.',
@@ -62,6 +67,7 @@ const fullSuffix: Record<SeoDescriptionKind, Record<Locale, string>> = {
     es: 'Planifica tu viaje a Madeira con webcams en directo, previsión del tiempo, senderos y guías locales.',
     pl: 'Zaplanuj podróż na Maderę z kamerami na żywo, prognozą pogody, dostępnością szlaków i przewodnikami.',
     uk: 'Плануйте подорож Мадейрою з онлайн-камерами, прогнозом погоди, статусом маршрутів і локальними гідами.',
+    ru: 'Планируйте поездку на Мадейру с онлайн-камерами, прогнозом погоды, статусом маршрутов и частными гидами.',
   },
 };
 
@@ -74,6 +80,7 @@ const shortSuffix: Record<SeoDescriptionKind, Record<Locale, string>> = {
     es: 'Consulta el tiempo y visibilidad en Madeira.',
     pl: 'Sprawdź pogodę i widoczność na Maderze.',
     uk: 'Перевірте погоду й видимість на Мадейрі.',
+    ru: 'Проверьте погоду и видимость на Мадейре.',
   },
   explore: {
     en: 'Map, visitor tips, and routes on Madeira Live Cams.',
@@ -83,6 +90,7 @@ const shortSuffix: Record<SeoDescriptionKind, Record<Locale, string>> = {
     es: 'Mapa, consejos y rutas en Madeira Live Cams.',
     pl: 'Mapa, wskazówki i dojazd na Madeira Live Cams.',
     uk: 'Карта, поради й маршрути на Madeira Live Cams.',
+    ru: 'Карта, советы и маршруты на Madeira Live Cams.',
   },
   stay: {
     en: 'Map coordinates and routes on Madeira Live Cams.',
@@ -92,6 +100,7 @@ const shortSuffix: Record<SeoDescriptionKind, Record<Locale, string>> = {
     es: 'Coordenadas y rutas en Madeira Live Cams.',
     pl: 'Współrzędne i dojazd na Madeira Live Cams.',
     uk: 'Координати й маршрути на Madeira Live Cams.',
+    ru: 'Координаты и маршруты на Madeira Live Cams.',
   },
   restaurant: {
     en: 'Ratings, map, and tips on Madeira Live Cams.',
@@ -101,6 +110,7 @@ const shortSuffix: Record<SeoDescriptionKind, Record<Locale, string>> = {
     es: 'Reseñas, mapa y consejos en Madeira Live Cams.',
     pl: 'Opinie, mapa i wskazówki na Madeira Live Cams.',
     uk: 'Відгуки, карта й поради на Madeira Live Cams.',
+    ru: 'Отзывы, карта и советы на Madeira Live Cams.',
   },
   activity: {
     en: 'Reviews, tips, and directions on Madeira Live Cams.',
@@ -110,6 +120,7 @@ const shortSuffix: Record<SeoDescriptionKind, Record<Locale, string>> = {
     es: 'Reseñas, consejos y ruta en Madeira Live Cams.',
     pl: 'Opinie, wskazówki i dojazd na Madeira Live Cams.',
     uk: 'Відгуки, поради й маршрут на Madeira Live Cams.',
+    ru: 'Отзывы, советы и маршрут на Madeira Live Cams.',
   },
   generic: {
     en: 'Live webcams, weather, and guides for Madeira.',
@@ -119,6 +130,7 @@ const shortSuffix: Record<SeoDescriptionKind, Record<Locale, string>> = {
     es: 'Webcams en directo, tiempo y guías de Madeira.',
     pl: 'Kamery na żywo, pogoda i przewodniki po Maderze.',
     uk: 'Онлайн-камери, погода й путівник Мадейрою.',
+    ru: 'Онлайн-камеры, погода и путеводитель по Мадейре.',
   },
 };
 

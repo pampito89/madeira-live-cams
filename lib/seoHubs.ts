@@ -23,6 +23,7 @@ export const breadcrumbNavLabels: Record<Locale, { home: string; liveCams: strin
   es: { home: 'Inicio', liveCams: 'Webcams en directo', locations: 'Lugares' },
   pl: { home: 'Start', liveCams: 'Kamery na żywo', locations: 'Miejsca' },
   uk: { home: 'Головна', liveCams: 'Живі вебкамери', locations: 'Локації' },
+  ru: { home: 'Home', liveCams: 'Live Webcams', locations: 'Locations' }
 };
 
 export const trailAvailabilitySeo: Record<Locale, HubSeoCopy> = {
@@ -68,6 +69,12 @@ export const trailAvailabilitySeo: Record<Locale, HubSeoCopy> = {
     guidesHeading: 'Гіди по популярних маршрутах PR на Мадейрі',
     guidesIntro: 'Перегляньте опис маршруту, координати, поради щодо погоди й найближчі камери перед бронюванням у SIMplifica:',
   },
+  ru: {
+    title: 'Madeira PR Trail Availability & SIMplifica Slots (PR1–PR18)',
+    description: 'Check live 7–60 day SIMplifica booking slots for official Madeira PR hiking trails (PR1, PR6, PR8, PR9, PR11, PR13) with weather per entry window.',
+    guidesHeading: 'Popular Madeira PR trail guides',
+    guidesIntro: 'Read route details, coordinates, weather tips, and nearby webcams before booking your SIMplifica entry slot:',
+  }
 };
 
 export const POPULAR_PR_GUIDES = [
@@ -285,4 +292,33 @@ export const liveCamsGuideCopy: Record<Locale, LiveCamsGuideCopy> = {
       },
     ],
   },
+  ru: {
+    heading: 'How to use Madeira live webcams for microclimate planning',
+    intro: 'Madeira has sharp microclimates: one coast can sit under low cloud while another valley 20 minutes away has clear sun. Check cameras by elevation and coast before driving.',
+    regions: [
+      {
+        title: 'Mountains & Sunrise Peaks',
+        body: 'Check Pico do Arieiro (1,818 m), Achada do Teixeira (1,592 m), Eira do Serrado, and Rabaçal to see if summits sit above a sea of clouds or inside fog.',
+      },
+      {
+        title: 'South & West Coast',
+        body: 'Funchal Pontinha, Ponta do Sol, Ribeira Brava, and Calheta Beach usually get the highest sunshine hours and warmest afternoon sea conditions.',
+      },
+      {
+        title: 'North & East Coast + Airport',
+        body: 'Check Madeira Airport (FNC) for runway visibility and wind, plus Seixal, Porto Moniz, Boaventura, and Machico before heading to north-coast pools or beaches.',
+      },
+    ],
+    faqHeading: 'Madeira webcams FAQ',
+    faqs: [
+      {
+        question: 'Which webcam shows Madeira Airport (Funchal FNC) landings live?',
+        answer: 'Open our dedicated Madeira Airport (FNC) live webcam page to watch the 24/7 runway stream alongside current IPMA wind warnings and recent landing history.',
+      },
+      {
+        question: 'How can I check if Pico do Arieiro or Bica da Cana is above the clouds?',
+        answer: 'Combine the Pico do Arieiro and Rabaçal live cameras with the hourly cloud-height and sunrise visibility forecasts on our Pico do Arieiro and Bica da Cana guides.',
+      },
+    ],
+  }
 };

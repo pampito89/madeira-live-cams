@@ -7,6 +7,14 @@ import { defaultLocale, isSupportedLocale, type Locale } from './config';
 export type { Locale } from './config';
 export type ContentLocale = 'en' | 'uk';
 
+const ruMessages = {
+  ...enMessages,
+  nav: {
+    ...enMessages.nav,
+    about: 'О проекте',
+  },
+};
+
 const messagesByLocale = {
   en: enMessages,
   pt: ptMessages,
@@ -15,6 +23,7 @@ const messagesByLocale = {
   es: esMessages,
   pl: plMessages,
   uk: ukMessages,
+  ru: ruMessages,
 };
 
 export function useMessages() {
