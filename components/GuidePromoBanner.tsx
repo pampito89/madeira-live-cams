@@ -5,6 +5,7 @@ import { type Locale } from '../lib/i18n/config';
 import { privateGuideSubpages, type GuideSubpageSlug } from '../lib/i18n/privateGuideSubpages';
 import { useMessages } from '../lib/i18n/useMessages';
 import { trackEvent } from '../lib/analytics';
+import { buildMessengerUrl } from '../lib/schema/privateGuide';
 
 const GUIDE_COPY: Record<Locale, {
   badge: string;
@@ -89,7 +90,7 @@ const GUIDE_COPY: Record<Locale, {
   },
 };
 
-const ENV_WHATSAPP_URL = process.env.NEXT_PUBLIC_GUIDE_WHATSAPP_URL || '';
+const WHATSAPP_BASE = process.env.NEXT_PUBLIC_GUIDE_WHATSAPP_URL || 'https://wa.me/351932006352';
 const TELEGRAM_URL = process.env.NEXT_PUBLIC_GUIDE_TELEGRAM_URL || 'https://t.me/MadeiraLiveCams';
 const EXTERNAL_LANDING_URL = process.env.NEXT_PUBLIC_GUIDE_LANDING_URL || '';
 
@@ -103,7 +104,7 @@ function detectContextualSubpage(asPath: string): GuideSubpageSlug | null {
   ) {
     return 'sunrise-tour';
   }
-  if (cleanPath === '/cameras/funchal-pontinha' || cleanPath === '/cameras/funchal-bay') {
+  if (cleanPath === '/cameras/funchal-pontinha') {
     return 'cruise-excursions';
   }
   if (cleanPath === '/car-rental' || cleanPath === '/trip-plan' || cleanPath === '/cameras/madeira-airport') {
@@ -117,6 +118,8 @@ function detectContextualSubpage(asPath: string): GuideSubpageSlug | null {
     cleanPath === '/explore/praia-do-porto-do-seixal' ||
     cleanPath === '/explore/cabo-girao-skywalk' ||
     cleanPath === '/cameras/porto-moniz' ||
+    cleanPath === '/cameras/porto-moniz-panorama' ||
+    cleanPath === '/cameras/seixal' ||
     cleanPath === '/cameras/seixal-beach' ||
     cleanPath === '/cameras/rabacal'
   ) {
@@ -125,7 +128,9 @@ function detectContextualSubpage(asPath: string): GuideSubpageSlug | null {
   if (
     cleanPath === '/explore/ponta-de-sao-lourenco' ||
     cleanPath === '/explore/pr9-levada-do-caldeirao-verde' ||
-    cleanPath === '/cameras/boaventura'
+    cleanPath === '/cameras/boaventura' ||
+    cleanPath === '/cameras/santana' ||
+    cleanPath === '/cameras/porto-da-cruz'
   ) {
     return 'east-madeira';
   }
@@ -149,7 +154,8 @@ export default function GuidePromoBanner() {
       }
     : baseCopy;
   const landingHref = contextSlug ? `/private-guide/${contextSlug}` : '/private-guide';
-  const whatsappUrl = ENV_WHATSAPP_URL || `https://wa.me/351932006352?text=${encodeURIComponent(copy.whatsappText)}`;
+  const whatsappUrl = buildMessengerUrl(WHATSAPP_BASE, copy.whatsappText);
+  const telegramUrl = buildMessengerUrl(TELEGRAM_URL, copy.whatsappText);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -260,7 +266,7 @@ export default function GuidePromoBanner() {
               <span>{copy.whatsapp}</span>
             </a>
             <a
-              href={TELEGRAM_URL}
+              href={telegramUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent('Guide Telegram Click', { locale: siteLocale })}

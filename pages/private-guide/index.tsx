@@ -9,6 +9,7 @@ import {
   type InfographicIconId,
   type PackageId,
 } from '../../lib/i18n/contentGuidePage';
+import { GUIDE_REVIEW_QUOTES } from '../../lib/i18n/guideReviewQuotes';
 import {
   GUIDE_SUBPAGE_SLUGS,
   guideSubpagesUi,
@@ -18,8 +19,14 @@ import { translatedStaticProps } from '../../lib/i18n/pageTranslations';
 import { useMessages } from '../../lib/i18n/useMessages';
 import { fitSeoDescription, fitSeoTitle } from '../../lib/seoMeta';
 import { trackEvent } from '../../lib/analytics';
+import {
+  buildGuideOffers,
+  buildMessengerUrl,
+  GUIDE_ORIGIN,
+  GUIDE_PROVIDER_SCHEMA,
+} from '../../lib/schema/privateGuide';
 
-const ORIGIN = 'https://madeiralivecams.com';
+const ORIGIN = GUIDE_ORIGIN;
 const HERO_IMAGE = '/videos/content-guide/hero-madeira-sunny-poster.webp';
 const HERO_VIDEO_SRC = '/videos/content-guide/hero-madeira-sunny.mp4';
 const ALEX_PORTRAIT = '/images/content-guide/alex-guide.webp';
@@ -188,9 +195,8 @@ export default function ContentGuidePage() {
   const [guests, setGuests] = useState(copy.booking.guestsOptions[0].value);
   const [dates, setDates] = useState('');
   const [note, setNote] = useState('');
-  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(null);
 
-  const seoTitle = fitSeoTitle(`${copy.seoTitle} | Madeira`);
+  const seoTitle = fitSeoTitle(copy.seoTitle);
   const seoDescription = fitSeoDescription(copy.seoDescription, siteLocale, 'generic');
   const pageUrl = `${ORIGIN}${localePath(siteLocale, '/private-guide')}`;
   const subpagesUi = guideSubpagesUi[siteLocale];
@@ -216,11 +222,8 @@ export default function ContentGuidePage() {
       .filter(Boolean)
       .join('\n');
 
-  const buildDirectChannelUrl = (channel: 'whatsapp' | 'telegram', message: string) => {
-    const base = channel === 'telegram' ? TELEGRAM_BASE : WHATSAPP_BASE;
-    const separator = base.includes('?') ? '&' : '?';
-    return `${base}${separator}text=${encodeURIComponent(message)}`;
-  };
+  const buildDirectChannelUrl = (channel: 'whatsapp' | 'telegram', message: string) =>
+    buildMessengerUrl(channel === 'telegram' ? TELEGRAM_BASE : WHATSAPP_BASE, message);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -232,6 +235,15 @@ export default function ContentGuidePage() {
     });
     window.open(buildDirectChannelUrl(channel, buildInquiryMessage()), '_blank', 'noopener,noreferrer');
   };
+
+  const offers = buildGuideOffers(
+    copy.pricingSection.items.map(item => ({
+      name: item.name,
+      priceText: item.price,
+      summary: item.audience,
+    })),
+    pageUrl,
+  );
 
   const structuredData = [
     {
@@ -250,15 +262,8 @@ export default function ContentGuidePage() {
       description: seoDescription,
       url: pageUrl,
       areaServed: { '@type': 'Place', name: 'Madeira, Portugal' },
-      provider: {
-        '@type': 'Person',
-        name: 'Alex',
-        knowsLanguage: ['en', 'uk', 'ru'],
-      },
-      offers: [
-        { '@type': 'Offer', name: copy.pricingSection.items[0].name, price: '350', priceCurrency: 'EUR' },
-        { '@type': 'Offer', name: copy.pricingSection.items[1].name, price: '450', priceCurrency: 'EUR' },
-      ],
+      provider: GUIDE_PROVIDER_SCHEMA,
+      ...(offers.length > 0 ? { offers } : {}),
     },
     {
       '@context': 'https://schema.org',
@@ -744,22 +749,30 @@ export default function ContentGuidePage() {
               </div>
 
               <div className="columns-1 gap-4 space-y-4 md:columns-2">
-                {REVIEW_SCREENSHOTS.map((shot, idx) => (
-                  <figure
-                    key={shot.src}
-                    className="break-inside-avoid overflow-hidden rounded-xl border border-hairline bg-surface1"
-                  >
-                    <img
-                      src={shot.src}
-                      alt={`${copy.reviewsSection.imageAltPrefix} #${idx + 1}`}
-                      width={shot.width}
-                      height={shot.height}
-                      loading="lazy"
-                      decoding="async"
-                      className="block h-auto w-full"
-                    />
-                  </figure>
-                ))}
+                {REVIEW_SCREENSHOTS.map((shot, idx) => {
+                  const quote = GUIDE_REVIEW_QUOTES[siteLocale][idx];
+                  return (
+                    <figure
+                      key={shot.src}
+                      className="break-inside-avoid overflow-hidden rounded-xl border border-hairline bg-surface1"
+                    >
+                      <img
+                        src={shot.src}
+                        alt={`${copy.reviewsSection.imageAltPrefix} #${idx + 1}`}
+                        width={shot.width}
+                        height={shot.height}
+                        loading="lazy"
+                        decoding="async"
+                        className="block h-auto w-full"
+                      />
+                      {quote ? (
+                        <figcaption className="border-t border-hairline px-4 py-2.5 text-xs leading-5 text-inkSubtle">
+                          {quote}
+                        </figcaption>
+                      ) : null}
+                    </figure>
+                  );
+                })}
               </div>
 
               <p className="text-xs text-inkTertiary">{copy.reviewsSection.note}</p>
@@ -808,30 +821,20 @@ export default function ContentGuidePage() {
               </div>
 
               <div className="max-w-3xl divide-y divide-hairline border-y border-hairline">
-                {copy.faqSection.items.map((item, idx) => {
-                  const isOpen = openFaqIdx === idx;
-                  return (
-                    <div key={item.q} className="py-4">
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                        className="flex w-full items-center justify-between gap-4 text-left text-base font-medium text-ink transition hover:text-inkMuted"
+                {copy.faqSection.items.map(item => (
+                  <details key={item.q} className="group py-4">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-ink transition hover:text-inkMuted [&::-webkit-details-marker]:hidden">
+                      <span>{item.q}</span>
+                      <span
+                        aria-hidden="true"
+                        className="shrink-0 font-mono text-lg leading-none text-inkSubtle transition-transform duration-200 group-open:rotate-45 group-open:text-ink"
                       >
-                        <span>{item.q}</span>
-                        <span
-                          aria-hidden="true"
-                          className={`shrink-0 font-mono text-lg leading-none text-inkSubtle transition-transform duration-200 ${isOpen ? 'rotate-45 text-ink' : ''}`}
-                        >
-                          +
-                        </span>
-                      </button>
-                      {isOpen ? (
-                        <p className="mt-3 text-sm leading-7 text-inkSubtle sm:text-base">{item.a}</p>
-                      ) : null}
-                    </div>
-                  );
-                })}
+                        +
+                      </span>
+                    </summary>
+                    <p className="mt-3 text-sm leading-7 text-inkSubtle sm:text-base">{item.a}</p>
+                  </details>
+                ))}
               </div>
             </section>
 

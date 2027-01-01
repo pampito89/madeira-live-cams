@@ -203,7 +203,7 @@ const GEAR_IMAGES = {
 export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
   uk: {
     navLabel: 'Приватний гід',
-    seoTitle: 'Приватний гід на Мадейрі — індивідуальні екскурсії та 4K дрон',
+    seoTitle: 'Приватний гід на Мадейрі — екскурсії та 4K-дрон',
     seoDescription:
       'Україномовний та англомовний приватний гід на Мадейрі (Алекс): індивідуальні екскурсії на авто або мінівені 8 год від €350, зі зйомкою на 4K-дрон — €450. Зустріч у готелі, аеропорту чи круїзному порту Фуншала · 1–8 гостей.',
     breadcrumbHome: 'Головна',
@@ -599,7 +599,7 @@ export const contentGuideCopy: Record<Locale, ContentGuideCopy> = {
 
   en: {
     navLabel: 'Private Guide',
-    seoTitle: 'Private Tour Guide in Madeira — Custom Island Tours & 4K Drone',
+    seoTitle: 'Private Tour Guide in Madeira — Custom Tours & 4K Drone',
     seoDescription:
       'Book a local private tour guide & driver in Madeira (Alex): custom 8h West, East & sunrise island tours from €350 per vehicle, or €450 with 4K drone filming. Hotel, FNC airport & Funchal cruise port pickup · 1–8 guests.',
     breadcrumbHome: 'Home',

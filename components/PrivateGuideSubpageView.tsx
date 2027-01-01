@@ -12,15 +12,17 @@ import {
 import { useMessages } from '../lib/i18n/useMessages';
 import { fitSeoDescription, fitSeoTitle } from '../lib/seoMeta';
 import { trackEvent } from '../lib/analytics';
+import {
+  buildGuideOffers,
+  buildMessengerUrl,
+  buildTouristTripSchema,
+  GUIDE_ORIGIN,
+  GUIDE_PROVIDER_SCHEMA,
+} from '../lib/schema/privateGuide';
 
-const ORIGIN = 'https://madeiralivecams.com';
+const ORIGIN = GUIDE_ORIGIN;
 const WHATSAPP_BASE = process.env.NEXT_PUBLIC_GUIDE_WHATSAPP_URL || 'https://wa.me/351932006352';
 const TELEGRAM_BASE = process.env.NEXT_PUBLIC_GUIDE_TELEGRAM_URL || 'https://t.me/MadeiraLiveCams';
-
-function buildMessengerUrl(base: string, message: string) {
-  const separator = base.includes('?') ? '&' : '?';
-  return `${base}${separator}text=${encodeURIComponent(message)}`;
-}
 
 export default function PrivateGuideSubpageView({ slug }: { slug: GuideSubpageSlug }) {
   const { siteLocale } = useMessages();
@@ -29,12 +31,22 @@ export default function PrivateGuideSubpageView({ slug }: { slug: GuideSubpageSl
   const copy = privateGuideSubpages[siteLocale][slug];
   const otherSlugs = GUIDE_SUBPAGE_SLUGS.filter(item => item !== slug);
 
-  const seoTitle = fitSeoTitle(`${copy.seoTitle} | Madeira`);
+  const seoTitle = fitSeoTitle(copy.seoTitle);
   const seoDescription = fitSeoDescription(copy.seoDescription, siteLocale, 'generic');
   const pageUrl = `${ORIGIN}${localePath(siteLocale, `/private-guide/${slug}`)}`;
   const hubUrl = `${ORIGIN}${localePath(siteLocale, '/private-guide')}`;
   const whatsappUrl = buildMessengerUrl(WHATSAPP_BASE, copy.whatsappText);
   const telegramUrl = buildMessengerUrl(TELEGRAM_BASE, copy.whatsappText);
+
+  const offers = buildGuideOffers(
+    copy.options.map(option => ({
+      name: option.title,
+      priceText: option.price,
+      summary: option.summary,
+    })),
+    pageUrl,
+  );
+  const touristTripSchema = buildTouristTripSchema(slug, copy, pageUrl, seoDescription, offers);
 
   const structuredData = [
     {
@@ -54,15 +66,10 @@ export default function PrivateGuideSubpageView({ slug }: { slug: GuideSubpageSl
       description: seoDescription,
       url: pageUrl,
       areaServed: { '@type': 'Place', name: 'Madeira, Portugal' },
-      provider: {
-        '@type': 'Person',
-        name: 'Alex',
-        knowsLanguage: ['en', 'uk', 'ru'],
-      },
-      offers: [
-        { '@type': 'Offer', name: copy.options[0].title, price: '350', priceCurrency: 'EUR' },
-      ],
+      provider: GUIDE_PROVIDER_SCHEMA,
+      ...(offers.length > 0 ? { offers } : {}),
     },
+    ...(touristTripSchema ? [touristTripSchema] : []),
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',

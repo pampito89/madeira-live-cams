@@ -6,6 +6,7 @@ import { localePath } from '../lib/i18n/config';
 import { carRentalCopy } from '../lib/i18n/carRentalPage';
 import { translatedStaticProps } from '../lib/i18n/pageTranslations';
 import { useMessages } from '../lib/i18n/useMessages';
+import { fitSeoTitle } from '../lib/seoMeta';
 
 const ORIGIN = 'https://madeiralivecams.com';
 const WHATSAPP_URL = 'https://wa.me/380632558450';
@@ -42,6 +43,7 @@ const fieldClass = 'mt-2 block min-h-12 w-full min-w-0 rounded-xl border border-
 export default function CarRentalPage() {
   const { siteLocale } = useMessages();
   const copy = carRentalCopy[siteLocale];
+  const seoTitle = fitSeoTitle(copy.seoTitle);
   const cars = baseCars.map(car => ({
     ...car,
     color: copy.carLocalized[car.id].color,
@@ -96,15 +98,15 @@ export default function CarRentalPage() {
 
   return <>
     <Head>
-      <title>{copy.seoTitle}</title>
+      <title>{seoTitle}</title>
       <meta name="description" content={copy.seoDescription}/>
-      <meta property="og:title" content={copy.seoTitle}/>
+      <meta property="og:title" content={seoTitle}/>
       <meta property="og:description" content={copy.seoDescription}/>
       <meta property="og:type" content="website"/>
       <meta key="og:image" property="og:image" content={`${ORIGIN}/images/car-rental/nissan.jpg`}/>
       <meta key="og:image:alt" property="og:image:alt" content={copy.ogImageAlt}/>
       <meta name="twitter:card" content="summary_large_image"/>
-      <meta name="twitter:title" content={copy.seoTitle}/>
+      <meta name="twitter:title" content={seoTitle}/>
       <meta name="twitter:description" content={copy.seoDescription}/>
       <meta key="twitter:image" name="twitter:image" content={`${ORIGIN}/images/car-rental/nissan.jpg`}/>
       <link rel="preload" as="image" href="/images/car-rental/madeira-road-trip-1280.webp" imageSrcSet={HERO_SRCSET} imageSizes={HERO_SIZES}/>

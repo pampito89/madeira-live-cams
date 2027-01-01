@@ -222,7 +222,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
   },
   pt: {
     navLabel: 'Aluguer de Carros',
-    seoTitle: 'Aluguer de Carros na Madeira — Nissan e MINI | Madeira Live Cams',
+    seoTitle: 'Aluguer de Carros na Madeira — Nissan & MINI | Madeira',
     seoDescription: 'Aluguer de carros na Madeira: Nissan Qashqai e-Power — 80 €/dia, MINI Countryman S ALL4 — 80 €/dia. Sem pré-pagamento.',
     ogImageAlt: 'Foto ilustrativa de um Nissan Qashqai e-Power branco na Madeira',
     breadcrumbHome: 'Início',
@@ -366,7 +366,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
   },
   fr: {
     navLabel: 'Location de Voiture',
-    seoTitle: 'Location de voiture à Madère — Nissan & MINI | Madeira Live Cams',
+    seoTitle: 'Location de voiture à Madère — Nissan & MINI | Madère',
     seoDescription: 'Location de voiture à Madère : Nissan Qashqai e-Power — 80 €/jour, MINI Countryman S ALL4 — 80 €/jour. Sans prépaiement.',
     ogImageAlt: 'Photo illustrative d’un Nissan Qashqai e-Power blanc à Madère',
     breadcrumbHome: 'Accueil',
@@ -438,7 +438,7 @@ export const carRentalCopy: Record<Locale, CarRentalCopy> = {
   },
   es: {
     navLabel: 'Alquiler de Coches',
-    seoTitle: 'Alquiler de coches en Madeira — Nissan y MINI | Madeira Live Cams',
+    seoTitle: 'Alquiler de coches en Madeira — Nissan y MINI | Madeira',
     seoDescription: 'Alquiler de coches en Madeira: Nissan Qashqai e-Power — 80 €/día, MINI Countryman S ALL4 — 80 €/día. Sin prepago.',
     ogImageAlt: 'Foto ilustrativa de un Nissan Qashqai e-Power blanco en Madeira',
     breadcrumbHome: 'Inicio',
