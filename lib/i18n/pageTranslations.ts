@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { defaultLocale, isSupportedLocale } from './config';
 import type { TranslationCatalog } from './translation';
+import { restaurantTranslations } from './restaurantTranslations';
 import scopes from './catalogs/scopes.json';
 import scenicCatalogs from './catalogs/scenic.json';
 
@@ -19,7 +20,10 @@ async function loadCatalog(locale: string | undefined, page: string, props: unkn
   const catalog = { ...base, ...scenic };
   const keys = new Set((scopes as Record<string, string[]>)[page] ?? []);
   collectPropText(props, keys);
-  return Object.fromEntries(Object.entries(catalog).filter(([key]) => keys.has(normalize(key))));
+  return {
+    ...Object.fromEntries(Object.entries(catalog).filter(([key]) => keys.has(normalize(key)))),
+    ...restaurantTranslations(language, page, keys),
+  };
 }
 export function withStaticTranslations<P extends Record<string, unknown>>(loader: GetStaticProps<P>, page: string): GetStaticProps<P> {
   return async context => {
